@@ -13,8 +13,9 @@ that the neighbour files, labels.json and leads.json give when the rule of the r
 is built again and compared; their number, weight and checksum as the manifest says); the map and its regions (60–150
 regions, sizes add up); and every unit resolves to its stage 3 file (the file exists; a talk segment is in its file; a
 book chunk lies inside its chapter and its first words in leads.json are the chunk's), a talk segment that holds no
-transcript has no neighbours and is nobody's neighbour, and a letter file that is a compilation is nobody's neighbour
-(both read from the mirror again). --current also requires the manifest's stage 3 identity to be that of the mirror on
+transcript has no neighbours and is nobody's neighbour, so has a prose section that holds only a heading (a title
+page; when the manifest states min_book), and a letter file that is a compilation is nobody's neighbour (all read from
+the mirror again). --current also requires the manifest's stage 3 identity to be that of the mirror on
 disk (public/index/SHA256SUMS.txt), i.e. that the files belong to this mirror.
 Standard library only (no numpy), so it runs anywhere.
 """
@@ -399,23 +400,46 @@ def validate(d, mirror=B.MIRROR, current=False, deep=True):
             if (len(thin), len(apart)) != (c.get("thin_units"), c.get("not_target_units")):
                 err("segments without transcript %d / compilation letters %d; manifest %s / %s" % (
                     len(thin), len(apart), c.get("thin_units"), c.get("not_target_units")))
+        # prose chapters: every chunk inside its chapter; its first words (leads.json) are the chunk's own; a section
+        # that holds only a heading (fewer than min_book tokens in all) has no neighbours and is nobody's neighbour
+        min_book, heading = NBm.get("min_book"), set()
+        book_units = {}
+        for i, (k, row, _) in enumerate(U):
+            if k == 3:
+                book_units.setdefault(row, []).append(i)
+        book0 = man["ranges"]["book"][0]
+        for row, b in enumerate(L["book"]["rows"]):
+            p = os.path.join(mirror, "other_texts", b[1], b[0] + ".json")
+            try:
+                full = B.chapter_text(B.read_json(p))
+            except (OSError, ValueError):
+                err("book chapter %s: no stage 3 file" % b[0])
+                continue
+            n16 = B.u16len(full)
+            o = b[4]
+            if any(not (0 <= o[j] < o[j + 1] <= n16) for j in range(0, len(o), 2)):
+                err("book chapter %s: a chunk outside the chapter text" % b[0])
+                continue
+            u16 = full.encode("utf-16-le")
+            texts = [u16[2 * o[j]:2 * o[j + 1]].decode("utf-16-le", "replace") for j in range(0, len(o), 2)]
+            for i, t in zip(book_units.get(row, []), texts):
+                if leads is not None and leads[i - book0] != B.lead_of(t):
+                    err("leads.json: the first words of %s passage %d are not the passage's" % (b[0], i - book_units[row][0] + 1))
+            if min_book is not None and sum(len(B.words(t)) for t in texts) < min_book:
+                for i in book_units.get(row, []):
+                    heading.add(i)
+                    if rows[i]:
+                        err("book section %s holds only a heading but has neighbours" % b[0])
+        if min_book is not None and len(heading) != c.get("heading_units"):
+            err("passages of sections that hold only a heading: %d; manifest %s" % (len(heading), c.get("heading_units")))
+        if min_spoken is not None:
             for i in range(N):                                 # who may be shown as a neighbour: the whole rule, again
-                may = bool(flags[i] & 1 and not flags[i] & 2 and has_post[i] and i not in thin and i not in apart)
+                may = bool(flags[i] & 1 and not flags[i] & 2 and has_post[i] and i not in thin and i not in apart and i not in heading)
                 if may != bool(flags[i] & 4):
                     err("unit %d (%s): %s be shown as a neighbour, the flag says otherwise" % (
                         i, B.KINDS[kind_of[i]], "may" if may else "may not"))
                     if len(E) > 40:
                         return E
-        for b in L["book"]["rows"]:
-            p = os.path.join(mirror, "other_texts", b[1], b[0] + ".json")
-            try:
-                n16 = B.u16len(B.chapter_text(B.read_json(p)))
-            except (OSError, ValueError):
-                err("book chapter %s: no stage 3 file" % b[0])
-                continue
-            o = b[4]
-            if any(not (0 <= o[j] < o[j + 1] <= n16) for j in range(0, len(o), 2)):
-                err("book chapter %s: a chunk outside the chapter text" % b[0])
     return E
 
 

@@ -1,38 +1,68 @@
-/* /read/:book/:divKey — a whole chapter as one scroll, with a scroll-tracking minimap. */
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link, useLocation, useParams } from "react-router-dom";
+/* /read/:book/:divKey — a whole chapter as one scroll, with a scroll-tracking minimap.
+   The reader's place is kept as on a prose chapter (./Prose): the address follows the reading (#v-<id> of the text
+   being read replaces itself as the texts pass, so the place can be copied, shared, reloaded and returned to with
+   Back); an address followed or typed while the chapter is open is gone to; ← → turn to the previous and the next
+   chapter. */
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Link, Navigate, useLocation, useNavigate, useNavigationType, useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowUpRight, ChevronDown, ChevronsDownUp, ChevronsUpDown, Loader2, RotateCcw } from "lucide-react";
-import { useVerse, useVerseChapter } from "@/lib/data";
+import { ArrowUpRight, BookOpen, ChevronDown, ChevronsDownUp, ChevronsUpDown, List, Loader2, RotateCcw } from "lucide-react";
+import { useBooks, useVerse, useVerseChapter } from "@/lib/data";
 import type { VerseStub } from "@/lib/types";
-import { BOOK_TITLES, divisionLabel, to, verseBook } from "@/lib/refs";
-import { usePrefs } from "@/lib/store";
+import { BOOK_TITLES, divisionKey, divisionLabel, to, verseBook } from "@/lib/refs";
+import { usePrefs, useUi } from "@/lib/store";
 import { ErrorState, Page, PageHeader, nf } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { cn } from "@/lib/cn";
+import { isWidgetTarget } from "@/features/shell/dom";
+import { arrival, markShown } from "@/features/lectures/position";
 import { btn, NavArrow, PrevNext } from "./bits";
 import { PageSkeleton, scriptOfBook, useReadingFonts, warmReadingFonts } from "./skeleton";
-import { clearPosition, heatBg, heatScale, isTyping, lastNum, loadPositions, savePosition, stubEnd, useDocTitle, verseQuery, type HeatScale } from "./lib";
+import { canonicalId, clearPosition, heatBg, heatScale, isTyping, lastNum, loadPositions, savePosition, stubEnd, useDocTitle, verseQuery, type HeatScale } from "./lib";
 import { VerseLayers, type Layers } from "./VerseLayers";
+import { bareTitle, FRONT_MATTER, headingOnly } from "./proseText";
 
 const short = (label: string) => label.slice(label.lastIndexOf(".") + 1);
 const scaled = (rem: number) => `calc(${rem}rem * var(--reading-scale, 1))`;
 
+/** The address of a chapter is /read/<its own book>/<its key>, in capitals — as a verse's address is put right
+ *  (/verse/bg_2_13 → /verse/BG_2_13). Another book's code or another letter case is sent on to it. */
 export default function Chapter() {
-  const { divKey = "", book: bookParam } = useParams();
+  const { divKey = "", book: bookParam = "" } = useParams();
   const loc = useLocation();
+  const key = divKey.toUpperCase();
+  const own = verseBook(key);
+  if (BOOK_TITLES[own] && (key !== divKey || bookParam !== own)) return <Navigate replace to={to.chapter(key) + loc.search + loc.hash} />;
+  return <ChapterView key={divKey} divKey={divKey} book={BOOK_TITLES[own] ? own : bookParam} />;
+}
+
+/** The last text that stands before a verse book's first chapter (the Gītā's Introduction), for that chapter's
+ *  "Previous". The list of the prose books is asked for on that one chapter only. */
+function useTextBefore(chKey: string, book: string): { href: string; label: string; sub: string } | null {
+  const fm = FRONT_MATTER[book];
+  const on = !!fm && fm.first === chKey;
+  const q = useBooks(on);
+  if (!on || !q.data) return null;
+  const b = q.data.find((x) => x.code === fm.code);
+  const last = b ? [...b.chapters].reverse().find((c) => !headingOnly(c.title, c.wc)) : undefined;
+  return b && last ? { href: to.proseChapter(b.code, last.id), label: bareTitle(last.title) || "Introduction", sub: "Before the chapters" } : null;
+}
+
+function ChapterView({ divKey, book }: { divKey: string; book: string }) {
+  const loc = useLocation();
+  const navType = useNavigationType();
+  const navigate = useNavigate();
   const q = useVerseChapter(divKey);
   const qc = useQueryClient();
   const layers = usePrefs((s) => s.layers);
   const ch = q.data;
-  const book = bookParam || verseBook(divKey);
   const [open, setOpen] = useState<Set<string>>(() => new Set());
   const [allOpen, setAllOpen] = useState(false);
   const [seen, setSeen] = useState<Set<string>>(() => new Set());
   const [active, setActive] = useState<string | null>(null);
   const [resumed, setResumed] = useState<string | null>(null);
   const list = useRef<HTMLDivElement>(null);
-  const restored = useRef<string | null>(null);
+  /** the reader's place is not followed (address, memory) until the arrival has been handled */
   const ready = useRef(false);
   const title = ch?.title || divisionLabel(divKey);
   useDocTitle(ch ? `${title} · ${ch.label}` : null);
@@ -45,8 +75,9 @@ export default function Chapter() {
   const fontsReady = useReadingFonts();      // the rows (transliteration, translation) are drawn once, in their own faces
   const totalCites = useMemo(() => verses.reduce((s, v) => s + v.cites, 0), [verses]);
   const byId = useMemo(() => new Map(verses.map((v) => [v.id, v])), [verses]);
-
-  useEffect(() => { setOpen(new Set()); setAllOpen(false); setSeen(new Set()); setActive(null); setResumed(null); ready.current = false; }, [divKey]);
+  const before = useTextBefore(ch?.key ?? "", book);
+  const prev = ch?.prev ? { href: to.chapter(ch.prev), label: divisionLabel(ch.prev), sub: "Previous chapter" } : before;
+  const next = ch?.next ? { href: to.chapter(ch.next), label: divisionLabel(ch.next), sub: "Next chapter" } : null;
 
   const jump = useCallback((id: string, behavior: ScrollBehavior = "smooth") => {
     const el = document.getElementById(`v-${id}`);
@@ -56,22 +87,48 @@ export default function Chapter() {
     el.scrollIntoView({ behavior: far ? "instant" : behavior, block: "start" });
   }, []);
 
-  /* ---- restore: #v-<id> in the URL wins, otherwise the last position saved for this chapter ---- */
+  /** The text an address names: "#v-BG_2_20"; in any letter case or padding ("#v-bg_2_5"); a verse inside a text that
+   *  holds several ("#v-BG_1_17" → the text 1.16–18). Anything else: null. */
+  const resolve = useCallback((hash: string): string | null => {
+    if (!ch || !hash.startsWith("#v-")) return null;
+    let id: string;
+    try { id = canonicalId(decodeURIComponent(hash.slice(3))); } catch { return null; }
+    if (byId.has(id)) return id;
+    const k = lastNum(id);
+    if (divisionKey(id) !== ch.key || !Number.isFinite(k)) return null;
+    return verses.find((s) => lastNum(s.id) <= k && k <= stubEnd(s))?.id ?? null;
+  }, [ch, byId, verses]);
+
+  /* ---- arriving, and every later change of the address while the chapter stays open ----
+       by a link, or an address typed by hand → the text in its #v-<id> is gone to; without one, on the first arrival,
+                                               the place remembered for this chapter ("Resumed at … · Start over")
+       by reload, Back or Forward             → the router puts the page back itself where the chapter was still in
+                                                memory; otherwise the text in the address, else the remembered one */
+  const shown = !!ch && fontsReady;
+  const arrived = useRef<{ loc: unknown; mode: "fresh" | "return"; hadText: boolean } | null>(null);
+  if (arrived.current?.loc !== loc) {
+    // a history entry the router did not make (it carries no state) is an address typed by hand
+    const typed = navType === "POP" && typeof window !== "undefined" && window.history.state === null;
+    arrived.current = { loc, mode: typed ? "fresh" : arrival(navType, loc.key), hadText: shown };
+  }
+  useEffect(() => { markShown(loc.key); }, [loc.key]);
+  const handled = useRef<unknown>(null);
+  const firstArrival = useRef(true);
   useEffect(() => {
-    if (!ch || restored.current === ch.key) return;
-    restored.current = ch.key;
-    const fromHash = loc.hash.startsWith("#v-") ? decodeURIComponent(loc.hash.slice(3)) : null;
-    const saved = loadPositions()[ch.key]?.id ?? null;
-    const target = fromHash && byId.has(fromHash) ? fromHash : saved && byId.has(saved) ? saved : null;
+    if (!shown || !ch || handled.current === loc || !arrived.current) return;
+    const { mode, hadText } = arrived.current;
+    const fromHash = resolve(window.location.hash);      // the address as it stands (the router's copy may be older)
+    const saved = loadPositions()[ch.key]?.id;
+    const kept = firstArrival.current && saved && byId.has(saved) ? saved : null;
+    const target = mode === "fresh" ? fromHash ?? kept : hadText ? null : fromHash ?? kept;
+    ready.current = false;
     const t = window.setTimeout(() => {
-      if (target && target !== ch.verses[0]?.id) {
-        jump(target, "instant");
-        if (!fromHash) setResumed(target);
-      }
-      ready.current = true;
+      if (target === ch.verses[0]?.id) { if (!firstArrival.current) window.scrollTo({ top: 0, behavior: "instant" }); }
+      else if (target) { jump(target, "instant"); if (!fromHash) setResumed(target); }
+      handled.current = loc; firstArrival.current = false; ready.current = true;
     }, 80);
     return () => window.clearTimeout(t);
-  }, [ch, byId, loc.hash, jump]);
+  }, [shown, ch, loc, resolve, byId, jump]);
   useEffect(() => { if (!resumed) return; const t = window.setTimeout(() => setResumed(null), 9000); return () => window.clearTimeout(t); }, [resumed]);
 
   /* ---- scroll tracking: the first verse crossing a band below the header is "active"; a wider band marks verses as seen ---- */
@@ -93,12 +150,23 @@ export default function Chapter() {
     return () => { band.disconnect(); wide.disconnect(); };
   }, [verses]);
 
-  /* ---- remember the position, and warm the cache for the verse being read ---- */
+  /* ---- the address and the memory follow the reading; the cache is warmed for the verse being read ----
+       The router is not told of the new address (it would scroll the page to the text's top at every change): the
+       history entry is replaced in place, with the router's own state, so Back and Forward still work as before. */
   useEffect(() => {
     if (!ch || !active) return;
     const s = byId.get(active);
+    const path = window.location.pathname;
     const t = window.setTimeout(() => {
-      if (ready.current && s) savePosition(ch.key, { id: active, label: s.label, title: ch.title || ch.label, t: Date.now() });
+      if (ready.current && s && window.location.pathname === path) {
+        const top = active === ch.verses[0]?.id;      // back at the start: there is no place to remember
+        if (top) clearPosition(ch.key);
+        else savePosition(ch.key, { id: active, label: s.label, title: ch.title || ch.label, t: Date.now() });
+        const hash = top ? "" : `#v-${active}`;
+        if (window.location.hash !== hash) {
+          try { window.history.replaceState(window.history.state, "", path + window.location.search + hash); } catch { /* too many changes in a short time (Safari): the next one will do */ }
+        }
+      }
       void qc.prefetchQuery(verseQuery(active));
     }, 450);
     return () => window.clearTimeout(t);
@@ -106,11 +174,23 @@ export default function Chapter() {
 
   const toggle = useCallback((id: string) => setOpen((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; }), []);
 
-  /* ---- keyboard: j / k step through verses, e expands the current one ---- */
+  /* ---- keyboard: j / k step through verses, e expands the current one; ← → turn to the previous and the next chapter,
+     as on a verse page and a prose chapter (the neighbours are read from a ref brought up to date before paint) ---- */
+  const turn = useRef({ prev: prev?.href, next: next?.href });
+  useLayoutEffect(() => { turn.current = { prev: prev?.href, next: next?.href }; });
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey || isTyping(e) || !verses.length) return;
       if (e.defaultPrevented) return;      // already taken (the global dispatcher takes the second key of a "g …" chord before this runs)
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        // with Shift the arrows mark text; tabs, a menu or an open dialog own them; so do the verse drawer and the palette
+        if (e.shiftKey || isWidgetTarget(e.target) || useUi.getState().drawerVerse || useUi.getState().paletteOpen) return;
+        const href = e.key === "ArrowLeft" ? turn.current.prev : turn.current.next;
+        if (!href) return;
+        e.preventDefault();
+        navigate(href);
+        return;
+      }
       const i = active ? verses.findIndex((v) => v.id === active) : -1;
       if (e.key === "j" && i < verses.length - 1) jump(verses[i + 1].id);
       else if (e.key === "k" && i > 0) jump(verses[i - 1].id);
@@ -120,11 +200,13 @@ export default function Chapter() {
     };
     window.addEventListener("keydown", h);
     return () => window.removeEventListener("keydown", h);
-  }, [verses, active, jump, toggle]);
+  }, [verses, active, jump, toggle, navigate]);
 
   if (q.isLoading || !fontsReady) return <PageSkeleton label="Opening the chapter…" reading />;
   if (q.error || !ch) {
-    return <Page><PageHeader crumbs={[{ label: "Scriptures", to: to.library() }, { label: BOOK_TITLES[book] ?? book, to: to.book(book) }, { label: divisionLabel(divKey) }]} title={divisionLabel(divKey)} /><ErrorState error={q.error ?? "Chapter not found"} /></Page>;
+    /* a key the index has no chapter for is said plainly, with the ways on; any other failure is shown as one */
+    const missing = !ch && (!q.error || /^404\b/.test(q.error instanceof Error ? q.error.message : String(q.error)));
+    return missing ? <ChapterNotFound divKey={divKey} book={book} /> : <Page><PageHeader crumbs={[{ label: "Scriptures", to: to.library() }, { label: BOOK_TITLES[book] ?? book, to: to.book(book) }, { label: divisionLabel(divKey) }]} title={divisionLabel(divKey)} /><ErrorState error={q.error} /></Page>;
   }
 
   const single = divKey === book;
@@ -144,8 +226,8 @@ export default function Chapter() {
           {totalCites > 0 && <> · cited <span className="tabular-nums">{nf(totalCites)}</span> times elsewhere in the corpus</>}
         </>}
         actions={<span className="no-print contents">
-          <NavArrow dir="prev" href={ch.prev ? to.chapter(ch.prev) : null} label={ch.prev ? `Previous: ${divisionLabel(ch.prev)}` : "Previous chapter"} />
-          <NavArrow dir="next" href={ch.next ? to.chapter(ch.next) : null} label={ch.next ? `Next: ${divisionLabel(ch.next)}` : "Next chapter"} />
+          <NavArrow dir="prev" href={prev?.href} label={prev ? `Previous: ${prev.label}` : "Previous chapter"} />
+          <NavArrow dir="next" href={next?.href} label={next ? `Next: ${next.label}` : "Next chapter"} />
           <BookmarkButton kind="chapter" id={ch.key} title={`${title} — ${ch.label}`} href={to.chapter(ch.key)} />
         </span>}
       />
@@ -176,10 +258,7 @@ export default function Chapter() {
           {verses.map((s) => (
             <VerseRow key={s.id} stub={s} open={allOpen || open.has(s.id)} near={seen.has(s.id)} active={active === s.id} onToggle={toggle} layers={layers} />
           ))}
-          <PrevNext className="no-print"
-            prev={ch.prev ? { href: to.chapter(ch.prev), label: divisionLabel(ch.prev), sub: "Previous chapter" } : null}
-            next={ch.next ? { href: to.chapter(ch.next), label: divisionLabel(ch.next), sub: "Next chapter" } : null}
-          />
+          <PrevNext className="no-print" prev={prev} next={next} />
         </div>
         <aside aria-label="Verse minimap" className="no-print hidden lg:block">
           <div className="sticky top-32">
@@ -190,7 +269,7 @@ export default function Chapter() {
                 <div className="mb-1">Colour: times cited elsewhere in the corpus</div>
                 <ul className="flex flex-wrap gap-x-2.5 gap-y-0.5 tabular-nums">
                   {scale.legend.map((l) => (
-                    <li key={l.to} className="flex items-center gap-1"><i className="size-2.5 rounded-[3px] border border-line/70" style={{ background: heatBg(l.level * 0.7) }} />{l.from === l.to ? nf(l.to) : `${nf(l.from)}–${nf(l.to)}`}</li>
+                    <li key={l.to} className="flex items-center gap-1"><i className="size-2.5 rounded-[3px] border border-line/70" style={{ background: heatBg(l.level * CELL) }} />{l.from === l.to ? nf(l.to) : `${nf(l.from)}–${nf(l.to)}`}</li>
                   ))}
                 </ul>
               </div>
@@ -202,7 +281,28 @@ export default function Chapter() {
   );
 }
 
+/** A chapter key the index has no chapter for: said plainly, with the ways on (no file path, no status code). */
+function ChapterNotFound({ divKey, book }: { divKey: string; book: string }) {
+  const known = !!BOOK_TITLES[book];
+  useDocTitle("Chapter not found");
+  return (
+    <Page>
+      <PageHeader crumbs={[{ label: "Scriptures", to: to.library() }, ...(known ? [{ label: BOOK_TITLES[book], to: to.book(book) }] : []), { label: divKey }]}
+        eyebrow="Not in the corpus" title="Chapter not found"
+        lede={<>No chapter of {known ? BOOK_TITLES[book] : "the scriptures"} has the address “{divKey}”.</>} />
+      <div className="flex flex-wrap gap-2">
+        {known && <Link to={to.book(book)} className={cn(btn, "max-sm:min-h-11")}><List className="size-4" />Contents of {BOOK_TITLES[book]}</Link>}
+        <Link to={to.library()} className={cn(btn, "max-sm:min-h-11")}><BookOpen className="size-4" />All scriptures</Link>
+      </div>
+    </Page>
+  );
+}
+
 /* ------------------------------------------------------------------ minimap */
+/** How strongly a cell is tinted at the top of the citation scale. At half strength the number in --ink keeps at least
+ *  4.9:1 on the strongest fill in every theme (dark 4.92, sepia 5.79, light 8.20 over --bg; review finding A9b-09);
+ *  at the former 0.7 it fell to 2.9:1 (dark) and 4.1:1 (sepia), and --muted to 1.7:1. The legend uses the same. */
+const CELL = 0.5;
 function Minimap({ verses, active, scale, onJump, horizontal, className }: { verses: VerseStub[]; active: string | null; scale: HeatScale; onJump: (id: string) => void; horizontal?: boolean; className?: string }) {
   const box = useRef<HTMLDivElement>(null);
   /* a rail longer than its box fades out at the bottom edge instead of being cut through a row */
@@ -234,8 +334,8 @@ function Minimap({ verses, active, scale, onJump, horizontal, className }: { ver
             title={`Text ${v.label}${v.cites ? ` · cited ${v.cites}×` : ""}`} aria-label={`Go to text ${v.label}`}
             className={cn("relative h-7 shrink-0 rounded-md border text-[11px] tabular-nums transition-all focus-visible:outline-2 focus-visible:outline-accent",
               horizontal ? "min-w-8 px-1.5 max-sm:h-11 max-sm:min-w-11 max-sm:text-xs" : "min-w-0 px-0.5",
-              on ? "z-10 scale-110 border-accent font-semibold text-ink shadow-md ring-2 ring-accent/40" : "border-line/70 text-muted hover:border-accent/60 hover:text-ink")}
-            style={{ background: h > 0 ? heatBg(h * 0.7) : "var(--surface)" }}>
+              on ? "z-10 scale-110 border-accent font-semibold text-ink shadow-md ring-2 ring-accent/40" : "border-line/70 text-ink hover:border-accent/60")}
+            style={{ background: h > 0 ? heatBg(h * CELL) : "var(--surface)" }}>
             {short(v.label)}
           </button>
         );
@@ -252,7 +352,8 @@ const VerseRow = memo(function VerseRow({ stub, open, near, active, onToggle, la
     <article id={`v-${stub.id}`} data-vid={stub.id} aria-label={`Text ${stub.label}`} className="group/verse relative scroll-mt-32 border-b border-line/60 py-9 last:border-b-0">
       <span aria-hidden className={cn("absolute -left-4 top-9 hidden h-6 w-0.5 rounded-full bg-accent transition-opacity sm:block", active ? "opacity-100" : "opacity-0")} />
       <header className="measure mx-auto mb-5 flex items-center gap-2">
-        <Link to={to.verse(stub.id)} className="eyebrow underline-offset-4 hover:underline">Text {stub.label}</Link>
+        {/* on a phone the label is a 44 px target, as the two controls beside it (R12) */}
+        <Link to={to.verse(stub.id)} className="eyebrow underline-offset-4 hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">Text {stub.label}</Link>
         {stub.cites > 0 && <span className="chip tabular-nums" title={`Cited ${stub.cites} times elsewhere in the corpus`}>{nf(stub.cites)} cited</span>}
         {/* never dimmed with opacity: at 70 % the label "Full text" stood at 3.75:1 (review finding A9b-10) */}
         <span className="no-print ml-auto flex items-center gap-1">

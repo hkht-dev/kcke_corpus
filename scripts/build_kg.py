@@ -12,7 +12,7 @@ and writes two more families out of their own size allowance: asked/ (the questi
 Prabhupāda in the talks, with the claims that answer them) and timeline.json (mentions per year in the dated sources).
 Everything is defensive: a bad file is counted and skipped, never fatal.  See docs/KG_PIPELINE.md.
 """
-import argparse, heapq, json, math, os, random, re, shutil, sys, time, unicodedata, zlib
+import argparse, bisect, heapq, json, math, os, random, re, shutil, sys, time, unicodedata, zlib
 from collections import Counter, defaultdict
 from multiprocessing import get_context
 
@@ -46,19 +46,37 @@ def read_source(src, commit=None):
     return out
 
 # ----------------------------------------------------------------------------- size budget knobs
-BUDGET_MB = 228                  # default hard budget of the core families — everything except EXTRA_NAMES (MiB, as `du -sh` reports it: 4 KB blocks)
-EXTRA_MB = 32                    # allowance on top of it for the families added later (asked/, timeline.json): 228 + 32 = 260 MiB for public/kg
+# Every family of files has an allowance of its own (MiB as `du -sh` counts them: 4 KB blocks). The unit files of a
+# collection are sized by the collection's own rule (UNIT_BLOCKS, PART_BUDGET) — never by what the other families leave
+# over — so a new collection brings its own rule and allowance and takes nothing from the others. The folder may take the
+# sum; a run that needs more does not replace the digest and ends with an error: the limit is then a decision to review.
+ALLOW_MB = {
+    "unit_v": 140,      # verses: as many 4 KB blocks as the part needs whole, up to UNIT_BLOCKS
+    "unit_l": 112,      # talks: PART_BUDGET["l"] bytes per segment
+    "unit_t": 56,      # letters: as the verses
+    "unit_b": 14,      # book chapters: PART_BUDGET["b"] bytes per chunk
+    "concepts": 48,  # concept records (shards) with search.json, top.json, links.json, redirects.json
+    "catalog": 50,    # the six catalogues
+    "extra": 32,       # asked/ and timeline.json
+    "rest": 4,         # domains/, manifest.json, review.json, review_critical.json, SOURCE.json, build_report.json
+}
+CONCEPT_SIDE = int(3.5 * 1048576)      # of the concepts allowance: what search.json, top.json, links.json and redirects.json take
 EXTRA_NAMES = ("asked", "timeline.json")
-UNIT_FILE_BUDGET = 4000          # bytes: single-part units (verses, letters) are fitted into one 4 KB disk block
-PART_BUDGET = {"l": 2300, "b": 3900}   # bytes per part for multi-part units (lecture segments, prose chunks)
+OWN_NAMES = ("unit", "concepts", "catalog", "domains", "asked", "manifest.json", "review.json", "review_critical.json", "SOURCE.json",
+             "build_report.json", "timeline.json")           # everything this script writes at the top of its output folder
+READERS = ("kg_extracted_v8", "kg_extracted_v9_lectures", "kg_extracted_v10_letters", "kg_extracted_v10_prose")    # stage-4 folders that are read
+KNOWN_UNREAD = {}                # stage-4 folder -> why it is deliberately not read (none today); any other folder is reported loudly
+UNIT_BLOCKS = {"v": 3, "t": 3}   # 4 KB disk blocks a verse or letter file may take: as many as its part needs whole, up to this many
+PART_BUDGET = {"l": 4300, "b": 12000}   # bytes per part for multi-part units (lecture segments, prose chunks)
 MAX_FILE = 5 * 1024 * 1024
 CAT_SPLIT = 4 * 1024 * 1024
 CONCEPT_SHARD_MAX = int(4.6 * 1024 * 1024)
-CONCEPT_SHARE = 0.60             # share of what is left after the unit files that goes to concept records (rest: catalogues)
 CONCEPT_MIN_MB, CONCEPT_MAX_MB = 18, 40
 TOP_N = 4000
+SEARCH_ALT_MIN = 20              # concepts/search.json: concepts with at least this many mentions carry their other names (5th element)
+SEARCH_ALT_MAX = 8               # … at most this many of them
 ASKED_Q_LEN = 400                # question text: cut at a word boundary beyond this (hardly any is that long)
-ASKED_LEVELS = ((6, 260), (4, 260), (3, 200), (2, 160), (1, 120))    # (answering claims shown, characters each): the first level that fits EXTRA_MB is used
+ASKED_LEVELS = ((6, 260), (4, 260), (3, 200), (2, 160), (1, 120))    # (answering claims shown, characters each): the first level that fits the "extra" allowance is used
 ASKED_NCON = 5
 ASKED_NTAG = 4
 ASKED_SHARD = 1400 * 1000        # bytes: a year with more than this is split at talk boundaries (the contract promises < ~1.5 MB)
@@ -68,8 +86,9 @@ BLOCK = 4096
 CAT_SHARE = {"questions": 0.23, "analogies": 0.20, "refuted": 0.20, "stories": 0.15, "instructions": 0.12, "chains": 0.10}
 CAT_HARD_MAX = {"analogies": 60000, "refuted": 60000, "chains": 60000, "instructions": 120000, "stories": 80000, "questions": 150000}
 CAT_KEEP = {"analogies": 22000, "refuted": 20000, "chains": 13000, "instructions": 22000, "stories": 17000, "questions": 48000}  # in-memory candidates (scaled by budget)
-CAT_TEXT = {"analogies": 300, "refuted": 300, "chains": 0, "instructions": 110, "stories": 280, "questions": 200}
-CAT_TITLE = {"analogies": 110, "refuted": 130, "chains": 110, "instructions": 220, "stories": 110, "questions": 160}
+CAT_TEXT = {"analogies": 480, "refuted": 480, "chains": 0, "instructions": 160, "stories": 480, "questions": 400}   # cut at a sentence end where one is near
+CAT_TITLE = {"analogies": 110, "refuted": 130, "chains": 110, "instructions": 300, "stories": 110, "questions": 160}
+CAT_STEP = 260                   # characters of one step of a process in the catalogue (up to 10 steps; `more` counts the rest)
 CAT_NCON = {"analogies": 4, "refuted": 3, "chains": 4, "instructions": 3, "stories": 4, "questions": 3}
 # unit part trimming levels (first level that fits the byte budget wins)
 #  nsum lsum ncon ncl lcl nin lin nch nst lst nan lan nrf lrf nsto lsto nci lqu nq nfl
@@ -111,7 +130,28 @@ def deaccent(s):
     return _COMB.sub("", unicodedata.normalize("NFD", s))
 
 
+_ABBR = re.compile(r"(?:\b(?:Mr|Mrs|Ms|Dr|St|Prof|vs|etc|No|Vol|pp|cf|viz|Bg|Cc|SB|ed|Rev|Jr|Sr|Co|Ltd|Inc|[A-Z])|\b(?:i\.e|e\.g|a\.m|p\.m))\.$")
+_SENT_END = re.compile(r"[.!?][\"”’')\]]*(?=\s)")
+
+
 def cut(s, n):
+    """shorten to n characters: at the end of a sentence when one closes in the last 45 % (a complete thought, no mark), else
+    at a word, marked …"""
+    if n <= 0:
+        return ""
+    if len(s) <= n:
+        return s
+    best = -1
+    for m in _SENT_END.finditer(s, int(n * 0.55), n):
+        best = m.end()
+    if best > 0 and not _ABBR.search(s[max(0, best - 7):best]):
+        return s[:best]
+    return cut_marked(s, n)
+
+
+def cut_marked(s, n):
+    """shorten to n characters at a word, the cut marked … — for words of the source (a quotation never loses words
+    without a mark)"""
     if n <= 0:
         return ""
     if len(s) <= n:
@@ -467,6 +507,368 @@ def build_verse_map(corpus_dir, index_dir):
     return vmap, ids
 
 
+# ----------------------------------------------------------------------------- the words of the source (workers)
+# Every extracted item is traced back to the passage of the stage-3 text it rests on, by program: the wordings the
+# extraction quotes (the original sentence, the evidence phrase, the quoted part of its reference) are looked up in the
+# text of the same part, ignoring case, diacritics and punctuation; what is carried is the passage as the text has it.
+CORPUS = ""        # stage-3 mirror; set in main() and inherited by the forked workers
+BOOK_OF = {}       # unit id -> book / collection code (the folder of a prose chapter in the mirror)
+AUTHORSHIP = {}    # prose unit id -> {"author", "tier", "note"}: pieces somebody else wrote (scripts/overrides/authorship.json)
+MERGES = {}        # concept id -> the id it is one idea with (scripts/overrides/concept_merges.json, reviewed by a person)
+PASSAGE_CAP = 220  # characters of a passage: whole sentences when they fit, else the wording found, cut at a word and marked …
+_OTHERS = re.compile(r"^(?:A|D|G|M|CULT)\d")       # tiers of words that are not Śrīla Prabhupāda's (academics, disciples, guests, modern writers …)
+PRIO = {"P0": 0, "P1": 1, "P2": 2, "P3": 3}
+
+
+class _FoldMap(dict):
+    """str.translate table, filled as characters are met: combining marks vanish, letters and digits become their base
+    letter in lower case, everything else a space"""
+    def __missing__(self, o):
+        ch = chr(o)
+        if unicodedata.combining(ch):
+            r = None
+        elif ch.isalnum():
+            r = "".join(c for c in unicodedata.normalize("NFD", ch) if not unicodedata.combining(c)).lower() or " "
+            if len(r) != 1 or not r.isalnum():
+                r = " "
+        else:
+            r = " "
+        self[o] = r
+        return r
+
+
+class _ClassMap(dict):
+    """the same characters as classes: w = part of a word, c = vanishes, space = separates"""
+    def __missing__(self, o):
+        r = _T[o]
+        c = "c" if r is None else " " if r == " " else "w"
+        self[o] = c
+        return c
+
+
+_T, _C = _FoldMap(), _ClassMap()
+_TOK = re.compile(r"c*w[wc]*")
+_WIKI = re.compile(r"\[\[[^\]|]*\|([^\]]*)\]\]|\[\[[^\]]*\]\]")
+_MDLINK = re.compile(r"\[([^\]\n]{1,160})\]\((?:https?://|/)[^)\s]{1,300}\)")
+_HTML = re.compile(r"</?[A-Za-z][^>\n]{0,200}>")
+_SPEAKER = re.compile(r"^\s*\*\*[^*\n]{1,60}:\*\*\s*")
+_SENT = re.compile(r"[.!?…]+[\"”’')\]]*(?:\s+|$)|\n+")
+_ELLIPSIS = re.compile(r"\s*(?:\.{3,}|…|\[\.{3}\]|\(\.{3}\))\s*")
+_QSPAN = re.compile(r"[\"“]([^\"“”]{12,400})[\"”]|(?<![A-Za-z0-9])['‘]([^'‘’\n]{12,400}?)['’](?![A-Za-z])")
+_PARA = re.compile(r"\n\s*\n")
+_CLOSE = re.compile(r"[?!.…]{0,3}")          # the closing mark of the words found (never a quotation mark: its opening is not part of them)
+
+
+def wnorm(s):
+    return " ".join(s.translate(_T).split())
+
+
+def readable(s):
+    """a stage-3 text as a reader sees it: link code gives way to its label, emphasis marks and tags go"""
+    if "[" in s:
+        s = _WIKI.sub(lambda m: m.group(1) or "", s)
+        s = _MDLINK.sub(r"\1", s)
+    if "<" in s:
+        s = _HTML.sub("", s)
+    return s.replace("*", "")
+
+
+def sentence_starts(text):
+    out = [0]
+    for m in _SENT.finditer(text):
+        e = m.end()
+        if e >= len(text):
+            break
+        if text[m.start()] == "." and _ABBR.search(text[max(0, m.start() - 6):m.start() + 1]):
+            continue
+        if text[e:e + 1].islower():                 # "…" or an abbreviation inside a sentence
+            continue
+        out.append(e)
+    return out
+
+
+class Passages(object):
+    """the text of one part of a unit as passages in reading order — rows [where, speaker other than Śrīla Prabhupāda, text] —
+    with what is needed to find a wording in them and to give back the words exactly as they stand"""
+    __slots__ = ("rows", "hay", "starts", "norms", "toks", "sents")
+
+    def __init__(self, rows):
+        self.rows = rows
+        self.hay = None
+
+    def _prep(self):
+        norms, starts, pos = [], [], 1
+        for r in self.rows:
+            n = wnorm(r[2])
+            starts.append(pos)
+            norms.append(n)
+            pos += len(n) + 3
+        self.hay = " " + " \x00 ".join(norms) + " "
+        self.starts, self.norms = starts, norms
+        self.toks = [None] * len(norms)
+        self.sents = [None] * len(norms)
+
+    def has(self, n):
+        if self.hay is None:
+            self._prep()
+        return (" " + n + " ") in self.hay
+
+    def find(self, n):
+        """-> (row, first character, end character) of the first place where the folded wording n stands, or None"""
+        if self.hay is None:
+            self._prep()
+        p = self.hay.find(" " + n + " ")
+        if p < 0:
+            return None
+        i = bisect.bisect_right(self.starts, p + 1) - 1
+        w0 = self.norms[i].count(" ", 0, p + 1 - self.starts[i])
+        tk = self.toks[i]
+        if tk is None:
+            tk = [(m.start(), m.end()) for m in _TOK.finditer(self.rows[i][2].translate(_C))]
+            if len(tk) != (self.norms[i].count(" ") + 1 if self.norms[i] else 0):
+                tk = ()                              # the two views of the text disagree (never seen): no passage rather than a wrong one
+            self.toks[i] = tk
+        w1 = w0 + n.count(" ")
+        if w1 >= len(tk):
+            return None
+        return i, tk[w0][0], tk[w1][1]
+
+    def words(self, i, a, b, whole=True):
+        """the passage around the characters [a, b) of row i: the whole sentence(s) when they fit PASSAGE_CAP, else from the
+        wording found, cut at a word; a cut is marked with … (whole=False: exactly the words found, with their closing mark)"""
+        text = self.rows[i][2]
+        if not whole:
+            m = _CLOSE.match(text, b)
+            return " ".join(text[a:m.end() if m else b].split())
+        st = self.sents[i]
+        if st is None:
+            st = self.sents[i] = sentence_starts(text)
+        sa = st[bisect.bisect_right(st, a) - 1]
+        k = bisect.bisect_left(st, b)
+        eb = st[k] if k < len(st) else len(text)
+        lead = tail = False
+        if eb - sa > PASSAGE_CAP:
+            if b - sa > PASSAGE_CAP:
+                lead, sa = a > sa, a
+            if eb - sa > PASSAGE_CAP:
+                e2 = sa + PASSAGE_CAP
+                sp = max(text.rfind(" ", sa, e2), text.rfind("\n", sa, e2))
+                if sp > sa + PASSAGE_CAP * 0.6:
+                    e2 = sp
+                if e2 < b <= sa + PASSAGE_CAP:
+                    e2 = b
+                tail, eb = True, e2
+        w = " ".join(text[sa:eb].split())
+        if tail:
+            w = w.rstrip(" ,;:—–-(")
+        if len(w) < 12:
+            return None
+        return ("… " if lead else "") + w + (" …" if tail else "")
+
+
+_SRC_CACHE = [None, None]
+
+
+def stage3_file(kind, uid):
+    """the stage-3 file of a unit (a talk is read once for its passages and for the speakers of the asked family)"""
+    if _SRC_CACHE[0] == (kind, uid):
+        return _SRC_CACHE[1]
+    try:
+        if kind == "l":
+            path = TALK_PATH.get(uid)
+        elif kind == "v":
+            path = os.path.join(CORPUS, "verses", uid.split("_")[0], uid + ".json")
+        elif kind == "t":
+            path = os.path.join(CORPUS, "letters", uid + ".json")
+        else:
+            path = os.path.join(CORPUS, "other_texts", str(BOOK_OF.get(uid) or ""), uid + ".json")
+        with open(path, "rb") as f:
+            raw = json.loads(f.read())
+        if not isinstance(raw, dict):
+            raw = None
+    except Exception:
+        raw = None
+    _SRC_CACHE[0], _SRC_CACHE[1] = (kind, uid), raw
+    return raw
+
+
+def source_passages(kind, uid):
+    """-> ({part: Passages}, authority code of the file, author the file names) from the stage-3 text of the unit; the part
+    key is None for verses and letters, the segment number for talks, the chunk number for book chapters"""
+    raw = stage3_file(kind, uid)
+    if raw is None:
+        return {}, None, None
+    ap = raw.get("authority_profile") if isinstance(raw.get("authority_profile"), dict) else {}
+    code = ap.get("authority_code") if isinstance(ap.get("authority_code"), str) else None
+    author = ap.get("author_attribution") if isinstance(ap.get("author_attribution"), str) else None
+    S = lambda v: readable(v) if isinstance(v, str) else ""
+    out = {}
+    if kind == "v":
+        rows = [["t", "", S(raw.get("translation"))]]
+        pp = raw.get("purport_paragraphs")
+        if isinstance(pp, list) and pp:
+            for n_, p in enumerate(pp, 1):
+                if isinstance(p, dict):
+                    ix = p.get("paragraph_index")
+                    rows.append(["p%d" % (ix if isinstance(ix, int) and not isinstance(ix, bool) else n_), "", S(p.get("text"))])
+        elif isinstance(raw.get("purport_full"), str):
+            rows.extend(["p%d" % n_, "", S(x)] for n_, x in enumerate(_PARA.split(raw["purport_full"]), 1))
+        rows.append(["s", "", S(raw.get("synonyms_text"))])
+        rows.append(["v", "", S(raw.get("verse_text"))])
+        out[None] = Passages([r for r in rows if r[2].strip()])
+    elif kind == "t":
+        rows = [["b%d" % n_, "", S(x)] for n_, x in enumerate(_PARA.split(raw.get("body_text") or ""), 1)]
+        rows.append(["ps", "", S(raw.get("postscript"))])
+        out[None] = Passages([r for r in rows if r[2].strip()])
+    elif kind == "l":
+        for sg in raw.get("segments") or []:
+            if not isinstance(sg, dict):
+                continue
+            rows, seg = [], None
+            for t in sg.get("speaker_turns") or []:
+                k = turn_key(t.get("turn_id")) if isinstance(t, dict) else None
+                if k is None or not isinstance(t.get("text"), str):
+                    continue
+                seg = k[0] if seg is None else seg
+                sp = _WS.sub(" ", t.get("speaker") or "").strip().strip("*: ") if isinstance(t.get("speaker"), str) else ""
+                his = t.get("speaker_role") == "primary_lecturer" or _NONALNUM.sub("", fold(sp)) in _SP_NAMES
+                rows.append(["T" + k[1], "" if his else (sp or "?"), readable(_SPEAKER.sub("", t["text"]))])
+            if seg is None:
+                si = sg.get("segment_index")
+                seg = si if isinstance(si, int) and not isinstance(si, bool) else None
+                if isinstance(sg.get("text"), str):
+                    rows.append(["", "", S(sg["text"])])
+            if seg is not None and seg not in out:
+                out[seg] = Passages([r for r in rows if r[2].strip()])
+    else:
+        for ch in raw.get("chunks") or []:
+            m = re.search(r"_IC_(\d+)$", ch.get("chunk_id") or "") if isinstance(ch, dict) and isinstance(ch.get("chunk_id"), str) else None
+            if m and isinstance(ch.get("text"), str):
+                out[int(m.group(1))] = Passages([["c", "", S(x)] for x in _PARA.split(ch["text"]) if x.strip()])
+    return out, code, author
+
+
+def locate(P, wordings):
+    """the first place in the part where one of the wordings stands: whole, or — where the extraction joined fragments with
+    "..." or put the words in quotation marks — its first fragment of at least four words"""
+    for raw in wordings:
+        n = wnorm(raw)
+        if len(n) >= 16 and n.count(" ") >= 2:
+            hit = P.find(n)
+            if hit:
+                return hit
+        pieces = []
+        if "..." in raw or "…" in raw:
+            pieces.extend(_ELLIPSIS.split(raw))
+        if '"' in raw or "'" in raw or "“" in raw or "‘" in raw:
+            pieces.extend(m.group(1) or m.group(2) for m in _QSPAN.finditer(raw))
+        for pc in pieces:
+            pn = wnorm(pc)
+            if len(pn) >= 20 and pn.count(" ") >= 3 and pn != n:
+                hit = P.find(pn)
+                if hit:
+                    return hit
+    return None
+
+
+# ---- wording of the machine-written text
+_PRABHU = re.compile(r"(?:(\b[\w'’.-]+)(\s+))?\bPrabhup[aā]da(?![a-zāīū])")
+_PR_TITLES = frozenset(("srila", "swami", "svami", "gosvami", "goswami", "thakura", "thakur", "sarasvati", "saraswati", "maharaja", "maharaj",
+                        "sripada", "sri", "srimad", "bhaktivedanta", "bhaktisiddhanta", "divine", "jagad-guru", "jagadguru", "prabhu"))
+
+
+def _prabhu_sub(m):
+    prev, gap = m.group(1), m.group(2)
+    if prev is None:
+        return "Śrīla Prabhupāda"
+    k = fold(prev).strip(".'’")
+    if k == "srila":
+        return "Śrīla" + gap + "Prabhupāda"
+    if k in _PR_TITLES:
+        return prev + gap + "Prabhupāda"
+    return prev + gap + "Śrīla Prabhupāda"
+
+
+def name_fix(s, st):
+    """house wording for the machine-written text: “Śrīla Prabhupāda”, with its diacritics — never bare, unless the name is
+    part of another title (… Swami Prabhupāda, … Sarasvatī Ṭhākura Prabhupāda). Never applied to words of the source."""
+    if "rabhup" not in s:
+        return s
+    r = _PRABHU.sub(_prabhu_sub, s)
+    if r != s:
+        st["wording:srila_prabhupada"] += 1
+    return r
+
+
+def quote_fix(s, P, st):
+    """A stretch between quotation marks in machine-written text must be the words of the source. Stretches of at least
+    three words are looked up in the part; where they do not stand there, the marks are dropped and the words stay. The
+    house wording of the name (name_fix) is applied to everything else — never inside a stretch found in the source."""
+    if not ('"' in s or "'" in s or "“" in s or "‘" in s):
+        return name_fix(s, st)
+    out, last = [], 0
+    for m in _QSPAN.finditer(s):
+        q = m.group(1) or m.group(2)
+        n = wnorm(q)
+        if len(n) < 15 or n.count(" ") < 2:
+            continue
+        st["quoted:checked"] += 1
+        out.append(name_fix(s[last:m.start()], st))
+        last = m.end()
+        if P is not None and P.has(n):
+            st["quoted:verbatim"] += 1
+            out.append(m.group(0))                   # the words of the source: kept as they stand, marks and all
+            continue
+        if P is None:
+            st["quoted:no_source_text"] += 1
+        st["quoted:marks_dropped"] += 1
+        out.append(name_fix(q, st))
+    out.append(name_fix(s[last:], st))
+    return "".join(out)
+
+
+_PLACEHOLDER = re.compile(r"placeholder|duplicate[ _-]?guard|duplicate marker|do[ _]not[ _]use|^not[ _]applicable|^(?:no|none|not)_[a-z_]+$|^n/?a$|"
+                          r"^no (?:genuine |explicit |clear |real |distinct )?(?:analog(?:y|ies)|stor(?:y|ies)|events?|refuted views?|process chains?|instructions?) "
+                          r"(?:in|found|present|identified|here|for this)\b", re.I)
+_CODELIKE = re.compile(r"^[A-Z0-9]+(?:_[A-Z0-9]+)+$")
+
+
+def unusable(x, *texts):
+    """a node the extraction itself rejected, or one that only records that there is nothing (a machine placeholder)"""
+    rs = x.get("review_status")
+    if isinstance(rs, str) and rs.replace("`", "").replace(" ", "").upper() == "REJECTED":
+        return "rejected"
+    for t in texts:
+        if t and (_PLACEHOLDER.search(t) or _CODELIKE.match(t)):
+            return "placeholder"
+    return None
+
+
+_PLACEHOLDER_TEXT = re.compile(r"\bplaceholder\b", re.I)
+_IDLIKE = re.compile(r"^[A-Za-z0-9]+(?:_[A-Za-z0-9.-]+)+$")       # an identifier where a wording should be (the test the catalogue pages use)
+_NODEID = re.compile(r"^[A-Z][A-Za-z]+_[A-Za-z0-9_]+$")          # a node id where a name should be
+_PAREN_TAIL = re.compile(r"\s*[(\[][^()\[\]]*[)\]]?\s*$")         # "Bhaktisiddhānta Sarasvatī (guru of …" -> the name
+ASKED_REVIEW = {"own": {}, "not_a_question": {}}    # scripts/overrides/asked.json: question id -> the node's text, which says so itself
+MERGE_LABEL = {}   # concept id -> the name a reviewed merge gives it (scripts/overrides/concept_merges.json)
+
+
+_ID_FAMILY = {"claim_id": "claims", "instruction_id": "instructions", "process_chain_id": "chains", "analogy_id": "analogies",
+              "refuted_view_id": "refuted", "story_id": "stories"}
+
+
+def item_id(x, *keys):
+    for k in keys:
+        v = x.get(k)
+        if isinstance(v, str) and v.strip():
+            return v.replace("`", "").strip()
+    return ""
+
+
+def prio(x):
+    v = x.get("review_priority")
+    return PRIO.get(v.replace("`", "").strip()[:2].upper()) if isinstance(v, str) else None
+
+
 # ----------------------------------------------------------------------------- per-file reduction (workers)
 OUT = ""
 AUTH = {"P0A": 4, "P0B": 3, "P0C": 2, "P0D": 1}
@@ -480,7 +882,8 @@ REL_SYN = {"IS_DEFINED_BY": "DEFINED_BY", "IS": "IS_A", "IS_PART_OF": "PART_OF",
            "TYPE_OF": "IS_A", "INSTANCE_OF": "IS_A", "IS_INSTANCE_OF": "IS_A", "IS_LOCATED_IN": "LOCATED_IN", "EXEMPLIFIED_BY": "EXEMPLIFIES"}
 FAMILIES = ("semantic_chunks", "concept_nodes", "claim_nodes", "relationship_records", "scriptural_source_nodes", "analogies",
             "refuted_views", "process_chains", "instructions", "stories_or_events", "siddhanta_validation_flags", "validation_warnings",
-            "question_nodes", "answer_nodes")          # the last two exist in the talks only: the audience's questions (family "asked")
+            "question_nodes", "answer_nodes",          # these two exist in the talks only: the audience's questions (family "asked")
+            "evidence_records")                        # the wordings of the source the claims rest on (read for the passages, not carried as a list)
 _BAD_SUFFIX = ("_reason", "_note", "_status", "_notes", "_count")
 
 
@@ -537,13 +940,102 @@ def g(d, *keys):
     return None
 
 
-def reduce_file(kind, uid, seg, d, out):
+def reduce_file(kind, uid, seg, d, out, P=None, ptier="", his=True):
+    """P: the passages of this part in the stage-3 text (None when the text could not be read); ptier: the authority code the
+    part is shown under; his: False when the part is not Śrīla Prabhupāda's own words (another author, a disciples' translation)"""
     st = out["st"]
     fam = gather(d, st)
     sr = d.get("source_record") if isinstance(d.get("source_record"), dict) else {}
     kb = 0
+    plist, pkey = [], {}                         # passages of the source this part's items rest on: [where, words, speaker?]
+
+    def passage(hit, whole=True):
+        if hit is None:
+            return -1
+        k_ = (hit, whole)
+        i_ = pkey.get(k_)
+        if i_ is None:
+            w = P.words(hit[0], hit[1], hit[2], whole)
+            if not w:
+                i_ = -1
+            else:
+                r_ = P.rows[hit[0]]
+                i_ = len(plist)
+                plist.append([r_[0], w, r_[1]] if r_[1] else [r_[0], w])
+            pkey[k_] = i_
+        return i_
+
+    def ai(v, n=0):
+        """a machine-written text: clean, quotation marks only around words of the source, house wording of the name, then cut"""
+        s = clean(v)
+        if not s:
+            return ""
+        s = quote_fix(s, P, st)
+        return cut(s, n) if n else s
+
+    def ais(v, n=0, lim=0):
+        res = []
+        for x in strs(v):
+            s = ai(x, n)
+            if s and s not in res:
+                res.append(s)
+                if lim and len(res) >= lim:
+                    break
+        return res
+
+    def skip(x, family, label, text=""):
+        why = unusable(x, label) or ("placeholder" if text and _PLACEHOLDER_TEXT.search(text) else None)
+        if why:
+            st["skip:%s_node:%s" % (why, family)] += 1
+        return why
+
+    def tier_of(x):
+        """the item's own authority code where it is not one of Śrīla Prabhupāda's (a verse of scripture, a disciple, a guest)"""
+        c = x.get("authority_code")
+        if not his or not isinstance(c, str):
+            return ""
+        c = c.replace("`", "").strip()
+        return "" if (not c or c.startswith("P0") or c == ptier or len(c) > 8) else c
+
+    def trace(x, tier, *idkeys):
+        iid = item_id(x, *idkeys)
+        pr = prio(x)
+        if iid:
+            st["trace:items_with_id"] += 1
+        st["trace:items"] += 1
+        st["prio:%s:%s" % (_ID_FAMILY[idkeys[0]], "none" if pr is None else pr)] += 1
+        if tier:
+            st["trace:items_with_own_tier:" + tier] += 1
+        return iid, pr, tier
 
     # ---- chunks
+    qnode = {}                                   # talks: question node id -> its wording (a chunk may name the node instead of the question)
+    for q_ in fam["question_nodes"]:
+        k_ = nid(q_.get("question_id"))
+        t_ = clean(g(q_, "question_text_or_pointer", "question_text", "question", "text"))
+        if k_ and t_ and k_ not in qnode and not unusable(q_):
+            m_ = _Q_NOTE.match(t_)
+            qnode[k_] = m_.group(1).strip() if m_ else t_
+
+    def asks(v):
+        """the questions a chunk answers; an entry that is the id of a question node gives way to that node's wording, and is
+        left out when there is none (a reader cannot use "760620_MW_TORONTO_S03_Q_002" as a question)"""
+        res = []
+        for x in strs(v):
+            if _IDLIKE.match(x):
+                t_ = qnode.get(nid(x))
+                if not t_ or _IDLIKE.match(t_):
+                    st["skip:question_title_is_id"] += 1
+                    continue
+                st["questions_worded_from_their_node"] += 1
+                x = t_
+            s = ai(x, 160)
+            if s and s not in res:
+                res.append(s)
+                if len(res) >= 6:
+                    break
+        return res
+
     chunks = []
     for i, c in enumerate(fam["semantic_chunks"]):
         seqn = c.get("chunk_sequence_number")
@@ -551,33 +1043,74 @@ def reduce_file(kind, uid, seg, d, out):
     chunks.sort(key=lambda x: (x[0], x[1]))
     summaries, chunk_rows = [], []
     for _, _, c in chunks:
-        s = clean(g(c, "summary", "english_rendering_for_retrieval"), 240)
+        s = ai(g(c, "summary", "english_rendering_for_retrieval"), 240)
         if s:
             summaries.append(s)
-        chunk_rows.append((clean(c.get("chunk_id")), s, strs(c.get("answers_questions"), 160, 6), canon_tags(c.get("domain_tags"), st, 4), conf_of(c),
-                           clean(c.get("chunk_type"), 30).upper()))
+        chunk_rows.append((clean(c.get("chunk_id")), s, asks(c.get("answers_questions")), canon_tags(c.get("domain_tags"), st, 4), conf_of(c),
+                           clean(c.get("chunk_type"), 30).upper(), prio(c)))
     ptags = canon_tags(d.get("domain_tags"), st, 8)
     if not ptags:
         cnt = Counter(t for r in chunk_rows for t in r[3])
         ptags = [t for t, _ in cnt.most_common(8)]
     first_tag = ptags[0] if ptags else ""
 
+    # ---- evidence records: the wordings of the source the extraction quotes for its claims
+    ev_by_id = {}
+    for e in fam["evidence_records"]:
+        k_ = e.get("evidence_id")
+        if isinstance(k_, str) and k_ not in ev_by_id:
+            ev_by_id[k_] = e
+    st["evidence_records"] += len(fam["evidence_records"])
+
     # ---- claims
     cl_x = {} if kind == "l" else None          # talks: claim id -> (text, raw tags, basis chunks, review) for the answers of the asked family
-    claims, claim_by_id = [], {}
+    claims, claim_by_id, claim_p = [], {}, {}
     for c in fam["claim_nodes"]:
-        t = clean(g(c, "claim_text", "english_rendering_for_retrieval", "original_claim_text_or_pointer"), 260)
-        if not t:
+        raw_t = clean(g(c, "claim_text", "english_rendering_for_retrieval", "original_claim_text_or_pointer"))
+        if not raw_t:
             st["shape:claim_without_text"] += 1
+            continue
+        if skip(c, "claim_nodes", raw_t if len(raw_t) < 60 else ""):
             continue
         cf = conf_of(c)
         ctype = (clean(c.get("claim_type"), 28).lower().replace(" ", "_") or "other")
         ev = clean(c.get("evidence_type"), 32).upper().replace(" ", "_")
         rv = bool(c.get("senior_review_required") is True)
-        claims.append((t, ctype, ev, cf, rv))
+        # where it stands in the text: the claim itself when it is the wording of the source, else what the extraction quotes
+        pi, vb = -1, 0
+        if P is not None:
+            st["trace:claims"] += 1
+            tn = wnorm(raw_t)
+            hit = P.find(tn) if (len(tn) >= 24 and tn.count(" ") >= 4) else None
+            if hit is not None:
+                vb = 1
+                st["trace:claims_in_the_words_of_the_source"] += 1
+            else:
+                cands = []
+                oc = c.get("original_claim_text_or_pointer")
+                if isinstance(oc, str):
+                    cands.append(oc)
+                evs = [ev_by_id[e] for e in (c.get("evidence_ids") if isinstance(c.get("evidence_ids"), list) else ()) if isinstance(e, str) and e in ev_by_id]
+                cands.extend(e["short_evidence_phrase"] for e in evs if isinstance(e.get("short_evidence_phrase"), str))
+                sref = c.get("source_text_reference")
+                if isinstance(sref, str) and len(sref) > 30:
+                    cands.append(sref)
+                cands.extend(e["raw_text_pointer"] for e in evs if isinstance(e.get("raw_text_pointer"), str) and len(e["raw_text_pointer"]) > 40 and " " in e["raw_text_pointer"])
+                hit = locate(P, cands)
+            pi = passage(hit)
+            if pi >= 0:
+                st["trace:claims_with_passage"] += 1
+        t = raw_t if vb else quote_fix(raw_t, P, st)
+        t = cut_marked(t, 260) if vb else cut(t, 260)
+        tier = tier_of(c)
+        iid, pr, tier = trace(c, tier, "claim_id")
+        claims.append((t, ctype, ev, cf, rv, iid, pr, tier, pi, vb))
+        if pr == 0:                               # P0_CRITICAL: listed for the reviewers (review_critical.json)
+            out["p0"].append((seg, iid, cut(t, 200), cf, tier or ("" if his else ptier), plist[pi] if pi >= 0 else None))
         cid_ = c.get("claim_id")
         if isinstance(cid_, str):
-            claim_by_id[cid_] = (t, cf)
+            claim_by_id[cid_] = (t, cf, iid, pi, vb, tier)
+            claim_p[cid_] = pi
             if cl_x is not None:
                 k_ = nid(cid_)
                 if k_ and k_ not in cl_x:
@@ -590,18 +1123,42 @@ def reduce_file(kind, uid, seg, d, out):
     st["claims"] += len(claims)
     claims.sort(key=lambda x: -x[3])
 
+    def rests_on(x):
+        """the passage of the first claim the item names as its basis, else of a wording its own reference quotes"""
+        for k_ in ("basis_claim_ids", "related_claim_ids", "refuted_by_claim_ids", "corrected_view_claim_ids", "supporting_claim_ids", "central_claim_id", "claim_id"):
+            v = x.get(k_)
+            for c_ in ([v] if isinstance(v, str) else v if isinstance(v, list) else ()):
+                if isinstance(c_, str) and claim_p.get(c_, -1) >= 0:
+                    return claim_p[c_]
+        if P is not None:
+            sref = x.get("source_text_reference")
+            if isinstance(sref, str) and len(sref) > 30:
+                return passage(locate(P, [sref]))
+        return -1
+
+    def at_of(pi):
+        return tuple(plist[pi]) if pi >= 0 else None
+
     # ---- concepts
     local, concepts, seen = {}, [], set()
+    clabel, cid_by_label = {}, {}
     chunk_con = defaultdict(list)
     claim_con, defs_of = defaultdict(list), {}
     rows = []
     for c in fam["concept_nodes"]:
         raw = c.get("concept_id")
         label = clean(g(c, "label", "name", "title"), 90)
+        if skip(c, "concept_nodes", label):
+            continue
         cid = canon_cid(raw, label)
         if not cid:
             st["shape:concept_without_id"] += 1
             continue
+        if cid in MERGES:
+            cid = MERGES[cid]
+            st["concept_mentions_merged"] += 1
+        if cid in MERGE_LABEL:
+            label = MERGE_LABEL[cid]
         if isinstance(raw, str):
             local[raw] = cid
             if raw != cid:
@@ -617,23 +1174,30 @@ def reduce_file(kind, uid, seg, d, out):
         if cl_x is not None and defs:
             defs_of[cid] = defs
         cf = conf_of(c)
-        cdef = clean(c.get("canonical_definition"), 400)
-        desc = cdef or clean(c.get("description"), 400)
+        cdef = ai(c.get("canonical_definition"), 400)
+        desc = cdef or ai(c.get("description"), 400)
         dq = (0 if _CONTEXTUAL.search(desc) else 2) + (1 if cdef else 0)      # 3 = canonical & context-free … 0 = contextual description
         score = cf + 4 * len(defs) + 2 * len(occ) + (10 if cdef else 0)
+        ccode = c.get("authority_code") if isinstance(c.get("authority_code"), str) else ""
+        theirs = (not his) or bool(_OTHERS.match(ccode))                       # not Śrīla Prabhupāda's words: counted, never ranked as his
         dcl = []
-        for x in defs:
-            if isinstance(x, str) and x in claim_by_id:
-                dcl.append(claim_by_id[x])
-                if len(dcl) >= 2:
-                    break
-        rows.append((score, len(rows), cid, label, ctype, desc, tuple(strs(c.get("aliases"), 60, 6)), tuple(strs(g(c, "sanskrit_labels", "sacred_labels"), 50, 6)),
-                     tuple(canon_tags(c.get("domain_tags"), st, 4)), cf, 1 if (defs or cdef) else 0, AUTH.get(c.get("authority_code"), 0) or KIND_AUTH[kind] - 1, tuple(dcl), occ, dq))
+        if not theirs:
+            for x in defs:
+                if isinstance(x, str) and x in claim_by_id and not _OTHERS.match(claim_by_id[x][5] or ""):
+                    cb = claim_by_id[x]
+                    dcl.append((cb[0], cb[1], cb[2], at_of(cb[3]), cb[4], cb[5]))
+                    if len(dcl) >= 2:
+                        break
+        auth = 0 if theirs else (AUTH.get(ccode, 0) or KIND_AUTH[kind] - 1)
+        rows.append((score, len(rows), cid, label, ctype, "" if theirs else desc, tuple(strs(c.get("aliases"), 60, 6)), tuple(strs(g(c, "sanskrit_labels", "sacred_labels"), 50, 6)),
+                     tuple(canon_tags(c.get("domain_tags"), st, 4)), cf, 1 if (defs or cdef) else 0, auth, tuple(dcl), occ, dq, theirs))
     rows.sort(key=lambda r: (-r[0], r[1]))
     for rank, r in enumerate(rows):
-        (_, _, cid, label, ctype, desc, aliases, sanskrit, ctags, cf, defined, auth, dcl, occ, dq) = r
-        concepts.append([cid, cut(label, 60), ctype])
-        out["cm"].append((cid, label, ctype, desc, aliases, sanskrit, ctags, cf, defined, auth, dcl, seg, 1 if rank < 3 else 0, dq))
+        (_, _, cid, label, ctype, desc, aliases, sanskrit, ctags, cf, defined, auth, dcl, occ, dq, theirs) = r
+        concepts.append([cid, cut(label, 60), ctype, 1])
+        clabel.setdefault(cid, label)
+        cid_by_label.setdefault(label, cid)
+        out["cm"].append((cid, label, ctype, desc, aliases, sanskrit, ctags, cf, defined, auth, dcl, seg, 1 if rank < 3 else 0, dq, theirs))
         for x in occ:
             if isinstance(x, str) and len(chunk_con[x]) < 4:
                 chunk_con[x].append(cid)
@@ -651,6 +1215,7 @@ def reduce_file(kind, uid, seg, d, out):
                 if not isinstance(x, str):
                     continue
                 c = local.get(x) or (canon_cid(x) if _KNOWNPFX.match(x) else None)
+                c = MERGES.get(c, c) if c else c
                 if c and c not in res:
                     res.append(c)
                     if len(res) >= lim:
@@ -662,8 +1227,12 @@ def reduce_file(kind, uid, seg, d, out):
         a, b = r.get("source_node_id"), r.get("target_node_id")
         if not (isinstance(a, str) and isinstance(b, str)):
             continue
+        if unusable(r):
+            st["skip:rejected_node:relationship_records"] += 1
+            continue
         ca = local.get(a) or (canon_cid(a) if _KNOWNPFX.match(a) else None)
         cb = local.get(b) or (canon_cid(b) if _KNOWNPFX.match(b) else None)
+        ca, cb = MERGES.get(ca, ca), MERGES.get(cb, cb)
         if not ca or not cb or ca == cb:
             continue
         t = re.sub(r"[^A-Z0-9]+", "_", clean(r.get("relationship_type"), 40).upper()).strip("_") or "RELATED_TO"
@@ -674,95 +1243,156 @@ def reduce_file(kind, uid, seg, d, out):
         t = canon_tags(x.get("domain_tags"), st, 1)
         return t[0] if t else first_tag
 
+    def to_cat(name, x, tag, title, text, extra, cids, score, iid, pr, tier, pi, more=0, xids=None):
+        """a candidate for a catalogue — only what is presented as Śrīla Prabhupāda's teaching"""
+        if not his or _OTHERS.match(tier or ""):
+            st["cat_left_out_not_his_words:" + name] += 1
+            return
+        out["cat"].append((name, tag, title, text, extra, seg, cids, score, iid, pr, tier, at_of(pi), more, xids))
+
+    def names(v, lim, longest, family):
+        """persons or places by name: the id of a node gives way to the node's label; a description in brackets after the name
+        is dropped; a name is never cut — what is longer than a name is a description and is left out.
+        -> (names, the concept id of each where this part's own concept list has exactly this name, else None)"""
+        res, ids_ = [], []
+        for x_ in strs(v):
+            cid_ = None
+            if _NODEID.match(x_):
+                c_ = local.get(x_) or canon_cid(x_)
+                cid_ = MERGES.get(c_, c_) if c_ else None
+                nm = clabel.get(cid_) if cid_ else None
+                if not nm:
+                    st["skip:%s_id_without_label" % family] += 1
+                    continue
+                st["%s:id_replaced_by_label" % family] += 1
+            else:
+                nm = x_
+                while "(" in nm or "[" in nm:
+                    n2 = _PAREN_TAIL.sub("", nm).strip(" ,;:—–-")
+                    if n2 == nm or len(n2) < 2:
+                        break
+                    nm = n2
+                if len(nm) > longest or len(nm.split()) > 10 or re.search(r"[!?;:…(\[]", nm) or len(nm) < 2:
+                    st["skip:%s_description_left_out" % family] += 1
+                    continue
+                nm = name_fix(nm, st)
+                cid_ = cid_by_label.get(nm)
+            if nm not in res:
+                res.append(nm)
+                ids_.append(cid_)
+                if len(res) >= lim:
+                    break
+        return res, ids_
+
     # ---- instructions
     instr = []
     for x in fam["instructions"]:
-        t = clean(g(x, "instruction", "instruction_text", "text"), 220)
-        if not t:
+        t = ai(g(x, "instruction", "instruction_text", "text"), 300)
+        if not t or skip(x, "instructions", t if len(t) < 60 else ""):
             continue
         cf = conf_of(x)
         ity = clean(x.get("instruction_type"), 40).lower().replace(" ", "_")
         dom = strs(x.get("application_domains"), 32, 4)
-        instr.append((t, ity, dom, cf))
-        sit = clean(g(x, "applies_to_situation", "conditionality"), 110) if isinstance(g(x, "applies_to_situation", "conditionality"), str) else ""
+        iid, pr, tier = trace(x, tier_of(x), "instruction_id")
+        pi = rests_on(x)
+        instr.append((t, ity, dom, cf, iid, pr, tier, pi))
+        sit = ai(g(x, "applies_to_situation", "conditionality"), 160) if isinstance(g(x, "applies_to_situation", "conditionality"), str) else ""
         # general teachings first; applications next; person-specific directives of the letters (organisational, financial,
         # "other" ...) last
         gen = 0 if ity in GENERAL_INSTR else (-30 if ity.endswith("application") else -120)
-        out["cat"].append(("instructions", first_tag, t, sit if sit != t else "", dom[:3], seg, rel_cids(x.get("related_concept_ids"), 3), cf * 10 + kb + gen))
+        to_cat("instructions", x, first_tag, t, sit if sit != t else "", dom[:3], rel_cids(x.get("related_concept_ids"), 3), cf * 10 + kb + gen, iid, pr, tier, pi)
     instr.sort(key=lambda x: -x[3])
 
     # ---- process chains
     chains = []
     for x in fam["process_chains"]:
-        title = clean(g(x, "title", "label", "name"), 110)
+        title = ai(g(x, "title", "label", "name"), 110)
+        if skip(x, "process_chains", title):
+            continue
         steps_raw = x.get("steps") if isinstance(x.get("steps"), list) else []
         srt = []
         for i, s_ in enumerate(steps_raw):
             if isinstance(s_, dict):
-                lab = clean(g(s_, "step_label", "label", "title"), 64).rstrip(":. ")
-                des = clean(g(s_, "step_description", "description", "text"), 200)
+                lab = ai(g(s_, "step_label", "label", "title"), 64).rstrip(":. ")
+                des = ai(g(s_, "step_description", "description", "text"), 320)
                 if lab and des and not fold(des).startswith(fold(lab)[:40]):
                     txt = lab + ": " + des                       # the catalogue UI splits "Label: description"
                 else:
                     txt = des or lab
                 sn = s_.get("step_number")
-                srt.append((sn if isinstance(sn, (int, float)) and not isinstance(sn, bool) else i + 1, i, cut(txt, 120)))
+                srt.append((sn if isinstance(sn, (int, float)) and not isinstance(sn, bool) else i + 1, i, txt))
             elif isinstance(s_, str):
-                srt.append((i + 1, i, clean(s_, 120)))
+                srt.append((i + 1, i, ai(s_, 320)))
         srt.sort()
-        steps = [t for _, _, t in srt if t][:10]
+        steps_all = [t for _, _, t in srt if t]
+        steps = steps_all[:10]
         if not title or not steps:
             continue
         cf = conf_of(x)
         pty = clean(x.get("process_type"), 64).lower().replace(" ", "_").rstrip("…")
-        chains.append((title, pty, steps, cf))
+        iid, pr, tier = trace(x, tier_of(x), "process_chain_id", "chain_id")
+        pi = rests_on(x)
+        chains.append((title, pty, [step_cut(s, 120) for s in steps], cf, iid, pr, tier, pi, len(steps_all)))
         # catalogue `text` = the type token only when it is a short machine label (the chains page shows it as a chip, anything
         # longer would be rendered as a paragraph)
         pty_cat = pty if (pty and len(pty) <= 48 and len(re.split(r"[\s_-]+", pty)) <= 4 and not re.search(r"[.!?,;:…]", pty)) else ""
-        out["cat"].append(("chains", item_tag(x), title, pty_cat, [cut(s, 100) for s in steps[:8]], seg, rel_cids(x.get("related_concept_ids"), 4), cf * 10 + kb + min(len(steps), 6)))
+        to_cat("chains", x, item_tag(x), title, pty_cat, [step_cut(s, CAT_STEP) for s in steps], rel_cids(x.get("related_concept_ids"), 4), cf * 10 + kb + min(len(steps), 6),
+               iid, pr, tier, pi, len(steps_all) - len(steps))
     chains.sort(key=lambda x: -x[3])
 
     # ---- analogies
     analogies = []
     for x in fam["analogies"]:
-        title = clean(g(x, "title_or_label", "title", "label"), 110)
-        text = clean(g(x, "analogy_summary", "summary", "description"), 300)
+        title = ai(g(x, "title_or_label", "title", "label"), 110)
+        text = ai(g(x, "analogy_summary", "summary", "description"), CAT_TEXT["analogies"])
         if not title and not text:
             continue
-        ill = clean(g(x, "target_domain", "illustrates"), 110)
+        if skip(x, "analogies", title, text):
+            continue
+        ill = ai(g(x, "target_domain", "illustrates"), 160)
         cf = conf_of(x)
-        analogies.append((title or cut(text, 80), text, ill, cf))
-        out["cat"].append(("analogies", item_tag(x), title or cut(text, 80), text, [ill] if ill else [], seg, rel_cids(x.get("related_concept_ids"), 4) or top_cids[:2], cf * 10 + kb))
+        iid, pr, tier = trace(x, tier_of(x), "analogy_id")
+        pi = rests_on(x)
+        analogies.append((title or cut(text, 80), text, ill, cf, iid, pr, tier, pi))
+        to_cat("analogies", x, item_tag(x), title or cut(text, 80), text, [ill] if ill else [], rel_cids(x.get("related_concept_ids"), 4) or top_cids[:2], cf * 10 + kb, iid, pr, tier, pi)
     analogies.sort(key=lambda x: -x[3])
 
     # ---- refuted views
     refuted = []
     for x in fam["refuted_views"]:
-        label = clean(g(x, "view_label", "label", "title"), 130)
-        text = clean(g(x, "view_summary", "summary"), 240)
+        label = ai(g(x, "view_label", "label", "title"), 130)
+        text = ai(g(x, "view_summary", "summary"), 320)
         if not label and not text:
             continue
-        holder = clean(x.get("who_or_what_holds_view"), 80)
-        reply = clean(g(x, "refutation_reason", "refutation", "reply"), 300)
+        if skip(x, "refuted_views", label, text):
+            continue
+        holder = ai(x.get("who_or_what_holds_view"), 80)
+        reply = ai(g(x, "refutation_reason", "refutation", "reply"), CAT_TEXT["refuted"])
         cf = conf_of(x)
-        refuted.append((label or cut(text, 90), text, holder, reply, cf))
+        iid, pr, tier = trace(x, tier_of(x), "refuted_view_id", "view_id")
+        pi = rests_on(x)
+        refuted.append((label or cut(text, 90), text, holder, reply, cf, iid, pr, tier, pi))
         # extra = [who holds the view (<= 80 chars), the view in a sentence (> 90 chars, so the UI can tell them apart)]
-        note = cut(text, 220) if (reply and label and len(text) > 90) else ""
-        out["cat"].append(("refuted", item_tag(x), label or cut(text, 90), reply or text, ([holder] if holder else []) + ([note] if note else []), seg, top_cids[:3], cf * 10 + kb))
+        note = text if (reply and label and len(text) > 90) else ""
+        to_cat("refuted", x, item_tag(x), label or cut(text, 90), reply or text, ([holder] if holder else []) + ([note] if note else []), top_cids[:3], cf * 10 + kb, iid, pr, tier, pi)
     refuted.sort(key=lambda x: -x[4])
 
     # ---- stories
     stories = []
     for x in fam["stories_or_events"]:
-        title = clean(g(x, "title_or_short_label", "title", "label"), 110)
-        text = clean(g(x, "story_summary", "summary", "description"), 300)
+        title = ai(g(x, "title_or_short_label", "title", "label"), 110)
+        text = ai(g(x, "story_summary", "summary", "description"), CAT_TEXT["stories"])
         if not title and not text:
             continue
-        who = strs(x.get("characters_or_persons"), 40, 6)
-        where = strs(x.get("places"), 40, 4)
+        if skip(x, "stories_or_events", title, text):
+            continue
+        who, who_ids = names(x.get("characters_or_persons"), 6, 90, "cast")
+        where = names(x.get("places"), 4, 60, "place")[0]
         cf = conf_of(x)
-        stories.append((title or cut(text, 80), text, who, where, cf))
-        out["cat"].append(("stories", item_tag(x), title or cut(text, 80), text, who[:5], seg, rel_cids(x.get("related_concept_ids"), 4), cf * 10 + kb))
+        iid, pr, tier = trace(x, tier_of(x), "story_id", "event_id")
+        pi = rests_on(x)
+        stories.append((title or cut(text, 80), text, who, where, cf, iid, pr, tier, pi))
+        to_cat("stories", x, item_tag(x), title or cut(text, 80), text, who[:5], rel_cids(x.get("related_concept_ids"), 4), cf * 10 + kb, iid, pr, tier, pi, 0, tuple(who_ids[:5]))
     stories.sort(key=lambda x: -x[4])
 
     # ---- scriptural citations
@@ -771,9 +1401,19 @@ def reduce_file(kind, uid, seg, d, out):
         ref = clean(g(x, "source_reference", "citation_marker_text", "normalized_reference_candidate", "source_name"), 80)
         cands = [x.get("canonical_passage_candidate_id"), x.get("normalized_reference_candidate"), x.get("source_reference"), x.get("citation_marker_text")]
         vid, bookish = resolve_verse(cands)
-        quote = clean(g(x, "quoted_text_as_appears", "quoted_text_iast", "citation_text_or_pointer"), 160)
+        quote = clean(g(x, "quoted_text_as_appears", "quoted_text_iast", "citation_text_or_pointer"))
         if not ref and not vid:
             continue
+        if quote:                                    # "the quotation as it appears": kept only when the part really has these words
+            st["cite_quotes"] += 1
+            qn = wnorm(quote)
+            hit = P.find(qn) if (P is not None and len(qn) >= 8) else None
+            if hit is not None:
+                st["cite_quotes_verbatim"] += 1
+                quote = cut_marked(P.words(hit[0], hit[1], hit[2], False), 160)
+            else:
+                st["cite_quotes_not_in_the_text"] += 1
+                quote = ""
         st["cites"] += 1
         if vid:
             st["cites_resolved"] += 1
@@ -792,20 +1432,23 @@ def reduce_file(kind, uid, seg, d, out):
 
     # ---- questions (from the chunks' answers_questions)
     questions, qseen = [], set()
-    for (chid, summ, qs, ctags, cf, chtype) in sorted(chunk_rows, key=lambda r: -r[4]):
+    nq_all = 0
+    for (chid, summ, qs, ctags, cf, chtype, cpr) in sorted(chunk_rows, key=lambda r: -r[4]):
         first = True
-        for q in qs:
+        for qi_, q in enumerate(qs, 1):
             st["questions"] += 1
             k = _NONALNUM.sub("", fold(q))
             if len(k) < 8 or k in qseen:
                 continue
             qseen.add(k)
+            nq_all += 1
             if len(questions) < 8:
                 questions.append(q)
             if first and summ:                     # catalogue: one question per chunk, answered by that chunk's summary
                 first = False
                 pen = (15 if chtype in LOW_VALUE_CHUNKS else 0) + (40 if _CONTEXTUAL.search(q) else 0) + (10 if len(q) < 25 else 0)
-                out["cat"].append(("questions", (ctags[0] if ctags else first_tag), q, summ, None, seg, chunk_con.get(chid, [])[:3] or top_cids[:2], (cf - pen) * 10))
+                to_cat("questions", None, (ctags[0] if ctags else first_tag), q, summ, None, chunk_con.get(chid, [])[:3] or top_cids[:2], (cf - pen) * 10,
+                       (chid.replace("`", "") + "#q%d" % qi_) if chid else "", cpr, "", -1)
 
     # ---- flags, status, warnings
     flags = []
@@ -827,6 +1470,14 @@ def reduce_file(kind, uid, seg, d, out):
         st["shape:overall_status_missing"] += 1
     status = status.upper().replace(" ", "_")
 
+    # ---- what the extraction notes about the text itself (review.json): gaps by type, the stage-4 authority code against stage 3's
+    for x_ in (d.get("source_gap_report") if isinstance(d.get("source_gap_report"), list) else ()):
+        if isinstance(x_, dict):
+            gt = re.sub(r"[^a-z0-9]+", "_", clean(x_.get("gap_type"), 60).lower()).strip("_") or "unspecified"
+            gp = prio(x_)
+            st["gap:%s\t%s\t%s" % (gt, kind, "" if gp is None else gp)] += 1
+            st["gaps"] += 1
+
     for k_, n_ in (("analogies", len(analogies)), ("refuted", len(refuted)), ("chains", len(chains)), ("instructions", len(instr)), ("stories", len(stories)), ("mentions", len(concepts)), ("chunks", len(chunk_rows))):
         st[k_] += n_
     for c in concepts:
@@ -841,16 +1492,24 @@ def reduce_file(kind, uid, seg, d, out):
         qn = [(pos, nid(q.get("question_id")), clean(g(q, "question_text_or_pointer", "question_text", "question", "text")),
                clean(q.get("question_type"), 40).lower().replace(" ", "_"), q.get("asked_by_turn_id"), nids(q.get("answered_by_answer_ids")),
                q.get("senior_review_required") is True, len(nids(q.get("cross_segment_answer_candidate_ids"))))
-              for pos, q in enumerate(fam["question_nodes"], 1)]
-        an = [(nid(a.get("answer_id")), nids(a.get("answers_question_ids")), nids(a.get("basis_claim_ids"))) for a in fam["answer_nodes"]]
+              for pos, q in enumerate(fam["question_nodes"], 1) if not unusable(q)]
+        an = [(nid(a.get("answer_id")), nids(a.get("answers_question_ids")), nids(a.get("basis_claim_ids"))) for a in fam["answer_nodes"] if not unusable(a)]
         chcon = {}
         for k_, v_ in chunk_con.items():
             if v_:
                 chcon.setdefault(nid(k_), v_)
         clab = [(" " + textkey(c[1]) + " ", c[0]) for c in concepts] if qn else ()       # to find the part's concepts named in a question or its answer
         out["_aq"].append({"seg": seg, "q": qn, "a": an, "cl": cl_x, "ccon": claim_con, "chcon": chcon, "tags": ptags, "clab": clab})
+    # the prefix the ids of this part's items share (…_CL_001 → …_): written once per part, the items keep what follows
+    ids_ = [c[5] for c in claims if c[5]] or [x[4] for x in instr if x[4]]
+    idp = ""
+    if ids_:
+        idp = os.path.commonprefix(ids_) if len(ids_) > 1 else ids_[0]
+        cutp = re.search(r"_(?:CL|CLAIM|INS|IN)_?[0-9A-Za-z]*$", idp)
+        idp = idp[:cutp.start() + 1] if cutp else idp[:idp.rfind("_") + 1]
     return {"seg": seg, "tags": ptags, "summary": summaries, "concepts": concepts, "claims": claims, "instr": instr, "chains": chains,
-            "analogies": analogies, "refuted": refuted, "stories": stories, "cites": cites, "questions": questions, "flags": flags, "status": status}
+            "analogies": analogies, "refuted": refuted, "stories": stories, "cites": cites, "questions": questions, "flags": flags, "status": status,
+            "ps": plist, "idp": idp, "tier": ptier, "nq": nq_all}
 
 
 # ----------------------------------------------------------------------------- asked: the audience's questions in the talks
@@ -900,12 +1559,10 @@ def textkey(s):
 def talk_turns(uid):
     """segment -> [[turn number, speaker label, spoken by someone other than Śrīla Prabhupāda?, text, folded text | None, one of
     Śrīla Prabhupāda's turns?]] from the stage-3 transcript; None when the talk has no transcript file"""
-    path = TALK_PATH.get(uid)
-    if not path:
+    raw = stage3_file("l", uid)
+    if raw is None:
         return None
     try:
-        with open(path, "rb") as f:
-            raw = json.loads(f.read())
         segs = {}
         for sg in raw.get("segments") or []:
             for t in (sg.get("speaker_turns") or []) if isinstance(sg, dict) else []:
@@ -938,10 +1595,45 @@ def generic_label(who):
     return bool(words) and len(n.split()) <= 5 and all(w in GENERIC for w in words)
 
 
-def asked_of_talk(uid, files, st):
-    """The audience's questions of one talk. `files`: what reduce_file kept of each segment file, in segment order.
-    -> [(seg, pos, text, type, who, whoSlug, answering claim texts, number of answering claims, concept ids, tags, review)],
-    exact repeats dropped."""
+_Q_NOTE = re.compile(r"^(.{8,}?)\s*[\[(]([^\[\]()]{3,300})[\])][\s.]*$", re.S)
+_TURN_CODE = re.compile(r"\s*\(?\b(?:(?:in|at|of|see|cf\.?|turns?)\s+)*(?:S\d{1,2}[_ ]?)?T\d{2,3}(?:\s*(?:[-–,/&]|and|to)\s*(?:S\d{1,2}[_ ]?)?T\d{2,3})*\b\)?")
+
+
+def question_wording(text, P, st):
+    """-> (question, note, w). w = 2: the question stands in the transcript of its segment in exactly these words (and is given
+    as the transcript has it); 1: most of its wording does; 0: the extraction's own summary of what was asked. A remark of the
+    extraction in brackets at the end ("(clarified by … in T007)") is not part of the question: it becomes `note`, without
+    internal turn codes."""
+    q, note = text, ""
+    m = _Q_NOTE.match(text)
+    if m:
+        inner = wnorm(m.group(2))
+        if not (P is not None and inner and P.has(inner)):       # words in brackets that the speaker did not say
+            q, note = m.group(1).strip(), _WS.sub(" ", _TURN_CODE.sub("", m.group(2))).strip(" ,;:—–-")
+            st["asked:note_split_off"] += 1
+    if P is None:
+        return name_fix(_WS.sub(" ", _TURN_CODE.sub("", q)).strip(), st), name_fix(note, st), 0
+    qn = wnorm(q)
+    hit = P.find(qn) if len(qn) >= 8 else None
+    if hit is not None:
+        return P.words(hit[0], hit[1], hit[2], False) or q, name_fix(note, st), 2
+    w = 0
+    ws = qn.split()
+    if len(ws) >= 5:
+        grams = [" ".join(ws[i:i + 3]) for i in range(len(ws) - 2)]
+        if sum(1 for g_ in grams if P.has(g_)) >= 0.6 * len(grams):
+            w = 1
+    if _TURN_CODE.search(q):
+        st["asked:turn_code_removed"] += 1
+        q = _WS.sub(" ", _TURN_CODE.sub("", q)).strip()
+    return name_fix(q, st), name_fix(note, st), w
+
+
+def asked_of_talk(uid, files, st, src=None):
+    """The audience's questions of one talk. `files`: what reduce_file kept of each segment file, in segment order; `src`: the
+    passages of the talk's transcript by segment.
+    -> [(seg, pos, text, type, who, whoSlug, answering claim texts, number of answering claims, concept ids, tags, review,
+    wording 0|1|2, note, his own question 0|1)], exact repeats dropped."""
     st["asked:answer_nodes"] += sum(len(f["a"]) for f in files)
     if not any(f["q"] for f in files):
         return []
@@ -983,9 +1675,30 @@ def asked_of_talk(uid, files, st):
             if not text:
                 st["asked:dropped_no_text"] += 1
                 continue
+            pub = nfc("%s_S%02d_Q%02d" % (uid, seg, pos))            # the id the question is published under
+
+            def listed(what):
+                """the reviewed list names this node — and the node still has the text the entry was made for"""
+                ev = ASKED_REVIEW[what].get(pub)
+                if ev is None:
+                    return False
+                if wnorm(ev) != wnorm(text):
+                    st["asked:reviewed_entry_text_changed"] += 1
+                    return False
+                return True
+
+            if listed("not_a_question"):                   # the node's own note: a reply of the audience to something he asked
+                st["asked:dropped_not_a_question"] += 1
+                continue
+            own, own_listed = 0, listed("own")
             m_ = re.match(r"[a-z_]+", qtype)              # one polluted value in the data: objection`objection`
             r = {"seg": seg, "pos": pos, "type": (m_.group(0).strip("_") if m_ else "") or "other", "review": review, "flags": []}
-            r["text"] = cut(text, ASKED_Q_LEN)
+            text, r["note"], r["w"] = question_wording(text, (src or {}).get(seg), st)
+            if not text:
+                st["asked:dropped_no_text"] += 1
+                continue
+            r["flags"].append("wording_%d" % r["w"])
+            r["text"] = (cut_marked if r["w"] == 2 else cut)(text, ASKED_Q_LEN)
             if len(text) > ASKED_Q_LEN:
                 r["flags"].append("text_cut")
             # ---- the answer: answer nodes -> their basis claims, in the extraction's order
@@ -1074,6 +1787,19 @@ def asked_of_talk(uid, files, st):
 
                     if has(tr):
                         r["flags"].append("turn_text_verbatim")
+                        if tr[5] and not tr[2]:
+                            # The pointer names a turn of Śrīla Prabhupāda and the wording stands in it. He often repeats a
+                            # question before he answers it: where exactly one other speaker's turn of the segment has the
+                            # wording too (and it is long enough to be told apart), that speaker asked. Where no other
+                            # speaker has it, the question MAY be his own — but the transcripts often put a devotee's or a
+                            # guest's words inside a turn labelled with his name ("Should I go on, Śrīla Prabhupāda?"), so
+                            # this is only counted: `own` is set by the reviewed list alone (scripts/overrides/asked.json).
+                            others = [x for x in trs if x is not tr and x[2] and has(x)]
+                            if len(others) == 1 and len(k) >= 20:
+                                tr = others[0]
+                                r["flags"].append("turn_corrected_from_lecturer")
+                            elif not others:
+                                r["flags"].append("wording_only_in_his_turn")
                     else:
                         # mis-pointed: the wording stands in exactly one other turn of the segment. Only turns of other speakers
                         # count — Śrīla Prabhupāda often repeats the question before he answers it
@@ -1087,6 +1813,12 @@ def asked_of_talk(uid, files, st):
                         who = tr[1]
                     else:
                         r["flags"].append("turn_is_lecturer" if tr[5] else "turn_without_speaker")
+            if own_listed:                               # the node's own note says that he asked it (read by a person)
+                r["flags"].append("own_by_review")
+                own, who = 1, ""
+            if own:
+                r["flags"].append("own_question")
+            r["own"] = own
             r["who"] = cut(who, 60)
             recs.append(r)
     # ---- exact repeats inside the talk: the same wording on the same asking turn is one node written twice
@@ -1108,7 +1840,8 @@ def asked_of_talk(uid, files, st):
         if r["who"] and slug is None and not generic_label(r["who"]):
             r["who"] = ""                          # neither a person of this talk nor a generic label: mostly a sentence opening that
             st["asked:speaker_label_not_usable"] += 1                  # the transcript parser took for a speaker ("Just like the cat")
-        res.append((r["seg"], r["pos"], r["text"], r["type"], r["who"], slug, tuple(r["a"][:ASKED_LEVELS[0][0]]), len(r["a"]), tuple(r["cids"]), tuple(r["tags"]), r["review"]))
+        res.append((r["seg"], r["pos"], r["text"], r["type"], r["who"], slug, tuple(r["a"][:ASKED_LEVELS[0][0]]), len(r["a"]), tuple(r["cids"]), tuple(r["tags"]), r["review"],
+                    r["w"], cut(r["note"], 200), r["own"]))
     return res
 
 
@@ -1126,36 +1859,97 @@ def step_cut(s, n):
 def shape(p, lv, li=0):
     (nsum, lsum, ncon, ncl, lcl, nin, lin, nch, nst, lst, nan, lan, nrf, lrf, nsto, lsto, nci, lqu, nq, nfl) = lv
     deep = lrf <= 110            # small budget: the label already names the refuted view, so the bytes go to the reply
-    return {
+    idp, src_ps = p["idp"], p["ps"]
+    ps, used = [], {}
+
+    def tr(o, x, k, vb=0):
+        """what a reviewer needs of an item: its id in the source (without the part's prefix), the review priority the
+        extraction gave it, its tier where that is not the part's, and the passage of the text it rests on"""
+        iid, pr, tier, pi = x[k], x[k + 1], x[k + 2], x[k + 3]
+        if iid:
+            o["id"] = iid[len(idp):] if (idp and iid.startswith(idp) and len(iid) > len(idp)) else "=" + iid
+        if pr is not None:
+            o["pr"] = pr
+        if tier:
+            o["tier"] = tier
+        if pi >= 0:
+            j = used.get(pi)
+            if j is None:
+                j = used[pi] = len(ps)
+                ps.append(src_ps[pi])
+            o["p"] = j
+        if vb:
+            o["vb"] = 1
+        return o
+
+    def chain(c):
+        o = {"title": cut(c[0], 90), "type": c[1], "steps": [step_cut(s, lst) for s in c[2][:nst]]}
+        if c[8] > len(o["steps"]):
+            o["more"] = c[8] - len(o["steps"])
+        return tr(o, c, 4)
+
+    o = {
         "seg": p["seg"], "tags": p["tags"][:6 if li < 12 else 4],
         "summary": [cut(s, lsum) for s in p["summary"][:nsum]],
         "concepts": p["concepts"][:ncon],
-        "claims": [{"t": cut(c[0], lcl), "type": c[1], "ev": c[2], "conf": c[3], "review": c[4]} for c in p["claims"][:ncl]],
-        "instr": [{"t": cut(i[0], lin), "type": i[1], "dom": i[2][:3]} for i in p["instr"][:nin]],
-        "chains": [{"title": cut(c[0], 90), "type": c[1], "steps": [step_cut(s, lst) for s in c[2][:nst]]} for c in p["chains"][:nch]],
-        "analogies": [{"title": cut(a[0], 90), "text": cut(a[1], lan), "illustrates": cut(a[2], 90)} for a in p["analogies"][:nan]],
-        "refuted": [{"label": cut(r[0], 100), "text": "" if (deep and r[3]) else cut(r[1], lrf), "holder": cut(r[2], 70),
-                     "reply": cut(r[3], lrf + 30 if deep else lrf)} for r in p["refuted"][:nrf]],
-        "stories": [{"title": cut(s[0], 90), "text": cut(s[1], lsto), "who": s[2][:5 if lsto else 3], "where": s[3][:3 if lsto else 2]} for s in p["stories"][:nsto]],
-        "cites": [{"ref": c[0], "id": c[1], "quote": cut(c[2], lqu)} for c in p["cites"][:nci]],
+        "claims": [tr({"t": (cut_marked if c[9] else cut)(c[0], lcl), "type": c[1], "ev": c[2], "conf": c[3], "review": c[4]}, c, 5, c[9]) for c in p["claims"][:ncl]],
+        "instr": [tr({"t": cut(i[0], lin), "type": i[1], "dom": i[2][:3]}, i, 4) for i in p["instr"][:nin]],
+        "chains": [chain(c) for c in p["chains"][:nch]],
+        "analogies": [tr({"title": cut(a[0], 90), "text": cut(a[1], lan), "illustrates": cut(a[2], 90)}, a, 4) for a in p["analogies"][:nan]],
+        "refuted": [tr({"label": cut(r[0], 100), "text": "" if (deep and r[3]) else cut(r[1], lrf), "holder": cut(r[2], 70),
+                        "reply": cut(r[3], lrf + 30 if deep else lrf)}, r, 5) for r in p["refuted"][:nrf]],
+        "stories": [tr({"title": cut(s[0], 90), "text": cut(s[1], lsto), "who": s[2][:5 if lsto else 3], "where": s[3][:3 if lsto else 2]}, s, 5) for s in p["stories"][:nsto]],
+        "cites": [{"ref": c[0], "id": c[1], "quote": cut_marked(c[2], lqu)} for c in p["cites"][:nci]],
         "questions": p["questions"][:nq], "flags": [cut(f, 70) for f in p["flags"][:nfl]], "status": p["status"],
     }
+    more = {}
+    for k, total in (("summary", len(p["summary"])), ("concepts", len(p["concepts"])), ("claims", len(p["claims"])), ("instr", len(p["instr"])),
+                     ("chains", len(p["chains"])), ("analogies", len(p["analogies"])), ("refuted", len(p["refuted"])), ("stories", len(p["stories"])),
+                     ("cites", len(p["cites"])), ("questions", p["nq"]), ("flags", len(p["flags"]))):
+        if total > len(o[k]):
+            more[k] = total - len(o[k])
+    if more:
+        o["more"] = more               # what the extraction holds of each family beyond what is shown here
+    if idp:
+        o["idp"] = idp
+    if p["tier"]:
+        o["tier"] = p["tier"]
+    if ps:
+        o["ps"] = ps
+    return o
 
 
-def fit(p, budget):
-    for li, lv in enumerate(LEVELS):
-        o = shape(p, lv, li)
+def fit(p, budget, first=0):
+    """-> (the part as JSON at the first level that fits, the level, what the part holds beyond what is shown)"""
+    for li in range(first, len(LEVELS)):
+        o = shape(p, LEVELS[li], li)
         s = dumps(o)
         if len(s.encode("utf-8")) <= budget:
-            return s, li
-    return s, len(LEVELS) - 1
+            return s, li, o.get("more") or {}
+    return s, len(LEVELS) - 1, o.get("more") or {}
 
 
 def process_unit(task):
     kind, uid, files = task
     out = {"k": kind, "u": uid, "cm": [], "rel": [], "co": [], "cat": [], "st": Counter(), "dom": [], "status": [], "unres": [], "bad": [], "n": 0, "bytes": 0,
-           "asked": [], "_aq": []}
+           "asked": [], "_aq": [], "auth": [], "p0": []}
     st = out["st"]
+    # ---- the stage-3 text of the unit, and whose words it is
+    try:
+        src, code3, author3 = source_passages(kind, uid)
+    except Exception as e:
+        src, code3, author3 = {}, None, None
+        out["bad"].append(uid + " (stage-3 text): " + type(e).__name__ + " " + str(e)[:80])
+    if not src:
+        st["trace:units_without_stage3_text"] += 1
+    ov = AUTHORSHIP.get(uid) if kind == "b" else None
+    by = byn = ""
+    tier = code3 or ""
+    if ov:
+        tier, by, byn = str(ov.get("tier") or ""), str(ov.get("author") or ""), str(ov.get("note") or "")
+        out["auth"].append(("listed", uid, code3, tier))
+    elif tier and not tier.startswith("P0"):
+        by = clean(author3, 120)                    # the file itself names another author (the disciples' translation of SB 10.13.35–12)
     parts = []
     for seg, path in files:
         try:
@@ -1167,30 +1961,67 @@ def process_unit(task):
             st["skip:malformed_json"] += 1
             out["bad"].append(os.path.basename(path) + ": " + str(e)[:80])
             continue
+        sr = d.get("source_record") if isinstance(d.get("source_record"), dict) else {}
+        code4 = sr.get("authority_code") if isinstance(sr.get("authority_code"), str) else None
+        ptier = tier or code4 or ""
+        his = (not ov) and (not ptier or ptier.startswith("P0"))
+        if code3 and code4 and code3 != code4:
+            st["authority:stage4_differs:%s\t%s\t%s" % (kind, code3, code4)] += 1
+            if not (code3.startswith("P0") and code4.startswith("P0")) and len(out["auth"]) < 40:
+                out["auth"].append(("differs", uid, code3, code4))
+        if not his:
+            st["parts_not_his_words:" + kind] += 1
         try:
-            parts.append(reduce_file(kind, uid, seg, d, out))
+            p_ = reduce_file(kind, uid, seg, d, out, src.get(seg), ptier, his)
+            if tier:
+                p_["tier"] = ""                     # the unit's tier, written once in the head of the file
+            parts.append(p_)
         except Exception as e:  # never crash on one bad file
             st["skip:reduce_error"] += 1
             out["bad"].append(os.path.basename(path) + ": " + type(e).__name__ + " " + str(e)[:80])
         del d
+    st["held:%s:claims" % kind] += sum(len(p_["claims"]) for p_ in parts)
     aq = out.pop("_aq")
     if not parts:
         st["skip:unit_without_usable_parts"] += 1
         return out
     if aq:
         try:
-            out["asked"] = asked_of_talk(uid, aq, st)
+            out["asked"] = asked_of_talk(uid, aq, st, src)
         except Exception as e:                    # the unit file must not be lost over the asked family
             st["skip:asked_error"] += 1
             out["bad"].append(uid + " (asked): " + type(e).__name__ + " " + str(e)[:80])
     del aq
-    budget = (UNIT_FILE_BUDGET - 40 - len(uid.encode("utf-8"))) if (kind in ("v", "t") and len(parts) == 1) else PART_BUDGET.get(kind, 2300)
+    head = '{"id":%s,"kind":"%s"' % (json.dumps(uid, ensure_ascii=False), kind)
+    if tier:
+        head += ',"tier":%s' % json.dumps(tier, ensure_ascii=False)
+    if by:
+        head += ',"by":%s' % json.dumps(by, ensure_ascii=False)
+    if byn:
+        head += ',"byNote":%s' % json.dumps(byn, ensure_ascii=False)
+    over = len(head.encode("utf-8")) + 12
     strs_ = []
-    for p in parts:
-        s, li = fit(p, budget)
+    if kind in ("v", "t") and len(parts) == 1:
+        # one 4 KB block when the part fits it whole; else as many blocks as the collection allows, filled as richly as they take
+        # the part whole (level 0) in as few 4 KB blocks as it needs, up to what the collection allows; only a part that is
+        # larger still is trimmed, into the largest file allowed
+        o0 = shape(parts[0], LEVELS[0], 0)
+        s, li, more = dumps(o0), 0, o0.get("more") or {}
+        if len(s.encode("utf-8")) > UNIT_BLOCKS.get(kind, 1) * BLOCK - over - 40:
+            s, li, more = fit(parts[0], UNIT_BLOCKS.get(kind, 1) * BLOCK - over - 40, 1)
         st["fit_level:%s:%02d" % (kind, li)] += 1
+        for k_, v_ in more.items():
+            st["more:%s:%s" % (kind, k_)] += v_
         strs_.append(s)
-    body = '{"id":%s,"kind":"%s","parts":[%s]}' % (json.dumps(uid, ensure_ascii=False), kind, ",".join(strs_))
+    else:
+        budget = PART_BUDGET.get(kind, 2300)
+        for p in parts:
+            s, li, more = fit(p, budget)
+            st["fit_level:%s:%02d" % (kind, li)] += 1
+            for k_, v_ in more.items():
+                st["more:%s:%s" % (kind, k_)] += v_
+            strs_.append(s)
+    body = head + ',"parts":[%s]}' % ",".join(strs_)
     data = body.encode("utf-8")
     with open(os.path.join(OUT, "unit", kind, uid + ".json"), "wb") as f:
         f.write(data)
@@ -1272,6 +2103,18 @@ def discover(src, index_dir, corpus_dir, limit, rep):
                     if f.endswith(".json"):
                         stem_code[f[:-5]] = c
 
+    # every folder of the mirror must have a reader: one that has none is a collection the knowledge layer would silently lack
+    not_read = []
+    for name in sorted(os.listdir(src)) if os.path.isdir(src) else []:
+        p_ = os.path.join(src, name)
+        if os.path.isdir(p_) and name not in READERS:
+            n_ = sum(1 for _dp, _ds, fs_ in os.walk(p_) for f_ in fs_ if f_.endswith(".json"))
+            not_read.append({"folder": name, "files": n_, "known": KNOWN_UNREAD.get(name)})
+    rep["folders_read"] = [name for name in READERS if os.path.isdir(os.path.join(src, name))]
+    rep["folders_not_read"] = not_read
+    for x_ in not_read:
+        print("%s stage-4 folder NOT READ: %s (%d files)%s" % ("note:" if x_["known"] else "WARNING", x_["folder"], x_["files"],
+                                                             " — " + x_["known"] if x_["known"] else " — the knowledge layer lacks this collection until build_kg.py has a reader for it"), flush=True)
     tasks = []
     # verses
     d = os.path.join(src, "kg_extracted_v8")
@@ -1453,7 +2296,7 @@ class CRec(object):
         self.desc = ""
         self.aliases = None
         self.sanskrit = None
-        self.claims = None
+        self.claims = None       # source kind -> [(not central, -confidence, stable hash of the source id, text, unit, part, confidence, id, passage, verbatim, tier)]
         self.srcs = {}
 
 
@@ -1490,6 +2333,9 @@ class Agg(object):
         self.coll = defaultdict(lambda: [0, 0, 0, 0.0])   # units, claims, flagged, conf sum
         self.bad = []
         self.unres = Counter()
+        self.spell = defaultdict(Counter)      # name key -> spelling -> mentions in the whole corpus (one spelling per name: see finish)
+        self.auth_notes = []                   # authorship: units of the reviewed list, stage-4 codes that contradict stage 3
+        self.p0 = []                           # the statements the extraction itself marked P0_CRITICAL for review
 
     def ci(self, cid):
         i = self.cidx.get(cid)
@@ -1511,8 +2357,12 @@ def disk(n):
     return (n + BLOCK - 1) // BLOCK * BLOCK
 
 
+def label_key(s):
+    return _NONALNUM.sub(" ", fold(s)).strip()
+
+
 def apply_mention(A, i, m, kind, uid, year, book):
-    (cid, label, ctype, desc, aliases, sanskrit, ctags, cf, defined, auth, dcl, seg, central, dq) = m
+    (cid, label, ctype, desc, aliases, sanskrit, ctags, cf, defined, auth, dcl, seg, central, dq, theirs) = m
     R = A.full[i]
     R.labels[label] += 1
     R.types[ctype] += 1
@@ -1547,15 +2397,23 @@ def apply_mention(A, i, m, kind, uid, year, book):
         if R.sanskrit is None:
             R.sanskrit = Counter()
         R.sanskrit.update(sanskrit)
+    if theirs:
+        return                    # counted as a mention; a text by another author gives no statement, description or source
     if dcl:
-        L = R.claims
+        D = R.claims
+        if D is None:
+            D = R.claims = {}
+        L = D.get(kind)
         if L is None:
-            L = R.claims = []
-        for (t, ccf) in dcl:
-            L.append((auth * 100 + ccf, t, kind, uid, seg, ccf))
-        if len(L) > 90:
-            L.sort(key=lambda x: (-x[0], x[1]))
-            del L[40:]
+            L = D[kind] = []
+        for (t, ccf, iid, at, vb, tier) in dcl:
+            # ranked by what the extraction says of the statement, never by its wording: central to its part, then
+            # confidence, then a stable hash of where it comes from
+            tie = zlib.crc32(("%s|%s|%s" % (uid, seg, iid or t[:48])).encode("utf-8"))
+            L.append((1 - central, -ccf, tie, t, uid, seg, ccf, iid, at, vb, tier))
+        if len(L) > 70:
+            L.sort(key=lambda x: x[:3])
+            del L[36:]
     L = R.srcs.get(kind)
     if L is None:
         L = R.srcs[kind] = []
@@ -1593,9 +2451,14 @@ def absorb(A, r, meta):
     c[1] += r["st"].get("claims", 0)
     c[2] += r["st"].get("claims_flagged", 0)
     c[3] += r["st"].get("conf_sum", 0)
+    if r.get("auth"):
+        A.auth_notes.extend(r["auth"])
+    for x in r.get("p0") or ():
+        A.p0.append((kind, uid) + tuple(x))
     for m in r["cm"]:
         i = A.ci(m[0])
         A.n[i] += 1
+        A.spell[label_key(m[1])][m[1]] += 1
         if A.full[i] is None:
             if A.first[i] is None and A.n[i] == 1:
                 A.first[i] = (m, kind, uid, year, book)
@@ -1623,11 +2486,11 @@ def absorb(A, r, meta):
                 ti = 0
         key = (ia * PAIR + ib) if ia < ib else (ib * PAIR + ia)
         A.relk[key * RT + ti] += 1
-    for (name, tag, title, text, extra, seg, cids, sc) in r["cat"]:
+    for (name, tag, title, text, extra, seg, cids, sc, iid, pr, tier, at, more, xids) in r["cat"]:
         A.cat_seen[name] += 1
         A.cat_kind[name][kind] += 1
         tb = zlib.crc32((uid + "|" + title).encode("utf-8"))
-        item = (sc, tb, tag, title, text, extra, kind, uid, seg, cids, d)
+        item = (sc, tb, tag, title, text, extra, kind, uid, seg, cids, d, iid, pr, tier, at, more, xids)
         cap = max(400, int(A.keep[name] * KIND_POOL[kind]))
         if name == "questions":
             k = _NONALNUM.sub("", fold(title))
@@ -1820,12 +2683,65 @@ def uniq_names(counter, label, k=8):
     return out
 
 
+_DEVA = re.compile(r"[\u0900-\u097F]")
+_CONS = "bcdfghjklmnpqrstvxyz"
+
+
+def spell_key(s):
+    """the spelling key of the concept search on the pages (src/features/kg/atlas/search.ts: spellKey(plainKey(s))): sh→s,
+    ch→c, w→v, ee→i, oo→u, aa→a, ri between consonants→r, a final a dropped"""
+    p = _NONALNUM.sub(" ", fold(s)).strip()
+    for a, b in (("sh", "s"), ("ch", "c"), ("w", "v"), ("ee", "i"), ("oo", "u"), ("aa", "a")):
+        p = p.replace(a, b)
+    p = re.sub("([%s])ri(?=[%s])" % (_CONS, _CONS), r"\1r", p)
+    p = re.sub("(^| )ri(?=[%s])" % _CONS, r"\1r", p)
+    return re.sub(r"([a-z]{2}[^aeiou ])a(?= |$)", r"\1", p)
+
+
+def other_names(label, names):
+    """the names a concept is also known by, for the search box: aliases and Sanskrit labels in order of use, without
+    Devanagari (the pages read it as IAST), without names of fewer than three letters and without names the search finds
+    already (same spelling key as the label, the label without its gloss in brackets, or the gloss) -> "a|b|c" or """""
+    gloss = re.search(r"\(([^()]*)\)\s*$", label)
+    bare = re.sub(r"\s*\([^()]*\)\s*$", "", label)
+    seen = {spell_key(label), spell_key(bare)} | ({spell_key(gloss.group(1))} if gloss else set())
+    out = []
+    for nm in names:
+        if not isinstance(nm, str) or _DEVA.search(nm) or "|" in nm:
+            continue
+        nm = " ".join(nm.split())
+        k = spell_key(nm)
+        if len(k.replace(" ", "")) < 3 or k in seen:
+            continue
+        seen.add(k)
+        out.append(nm)
+        if len(out) >= SEARCH_ALT_MAX:
+            break
+    return "|".join(out)
+
+
+def sample_idx(n, k=12):
+    """k entries spread evenly over a list of n (all of them when there are no more than k)"""
+    return list(range(n)) if n <= k else [i * n // k for i in range(k)]
+
+
+def cat_year(d):
+    y = d[:4] if isinstance(d, str) else ""
+    return y if (len(y) == 4 and y.isdigit() and y.isascii() and y != "0000") else ""
+
+
 def write_catalog(out_dir, name, items, tag_of, extracted):
-    """items: (shard slug, item already serialised as compact JSON), best first. Shards by domain slug, split above 4 MB.
+    """items: (shard slug, item already serialised as compact JSON, kind of its source, year of its date or ""), best first.
+    Shards by domain slug, split above 4 MB. index.json says what a first screen needs without reading a shard: the entries
+    by kind of source and by year, and — for the questions — twelve entries of every shard as they stand in its file.
     -> (n items, bytes, disk, n shards)"""
     by = defaultdict(list)
-    for sk, it in items:
+    kinds, years = Counter(), Counter()
+    for sk, it, kd, yr in items:
         by[sk].append(it)
+        kinds[kd] += 1
+        if yr:
+            years[yr] += 1
     cdir = os.path.join(out_dir, "catalog", name)
     shutil.rmtree(cdir, ignore_errors=True)
     os.makedirs(cdir, exist_ok=True)
@@ -1846,9 +2762,13 @@ def write_catalog(out_dir, name, items, tag_of, extracted):
                 f.write(data)
             total_bytes += len(data)
             total_disk += disk(len(data))
-            shards_out.append({"key": key, "label": lab if pi == 0 else "%s (%d)" % (lab, pi + 1), "n": len(chunk)})
+            row = {"key": key, "label": lab if pi == 0 else "%s (%d)" % (lab, pi + 1), "n": len(chunk)}
+            if name == "questions":
+                row["sample"] = [json.loads(chunk[j]) for j in sample_idx(len(chunk))]
+            shards_out.append(row)
     n = sum(s_["n"] for s_ in shards_out)
-    b = write(os.path.join(cdir, "index.json"), {"total": n, "extracted": extracted, "shards": shards_out})
+    b = write(os.path.join(cdir, "index.json"), {"total": n, "extracted": extracted, "kinds": {k: kinds.get(k, 0) for k in ("v", "l", "t", "b")},
+                                                 "years": dict(sorted(years.items())), "shards": shards_out})
     return n, total_bytes + b, total_disk + disk(b), len(shards_out)
 
 
@@ -1859,13 +2779,23 @@ def trim_catalogs(out_dir, factor):
         idx = load_json(os.path.join(cdir, "index.json"))
         if not idx:
             continue
+        kinds, years = Counter(), Counter()
         for sh in idx["shards"]:
             p = os.path.join(cdir, sh["key"] + ".json")
             items = load_json(p, [])
             items = items[:max(1, int(len(items) * factor))]
             write(p, items)
             sh["n"] = len(items)
+            if "sample" in sh:
+                sh["sample"] = [items[j] for j in sample_idx(len(items))]
+            for it in items:
+                kinds[it["src"][0]] += 1
+                y = cat_year(it.get("d"))
+                if y:
+                    years[y] += 1
         idx["total"] = sum(sh["n"] for sh in idx["shards"])
+        idx["kinds"] = {k: kinds.get(k, 0) for k in ("v", "l", "t", "b")}
+        idx["years"] = dict(sorted(years.items()))
         write(os.path.join(cdir, "index.json"), idx)
 
 
@@ -1927,7 +2857,7 @@ def write_asked(A, meta, out_dir, searchable, tag_ok, allowance, mode):
         items = []                                    # (year key, talk, date, encoded item, row for all.json)
         stat.clear()
         by_year, ans_year, by_cat, by_type, by_tag, talks, unnamed = Counter(), Counter(), Counter(), Counter(), Counter(), set(), Counter()
-        for (_, y, d, dp, (uid, seg, pos, text, qtype, who, slug, a, na, cids, tags, review)) in recs:
+        for (_, y, d, dp, (uid, seg, pos, text, qtype, who, slug, a, na, cids, tags, review, wording, note, own)) in recs:
             r = talk.get(uid) or {}
             shown = [cut(t, alen) for t in a[:ncap]]
             it = {"id": "%s_S%02d_Q%02d" % (uid, seg, pos), "q": text, "type": qtype, "who": who, "whoSlug": slug, "talk": uid, "seg": seg, "d": d}
@@ -1940,6 +2870,13 @@ def write_asked(A, meta, out_dir, searchable, tag_ok, allowance, mode):
             it["concepts"] = [c for c in cids if searchable(c)][:ASKED_NCON]
             it["tags"] = [t for t in tags if t in tag_ok][:ASKED_NTAG]
             it["review"] = bool(review)
+            it["w"] = wording
+            if note:
+                it["note"] = note
+            if own:
+                it["own"] = True
+                stat["own"] += 1
+            stat["wording_%d" % wording] += 1
             if isinstance(r.get("dupOf"), str):
                 it["dupOf"] = r["dupOf"]
                 stat["in_duplicate_recordings"] += 1
@@ -2000,6 +2937,14 @@ def write_asked(A, meta, out_dir, searchable, tag_ok, allowance, mode):
         tags = [t for t, _ in sorted(by_tag.items(), key=lambda kv: (-kv[1], kv[0]))]
         cats = [c for c, _ in sorted(by_cat.items(), key=lambda kv: (-kv[1], kv[0]))]
         tix, cix = {t: x for x, t in enumerate(tags)}, {c: x for x, c in enumerate(cats)}
+        types = [t for t, _ in sorted(by_type.items(), key=lambda kv: (-kv[1], kv[0]))]
+        yix = {t: x for x, t in enumerate(types)}
+        spell, per_person = defaultdict(Counter), Counter()        # person slug -> spelling of the name -> how often; questions per person
+        for x in items:
+            if x[4]["whoSlug"]:
+                spell[x[4]["whoSlug"]][x[4]["who"]] += 1
+                per_person[x[4]["whoSlug"]] += 1
+        people, pix = [], {}
         files, rows, shard_rows = {}, [], []
         for (sid, idx) in shards:
             files[sid + ".json"] = b"[" + b",".join(items[x][3] for x in idx) + b"]"
@@ -2008,7 +2953,14 @@ def write_asked(A, meta, out_dir, searchable, tag_ok, allowance, mode):
             shard_rows.append({"id": sid, "year": first["y"], "n": len(idx), "from": min(dates) if dates else None, "to": max(dates) if dates else None})
             for x in idx:
                 it = items[x][4]
-                rows.append([it["id"], it["q"], it["y"], it["talk"], sid, 1 if it["a"] else 0, cix[it["cat"]], [tix[t] for t in it["tags"]]])
+                slug = it["whoSlug"]
+                if slug and slug not in pix:
+                    pix[slug] = len(people)
+                    people.append([slug, max(spell[slug].items(), key=lambda kv: kv[1])[0]])     # the spelling seen most often; ties: the first seen
+                # who asked: >= 0 a person with a page · -1 a label without a page · -2 no asker recorded · -3 Śrīla Prabhupāda's own question
+                wi = pix[slug] if slug else (-3 if it.get("own") else -1 if it["who"] else -2)
+                rows.append([it["id"], it["q"], it["y"], it["talk"], sid, 1 if it["a"] else 0, cix[it["cat"]], [tix[t] for t in it["tags"]],
+                             yix[it["type"]], wi, it["w"]])
         n_ans = sum(ans_year.values())
         order = sorted(by_year, key=lambda k: (k == "undated", k))
         index = {
@@ -2016,11 +2968,14 @@ def write_asked(A, meta, out_dir, searchable, tag_ok, allowance, mode):
             "byYear": {k: by_year[k] for k in order}, "answeredByYear": {k: ans_year.get(k, 0) for k in order},
             "byCat": {c: by_cat[c] for c in cats}, "byType": dict(sorted(by_type.items(), key=lambda kv: (-kv[1], kv[0]))),
             "byTag": [[t, by_tag[t]] for t in tags],
+            "wording": [stat["wording_0"], stat["wording_1"], stat["wording_2"]],
+            "own": stat["own"],
+            "people": dict(sorted(per_person.items(), key=lambda kv: (-kv[1], kv[0]))),
             "shards": shard_rows,
             "caps": {"q": ASKED_Q_LEN, "a": ncap, "aLen": alen, "concepts": ASKED_NCON, "tags": ASKED_NTAG},
             "notice": NOTICE,
         }
-        files["all.json"] = dumps({"tags": tags, "cats": cats, "rows": rows}).encode("utf-8")
+        files["all.json"] = dumps({"tags": tags, "cats": cats, "types": types, "people": people, "rows": rows}).encode("utf-8")
         files["index.json"] = dumps(index).encode("utf-8")
         used = sum(size_of(len(b)) for b in files.values()) + (BLOCK if mode == "disk" else 0)
         if used <= allowance or lv == len(ASKED_LEVELS) - 1:
@@ -2035,18 +2990,23 @@ def write_asked(A, meta, out_dir, searchable, tag_ok, allowance, mode):
     una = {k: st["asked:unanswered:" + k] for k in ("no_pointer", "answer_node_missing", "answer_without_claims")}
     return {
         "question_nodes": st["asked:extracted"], "answer_nodes": st["asked:answer_nodes"], "published": n,
-        "dropped": {"without_text": drop["dropped_no_text"], "exact_repeat_in_talk": drop["dropped_repeat"]},
+        "dropped": {"without_text": drop["dropped_no_text"], "exact_repeat_in_talk": drop["dropped_repeat"],
+                    "not_a_question_by_the_reviewed_list": st["asked:dropped_not_a_question"]},
         "answered": n_ans,
         "no_resolvable_answer": dict(una, total=n - n_ans, of_which_with_cross_segment_candidates=st["asked:unanswered_but_cross_segment_candidates"]),
         "pointers": {k: st["asked:" + k] for k in ("answer_pointer_unresolved", "claim_pointer_unresolved", "answer_by_reverse_pointer_only", "answer_in_other_segment")},
         "answers_capped": stat["answers_capped"], "question_text_cut": st["asked:text_cut"],
         "asker": dict({"named": stat["named"], "with_person_page": stat["with_person"]},
-                      **{k: st["asked:" + k] for k in ("turn_text_verbatim", "turn_text_paraphrased", "turn_corrected_by_text", "turn_not_in_transcript",
-                                                       "turn_id_unparsable", "no_turn_id", "turn_is_lecturer", "turn_without_speaker", "speaker_label_not_usable")}),
+                      **{k: st["asked:" + k] for k in ("turn_text_verbatim", "turn_text_paraphrased", "turn_corrected_by_text", "turn_corrected_from_lecturer",
+                                                       "turn_not_in_transcript", "turn_id_unparsable", "no_turn_id", "turn_is_lecturer", "turn_without_speaker",
+                                                       "speaker_label_not_usable", "own_question", "own_by_review", "wording_only_in_his_turn")}),
+        "people_with_questions": len(per_person),
         "talks_without_transcript_turns": st["asked:talks_without_transcript_turns"],
         "no_date": stat["no_date"], "partial_date": stat["partial_date"], "talk_not_in_index": stat["talk_not_in_index"],
         "in_duplicate_recordings": stat["in_duplicate_recordings"], "without_concepts": stat["without_concepts"], "without_tags": stat["without_tags"],
         "tags_from_part": st["asked:tags_from_part"],
+        "wording": {"in_the_words_of_the_transcript": stat["wording_2"], "mostly": stat["wording_1"], "summary": stat["wording_0"],
+                    "notes_split_off": st["asked:note_split_off"], "turn_codes_removed": st["asked:turn_code_removed"]},
         "flagged_for_review": stat["review"], "talks": len(talks), "by_year": index["byYear"], "unnamed_by_year": {k: unnamed.get(k, 0) for k in order},
         "level": lv, "levels": [list(x) for x in ASKED_LEVELS], "caps": index["caps"], "shard_target_bytes": ASKED_SHARD,
         "shards": [[sid, len(idx), len(files[sid + ".json"])] for (sid, idx) in shards],
@@ -2054,20 +3014,108 @@ def write_asked(A, meta, out_dir, searchable, tag_ok, allowance, mode):
     }
 
 
-def finish(A, meta, out_dir, rep, t0, budget, mode, extra_budget=0):
+def elect_label(labels, spell, st):
+    """The name of a concept among the spellings it was mentioned under. The name is the most used one (case, diacritics and
+    punctuation ignored); its spelling is chosen so that one name has one spelling in the whole digest: with diacritics where
+    this concept's own mentions have them; where they have none, with the diacritics most of the corpus writes for the name
+    (at least 60 % of its mentions) — otherwise as the mentions have it; the letter case most of the corpus uses; a capital
+    first letter. A legal or place name written without diacritics (ISKCON's full name, New Vrindaban) has no such
+    spelling in the corpus and stays as it is."""
+    groups = defaultdict(Counter)
+    for lab, n in labels.items():
+        groups[label_key(lab)][lab] += n
+    key, own = max(groups.items(), key=lambda kv: (sum(kv[1].values()), -len(kv[0]), kv[0]))
+    G = spell.get(key) or own
+    dia = lambda s: s != deaccent(s)
+    cand = {s: n for s, n in own.items() if dia(s)}
+    if not cand:
+        gd = {s: n for s, n in G.items() if dia(s)}
+        if gd and sum(gd.values()) >= 0.6 * sum(G.values()):
+            cand = gd
+            st["label:diacritics_from_corpus"] += 1
+        else:
+            cand = own
+    best = max(cand.items(), key=lambda kv: (kv[1], G.get(kv[0], 0), kv[0]))[0]
+    low = best.lower()
+    case = [(n, s[:1].isupper(), s) for s, n in G.items() if s.lower() == low]
+    lab = max(case)[2] if case else best
+    if lab != max(labels.items(), key=lambda kv: (kv[1], -len(kv[0]), kv[0]))[0]:
+        st["label:spelling_changed"] += 1
+    if lab[:1].islower():
+        lab = lab[:1].upper() + lab[1:]
+        st["label:capitalised"] += 1
+    return lab
+
+
+def mark_chips(out_dir, solo):
+    """Second pass over the unit files: a concept chip was written as [id, label, type, 1]; where the concept is named only
+    once in the whole extraction and so has no record, the 1 becomes 0 (same length: the size accounting stays true).
+    -> (files changed, chips marked 0)"""
+    nfiles = nchips = 0
+    for (kind, uid), cids in sorted(solo.items()):
+        path = os.path.join(out_dir, "unit", kind, uid + ".json")
+        try:
+            with open(path, "rb") as f:
+                raw = f.read()
+            u = json.loads(raw)
+        except Exception:
+            continue
+        cset, hit = set(cids), 0
+        for p in u.get("parts") or []:
+            for c in p.get("concepts") or []:
+                if len(c) > 3 and c[0] in cset and c[3] == 1:
+                    c[3] = 0
+                    hit += 1
+        if hit:
+            data = dumps(u).encode("utf-8")
+            if len(data) != len(raw):
+                print("  WARNING mark_chips: %s/%s changes length (%d -> %d)" % (kind, uid, len(raw), len(data)), flush=True)
+            with open(path, "wb") as f:
+                f.write(data)
+            nfiles += 1
+            nchips += hit
+    return nfiles, nchips
+
+
+def finish(A, meta, out_dir, rep, t0, limits, mode):
     N = len(A.cids)
     nn = A.n
+    st = A.st
     keep = [A.full[i] is not None and nn[i] >= 2 for i in range(N)]
     label = [""] * N
     ctype = ["other"] * N
     for i in range(N):
         R = A.full[i]
         if R is not None:
-            label[i] = max(R.labels.items(), key=lambda kv: (kv[1], -len(kv[0]), kv[0]))[0] if R.labels else ""
+            label[i] = elect_label(R.labels, A.spell, st) if R.labels else ""
             ctype[i] = max(R.types.items(), key=lambda kv: (kv[1], kv[0]))[0] if R.types else "other"
             if not label[i]:
                 label[i] = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", A.cids[i].split("_", 1)[-1])
+    # ---- chips whose concept has no record (named once in the whole extraction): marked in the unit files
+    solo = defaultdict(list)
+    for i, f in enumerate(A.first):
+        if f is not None and not keep[i]:
+            solo[(f[1], f[2])].append(A.cids[i])
+    rep["chips"] = dict(zip(("unit_files_changed", "chips_without_record"), mark_chips(out_dir, solo)))
+    rep["chips"]["concepts_named_once"] = sum(len(v) for v in solo.values())
+    solo = None
     A.first = None
+    A.spell = None
+    # ---- the same name under several ids (ids are merged only by a reviewed decision): every record names the others
+    by_name = defaultdict(list)
+    for i in range(N):
+        if keep[i]:
+            by_name[label_key(label[i])].append(i)
+    same_of = {}
+    for k_, lst in by_name.items():
+        if k_ and len(lst) > 1:
+            lst.sort(key=lambda i: (-nn[i], A.cids[i]))
+            for i in lst:
+                same_of[i] = [[A.cids[j], nn[j]] for j in lst if j != i][:8]
+    rep["same_name"] = {"names": sum(1 for l_ in by_name.values() if len(l_) > 1), "records": len(same_of)}
+    by_name = None
+    print("  labels elected; %d chips without a record marked in %d unit files; %d records share their name with another  (%.0fs)" % (
+        rep["chips"]["chips_without_record"], rep["chips"]["unit_files_changed"], len(same_of), time.time() - t0), flush=True)
     domains = [(t, slugify(t), n) for t, n in sorted(A.dom_n.items(), key=lambda kv: (-kv[1], kv[0]))]
     slug_of = {t: s for t, s, _ in domains}
     tag_of = {s: t for t, s, _ in domains}
@@ -2151,23 +3199,40 @@ def finish(A, meta, out_dir, rep, t0, budget, mode, extra_budget=0):
         return res
 
     def claims_of(R, k=12):
-        """best authority and confidence first; one claim per source unit before a second one from the same unit"""
-        res, rest, seen, units = [], [], set(), set()
-        for (_, t, kind, uid, seg, cf) in sorted(R.claims or (), key=lambda x: (-x[0], x[1])):
-            kk = fold(t)[:80]
-            if kk in seen:
-                continue
-            seen.add(kk)
-            c = {"t": t, "src": [kind, uid, seg], "conf": cf}
-            if uid in units:
-                if len(rest) < k:
-                    rest.append(c)
-                continue
-            units.add(uid)
-            res.append(c)
-            if len(res) >= k:
-                break
-        return (res + rest)[:k]
+        """one statement per source kind in turn (verse, book, talk, letter); inside a kind the statements central to their
+        part first, then by confidence, then by a stable hash of their source — and one per unit before a second from it"""
+        lists = []
+        seen = set()
+        for kind in ("v", "b", "l", "t"):
+            first, later, units = [], [], set()
+            for c in sorted((R.claims or {}).get(kind, ()), key=lambda x: x[:3]):
+                (_, _, _, t, uid, seg, cf, iid, at, vb, tier) = c
+                kk = fold(t)[:80]
+                if kk in seen:
+                    continue
+                seen.add(kk)
+                o = {"t": t, "src": [kind, uid, seg], "conf": cf}
+                if iid:
+                    o["id"] = iid
+                if at:
+                    o["at"] = list(at)
+                if vb:
+                    o["vb"] = 1
+                if tier:
+                    o["tier"] = tier
+                if uid in units:
+                    later.append(o)
+                else:
+                    units.add(uid)
+                    first.append(o)
+            lists.append((first + later)[:k])
+        res, r_ = [], 0
+        while len(res) < k and any(r_ < len(l) for l in lists):
+            for l in lists:
+                if r_ < len(l) and len(res) < k:
+                    res.append(l[r_])
+            r_ += 1
+        return res
 
     base = {}
     for i in range(N):
@@ -2186,6 +3251,8 @@ def finish(A, meta, out_dir, rep, t0, budget, mode, extra_budget=0):
             "tags": [[t, c] for t, c in sorted(R.tags.items(), key=lambda kv: (-kv[1], kv[0]))[:8]] if R.tags else [],
             "related": rel_sorted.get(i, []), "claims": claims_of(R), "sources": sources_of(R),
         }
+        if i in same_of:
+            base[i]["same"] = same_of[i]
         R.claims = None
         R.srcs = None
     rel_sorted = None
@@ -2202,20 +3269,19 @@ def finish(A, meta, out_dir, rep, t0, budget, mode, extra_budget=0):
         r["sources"] = b["sources"][:nsrc]
         return r
 
-    # ---- budget: what the unit files left over is split between concept records and catalogues
+    # ---- budget: concept records and catalogues have allowances of their own (limits), whatever the unit files take
     unit_used = sum(A.unit_disk.values()) if mode == "disk" else sum(A.unit_bytes.values())
-    n_units = sum(A.units.values())
-    dir_overhead = (n_units * 56 + 3 * 1024 * 1024) if mode == "disk" else 0      # directory blocks + small-file rounding of shards
-    left = budget - unit_used - dir_overhead - 5 * 1024 * 1024                     # 5 MiB: search/top/links/domains/manifest/review
-    cbudget = int(min(max(CONCEPT_SHARE * left, CONCEPT_MIN_MB * 1048576), CONCEPT_MAX_MB * 1048576))
+    cbudget = limits["concepts"] - CONCEPT_SIDE
     ids = sorted(base, key=lambda i: A.cids[i])
     sample = ids[::7] or ids
+    size_at = lambda t_: sum(len(dumps(record(i, t_)).encode("utf-8")) + len(A.cids[i]) + 4 for i in sample) * (len(ids) / float(len(sample)))
     tight = 0
     while tight < FLOOR_AT:
-        est = sum(len(dumps(record(i, tight)).encode("utf-8")) + len(A.cids[i]) + 4 for i in sample) * (len(ids) / float(len(sample)))
+        est = size_at(tight)
         if est <= cbudget * 0.985:
             break
         tight += 1
+    est_levels = {str(t_): int(size_at(t_)) for t_ in (0, 4, 8, LEAN_AT, 14, 16, FLOOR_AT)} if ids else {}     # what the records would take: full … floor
     shards = defaultdict(list)
     for i in ids:
         shards[concept_shard(A.cids[i])].append(i)
@@ -2238,16 +3304,23 @@ def finish(A, meta, out_dir, rep, t0, budget, mode, extra_budget=0):
     tiers = Counter()
     for i in ids:
         tiers[next(t_[0] for t_ in TIERS if nn[i] >= t_[0])] += 1
-    rep["concept_shards"] = {"files": len(shards), "bytes": shard_bytes, "budget_bytes": cbudget, "tight_level": tight, "caps_by_min_mentions": {str(t_[0]): caps_for(t_[0], tight) for t_ in TIERS}, "lean_at": LEAN_AT, "floor_at": FLOOR_AT,
+    rep["concept_shards"] = {"files": len(shards), "bytes": shard_bytes, "budget_bytes": cbudget, "tight_level": tight, "bytes_by_tight_level_estimated": est_levels, "caps_by_min_mentions": {str(t_[0]): caps_for(t_[0], tight) for t_ in TIERS}, "lean_at": LEAN_AT, "floor_at": FLOOR_AT,
                              "concepts_by_min_mentions": {str(k): v for k, v in sorted(tiers.items(), reverse=True)}, "shards_tightened_further": extra_tight}
     print("  concept shards: %d records in %d files, %.1f MB (budget %.1f, tight level %d)  (%.0fs)" % (len(ids), len(shards), shard_bytes / 1e6, cbudget / 1e6, tight, time.time() - t0), flush=True)
 
     # ---- search / top / links
+    alt = {}
+    for i in order:
+        if nn[i] >= SEARCH_ALT_MIN:
+            a_ = other_names(label[i], base[i]["aliases"] + base[i]["sanskrit"])
+            if a_:
+                alt[i] = a_
     for lab_len in (70, 48, 36):
-        rows = [[A.cids[i], cut(label[i], lab_len), ctype[i], nn[i]] for i in order]
+        rows = [[A.cids[i], cut(label[i], lab_len), ctype[i], nn[i]] + ([alt[i]] if i in alt else []) for i in order]
         if len(dumps(rows).encode("utf-8")) < MAX_FILE - 200000:
             break
     write(os.path.join(out_dir, "concepts", "search.json"), rows)
+    rep["search_other_names"] = {"rows": len(alt), "names": sum(a_.count("|") + 1 for a_ in alt.values()), "min_mentions": SEARCH_ALT_MIN, "at_most": SEARCH_ALT_MAX}
     dom_of = []
     for i in top:
         tg = base[i]["tags"]
@@ -2281,33 +3354,97 @@ def finish(A, meta, out_dir, rep, t0, budget, mode, extra_budget=0):
         write(os.path.join(out_dir, "domains", s + ".json"), {"tag": t, "slug": s, "n": n, "byKind": {k: dk.get(k, 0) for k in ("v", "l", "t", "b")},
                                                              "byYear": dict(sorted(A.dom_year[t].items())), "topConcepts": tc, "topSources": srcs})
 
+    # ---- old addresses of merged concepts
+    red = {a_: b_ for a_, b_ in sorted(MERGES.items()) if b_ in A.cidx and keep[A.cidx[b_]]}
+    write(os.path.join(out_dir, "concepts", "redirects.json"), red)
+    rep["merges"] = {"reviewed_table_entries": len(MERGES), "redirects": len(red), "mentions_moved": st["concept_mentions_merged"]}
+
     # ---- review
-    st = A.st
     gen = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     pick = lambda pfx, k=60: dict(sorted(((key[len(pfx):], v) for key, v in st.items() if key.startswith(pfx)), key=lambda kv: (-kv[1], kv[0]))[:k])
     buckets = ["<50", "50-59", "60-69", "70-79", "80-89", "90-94", "95-100"]
     warnings = [[k, v] for k, v in pick("warn:", 40).items()]
     warnings += [["PIPELINE:" + k, st[k]] for k in sorted(st) if k.startswith(("skip:", "shape:")) and st[k]]
     warnings += [["PIPELINE:cites_unresolved_corpus_book", st["cites_unresolved_corpus_book"]], ["PIPELINE:cites_other_scripture", st["cites_other_scripture"]]]
+    warnings += [["PIPELINE:stage4_folder_not_read:" + x["folder"], x["files"]] for x in rep.get("folders_not_read") or () if not x.get("known")]
     status = dict(sorted(A.status_units.items(), key=lambda kv: (-kv[1], kv[0])))
     fl = defaultdict(Counter)                      # review topics: spelling variants (case, diacritics, Krishna/Kṛṣṇa) are one topic
     for key, v in st.items():
         if key.startswith("flag:"):
             fl[tagkey(key[5:]).replace("krishna", "krsna")][key[5:]] += v
     flags_by_topic = sorted(([max(c.items(), key=lambda kv: (kv[1], kv[0]))[0], sum(c.values())] for c in fl.values()), key=lambda x: (-x[1], x[0]))[:80]
+    # what the extraction notes about the texts themselves (source_gap_report): by type, by collection, by the priority it gave
+    gt, gk, gp, gname = {}, Counter(), [0, 0, 0, 0, 0], defaultdict(Counter)
+    for key, v in st.items():
+        if key.startswith("gap:"):
+            raw_t, kd, pr_ = key[4:].split("\t")
+            # one type under the names the extraction gives it (timestamps, timestamp_missing, missing_timestamps …)
+            typ = "_".join((w[:-1] if (len(w) > 3 and w.endswith("s") and not w.endswith("ss")) else w)
+                           for w in raw_t.split("_") if w and w not in ("missing", "absent", "unavailable")) or raw_t
+            gname[typ][raw_t] += v
+            e = gt.setdefault(typ, [0, {"v": 0, "l": 0, "t": 0, "b": 0}, [0, 0, 0, 0, 0]])
+            e[0] += v
+            e[1][kd] += v
+            e[2][int(pr_) if pr_ else 4] += v
+            gk[kd] += v
+            gp[int(pr_) if pr_ else 4] += v
+    gap_rows = sorted(([max(gname[t_].items(), key=lambda kv: (kv[1], kv[0]))[0], e[0], e[1], e[2]] for t_, e in gt.items()), key=lambda r_: (-r_[1], r_[0]))
+    gaps = {"total": st["gaps"], "types": len(gap_rows), "byKind": {k: gk.get(k, 0) for k in ("v", "l", "t", "b")}, "byPriority": gp,
+            "byType": gap_rows[:60], "otherTypes": [max(0, len(gap_rows) - 60), sum(r_[1] for r_ in gap_rows[60:])]}
+    # the priority for review the extraction gave every item: [P0 critical, P1 high, P2 medium, P3 low, none]
+    prios = {f_: [st["prio:%s:%d" % (f_, p_)] for p_ in range(4)] + [st["prio:%s:none" % f_]] for f_ in ("claims", "instructions", "chains", "analogies", "refuted", "stories")}
+    korder = {"v": 0, "b": 1, "l": 2, "t": 3}
+    crit = sorted(A.p0, key=lambda x: (korder[x[0]], x[1], x[2] or 0, x[3]))
+    write(os.path.join(out_dir, "review_critical.json"), {
+        "notice": NOTICE, "total": len(crit),
+        "claims": [dict({"src": [k_, u_, s_], "id": i_, "t": t_, "conf": c_}, **dict(([("tier", tr_)] if tr_ else []) + ([("at", at_)] if at_ else [])))
+                   for (k_, u_, s_, i_, t_, c_, tr_, at_) in crit]})
+    A.p0 = None
+    # whose words: the reviewed list of pieces by other authors, and where stage 4 and stage 3 name different authority codes
+    listed = sorted({(u_, c3 or "", t_) for (w_, u_, c3, t_) in A.auth_notes if w_ == "listed"})
+    differs = sorted({(u_, c3 or "", c4 or "") for (w_, u_, c3, c4) in A.auth_notes if w_ == "differs"})
+    code_pairs = []
+    for key, v in st.items():
+        if key.startswith("authority:stage4_differs:"):
+            code_pairs.append(key[len("authority:stage4_differs:"):].split("\t") + [v])
+    code_pairs.sort(key=lambda r_: (-r_[3], r_[0], r_[1], r_[2]))
+    rep["authorship"] = {
+        "reviewed_list_entries": len(AUTHORSHIP), "listed_units_in_the_extraction": [list(x) for x in listed],
+        "listed_but_not_in_the_extraction": sorted(set(AUTHORSHIP) - {x[0] for x in listed}),
+        "listed_but_stage3_already_says_so": [x[0] for x in listed if x[1] == x[2]],          # the entry is no longer needed
+        "parts_not_his_words": {k: st["parts_not_his_words:" + k] for k in ("v", "l", "t", "b")},
+        "items_with_another_tier": pick("trace:items_with_own_tier:", 30),
+        "left_out_of_catalogues": pick("cat_left_out_not_his_words:", 10),
+        "stage4_code_differs_from_stage3": code_pairs,                                         # [kind, stage-3 code, stage-4 code, files]
+        "units_where_only_one_stage_names_another_author": [list(x) for x in differs[:400]],
+    }
+    trace = {"items": st["trace:items"], "itemsWithId": st["trace:items_with_id"], "claims": st["claims"], "claimsWithPassage": st["trace:claims_with_passage"],
+             "claimsInSourceWords": st["trace:claims_in_the_words_of_the_source"]}
+    rep["trace"] = dict(trace, claims_in_parts_with_text=st["trace:claims"], units_without_stage3_text=st["trace:units_without_stage3_text"],
+                        evidence_records_read=st["evidence_records"])
+    rep["wording"] = {"quoted_stretches_checked": st["quoted:checked"], "in_the_source": st["quoted:verbatim"], "marks_dropped": st["quoted:marks_dropped"],
+                      "of_which_no_source_text": st["quoted:no_source_text"], "citation_quotes": st["cite_quotes"], "citation_quotes_in_the_source": st["cite_quotes_verbatim"],
+                      "citation_quotes_left_out": st["cite_quotes_not_in_the_text"], "texts_given_the_name_srila_prabhupada": st["wording:srila_prabhupada"],
+                      "labels": pick("label:", 10), "questions_worded_from_their_node": st["questions_worded_from_their_node"],
+                      "cast": dict(pick("cast:", 5), **pick("place:", 5))}
     write(os.path.join(out_dir, "review.json"), {
         "status": status,
         "confidence": [[b, st["conf:" + b]] for b in buckets],
         "flagsByTopic": flags_by_topic,
         "byCollection": {k: {"units": v[0], "claims": v[1], "flagged": v[2], "avgConf": round(v[3] / v[1], 1) if v[1] else 0} for k, v in sorted(A.coll.items())},
         "warnings": warnings,
+        "gaps": gaps,
+        "priorities": prios,
+        "critical": {"claims": len(crit), "file": "review_critical.json"},
+        "trace": trace,
+        "notHisWords": {"units": len(listed), "parts": sum(rep["authorship"]["parts_not_his_words"].values())},
+        "notRead": [[x["folder"], x["files"]] for x in rep.get("folders_not_read") or () if not x.get("known")],
     })
     write(os.path.join(out_dir, "SOURCE.json"), dict(rep["source"], generatedAt=gen))
 
-    # ---- catalogues: share out exactly what is left of the budget (water-filling over the catalogue shares); inside a
-    #      catalogue every source kind gets a quota (weight x items extracted from it) and items compete within their kind
-    tb, td, _ = du_tree(out_dir, EXTRA_NAMES)
-    cat_left = budget - (td if mode == "disk" else tb) - int(1.2 * 1048576)
+    # ---- catalogues: an allowance of their own, shared out by water-filling over the catalogue shares; inside a catalogue
+    #      every source kind gets a quota (weight x items extracted from it) and items compete within their kind
+    cat_left = limits["catalog"] - int(0.4 * 1048576)
 
     def water(total, want, weight):
         """split `total` over the keys of `want` in proportion to `weight`, never giving a key more than it wants"""
@@ -2327,27 +3464,55 @@ def finish(A, meta, out_dir, rep, t0, budget, mode, extra_budget=0):
                 del live[k]
         return got
 
+    has_rec = lambda c: bool(c) and c in A.cidx and keep[A.cidx[c]]
     prepared, demand = {}, {}
     for name in CAT_SHARE:
         pools = A.q if name == "questions" else A.cat[name]
-        by_kind, seen_q = {}, set()
+        by_kind, seen_q, seen_it, seen_id = {}, set(), set(), set()
         for kind in KINDS:
             items = list(pools[kind].items()) if name == "questions" else [(None, x) for x in pools[kind]]
             items.sort(key=lambda kx: (-kx[1][0], kx[1][1]))
             lst = []
-            for qk, (sc, tb_, tag, title, text, extra, kind_, uid, seg, cids, d) in items[:CAT_HARD_MAX[name]]:
+            for qk, (sc, tb_, tag, title, text, extra, kind_, uid, seg, cids, d, iid, pr, tier, at, more, xids) in items[:CAT_HARD_MAX[name]]:
                 if qk is not None:
                     if qk in seen_q:                      # the same question already taken from a more primary kind
                         continue
                     seen_q.add(qk)
-                it = {"title": cut(title, CAT_TITLE[name]), "text": cut(text or "", CAT_TEXT[name]) if CAT_TEXT[name] else (text or "")}
+                ttl = cut(title, CAT_TITLE[name])
+                if _IDLIKE.match(ttl.strip()):            # an identifier where the wording should be: nothing a reader can use
+                    st["cat_left_out:title_is_an_id:" + name] += 1
+                    continue
+                k_ = (kind_, uid, seg, ttl)
+                if k_ in seen_it:                         # one node written twice in the extraction
+                    st["cat_left_out:written_twice:" + name] += 1
+                    continue
+                seen_it.add(k_)
+                it = {"title": ttl, "text": cut(text or "", CAT_TEXT[name]) if CAT_TEXT[name] else (text or "")}
                 if extra is not None:
                     it["extra"] = extra
+                    if xids:                              # stories: the concept record of a person of the cast, where there is one
+                        xi = [x if has_rec(x) else None for x in xids][:len(extra)]
+                        if any(xi):
+                            it["extraIds"] = xi + [None] * (len(extra) - len(xi))
                 it["src"] = [kind_, uid, seg]
                 it["d"] = d
                 it["concepts"] = [c for c in cids if c in A.cidx and keep[A.cidx[c]] and nn[A.cidx[c]] >= 3][:CAT_NCON[name]]   # resolvable in search.json
+                if iid:
+                    if iid in seen_id:                    # an id may stand for one entry only
+                        st["cat_id_repeated:" + name] += 1
+                    else:
+                        seen_id.add(iid)
+                        it["id"] = iid
+                if pr is not None:
+                    it["pr"] = pr
+                if tier:
+                    it["tier"] = tier
+                if at:
+                    it["at"] = list(at)
+                if more:
+                    it["more"] = more
                 enc = dumps(it)
-                lst.append((slug_of.get(tag) or "general", enc, len(enc.encode("utf-8")) + 1))
+                lst.append((slug_of.get(tag) or "general", enc, len(enc.encode("utf-8")) + 1, kind_, cat_year(d)))
             by_kind[kind] = lst
             pools[kind] = None
         prepared[name] = by_kind
@@ -2358,24 +3523,27 @@ def finish(A, meta, out_dir, rep, t0, budget, mode, extra_budget=0):
     for name in CAT_SHARE:
         by_kind = prepared[name]
         want = {k: sum(x[2] for x in by_kind[k]) for k in KINDS}
-        quota = water(max(0, alloc[name] - 40 * 3000), want, {k: KIND_WEIGHT[k] * A.cat_kind[name][k] for k in KINDS})
+        quota = water(max(0, alloc[name] - 40 * 3000 - (110000 if name == "questions" else 0)), want, {k: KIND_WEIGHT[k] * A.cat_kind[name][k] for k in KINDS})
         merged, n_kind = [], {}
         for k in KINDS:
             acc, sel_k = 0, []
-            for (sk, it, sz) in by_kind[k]:
-                if acc + sz > quota[k]:
+            for e in by_kind[k]:
+                if acc + e[2] > quota[k]:
                     break
-                acc += sz
-                sel_k.append((sk, it))
+                acc += e[2]
+                sel_k.append(e)
             n_kind[k] = len(sel_k)
             m = float(len(sel_k)) or 1.0
-            merged.extend(((j + 0.5) / m, KINDS.index(k), sk, it) for j, (sk, it) in enumerate(sel_k))    # interleave the kinds, best first
+            merged.extend(((j + 0.5) / m, KINDS.index(k), e) for j, e in enumerate(sel_k))    # interleave the kinds, best first
         merged.sort(key=lambda x: (x[0], x[1]))
-        sel = [(sk, it) for _, _, sk, it in merged]
+        sel = [(e[0], e[1], e[3], e[4]) for _, _, e in merged]
         n, b, dsk, nsh = write_catalog(out_dir, name, sel, tag_of, A.cat_seen[name] if name != "questions" else len(A.qseen))
         cat_rep[name] = {"items": n, "extracted": A.cat_seen[name], "unique": len(A.qseen) if name == "questions" else A.cat_seen[name],
                          "candidates_in_memory": sum(len(l_) for l_ in by_kind.values()), "shards": nsh, "bytes": b,
-                         "items_by_kind": n_kind, "extracted_by_kind": {k: A.cat_kind[name][k] for k in KINDS}}
+                         "items_by_kind": n_kind, "extracted_by_kind": {k: A.cat_kind[name][k] for k in KINDS},
+                         "demand_bytes": demand[name], "allotted_bytes": alloc[name],
+                         "left_out": {"title_is_an_id": st["cat_left_out:title_is_an_id:" + name], "written_twice": st["cat_left_out:written_twice:" + name],
+                                      "not_his_words": st["cat_left_out_not_his_words:" + name], "id_repeated": st["cat_id_repeated:" + name]}}
         print("  catalog %-12s %7d items (of %d extracted)  %3d shards  %.1f MB   by kind %s" % (name, n, A.cat_seen[name], nsh, b / 1e6, n_kind), flush=True)
         prepared[name] = None
     rep["catalogs"] = cat_rep
@@ -2388,6 +3556,9 @@ def finish(A, meta, out_dir, rep, t0, budget, mode, extra_budget=0):
                    "refuted": st["refuted"], "chains": st["chains"], "instructions": st["instructions"], "stories": st["stories"], "citations": st["cites"]},
         "catalogued": {k: v["items"] for k, v in cat_rep.items()},
         "parts": st["parts"], "conceptsWithRecord": len(ids), "conceptsSearchable": len(order),
+        "chipsWithoutRecord": rep["chips"]["chips_without_record"],        # concept chips of the unit files marked 0: named once, no page
+        "trace": trace,                                                    # how many items carry their source id / the passage they rest on
+        "notHisWords": {"units": len(listed), "parts": sum(rep["authorship"]["parts_not_his_words"].values())},
         "domains": [{"tag": t, "slug": s, "n": n} for t, s, n in domains],
         "conceptTypes": pick("conceptType:", 40), "claimTypes": pick("claimType:", 40),
         "review": status, "notice": NOTICE,
@@ -2397,14 +3568,24 @@ def finish(A, meta, out_dir, rep, t0, budget, mode, extra_budget=0):
     # ---- the families with their own allowance: knowledge over time, and the questions the audience asked
     rep["timeline"] = write_timeline(A, out_dir, keep, nn, label, ctype, domains)
     tl_used = disk(rep["timeline"]["bytes"]) if mode == "disk" else rep["timeline"]["bytes"]
-    rep["asked"] = write_asked(A, meta, out_dir, lambda c: c in A.cidx and keep[A.cidx[c]] and nn[A.cidx[c]] >= 3, set(slug_of), extra_budget - tl_used, mode)
+    rep["asked"] = write_asked(A, meta, out_dir, lambda c: c in A.cidx and keep[A.cidx[c]] and nn[A.cidx[c]] >= 3, set(slug_of), limits["extra"] - tl_used, mode)
+    known_q = {nfc("%s_S%02d_Q%02d" % (q[0], q[1], q[2])) for q in A.asked}
+    rep["asked"]["reviewed_list"] = {"own": len(ASKED_REVIEW["own"]), "not_a_question": len(ASKED_REVIEW["not_a_question"]),
+                                     "own_applied": st["asked:own_by_review"],
+                                     "not_a_question_applied": st["asked:dropped_not_a_question"],
+                                     "entries_whose_node_text_changed": st["asked:reviewed_entry_text_changed"],
+                                     "own_ids_not_in_the_extraction": sorted(set(ASKED_REVIEW["own"]) - known_q)[:50]}
     print("  timeline: %d concepts, years %s, %.0f KB;  asked: %d questions (%d answered) in %d shards + all.json, %.1f MB  (%.0fs)" % (
         rep["timeline"]["concepts"], rep["timeline"]["years"], rep["timeline"]["bytes"] / 1e3, rep["asked"]["published"], rep["asked"]["answered"],
         len(rep["asked"]["shards"]), rep["asked"]["bytes"] / 1e6, time.time() - t0), flush=True)
 
     rep["generatedAt"] = gen
-    rep["budget"] = {"mode": mode, "budget_bytes": budget, "unit_files_used": unit_used, "concept_budget": cbudget, "catalog_budget": max(0, cat_left),
-                     "extra_budget_bytes": extra_budget, "extra_used": tl_used + rep["asked"]["used"], "total_budget_bytes": budget + extra_budget}
+    total_allowed = sum(limits.values())
+    rep["budget"] = {"mode": mode, "allowances": dict(limits), "total_allowed": total_allowed,
+                     # the keys of the earlier model, for whoever reads an old and a new report side by side
+                     "budget_bytes": total_allowed - limits["extra"], "unit_files_used": unit_used, "concept_budget": cbudget, "catalog_budget": max(0, cat_left),
+                     "extra_budget_bytes": limits["extra"], "extra_used": tl_used + rep["asked"]["used"], "total_budget_bytes": total_allowed,
+                     "unit_rules": {"blocks_per_file": dict(UNIT_BLOCKS), "bytes_per_part": dict(PART_BUDGET)}}
     rep["units"] = manifest["units"]
     rep["parts"] = st["parts"]
     rep["unit_bytes"] = dict(A.unit_bytes)
@@ -2412,7 +3593,17 @@ def finish(A, meta, out_dir, rep, t0, budget, mode, extra_budget=0):
     rep["counts"] = manifest["counts"]
     rep["concepts"] = {"distinct": N, "with_record(n>=2)": len(ids), "searchable(n>=3)": len(order), "top": len(top), "links": len(chosen),
                        "raw_ids_normalised": st["cid_normalised"], "relationship_records": st["relationships"], "relationship_types": len(A.rtypes)}
-    rep["skips"] = {k: v for k, v in st.items() if k.startswith("skip:")}
+    rep["skips"] = {k: v for k, v in sorted(st.items()) if k.startswith("skip:")}
+    rep["gaps"] = {"total": gaps["total"], "types": gaps["types"], "by_kind": gaps["byKind"], "by_priority": gaps["byPriority"]}
+    rep["review_priorities"] = prios
+    rep["critical_claims"] = len(crit)
+    more_ = defaultdict(dict)
+    for k, v in st.items():
+        if k.startswith("more:"):
+            _, kd_, fam_ = k.split(":")
+            more_[kd_][fam_] = v
+    rep["left_out_of_unit_files"] = {k: dict(sorted(v.items())) for k, v in sorted(more_.items())}     # items the parts hold beyond what is shown (their `more`)
+    rep["claims_in_unit_files"] = {k: {"shown": st["held:%s:claims" % k] - more_.get(k, {}).get("claims", 0), "extracted": st["held:%s:claims" % k]} for k in ("v", "l", "t", "b")}
     rep["shape_issues"] = {k[6:]: v for k, v in sorted(st.items()) if k.startswith("shape:")}
     rep["bad_files"] = A.bad[:200]
     rep["citations"] = {"total": st["cites"], "resolved_to_corpus_verse": st["cites_resolved"], "unresolved_but_corpus_book": st["cites_unresolved_corpus_book"],
@@ -2432,8 +3623,63 @@ def finish(A, meta, out_dir, rep, t0, budget, mode, extra_budget=0):
     return rep
 
 
+def load_overrides(folder):
+    """The reviewed lists (scripts/overrides): who wrote a piece that is not Śrīla Prabhupāda's, which concept ids are one idea,
+    which "questions" of the talks are his own or no question at all. A missing file changes nothing."""
+    global AUTHORSHIP, MERGES, MERGE_LABEL, ASKED_REVIEW
+    info = {"folder": folder}
+    a = load_json(os.path.join(folder, "authorship.json"))
+    AUTHORSHIP = {nfc(k): v for k, v in a.items() if isinstance(k, str) and isinstance(v, dict) and isinstance(v.get("tier"), str) and v["tier"].strip()} if isinstance(a, dict) else {}
+    info["authorship_units"] = len(AUTHORSHIP)
+    m = load_json(os.path.join(folder, "concept_merges.json"))
+    merges, labels, problems, waiting = {}, {}, [], 0
+    for g_ in (m.get("groups") if isinstance(m, dict) and isinstance(m.get("groups"), list) else []):
+        to = g_.get("to") if isinstance(g_, dict) else None
+        if not isinstance(to, str) or not isinstance(g_.get("from"), list):
+            problems.append("a group without `to` or `from`")
+            continue
+        if not (isinstance(g_.get("approved"), str) and g_["approved"].strip()):
+            waiting += 1                                      # a proposal: nothing is merged until a person has approved the group
+            continue
+        if isinstance(g_.get("label"), str) and g_["label"].strip():
+            labels[to] = g_["label"].strip()
+        for f in g_["from"]:
+            if not isinstance(f, str) or f == to:
+                continue
+            if merges.get(f, to) != to:
+                problems.append("%s stands in two groups" % f)
+                continue
+            merges[f] = to
+    for f, to in sorted(merges.items()):
+        if to in merges:                                      # no chains: a target is never itself merged away
+            problems.append("%s is merged into %s, which is itself merged away" % (f, to))
+            del merges[f]
+    MERGES, MERGE_LABEL = merges, labels
+    info["concept_merges"] = {"groups_approved": len(set(merges.values())), "ids_merged": len(merges), "groups_waiting_for_approval": waiting, "problems": problems}
+    q = load_json(os.path.join(folder, "asked.json"))
+    ids = lambda v: {nfc(k): x for k, x in (v.items() if isinstance(v, dict) else ()) if isinstance(k, str) and isinstance(x, str) and not k.startswith("_")}
+    ASKED_REVIEW = {"own": ids(q.get("own")), "not_a_question": ids(q.get("not_a_question"))} if isinstance(q, dict) else {"own": {}, "not_a_question": {}}
+    info["asked"] = {k: len(v) for k, v in ASKED_REVIEW.items()}
+    return info
+
+
+def family_sizes(out, mode):
+    """what every family takes (bytes, or disk as `du` counts it) -> {allowance name: n}, total"""
+    pick = (lambda t: t[1]) if mode == "disk" else (lambda t: t[0])
+    used = {}
+    for k in "vltb":
+        used["unit_" + k] = pick(du_tree(os.path.join(out, "unit", k)))
+    used["concepts"] = pick(du_tree(os.path.join(out, "concepts")))
+    used["catalog"] = pick(du_tree(os.path.join(out, "catalog")))
+    total = pick(du_tree(out))
+    core = pick(du_tree(out, EXTRA_NAMES))
+    used["extra"] = total - core
+    used["rest"] = total - sum(used.values())
+    return used, total
+
+
 def main():
-    global OUT, VMAP, VIDS, TALK_PATH, TALK_SP, PEOPLE, GENERIC
+    global OUT, VMAP, VIDS, TALK_PATH, TALK_SP, PEOPLE, GENERIC, CORPUS, BOOK_OF
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--src", default=DEFAULT_SRC)
     ap.add_argument("--out", default=os.path.join(ROOT, "public", "kg"))
@@ -2441,41 +3687,51 @@ def main():
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--index", default=os.path.join(ROOT, "public", "index"))
     ap.add_argument("--corpus", default=os.path.join(ROOT, "public", "corpus", "stage3"))
-    ap.add_argument("--budget-mb", type=float, default=BUDGET_MB, help="hard size budget of the core families (unit, concepts, catalog, domains …), MiB (default %d)" % BUDGET_MB)
-    ap.add_argument("--extra-mb", type=float, default=EXTRA_MB, help="allowance on top of it for asked/ and timeline.json, MiB (default %d; the folder may reach the sum)" % EXTRA_MB)
+    ap.add_argument("--overrides", default=os.path.join(ROOT, "scripts", "overrides"), help="folder of the reviewed lists (authorship.json, concept_merges.json, asked.json)")
+    ap.add_argument("--allow", action="append", default=[], metavar="FAMILY=MiB",
+                    help="change one allowance for this run, e.g. --allow catalog=60 (families: %s)" % ", ".join(ALLOW_MB))
     ap.add_argument("--commit", default=None, help="commit of the source repository the stage-4 files come from (default: the one recorded in SOURCE_stage4.json beside --src)")
     ap.add_argument("--budget-mode", choices=("disk", "bytes"), default="disk",
                     help="disk = as `du -sh` counts it (4 KB blocks; ~31k small unit files round up); bytes = sum of file sizes (deploy payload)")
     args = ap.parse_args()
     t0 = time.time()
-    OUT = os.path.abspath(args.out)
-    budget = int(args.budget_mb * 1048576)
-    extra = int(args.extra_mb * 1048576)
+    FINAL = os.path.abspath(args.out)
+    OUT = FINAL + ".tmp"                                  # built beside the output and swapped in at the end: a run that fails or is
+    OLD = FINAL + ".old"                                  # interrupted leaves the digest that was there untouched
+    allow = dict(ALLOW_MB)
+    for a in args.allow:
+        k, _, v = a.partition("=")
+        if k not in allow:
+            ap.error("--allow: unknown family %r" % k)
+        allow[k] = float(v)
+    limits = {k: int(v * 1048576) for k, v in allow.items()}
+    mode = args.budget_mode
     rep = {"notes": [], "skipped_names": defaultdict(list), "units_not_in_mirror": defaultdict(list), "units_remapped": defaultdict(list)}
     rep["source"] = read_source(args.src, args.commit)
     print("source: %(repo)s@%(commit)s:%(path)s" % rep["source"], flush=True)
+    rep["overrides"] = load_overrides(args.overrides)
+    print("reviewed lists: %d pieces by other authors; %d concept ids merged into %d (%d groups wait for approval); %d questions that are his own, %d that are no questions" % (
+        len(AUTHORSHIP), len(MERGES), len(set(MERGES.values())), rep["overrides"]["concept_merges"]["groups_waiting_for_approval"],
+        len(ASKED_REVIEW["own"]), len(ASKED_REVIEW["not_a_question"])), flush=True)
+    for p_ in rep["overrides"]["concept_merges"]["problems"]:
+        print("WARNING concept_merges.json: " + p_, flush=True)
+    CORPUS = args.corpus
     VMAP, VIDS = build_verse_map(args.corpus, args.index)
     print("verse resolver: %d files, %d divisions" % (len(VIDS), len(VMAP)), flush=True)
     tasks, meta = discover(args.src, args.index, args.corpus, args.limit, rep)
     TALK_PATH, TALK_SP, PEOPLE, GENERIC = meta.pop("paths"), meta.pop("sp"), meta.pop("people"), meta.pop("generic")
+    BOOK_OF = meta["book"]
     nfiles = sum(len(t[2]) for t in tasks)
     print("units: %d (%s)  files: %d" % (len(tasks), dict(Counter(t[0] for t in tasks)), nfiles), flush=True)
-    if os.path.isdir(OUT):
-        for sub in ("unit", "concepts", "catalog", "domains", "asked"):
-            shutil.rmtree(os.path.join(OUT, sub), ignore_errors=True)
-        for f in ("manifest.json", "review.json", "SOURCE.json", "build_report.json", "timeline.json"):
-            try:                                         # all four are rewritten below; a leftover would count against the
-                os.remove(os.path.join(OUT, f))          # catalogue budget and make a rebuild in place differ from a fresh one
-            except OSError:
-                pass
+    shutil.rmtree(OUT, ignore_errors=True)
+    shutil.rmtree(OLD, ignore_errors=True)
     for k in "vltb":
         os.makedirs(os.path.join(OUT, "unit", k), exist_ok=True)
     tasks.sort(key=lambda t: (-len(t[2]), t[0], t[1]))   # big units first so the pool stays balanced; a total order, so that
                                                           # two runs on the same input absorb the units in the same sequence
-    scale = (args.budget_mb / float(BUDGET_MB)) * (1.6 if args.budget_mode == "bytes" else 1.0)
-    A = Agg(1.0 if args.limit else scale)
+    A = Agg(1.0 if args.limit else max(1.0, allow["catalog"] / 50.0))
     done = 0
-    with get_context("fork").Pool(args.jobs) as pool:      # fork: the workers inherit OUT, the verse resolver and the talk tables
+    with get_context("fork").Pool(args.jobs) as pool:      # fork: the workers inherit OUT, the verse resolver, the talk tables, the reviewed lists
         for r in pool.imap(process_unit, tasks, chunksize=8):    # ordered on purpose: every tie-break downstream (pool pruning,
                                                                  # question de-duplication, equal scores) is then reproducible
             absorb(A, r, meta)
@@ -2485,17 +3741,15 @@ def main():
     rep["input"] = {"units": len(tasks), "files": nfiles}
     t_map = time.time() - t0
     print("map phase done in %.0fs" % t_map, flush=True)
-    rep = finish(A, meta, OUT, rep, t0, budget, args.budget_mode, extra)
-    # ---- hard budget guard: measure what is really on disk; trim the catalogue tails if the plan overshot. (asked/ and
-    #      timeline.json live on their own allowance — they are not part of this budget and are never trimmed here)
+    rep = finish(A, meta, OUT, rep, t0, limits, mode)
+    # ---- the catalogues are planned from the sizes of their entries; if the files overshoot their allowance, trim the tails
     for _ in range(4):
-        tb, td, nf = du_tree(OUT, EXTRA_NAMES)
-        used = td if args.budget_mode == "disk" else tb
-        if used <= budget or args.limit:
+        cb, cd, _n = du_tree(os.path.join(OUT, "catalog"))
+        used = cd if mode == "disk" else cb
+        if used <= limits["catalog"] or args.limit:
             break
-        cat_bytes = sum(v["bytes"] for v in rep["catalogs"].values()) or 1
-        factor = max(0.5, 1.0 - 1.15 * (used - budget) / float(cat_bytes))
-        print("  over budget by %.1f MB -> trimming catalogues to %.0f%%" % ((used - budget) / 1e6, factor * 100), flush=True)
+        factor = max(0.5, 1.0 - 1.15 * (used - limits["catalog"]) / float(cb or 1))
+        print("  catalogues over their allowance by %.1f MB -> trimmed to %.0f%%" % ((used - limits["catalog"]) / 1e6, factor * 100), flush=True)
         trim_catalogs(OUT, factor)
         for name in rep["catalogs"]:
             idx = load_json(os.path.join(OUT, "catalog", name, "index.json"), {})
@@ -2514,28 +3768,56 @@ def main():
                                                   "largest_worker": int(round(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 1024.0))}
     except Exception:
         pass
-    biggest = []
-    for dp, _, fs in os.walk(OUT):
-        for f in fs:
-            p = os.path.join(dp, f)
-            biggest.append((os.path.getsize(p), os.path.relpath(p, OUT)))
-    biggest.sort(reverse=True)
-    tb, td, nf = du_tree(OUT)
-    ctb, ctd, _ = du_tree(OUT, EXTRA_NAMES)
-    rep["output"] = {"files": nf + 1, "bytes": tb, "disk_bytes": td, "core_bytes": ctb, "core_disk_bytes": ctd, "extra_bytes": tb - ctb, "extra_disk_bytes": td - ctd,
-                     "largest": [[b, a] for a, b in biggest[:12]], "over_5MB": [b for a, b in biggest if a > MAX_FILE]}
-    total_used = td if args.budget_mode == "disk" else tb
-    rep["output"]["within_total_budget"] = bool(total_used <= budget + extra)
     rep["skipped_names"] = {k: v[:50] for k, v in rep["skipped_names"].items()}
     rep["units_not_in_mirror"] = {k: {"n": len(v), "sample": v[:30]} for k, v in rep["units_not_in_mirror"].items()}
     rep["units_remapped"] = {k: v[:60] for k, v in rep["units_remapped"].items()}
-    write(os.path.join(OUT, "build_report.json"), rep)
-    print(json.dumps({k: rep[k] for k in ("units", "parts", "counts", "concepts", "skips", "shape_issues", "questions", "catalogs", "timeline", "asked", "budget", "runtime_seconds")}, ensure_ascii=False, indent=1))
-    print("output: %d files, %.1f MB sum of bytes, %.1f MiB on disk (du); largest: %s" % (nf + 1, tb / 1e6, td / 1048576.0, ", ".join("%s %.2fMB" % (b, a / 1e6) for a, b in biggest[:6])))
+    # anything in the old folder that this script does not write is carried over, never lost by the swap
+    carried = []
+    if os.path.isdir(FINAL):
+        for name in sorted(os.listdir(FINAL)):
+            if name not in OWN_NAMES and not os.path.exists(os.path.join(OUT, name)):
+                carried.append(name)
+    rep["carried_over"] = carried
+    over, ok = [], True
+    for attempt in (0, 1):                              # the report counts itself: written, measured, written again
+        write(os.path.join(OUT, "build_report.json"), rep)
+        biggest = []
+        for dp, _, fs in os.walk(OUT):
+            for f in fs:
+                p = os.path.join(dp, f)
+                biggest.append((os.path.getsize(p), os.path.relpath(p, OUT)))
+        biggest.sort(reverse=True)
+        tb, td, nf = du_tree(OUT)
+        ctb, ctd, _ = du_tree(OUT, EXTRA_NAMES)
+        used, total_used = family_sizes(OUT, mode)
+        over = sorted(k for k in used if used[k] > limits[k])
+        ok = total_used <= sum(limits.values())
+        rep["output"] = {"files": nf, "bytes": tb, "disk_bytes": td, "core_bytes": ctb, "core_disk_bytes": ctd, "extra_bytes": tb - ctb, "extra_disk_bytes": td - ctd,
+                         "largest": [[b, a] for a, b in biggest[:12]], "over_5MB": [b for a, b in biggest if a > MAX_FILE], "within_total_budget": bool(ok)}
+        rep["budget"].update({"used": used, "total_used": total_used, "families_over_their_allowance": over})
+    print(json.dumps({k: rep[k] for k in ("units", "parts", "counts", "concepts", "skips", "shape_issues", "questions", "catalogs", "timeline", "asked", "budget",
+                                          "trace", "wording", "chips", "same_name", "merges", "authorship", "gaps", "review_priorities", "left_out_of_unit_files",
+                                          "fit_levels", "runtime_seconds")}, ensure_ascii=False, indent=1))
+    print("output: %d files, %.1f MB sum of bytes, %.1f MiB on disk (du); largest: %s" % (nf, tb / 1e6, td / 1048576.0, ", ".join("%s %.2fMB" % (b, a / 1e6) for a, b in biggest[:6])))
+    print("allowances (MiB, %s): %s   total %.1f of %.1f" % (mode, "  ".join("%s %.1f/%.0f" % (k, used[k] / 1048576.0, limits[k] / 1048576.0) for k in limits),
+                                                       total_used / 1048576.0, sum(limits.values()) / 1048576.0))
     if rep["output"]["over_5MB"]:
         print("WARNING files over 5 MB:", rep["output"]["over_5MB"])
-    if not rep["output"]["within_total_budget"] and not args.limit:
-        print("WARNING over the total budget: %.1f MiB used, %.1f MiB allowed" % (total_used / 1048576.0, (budget + extra) / 1048576.0))
+    if over:
+        print("WARNING over their own allowance: %s (the total decides whether the run counts)" % ", ".join(over))
+    if not ok and not args.limit:
+        print("ERROR over the total allowance: %.1f MiB used, %.1f MiB allowed. The digest in %s was NOT replaced; what this run wrote is in %s."
+              % (total_used / 1048576.0, sum(limits.values()) / 1048576.0, FINAL, OUT))
+        print("      Decide: raise the allowance of the family that grew (ALLOW_MB in scripts/build_kg.py) or lower its rule (UNIT_BLOCKS, PART_BUDGET).")
+        sys.exit(2)
+    # ---- swap: the finished folder takes the place of the old one
+    for name in carried:
+        os.rename(os.path.join(FINAL, name), os.path.join(OUT, name))
+    if os.path.isdir(FINAL):
+        os.rename(FINAL, OLD)
+    os.rename(OUT, FINAL)
+    shutil.rmtree(OLD, ignore_errors=True)
+    print("written: %s" % FINAL)
 
 
 if __name__ == "__main__":

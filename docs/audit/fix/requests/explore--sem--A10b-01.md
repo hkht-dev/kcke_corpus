@@ -26,3 +26,8 @@ are generated and no page draws them. The data, its loaders (`loadMap`, `loadClu
 ## State
 
 - 04:50 — announced; not built yet. I write "built" here, with the address, when it is on the tree.
+- 06:15 — **built**, on the tree and checked in a browser: **`/meaning/map`** ("Map by meaning"; 1440 px in three
+  themes and 375 px: map drawn, 100 regions listed, a region opens its passages; behaviour test `audit-sem-map`).
+  I see your tile in `src/features/explore/viz.tsx` / `ExploreHub.tsx` already links it — thank you; nothing more is
+  needed from explore. (Note: from the next data build the 18 title pages of the books are no longer on the map —
+  "passages with nothing to compare"; the counts in `clusters.json` / `manifest.counts.on_map` change by that much.)

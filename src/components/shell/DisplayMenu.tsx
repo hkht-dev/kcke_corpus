@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Check, Coffee, Moon, RotateCcw, Sun, type LucideIcon } from "lucide-react";
 import { usePrefs, type Theme } from "@/lib/store";
 import { cn } from "@/lib/cn";
@@ -71,13 +70,16 @@ export function ReadingSize({ className }: { className?: string }) {
   );
 }
 
-/** Header popover: theme + reading size. */
+/**
+ * Header popover: theme + reading size, on every width. Not modal: the page stays in view (and readable) below it while
+ * the size changes. On a phone it spans the width under the header (the root is not positioned there, so the popover
+ * takes the header as its frame); from sm it hangs from its button. It enters with a CSS transition (`starting:`).
+ */
 export function DisplayMenu({ className }: { className?: string }) {
   const theme = usePrefs((s) => s.theme);
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const btn = useRef<HTMLButtonElement>(null);
-  const reduce = useReducedMotion();
   const Icon = themeIcon(theme);
   useEffect(() => {
     if (!open) return;
@@ -87,24 +89,20 @@ export function DisplayMenu({ className }: { className?: string }) {
     return () => { document.removeEventListener("pointerdown", onDown); document.removeEventListener("keydown", onKey); };
   }, [open]);
   return (
-    <div ref={root} className={cn("relative", className)} onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false); }}>
+    <div ref={root} className={cn("shrink-0 sm:relative", className)} onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false); }}>
       <button ref={btn} type="button" aria-label={`Display settings — theme: ${theme}`} title="Theme and reading size" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen((o) => !o)}
         className={cn("grid size-11 place-items-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-ink lg:size-9", open && "border-line-strong text-ink")}>
         <Icon aria-hidden className="size-4" />
       </button>
-      <AnimatePresence>
-        {open && (
-          <motion.div key="pop" role="dialog" aria-label="Display settings"
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, transition: { duration: 0.1 } }}
-            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="popover absolute right-0 top-full z-10 mt-3 w-[19.5rem] origin-top-right rounded-3xl p-4">
-            <div className="eyebrow mb-2.5">Theme</div>
-            <ThemeSwitch />
-            <div className="eyebrow mb-2.5 mt-5">Reading size</div>
-            <ReadingSize />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {open && (
+        <div role="dialog" aria-label="Display settings"
+          className="popover absolute inset-x-3 top-full z-10 mt-2 origin-top rounded-3xl p-4 transition-[opacity,translate,scale] duration-200 ease-[var(--ease)] starting:-translate-y-2 starting:scale-[0.97] starting:opacity-0 sm:inset-x-auto sm:right-0 sm:mt-3 sm:w-[19.5rem] sm:origin-top-right">
+          <div className="eyebrow mb-2.5">Theme</div>
+          <ThemeSwitch />
+          <div className="eyebrow mb-2.5 mt-5">Reading size</div>
+          <ReadingSize />
+        </div>
+      )}
     </div>
   );
 }

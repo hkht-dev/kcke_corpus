@@ -204,10 +204,12 @@ export function CardTitle({ children, sentence, className }: { children: ReactNo
 export function Facet({ active, onClick, children, count, dot, title }: { active: boolean; onClick: () => void; children: ReactNode; count?: number; dot?: string; title?: string }) {
   return (
     <button type="button" aria-pressed={active} onClick={onClick} title={title}
-      className={cn("chip shrink-0 !py-1 transition-colors max-sm:min-h-11 max-sm:!px-3.5", active ? "!border-accent/50 !bg-accent-soft !text-accent" : "hover:border-faint hover:text-ink", count === 0 && !active && "opacity-50")}>
+      // a choice that matches nothing is marked by a dashed rim, not by fading its text below 4.5:1 contrast; the figure of
+      // the chosen one takes the chip's own colour (grey on the tinted ground was 4.36:1)
+      className={cn("chip shrink-0 !py-1 transition-colors max-sm:min-h-11 max-sm:!px-3.5", active ? "!border-accent/50 !bg-accent-soft !text-accent" : "hover:border-faint hover:text-ink", count === 0 && !active && "!border-dashed")}>
       {dot && <span className="size-2 rounded-full" style={{ background: dot }} aria-hidden />}
       {children}
-      {count != null && <span className="tabular-nums text-faint">{nf(count)}</span>}
+      {count != null && <span className={cn("tabular-nums", !active && "text-faint")}>{nf(count)}</span>}
     </button>
   );
 }

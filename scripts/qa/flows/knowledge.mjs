@@ -49,7 +49,7 @@ export default [
       const count = async () => num(((await line.innerText().catch(() => "")).match(/^\s*([\d,]+)/) ?? [])[1]);
       let last = -1, since = Date.now();
       const n0 = await until(async () => { const n = await count(); if (!n) return false; if (n !== last) { last = n; since = Date.now(); return false; } return Date.now() - since > 800 ? n : false; }, "the analogies of the domain", { timeout: 20_000 });
-      if (domN && n0 !== domN) t.warn(`the domain chip says ${nf(domN)}, the list holds ${nf(n0)}`);
+      t.expect(!domN || n0 === domN, `${nf(domN)} analogies in the list, the number on the domain chip`, nf(n0), "src/features/kg/catalogs/Explorer.tsx");
       const facets = page.locator('main [role="group"][aria-label="Source type"] button[aria-pressed="false"]:not([disabled])');
       const texts = await facets.evaluateAll((bs) => bs.map((b) => b.innerText));
       const i = texts.reduce((a, s, k) => (num(s.match(/([\d,]+)\s*$/)?.[1]) > num(texts[a].match(/([\d,]+)\s*$/)?.[1]) ? k : a), 0);

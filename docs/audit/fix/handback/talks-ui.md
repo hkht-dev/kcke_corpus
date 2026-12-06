@@ -20,11 +20,19 @@ Owns `src/features/lectures/**` except `lib.ts` and `Transcript.tsx` (talks-text
 
 ## Findings
 
-(Filled in as each is closed; the status line of each is in `docs/audit/fix/status/`.)
+(The status line of each is in `docs/audit/fix/status/talks-ui.jsonl`.)
+
+- A9b-06 fixed (06:00) — focus outline on every pill select menu named, the Save button and the knowledge-file link;
+  measured pixel by pixel, old build vs new, three themes.
+- A10b-16 fixed (06:10) — the question switch on the three pages; one name for /qa ("Questions people asked") in the
+  menu, shortcut list, home tile, My Atlas and the atlas button; the /qa eyebrow says what the page is.
 
 ## In progress
 
-- Checking A9b-06 and A10b-16 on a fresh build.
+- Talk page (`LecturePage.tsx`), one pass for: A10b-08 / A2a-22 (questions of the talk, new `TalkQuestions.tsx`),
+  A13-09 / A13-23 ("More about this talk" sheet from the sticky bar, new `TalkMore.tsx`), A13-11 and A9b-23 (sticky
+  bar flush under the header; the part menu shrinks), A2a-06 (unknown id), A12-13 (print), A10b-02 (recording name),
+  A2a-32 (the last small targets), sem's request A9d-09 (transcript measure 41rem).
 
 ## Foreign files touched
 

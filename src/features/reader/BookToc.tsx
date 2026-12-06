@@ -1,18 +1,100 @@
 /* /read/:book — table of contents with a citation heat map. */
 import { useMemo } from "react";
-import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useLocation, useParams, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Flame } from "lucide-react";
-import { useVerseToc } from "@/lib/data";
+import { BookOpen, Clock, Flame } from "lucide-react";
+import { useBooks, useVerseToc } from "@/lib/data";
+import type { VerseToc } from "@/lib/types";
 import { BOOK_TITLES, to } from "@/lib/refs";
 import { ErrorState, Page, PageHeader, Stat, compact, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import { HeatBar } from "./bits";
+import { btn, HeatBar } from "./bits";
 import { PageSkeleton } from "./skeleton";
 import { heatBg, heatScale, loadPositions, readMinutes, useDocTitle } from "./lib";
+import { bareTitle, FRONT_MATTER, headingOnly } from "./proseText";
 
+/** /read/<book>: the book codes are written in capitals — another letter case is sent on to the book's own address;
+ *  a code that names no book is said plainly. */
 export default function BookToc() {
   const { book = "" } = useParams();
+  const loc = useLocation();
+  const own = book.toUpperCase();
+  if (own !== book && BOOK_TITLES[own]) return <Navigate replace to={to.book(own) + loc.search + loc.hash} />;
+  if (!BOOK_TITLES[book]) return <BookNotFound code={book} />;
+  return <Contents book={book} />;
+}
+
+function BookNotFound({ code }: { code: string }) {
+  useDocTitle("Book not found");
+  return (
+    <Page>
+      <PageHeader crumbs={[{ label: "Scriptures", to: to.library() }, { label: code }]} eyebrow="Not in the corpus" title="Book not found"
+        lede={<>No book of the scriptures has the code “{code}”. The verse books are {Object.values(BOOK_TITLES).join(", ")}; the prose books have their own list.</>} />
+      <div className="flex flex-wrap gap-2">
+        <Link to={to.library()} className={cn(btn, "max-sm:min-h-11")}><BookOpen className="size-4" />All scriptures</Link>
+        <Link to={to.proseBooks()} className={cn(btn, "max-sm:min-h-11")}><BookOpen className="size-4" />The prose books</Link>
+      </div>
+    </Page>
+  );
+}
+
+/** The texts that stand before a verse book's chapters (the Gītā's Foreword, Preface and Introduction): kept in the
+ *  source as a prose "book" of their own, listed here at the head of the contents. Asked for only for such a book. */
+function BeforeTheChapters({ book }: { book: string }) {
+  const fm = FRONT_MATTER[book];
+  const q = useBooks(!!fm);
+  const texts = fm ? q.data?.find((b) => b.code === fm.code) : undefined;
+  const list = texts?.chapters.filter((c) => !headingOnly(c.title, c.wc)) ?? [];
+  if (!texts || !list.length) return null;
+  return (
+    <section aria-labelledby="before-chapters" className="mb-5">
+      <h2 id="before-chapters" className="label mb-2">Before the chapters</h2>
+      <ol className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        {list.map((c) => (
+          <li key={c.id}>
+            <Link to={to.proseChapter(texts.code, c.id)} className="card group flex h-full min-h-11 items-center gap-3 p-4 transition-colors hover:border-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              <span className="min-w-0 flex-1">
+                <span className="block font-display text-lg font-medium leading-snug text-ink group-hover:text-accent">{bareTitle(c.title) || "Untitled section"}</span>
+                <span className="mt-0.5 flex flex-wrap items-center gap-x-3 text-xs text-muted">
+                  {/* a piece somebody else wrote (index/books.json `by`, from the reviewed list scripts/overrides/authorship.json) */}
+                  {c.by && <span>by {c.by}</span>}
+                  <span className="tabular-nums"><Clock aria-hidden className="mr-1 inline size-3.5 align-[-0.2em]" />{readMinutes(c.wc)} min</span>
+                </span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+/** The citation heat map's cells: links from `sm` up; on a phone a picture — 16 px cells set edge to edge are no
+ *  targets for a thumb (R12), and the list of chapters below has a full-size row for each (review finding A1a-22). */
+function HeatCells({ groups, tabbed, current, scale, onGroup, picture }: {
+  groups: VerseToc["groups"]; tabbed: boolean; current?: string; scale: ReturnType<typeof heatScale>; onGroup: (key: string) => void; picture?: boolean;
+}) {
+  return (
+    <div aria-hidden={picture || undefined} className={cn("flex-wrap gap-y-2", tabbed ? "gap-x-4" : "gap-x-0", picture ? "flex sm:hidden" : "hidden sm:flex")}>
+      {groups.map((g) => (
+        <div key={g.key} className="flex min-w-0 flex-col gap-1">
+          {tabbed && (picture
+            ? <span className={cn("label w-fit", g.key === current && "text-accent")}>{g.label}</span>
+            : <button type="button" onClick={() => onGroup(g.key)} className={cn("label w-fit", g.key === current ? "text-accent" : "hover:text-ink")}>{g.label}</button>)}
+          <div className="flex flex-wrap gap-[3px]">
+            {g.divisions.map((d) => picture
+              ? <i key={d.key} className="size-4 rounded-[4px] border border-line/70" style={{ background: heatBg(scale.level(d.cites)) }} />
+              : <Link key={d.key} to={to.chapter(d.key)} title={`${tabbed ? `${g.label} · ` : ""}Chapter ${d.chapter}${d.title ? ` — ${d.title}` : ""} · ${nf(d.cites)} citations`}
+                  aria-label={`${g.label} chapter ${d.chapter}, ${d.cites} citations`}
+                  className="size-4 rounded-[4px] border border-line/70 transition-transform hover:scale-125 hover:border-accent focus-visible:outline-2 focus-visible:outline-accent sm:size-[18px]" style={{ background: heatBg(scale.level(d.cites)) }} />)}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Contents({ book }: { book: string }) {
   const q = useVerseToc(book);
   const [sp, setSp] = useSearchParams();
   const toc = q.data;
@@ -61,22 +143,13 @@ export default function BookToc() {
               ))}
             </ul>
           </div>
-          <div className={cn("flex flex-wrap gap-y-2", tabbed ? "gap-x-4" : "gap-x-0")}>
-            {groups.map((g) => (
-              <div key={g.key} className="flex min-w-0 flex-col gap-1">
-                {tabbed && <button type="button" onClick={() => setSp({ g: g.key }, { replace: true })} className={cn("label w-fit", g.key === group?.key ? "text-accent" : "hover:text-ink")}>{g.label}</button>}
-                <div className="flex flex-wrap gap-[3px]">
-                  {g.divisions.map((d) => (
-                    <Link key={d.key} to={to.chapter(d.key)} title={`${tabbed ? `${g.label} · ` : ""}Chapter ${d.chapter}${d.title ? ` — ${d.title}` : ""} · ${nf(d.cites)} citations`}
-                      aria-label={`${g.label} chapter ${d.chapter}, ${d.cites} citations`}
-                      className="size-4 rounded-[4px] border border-line/70 transition-transform hover:scale-125 hover:border-accent focus-visible:outline-2 focus-visible:outline-accent sm:size-[18px]" style={{ background: heatBg(scale.level(d.cites)) }} />
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
+          <HeatCells groups={groups} tabbed={tabbed} current={group?.key} scale={scale} onGroup={(g) => setSp({ g }, { replace: true })} />
+          <HeatCells groups={groups} tabbed={tabbed} current={group?.key} scale={scale} onGroup={(g) => setSp({ g }, { replace: true })} picture />
+          <p className="mt-3 text-xs text-muted sm:hidden">Each cell is a chapter; the chapters are listed below.</p>
         </section>
       )}
+
+      <BeforeTheChapters book={book} />
 
       {tabbed && (
         <div role="tablist" aria-label={book === "SB" ? "Cantos" : "Līlās"} className="sticky top-14 z-20 -mx-4 mb-5 flex gap-1.5 overflow-x-auto border-b border-line bg-bg/90 px-4 py-2.5 backdrop-blur scrollbar-thin sm:-mx-6 sm:px-6">

@@ -1,6 +1,6 @@
 /* Sections 3 and 4 of the feature tracker — time, place and people: the timeline, the time lens, a day, a person, the
  * questions people asked. Expected numbers are computed from the same index files the pages read. */
-import { heading, nf, num, settledTally, SkipFlow, storage, tally, until, sleep } from "./lib.mjs";
+import { fold, heading, nf, num, settledTally, SkipFlow, storage, tally, until, sleep } from "./lib.mjs";
 
 const LENS = "src/features/shell/TimeLens.tsx";
 const yearOfTalk = (l) => (l.d ?? l.dp ?? "").slice(0, 4) || "undated";
@@ -59,13 +59,13 @@ export default [
       const how = t.mobile ? "tap" : "click", short = `’${ly.year.slice(2)}`;
       const act = () => (t.mobile ? yb.tap({ timeout: 6000 }) : yb.click({ timeout: 6000 })).catch(() => {});
       await act();
-      let chosen = await until(pressed, `${short} selected`, { timeout: 3000 }).catch(() => false);
+      const chosen = await until(pressed, `${short} selected`, { timeout: 8000 }).catch(() => false);
       if (!chosen) {
+        // the first tap must do it (a reader does not know that a second one is needed): a second one only says which fault it is
         await act();
-        chosen = await until(pressed, `${short} selected`, { timeout: 3000 }).catch(() => false);
-        if (chosen) t.warn(`the first ${how} on ${short} in the time lens did not select the year; a second one did — ${LENS}`);
+        const second = await until(pressed, `${short} selected`, { timeout: 8000 }).catch(() => false);
+        t.expect(false, `${ly.year} selected by the first ${how} on ${short}`, second ? `only a second ${how} selected it` : `nothing selected after two ${how}s (readout under the chart: “${((await pop.innerText().catch(() => "")).match(/\b(19\d\d)\b[^\n]*talks[^\n]*/) ?? ["?"])[0]}”)`, LENS);
       }
-      t.expect(chosen, `${ly.year} selected by a ${how} on ${short}`, `nothing selected after two ${how}s (readout under the chart: “${((await pop.innerText().catch(() => "")).match(/\b(19\d\d)\b[^\n]*talks[^\n]*/) ?? ["?"])[0]}”)`, LENS);
       await pop.getByRole("button", { name: "Apply" }).click();
       await pop.waitFor({ state: "detached" });
       const banner = page.locator("main").getByRole("status").filter({ hasText: /^\s*Showing/ });
@@ -74,7 +74,7 @@ export default [
       const n1 = await settledTally(page, "talks?", { not: n0 });
       t.expect(n1 === wantTalks, `${nf(wantTalks)} talks of ${ly.year} (lectures.json, each recording once)`, nf(n1), "src/features/lectures/LecturesPage.tsx");
       const popTalks = ybLabel ? num((ybLabel.match(/([\d,]+) talks/) ?? [])[1]) : NaN;
-      if (ybLabel && popTalks !== n1) t.warn(`the lens says “${ybLabel}” but the talks list shows ${nf(n1)} talks for ${ly.year} (stats.json byYear counts the ${nf(popTalks - n1)} second files of recordings filed twice) — src/features/shell/TimeLens.tsx`);
+      t.expect(!ybLabel || popTalks === n1, `the lens and the talks list to give one number of talks for ${ly.year}, ${nf(n1)} (each recording once)`, `the lens says “${ybLabel}”`, LENS);
       const lens = await storage(page, "vani-lens");
       t.expect(!!(lens?.state?.from || lens?.from), "the lens saved on the device (vani-lens)", JSON.stringify(lens), "src/lib/store.ts");
       t.step("reload");
@@ -184,12 +184,17 @@ export default [
     id: "3.6-today", rows: ["3.6", "11.8"], title: "On this day: the home block and /today count what the day index holds; next day and back; a year opens its day",
     async run(t) {
       const { page } = t;
+      // a day's talks are counted as recordings: the second file of a recording that is listed the same day is folded
+      // into the first (src/features/timeplace/shared.tsx foldRecordings); /today then splits them into talks with a
+      // transcript and recordings without one — together they are the day's recordings, which is what is checked here
+      const lec = new Map((t.index("public/index/lectures.json") ?? []).map((l) => [l.id, l]));
+      const folded = (ids) => { const known = ids.filter((id) => lec.has(id)); return known.filter((id) => { const d = lec.get(id).dupOf; return !(d && known.includes(d)); }).length; };
       const byMd = new Map();
       for (const [date, e] of Object.entries(t.index("public/index/days.json") ?? {})) {
         if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
         const k = date.slice(5);
         if (!byMd.has(k)) byMd.set(k, []);
-        byMd.get(k).push({ date, year: +date.slice(0, 4), nL: e.L?.length ?? 0, nT: e.T?.length ?? 0 });
+        byMd.get(k).push({ date, year: +date.slice(0, 4), nL: folded(e.L ?? []), nT: e.T?.length ?? 0 });
       }
       const sum = (k) => { const g = byMd.get(k) ?? []; return { g, years: g.length, L: g.reduce((a, x) => a + x.nL, 0), T: g.reduce((a, x) => a + x.nT, 0) }; };
       // the month-day with the most years on record (not 29 February), and the device's clock set to it
@@ -206,30 +211,33 @@ export default [
       t.expect(btxt.includes(mdLabel(md)), `the home block titled “${mdLabel(md)}”`, btxt.slice(0, 80), "src/features/timeplace/OnThisDay.tsx");
       const [by, br] = [num((btxt.match(/(\d[\d,]*)\s+years?\b/i) ?? [])[1]), num((btxt.match(/(\d[\d,]*)\s+records?\b/i) ?? [])[1])];
       t.expect(by === want.years && br === want.L + want.T, `${want.years} years and ${want.L + want.T} records in the home block (days.json)`, `${by} years and ${br} records`, "src/features/timeplace/OnThisDay.tsx");
+      // "13 years have records for this day — 20 talks and 31 letters. 2 more recordings have no transcript." → [13, 22, 31]
       const lede = () => until(async () => {
         const s = (await page.locator("main").innerText()).replace(/\s+/g, " ");
-        const m = s.match(/(\d+) years? ha(?:ve|s) records for this day — ([\d,]+) talks? and ([\d,]+) letters?/);
-        return m ? m.slice(1).map(num) : /Nothing dated survives for this day/.test(s) ? [0, 0, 0] : null;
+        const m = s.match(/(\d+) years? ha(?:ve|s) records for this day — ([\d,]+) talks? and ([\d,]+) letters?\.(?: (One|[\d,]+) (?:more )?recordings? ha(?:s|ve) no transcript\.)?/);
+        return m ? [num(m[1]), num(m[2]) + (m[4] ? (m[4] === "One" ? 1 : num(m[4])) : 0), num(m[3])] : /Nothing dated survives for this day/.test(s) ? [0, 0, 0] : null;
       }, "the line that counts the years, talks and letters", { timeout: 15_000 });
       const TODAY = "src/features/timeplace/TodayPage.tsx";
       await t.go("/today", { wait: "main h1" });
       await heading(page, (s) => s === mdLabel(md), `“${mdLabel(md)}” as the heading of /today`);
       const [y0, l0, w0] = await lede();
-      t.expect(y0 === want.years && l0 === want.L && w0 === want.T, `${want.years} years — ${nf(want.L)} talks and ${nf(want.T)} letters (days.json)`, `${y0} years — ${nf(l0)} talks and ${nf(w0)} letters`, TODAY);
+      t.expect(y0 === want.years && l0 === want.L && w0 === want.T, `${want.years} years — ${nf(want.L)} recordings (talks and recordings without a transcript) and ${nf(want.T)} letters (days.json)`, `${y0} years — ${nf(l0)} recordings and ${nf(w0)} letters`, TODAY);
       const strip = want.g.filter((g) => g.year >= 1947 && g.year <= 1977);
       const bars = page.locator('main [role="list"][aria-label="Records per year"] a');
       await bars.first().waitFor({ timeout: 10_000 });
-      const labels = (await bars.evaluateAll((as) => as.map((a) => a.getAttribute("aria-label")))).sort();
-      const wantLabels = strip.map((g) => `${g.year}: ${g.nL} talks, ${g.nT} letters`).sort();
+      // "1970: 2 talks, 1 recording without a transcript, 3 letters" → the year's recordings (2 + 1) and letters (3)
+      const read = (l) => { const n = (re) => num((l.match(re) ?? [])[1]) || 0; return `${l.split(":")[0]}: ${n(/([\d,]+) talks?\b/) + n(/([\d,]+) recordings? without/)} recordings, ${n(/([\d,]+) letters?\b/)} letters`; };
+      const labels = (await bars.evaluateAll((as) => as.map((a) => a.getAttribute("aria-label")))).map(read).sort();
+      const wantLabels = strip.map((g) => `${g.year}: ${g.nL} recordings, ${g.nT} letters`).sort();
       const off = wantLabels.filter((l) => !labels.includes(l)).concat(labels.filter((l) => !wantLabels.includes(l)));
-      t.expect(!off.length, `one bar per year with its talks and letters (${wantLabels.length} years, days.json)`, `different: ${off.slice(0, 4).join(" · ")}`, TODAY);
+      t.expect(!off.length, `one bar per year with its recordings and letters (${wantLabels.length} years, days.json)`, `different: ${off.slice(0, 4).join(" · ")}`, TODAY);
       const nmd = nextMd(md), wn = sum(nmd);
       t.step(`Next day (${mdLabel(nmd)})`);
       await page.getByRole("button", { name: "Next day" }).click();
       await page.waitForURL(new RegExp(`[?&]md=${nmd}(&|$)`));
       await heading(page, (s) => s === mdLabel(nmd), `“${mdLabel(nmd)}”`);
       const [y1, l1, w1] = await until(async () => { const v = await lede(); return v[0] === wn.years ? v : null; }, `${wn.years} years for ${mdLabel(nmd)}`, { timeout: 8000 }).catch(() => lede());
-      t.expect(y1 === wn.years && l1 === wn.L && w1 === wn.T, `${wn.years} years — ${nf(wn.L)} talks and ${nf(wn.T)} letters on ${mdLabel(nmd)} (days.json)`, `${y1} years — ${nf(l1)} talks and ${nf(w1)} letters`, TODAY);
+      t.expect(y1 === wn.years && l1 === wn.L && w1 === wn.T, `${wn.years} years — ${nf(wn.L)} recordings and ${nf(wn.T)} letters on ${mdLabel(nmd)} (days.json)`, `${y1} years — ${nf(l1)} recordings and ${nf(w1)} letters`, TODAY);
       t.step("Today");
       await page.locator("main").getByRole("button", { name: "Today", exact: true }).click();
       await page.waitForURL((u) => !new URL(u).searchParams.has("md"));
@@ -270,6 +278,7 @@ export default [
     id: "4.2-qa", rows: ["4.2"], title: "Questions & answers: a year bar narrows the list to that year's number; the choice is in the address",
     async run(t) {
       const { page } = t; const qa = t.need("qa");
+      const QA = "src/features/lectures/QaPage.tsx";
       await t.go("/qa", { wait: 'main [role="group"][aria-label="Questions per year. Choose a year"]' });
       const all = await settledTally(page, "questions?", { timeout: 25_000, settle: 1200 });
       t.step(`choose the year ${qa.year}`);
@@ -278,12 +287,41 @@ export default [
       await page.waitForURL(new RegExp(`[?&]y=${qa.year}`));
       const n = await settledTally(page, "questions?", { not: all, timeout: 15_000 });
       const said = num((await bar.getAttribute("aria-label")).split(":")[1]);
-      t.expect(n === said, `as many questions in the list as the ${qa.year} bar says (“${await bar.getAttribute("aria-label")}”)`, nf(n), "src/features/lectures/QaPage.tsx");
-      t.expect(n < all, `fewer than the ${nf(all)} of all years`, nf(n), "src/features/lectures/QaPage.tsx");
+      t.expect(n === said, `as many questions in the list as the ${qa.year} bar says (“${await bar.getAttribute("aria-label")}”)`, nf(n), QA);
+      t.expect(n < all, `fewer than the ${nf(all)} of all years`, nf(n), QA);
+      // …and both agree with the index (qa/index.json): every entry of the year is listed, except those the page names as
+      // "not questions" under the filters — a count that is wrong in the shared data passes no longer
+      const note = ((await page.locator("main details summary").filter({ hasText: /^\s*The index lists/ }).first().innerText().catch(() => "")) ?? "").replace(/\s+/g, " ");
+      const [listed, left] = note ? [num(note.match(/lists ([\d,]+) entries/)?.[1]), num(note.match(/; ([\d,]+) (?:is|are) not/)?.[1])] : [qa.count, 0];
+      t.expect(listed === qa.count && n === listed - left, `${nf(qa.count)} entries for ${qa.year} (qa/index.json), the list showing all but the ${nf(left)} the page names as not questions`, `${nf(n)} listed${note ? `; the page says “${note.slice(0, 140)}”` : ""}`, QA);
       t.step("reload");
       await page.reload({ waitUntil: "domcontentloaded" });
       const n2 = await settledTally(page, "questions?", { timeout: 15_000 });
-      t.expect(n2 === n, `still ${nf(n)} questions after a reload`, nf(n2), "src/features/lectures/QaPage.tsx");
+      t.expect(n2 === n, `still ${nf(n)} questions after a reload`, nf(n2), QA);
+      // a word in the search box: fewer questions, each of them holding the word
+      const box = page.locator('main input[type="search"]');
+      t.step("search the year's questions for “soul”");
+      await box.fill("soul");
+      await page.waitForURL(/[?&]q=soul/);
+      const ns = await settledTally(page, "questions?", { not: n, timeout: 15_000 });
+      t.expect(ns > 0 && ns < n, `between 1 and ${nf(n)} questions with “soul”`, nf(ns), QA);
+      const cards = await page.locator("main article").filter({ has: page.locator("h3") }).evaluateAll((as) => as.slice(0, 5).map((a) => a.innerText));
+      t.expect(cards.length > 0 && cards.every((s) => fold(s).includes("soul")), "“soul” in each of the first questions or answers shown", cards.map((s) => s.slice(0, 60).replace(/\s+/g, " ")).join(" | "), QA);
+      // the link back to the talk opens it at the question
+      const ctx = page.locator("main article").filter({ has: page.locator("h3") }).first().getByRole("link", { name: /Read in context/ });
+      const href = await ctx.getAttribute("href");
+      t.expect(/^\/lectures\/[^#]+#S\d+$/.test(href ?? ""), "“Read in context” leading to a talk segment (/lectures/<id>#Snn)", href, QA);
+      t.step(`Read in context (${href})`);
+      await ctx.click();
+      await page.waitForURL(`**${href}`);
+      await page.locator(`section#${href.split("#")[1]}`).waitFor({ state: "attached", timeout: 15_000 });
+      t.step("back: the year and the word still chosen");
+      await page.goBack();
+      await page.waitForURL(/\/qa\?/);
+      const nb = await settledTally(page, "questions?", { timeout: 15_000 });
+      t.expect(nb === ns && /[?&]q=soul/.test(page.url()) && new RegExp(`[?&]y=${qa.year}`).test(page.url()), `the same ${nf(ns)} questions after Back (${qa.year}, “soul”)`, `${nf(nb)} · ${new URL(page.url()).search}`, QA);
+      await box.fill("");
+      await settledTally(page, "questions?", { not: ns, timeout: 15_000 });
       t.step("All years");
       await page.locator("main").getByRole("button", { name: "All years", exact: true }).click();
       const n3 = await settledTally(page, "questions?", { not: n, timeout: 25_000, settle: 1200 });

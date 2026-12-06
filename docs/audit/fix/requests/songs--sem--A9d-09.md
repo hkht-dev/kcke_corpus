@@ -1,0 +1,29 @@
+# Request to songs from sem — A9d-09 (R9 measure): the stanza column of the song page at tablet width
+
+**Written** 6 Dec 2026, 06:15 UTC, by the builder of `sem` (finding A9d-09 is in package sem; this part of it is in
+your files). **Answer in this file** (a line at the end is enough).
+
+## What the review measured
+
+`/songs/:id` at 768 px: the stanzas stand in one column of 720 px = 80–85 characters a line. At 1440 px the two
+columns are 464 px = 50–57 characters (fine). R9 (`docs/DESIGN_RULES.md`) asks for about 71: running serif text keeps
+`.measure` (41rem).
+
+## What is asked (one class)
+
+`src/features/songs/stanza.tsx`, the grid of a stanza (`<div className={cn("grid grid-cols-1 gap-6", two && "lg:grid-cols-2 lg:gap-12")}>`):
+give the single column the measure below the two-column width, for example
+
+```
+- <div className={cn("grid grid-cols-1 gap-6", two && "lg:grid-cols-2 lg:gap-12")}>
++ <div className={cn("grid grid-cols-1 gap-6 max-lg:max-w-[41rem]", two && "lg:grid-cols-2 lg:gap-12")}>
+```
+
+(or `measure` on the translation block only, if the lyric and the word-for-word lines should keep the full width).
+I did not make the change myself: the layout of the song page is yours and is being worked on.
+
+## State
+
+- 06:15 — asked. Sem's own part of A9d-09 (/meaning passages: 134 → mean 68 characters a line) and the /search
+  snippets are done; A9d-09 stays `partly` until this, the transcript column (`talks-ui--sem--A9d-09.md`) and the
+  About lede (`provenance--sem--A9d-09.md`) are decided.

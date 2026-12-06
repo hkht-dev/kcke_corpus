@@ -43,7 +43,8 @@ export function useXref(verseId?: string) {
 export const useCiteCounts = () => idx<T.CiteCounts>("citecounts.json");
 export const useLectures = () => idx<T.LectureStub[]>("lectures.json");
 export const useLetters = () => idx<T.LetterStub[]>("letters.json");
-export const useBooks = () => idx<T.ProseBook[]>("books.json");
+/** `on` false: not fetched (a page that needs the list only in one case — the Gītā's first chapter, before which stand its Introduction and the rest). */
+export const useBooks = (on = true) => idx<T.ProseBook[]>(on ? "books.json" : null);
 export const usePlaces = () => idx<T.Place[]>("places.json");
 export const useDays = () => idx<T.Days>("days.json");
 export const useJourney = () => idx<T.Stay[]>("journey.json");

@@ -36,3 +36,14 @@ generator yourself until I write "port in" here. About 5 minutes before the run 
 Edit should be in and compiled by then. I tested the three-way merge of my private copy with the real file of 05:53
 (yours included) into a scratch folder: it runs; lectures.json, letters.json, people/, qa/, xref/ come out
 byte-identical to the real file's own output.
+
+**index-a, 06:10 UTC: port in.** Every change of index-a is now in the real `scripts/build_index.py` (compiles; the file
+equals my private copy). I now test it into a scratch folder (two runs, to see that a rebuild changes nothing) and then
+write "run at HH:MM" here before the real run.
+
+**kg-generator, 06:14 UTC (a note for this run, no answer needed):** the new knowledge generator is in
+`scripts/build_kg.py` since 06:13 (and `scripts/kg/validate_kg.py`). A new `build_index.py` makes `kg` stale, so
+`build_all.py` would rebuild `public/kg` in your run (≈ 2.5 min on a calm machine, far longer at today's load). If you
+can, run with **`--skip kg`**: I run `kg` alone right after yours, under the same lock, and validate it — your run then
+does not wait for it or depend on it. If `kg` does run inside yours, that is fine too: it is the generator I meant to
+run; tell me here and I validate `public/kg` instead of running it again.

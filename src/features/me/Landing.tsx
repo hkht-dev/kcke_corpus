@@ -4,15 +4,15 @@
  * the name, the sign-in card and how access is given. Members see all of that once they are let in (the home page).
  * Keep it that way, and keep the public page head just as plain (lovable/overlay/src/routes/__root.tsx, index.tsx,
  * index.html, public/manifest.webmanifest). Nothing here reads the corpus: not a single data request leaves the
- * browser before approval. <SignInPanel/> is shared with /login.
+ * browser before approval. <SignInPanel/> is shared with /login; <PrivacyNote/> also stands on the gate's screens.
  */
-import { useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
-import { Lock, Mail, Moon, ScrollText, ShieldCheck, Sun } from "lucide-react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import { ChevronDown, Lock, Mail, Moon, ScrollText, ShieldCheck, Sun } from "lucide-react";
 import { BrandMark } from "@/components/shell/Brand";
 import { THEME_ORDER } from "@/components/shell/theme";
 import { cn } from "@/lib/cn";
 import { usePrefs, type Theme } from "@/lib/store";
-import { googleSignIn, sendSignInLink, signInLinkError, signInWithGoogle } from "./access";
+import { dismissNotice, googleSignIn, sendSignInLink, signInLinkError, signInWithGoogle, useAccess } from "./access";
 
 const STEPS: { title: string; text: string }[] = [
   { title: "Sign in", text: `${googleSignIn ? "With Google, or with" : "With"} a link sent to your email. There is no password to remember.` },
@@ -46,6 +46,34 @@ export function Wordmark({ className }: { className?: string }) {
   );
 }
 
+/* ------------------------------------------------------------------ privacy */
+
+/**
+ * What is kept about a person, in plain and exact words (findings A8b-06, A7b-32, A8b-07). It is public — shown
+ * before sign-in — so it says nothing about what is inside the library: only what is stored about the visitor, who
+ * can see it, and what the hosting records. If the owner has the hosting's statistics switched off (open decision 8),
+ * the fourth item goes, here and in "Your data, plainly" on /me (src/features/me/MePage.tsx).
+ * Still missing, by the owner's decision only: who runs the library and a contact (no address is written into the code).
+ */
+export function PrivacyNote({ className }: { className?: string }) {
+  return (
+    <details className={cn("group text-xs text-muted", className)}>
+      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg font-medium text-ink sm:min-h-8 [&::-webkit-details-marker]:hidden">
+        <ShieldCheck aria-hidden className="size-4 shrink-0 text-accent" />
+        <span className="min-w-0 flex-1">What is kept about you</span>
+        <ChevronDown aria-hidden className="size-4 shrink-0 text-faint transition-transform group-open:rotate-180 motion-reduce:transition-none" />
+      </summary>
+      <ul className="mt-2 list-disc space-y-1.5 pl-5 leading-relaxed">
+        <li>Your email address (with Google sign-in also the name and picture of your Google account), whether you have been approved or blocked, when and by whom, and any note an administrator adds. The administrators can see this.</li>
+        <li>Your sign-in is kept in this browser until you sign out or it runs out.</li>
+        <li>Once you are approved, your reading record is kept in your account so that it can follow you to your other devices. No other reader and no administrator can read it through the site; whoever runs the database can, as with any hosted service.</li>
+        <li>The hosting service (Lovable) adds its own visitor statistics to every page of this site: they record the address of each page opened, clicks, the time spent on a page, loading times and errors. The hosting also sets two cookies of its own that last up to a day. The site&apos;s own code has no advertising or analytics trackers.</li>
+        <li>Nothing is deleted automatically. To have your account and its history removed, ask the person who invited you.</li>
+      </ul>
+    </details>
+  );
+}
+
 /* ------------------------------------------------------------------ sign-in */
 
 function GoogleGlyph() {
@@ -55,13 +83,22 @@ function GoogleGlyph() {
 /**
  * Sign in / ask for access. Google is the main action wherever it is available (it works at once and sends no
  * email); the emailed link is the second way — the built-in mailer only sends a few messages per hour.
+ * The keyboard focus follows the card: to "Check your inbox" when the link is sent, back into the emptied field after
+ * "Use another address" (finding A14-05).
  */
 export function SignInPanel({ title = "Sign in", lede, className }: { title?: string; lede?: ReactNode; className?: string }) {
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState<"google" | "email" | null>(null);
   const [sent, setSent] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(signInLinkError);
+  const [refocus, setRefocus] = useState(false);
+  const notice = useAccess((s) => s.notice);
   const google = googleSignIn !== null;
+  const sentRef = useRef<HTMLDivElement>(null);
+  const fieldRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => { if (sent) sentRef.current?.focus(); }, [sent]);
+  useEffect(() => { if (refocus && !sent) { fieldRef.current?.focus(); setRefocus(false); } }, [refocus, sent]);
 
   const withGoogle = async () => {
     setBusy("google"); setError(null);
@@ -78,12 +115,16 @@ export function SignInPanel({ title = "Sign in", lede, className }: { title?: st
     setBusy(null);
     if (res.error) setError(res.error); else setSent(address);
   };
+  const another = () => { setSent(null); setEmail(""); setRefocus(true); dismissNotice(); };
 
   return (
     <div className={cn("card p-5 shadow-e2 sm:p-6", className)}>
       <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">{title}</h2>
       <p className="mt-1.5 text-sm text-muted">{lede ?? <>Members sign in here. New to the atlas? Signing in is also how you ask for access.</>}</p>
 
+      {notice && !sent && (
+        <p role="status" className="mt-4 rounded-xl border border-line bg-accent-soft/50 px-3.5 py-2.5 text-sm text-ink">{notice}</p>
+      )}
       {error && (
         <p role="alert" className="mt-4 rounded-xl border border-danger/40 bg-danger/10 px-3.5 py-2.5 text-sm text-ink">{error}</p>
       )}
@@ -94,22 +135,22 @@ export function SignInPanel({ title = "Sign in", lede, className }: { title?: st
             <GoogleGlyph />{busy === "google" ? "Opening Google…" : "Continue with Google"}
           </button>
           <p className="mt-2 text-center text-xs text-faint">Recommended — it works at once.</p>
-          <div className="divider-ornament my-5">or by email</div>
+          <div className="divider-ornament my-5 text-xs">or by email</div>
         </div>
       )}
 
       {sent ? (
-        <div role="status" className={cn("rounded-xl border border-line bg-accent-soft/50 p-4 text-sm text-ink", !google && "mt-5")}>
+        <div ref={sentRef} tabIndex={-1} role="status" className={cn("rounded-xl border border-line bg-accent-soft/50 p-4 text-sm text-ink", !google && "mt-5")}>
           <div className="flex items-center gap-2 font-semibold"><Mail aria-hidden className="size-4 text-accent" />Check your inbox</div>
           <p className="mt-1 text-muted">
-            A sign-in link is on its way to <span className="break-all text-ink">{sent}</span>. Open it on this device to finish.{" "}
-            <button type="button" className="text-accent underline-offset-4 hover:underline" onClick={() => setSent(null)}>Use another address</button>
+            A sign-in link is on its way to <span className="break-all text-ink">{sent}</span>. Open it on this device to finish.
           </p>
+          <button type="button" className="mt-1 inline-flex min-h-11 items-center font-medium text-accent underline-offset-4 hover:underline sm:min-h-8" onClick={another}>Use another address</button>
         </div>
       ) : (
         <form onSubmit={(e) => void withEmail(e)} className={cn("space-y-3", !google && "mt-5")}>
           <label className="block text-sm font-medium text-ink" htmlFor="signin-email">Email address</label>
-          <input id="signin-email" type="email" required autoComplete="email" inputMode="email" placeholder="you@example.com" value={email}
+          <input ref={fieldRef} id="signin-email" type="email" required autoComplete="email" inputMode="email" placeholder="you@example.com" value={email}
             onChange={(e) => setEmail(e.target.value)} className="input h-11" />
           <button type="submit" className={cn("btn btn-lg w-full", !google && "btn-primary")} disabled={busy !== null} aria-busy={busy === "email" || undefined}>
             <Mail aria-hidden className="size-4" />{busy === "email" ? "Sending…" : "Email me a sign-in link"}
@@ -121,10 +162,7 @@ export function SignInPanel({ title = "Sign in", lede, className }: { title?: st
         </form>
       )}
 
-      <p className="mt-5 flex items-start gap-2 border-t border-line pt-4 text-xs text-muted">
-        <ShieldCheck aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
-        <span>We keep your email address and whether you have been approved.</span>
-      </p>
+      <PrivacyNote className="mt-5 border-t border-line pt-3" />
     </div>
   );
 }
@@ -157,7 +195,7 @@ export function Landing() {
           rows). Below lg, one column in reading order: name, sign-in, how you get in. */}
       <main className="mx-auto grid grid-cols-1 max-w-6xl gap-x-14 gap-y-10 px-4 pb-16 pt-6 sm:px-6 sm:pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:pt-16">
         <section className="min-w-0 lg:col-start-1 lg:row-start-1">
-          <div style={rise(0)} className="rise-in inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-muted backdrop-blur sm:text-xs">
+          <div style={rise(0)} className="rise-in inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1 text-xs font-medium uppercase tracking-[0.14em] text-muted backdrop-blur">
             <Lock aria-hidden className="size-3.5 text-accent" />A private library · by invitation
           </div>
           <h1 style={rise(0.05)} className="rise-in mt-6 bg-gradient-to-br from-ink via-ink to-accent bg-clip-text font-display text-6xl font-semibold leading-[0.95] tracking-tight text-transparent sm:text-7xl lg:text-8xl">

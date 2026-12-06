@@ -11,10 +11,17 @@ Ports 5368 / 5369.
   timeplace-places; keep it).
 
 ## Done (marked)
-(none yet)
+- A11-01 fixed — `flows.mjs`: flaky verdict written last; `earlier` kept for every retried flow; Flaky block in
+  summary.txt; flaky ids on the last line (release.sh quotes it); `--fail-on-flaky`.
 
-## In progress
-- Reading the runner and the flow files.
+## In progress (06:10 UTC)
+- `flows.mjs` rewritten (done, checked with synthetic flows in a scratch copy): console errors and 4xx/5xx fail a
+  flow unless declared (`allowConsole`, `allowFailed`, `t.allow(re)`; requests the flow fulfils/aborts itself are not
+  counted); `FLOWS_CONSOLE=note` escape; `--cpu N`, `--motion`, `--browser`, `--signin KIND --mock URL` (locked build);
+  section files loaded one by one (a broken file = a failing flow); new `scripts/qa/flows/shell.mjs` (empty so far).
+- A11-09: warnings turned into expectations / skips in connections, explore, knowledge, lists, me, songs, timeplace
+  (done, not yet run). A11-05: discover.mjs limits loosened (done, not yet run).
+- A full run of all 79 flows under load 60 is going (`<scratch>/full1.log`) to see that the stricter runner stays green.
 
 ## Left
-- All 13 findings.
+- A11-05, A11-09, A11-10, A11-11, A11-12, A11-20, A11-24, A2b-26, A3b-19, A4b-19, A5a-32, A5b-30.

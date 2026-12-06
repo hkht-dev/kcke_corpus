@@ -1,11 +1,13 @@
 /** "Embed" action for an item page: opens a dialog with a live preview, options and copyable snippets.
  *  Stable export: EmbedButton({ kind, id, className? }) with kind: verse | letter | talk.
- *  While the library is private (the access gate is on) it renders nothing: see ./paused. */
+ *  While the library is private (the access gate is on) it renders nothing: a card placed on another website could
+ *  show its visitors only a sign-in notice, and the copy-paste code would carry the passage itself outside the lock
+ *  (open decision 7, HANDOFF.md §8). An open build keeps the whole feature. /embed says the same (EmbedPage). */
 import { Component, lazy, Suspense, useState, type ReactNode } from "react";
 import { Code2 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { canonVerseId, type EmbedTarget } from "./lib";
-import { embedsPaused } from "./paused";
+import { accessRequired } from "@/features/me/access";
 
 const loadDialog = () => import("./EmbedDialog");
 const EmbedDialog = lazy(loadDialog);
@@ -36,7 +38,7 @@ export function EmbedButton({ kind, id, seg, className }: { kind: EmbedButtonKin
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false); // the dialog chunk is fetched on first use and then kept for its exit animation
   const target = toTarget(kind, id, seg);
-  if (!target || embedsPaused) return null;
+  if (!target || accessRequired) return null;
   const warm = () => { void loadDialog().catch(() => {}); };
   return (
     <>

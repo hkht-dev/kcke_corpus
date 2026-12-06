@@ -6,7 +6,14 @@ Builder: me-data · scratch /tmp/claude-0/s/770239987828/scratchpad/w5/me-data �
 
 - Started: read BUILDER_BRIEF, BUILD_BRIEF, DESIGN_RULES; read all 18 findings in full.
 - Requests to me-data at start: none (`docs/audit/fix/requests/me-data--*` empty).
-- In progress: reading the code of src/features/me/{Tracker.tsx,mydata.ts,offline.ts,paths.ts,stats.ts,store.ts,supabase.ts,sync.ts}.
+- Code read (all 8 files + MePage, charts, BookmarkButton, Chapter, VerseDrawer, sw.js, access.ts, migrations 0001–0004).
+- me-page is rewriting MePage.tsx at the same time: everything my findings need on the page goes to it as ONE
+  request file (`requests/me-page--me-data--*.md`), not as edits of mine.
+- In progress (step 1 of 4): rewriting `store.ts` — checked read-back (merge/migrate), safe storage + health flag,
+  sections songs/knowledge, `owner`, per-day `base` (what the account held) for detecting a deletion elsewhere,
+  `heldDays`, bookmark `seen`, today store.
+- Next: step 2 `paths.ts` + `Tracker.tsx`; step 3 `sync.ts`; step 4 `mydata.ts` + new `Backup.tsx`; then build, mock
+  backend test, requests, marks.
 
 ## Findings
 

@@ -178,7 +178,7 @@ export function Configurator({ target, className }: { target: EmbedTarget; class
                 return (
                   <button key={a.name} type="button" role="radio" aria-checked={on} aria-label={a.name} title={a.name} onClick={() => setOpts((o) => ({ ...o, accent: a.hex }))}
                     className={cn("grid size-7 place-items-center rounded-full border transition-transform hover:scale-110", on ? "border-ink" : "border-line")}>
-                    <span className="size-5 rounded-full" style={{ background: a.hex ? `#${a.hex}` : "conic-gradient(var(--c-verses), var(--c-letters), var(--c-convo), var(--c-lectures), var(--c-verses))" }} />
+                    <span className="size-5 rounded-full" style={{ background: a.hex ? `#${a.hex}` : "conic-gradient(var(--c-verses), var(--c-letters), var(--c-lectures), var(--c-verses))" }} />
                   </button>
                 );
               })}

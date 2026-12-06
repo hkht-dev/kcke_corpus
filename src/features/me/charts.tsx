@@ -101,6 +101,19 @@ export function Heatmap({ days, goalMinutes }: { days: Record<string, DayTime>; 
     });
   };
   const span = weeks >= MAX_WEEKS ? "the last 12 months" : `the last ${weeks} weeks`;
+  // the same days for the keyboard and for screen readers: every day with reading, month by month, newest first
+  const byMonth = useMemo(() => {
+    const out: { key: string; label: string; total: number; days: { key: string; date: Date; seconds: number }[] }[] = [];
+    for (const c of cells) {
+      if (c.seconds <= 0) continue;
+      const key = c.key.slice(0, 7);
+      let m = out.find((x) => x.key === key);
+      if (!m) { m = { key, label: format(c.date, "MMMM yyyy"), total: 0, days: [] }; out.push(m); }
+      m.total += c.seconds; m.days.push({ key: c.key, date: c.date, seconds: c.seconds });
+    }
+    out.forEach((m) => m.days.reverse());
+    return out.reverse();
+  }, [cells]);
   const legend: { bg: string; label: string }[] = [
     { bg: LEVELS[0], label: "none" },
     ...(steps.t1 < steps.goal ? [{ bg: LEVELS[1], label: `under ${steps.t1}` }, { bg: LEVELS[2], label: `${steps.t1}–${steps.t2}` }, { bg: LEVELS[3], label: `${steps.t2}–${steps.goal}` }]
@@ -134,6 +147,26 @@ export function Heatmap({ days, goalMinutes }: { days: Record<string, DayTime>; 
           {legend.map((l) => <span key={l.label} className="inline-flex items-center gap-1.5 whitespace-nowrap"><span aria-hidden className="size-3 rounded-[3px]" style={{ background: l.bg }} />{l.label}</span>)}
         </span>
       </div>
+      {/* the squares answer the mouse only; this gives each day's figure to the keyboard and to screen readers */}
+      <details className="mt-3 text-xs text-muted">
+        <summary className="inline-flex min-h-8 cursor-pointer select-none items-center rounded-md hover:text-ink max-sm:min-h-11">Show {span} as a table</summary>
+        {!byMonth.length ? <p className="mt-1">No reading in {span}.</p> : (
+          <table className="mt-1 w-full max-w-xs tabular-nums">
+            <caption className="sr-only">Reading time on each day of {span} with reading, by month, the latest first</caption>
+            <thead><tr className="text-left"><th scope="col" className="label py-1">Day</th><th scope="col" className="label py-1 text-right">Read</th></tr></thead>
+            {byMonth.map((m) => (
+              <tbody key={m.key}>
+                <tr className="border-t border-line">
+                  <th scope="rowgroup" className="py-1.5 text-left font-semibold text-ink">{m.label}</th>
+                  <td className="py-1.5 text-right text-ink">{fmtLong(m.total)} · {m.days.length} {m.days.length === 1 ? "day" : "days"}</td>
+                </tr>
+                {m.days.map((d) => <tr key={d.key} className="border-t border-line/60"><td className="py-1 pl-3">{format(d.date, "EEE d MMM")}</td><td className="py-1 text-right">{fmtLong(d.seconds)}</td></tr>)}
+              </tbody>
+            ))}
+          </table>
+        )}
+        <p className="mt-1.5 text-faint">Days without reading are left out.</p>
+      </details>
     </div>
   );
 }

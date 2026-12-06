@@ -139,7 +139,7 @@ export default function Globe3D({ world, points, arcs, current, focus, activeSlu
     const g = gRef.current; if (!g) return;
     const max = points.reduce((m, p) => Math.max(m, p.weight), 1);
     g.pointsData(points)
-      .pointAltitude((d) => 0.01 + 0.11 * Math.sqrt((d as GPoint).weight / max))
+      .pointAltitude((d) => 0.01 + 0.11 * ((d as GPoint).weight / max))      // a column's height is a length: linear in the count (R11)
       .pointRadius((d) => 0.2 + 0.62 * Math.sqrt((d as GPoint).weight / max))
       .pointColor((d) => { const p = d as GPoint; return p.slug === activeSlug ? colors.ink : p.visited ? colors.accent : alpha(colors.faint, 0.7); });
   }, [points, activeSlug, colors]);

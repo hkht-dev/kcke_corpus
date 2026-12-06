@@ -78,6 +78,11 @@ COMMIT=$(git -C "$REPO" rev-parse --verify --quiet "${COMMIT_ARG:-$UPSTREAM}^{co
 git -C "$REPO" merge-base --is-ancestor "$COMMIT" "$UPSTREAM" || die "commit ${COMMIT:0:12} is not on the pushed branch $UPSTREAM — push it first (a release is made from pushed commits only)"
 DATA=$(git -C "$REPO" log -1 --format=%H "$COMMIT" -- "${DATA_PATHS[@]}")
 [ -n "$DATA" ] || die "no commit up to ${COMMIT:0:12} touches the data folders (${DATA_PATHS[*]})"
+# In a shallow clone git sees every file as added at the edge commit: once the last real data commit lies beyond the
+# edge, the line above finds the edge instead — the same data under another pin. Stop rather than pin it.
+if [ "$(git -C "$REPO" rev-parse --is-shallow-repository 2>/dev/null)" = true ] && grep -qx "$DATA" "$(git -C "$REPO" rev-parse --absolute-git-dir)/shallow" 2>/dev/null; then
+  die "the clone of $REPO is too shallow to find the data commit: ${DATA:0:12} is the edge of its history, not necessarily the last commit that changed the data. Deepen it — git -C $REPO fetch --deepen=500 (or --unshallow) — and run again"
+fi
 SLUG=$(git -C "$REPO" remote get-url "${UPSTREAM%%/*}" 2>/dev/null | sed -E 's#^.*[:/]([^/:]+/[^/]+)$#\1#; s#\.git$##' || true)
 [ -n "$SLUG" ] || SLUG=$(basename "$REPO")
 say "app commit ${COMMIT:0:12} of $UPSTREAM, data commit ${DATA:0:12}; Lovable clone $LOVABLE_DIR; PUSH=$PUSH; work folder $WORK_DIR"

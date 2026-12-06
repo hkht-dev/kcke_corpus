@@ -1,18 +1,2 @@
-# Vāṇī Atlas — robots.txt
-# A private library: reading requires sign-in and approval by an administrator.
-# Every page carries <meta name="robots" content="noindex, nofollow">; crawlers may fetch a page to read that
-# instruction, and will find only the sign-in page. The data files are not served without an access pass.
-# (If the library is ever opened to the public: restore "Allow: /" and remove the Disallow lines for the data
-#  folders — search engines need them to render the pages. scripts/prerender.mjs adds the Sitemap line of an open build.)
-
 User-agent: *
-Disallow: /index/
-Disallow: /corpus/
-Disallow: /kg/
-Disallow: /pagefind/
-Disallow: /api/
-Disallow: /admin/
-Disallow: /embed/
-Disallow: /me
-Disallow: /login
-Disallow: /search
+Disallow: /

@@ -7,6 +7,9 @@
  * While the gate is closed no app route is mounted, so no corpus, index, knowledge-graph or search request
  * can fire. The gate is on whenever Supabase is configured and VITE_REQUIRE_ACCESS is not "0"; without
  * Supabase (plain local development) it lets everything through.
+ * Every failure after sign-in — no connection, a service that answers with an error or not at all, a data pass that
+ * cannot be had — ends on the one "Cannot verify your access right now" screen, with the cause in plain words, when
+ * the last clear answer came, Retry and Sign out; it asks again by itself.
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
@@ -18,7 +21,7 @@ import { applyTheme } from "@/components/shell/theme";
 import { Spinner } from "@/components/shell/Splash";
 import { usePrefs } from "@/lib/store";
 import { accessRequired, checkAccess, rememberReturnPath, signOut, takeReturnPath, useAccess, watchAccess, type AccessStatus } from "./access";
-import { Landing, ThemeButton, Wordmark } from "./Landing";
+import { Landing, PrivacyNote, ThemeButton, Wordmark } from "./Landing";
 
 const SITE = "Vāṇī Atlas";
 const TITLES: Record<Exclude<AccessStatus, "approved">, string> = {
@@ -52,7 +55,8 @@ function Gate() {
   useEffect(() => {
     const was = previous.current;
     previous.current = status;
-    if (status === "signed-out" && !embedded) rememberReturnPath(loc.pathname + loc.search);
+    // the whole address, #fragment included: a shared link to a passage still opens at that passage after sign-in
+    if (status === "signed-out" && !embedded) rememberReturnPath(loc.pathname + loc.search + loc.hash);
     if (was === "approved" && status !== "approved") queries.clear(); // nothing that was read stays in memory
     if (status === "approved" && was !== "approved") {
       // back from the sign-in round trip (which always lands on "/"): continue to the page that was asked for
@@ -71,19 +75,32 @@ function Gate() {
 
 /* ------------------------------------------------------------------ screens */
 
-/** Quiet splash while the server is asked — shown on every page load, so it stays calm and brief. */
+/**
+ * Quiet splash while the server is asked — shown on every page load, so it stays calm and brief. A check has a time
+ * limit (then the "cannot verify" screen takes over); until then, after a few seconds, the reader can still leave.
+ */
 function Checking() {
-  const [slow, setSlow] = useState(false);
-  useEffect(() => { const t = window.setTimeout(() => setSlow(true), 1500); return () => window.clearTimeout(t); }, []);
+  const [stage, setStage] = useState<0 | 1 | 2>(0);
+  const [leaving, setLeaving] = useState(false);
+  useEffect(() => {
+    const a = window.setTimeout(() => setStage(1), 1500);
+    const b = window.setTimeout(() => setStage(2), 5000);
+    return () => { window.clearTimeout(a); window.clearTimeout(b); };
+  }, []);
   return (
-    <div role="status" aria-live="polite" className="grid min-h-dvh place-items-center bg-bg px-4 text-muted">
+    <div className="grid min-h-dvh place-items-center bg-bg px-4 text-muted">
       <div className="flex flex-col items-center gap-4 text-center">
         <BrandMark className="size-12 rounded-[14px] shadow-e2" />
         <div className="font-display text-2xl font-semibold tracking-tight text-ink">Vāṇī <span className="gradient-text">Atlas</span></div>
-        <div className="flex h-5 items-center gap-2 text-sm">
+        <div role="status" aria-live="polite" className="flex h-5 items-center gap-2 text-sm">
           <Spinner className="size-4" />
-          <span className={slow ? undefined : "sr-only"}>Checking your access…</span>
+          <span className={stage ? undefined : "sr-only"}>{stage === 2 ? "Still checking your access…" : "Checking your access…"}</span>
         </div>
+        {stage === 2 && (
+          <button type="button" className="btn btn-sm" disabled={leaving} onClick={() => { setLeaving(true); void signOut(); }}>
+            <LogOut aria-hidden className="size-4" />{leaving ? "Signing out…" : "Sign out"}
+          </button>
+        )}
       </div>
     </div>
   );
@@ -128,16 +145,20 @@ const COPY: Record<"pending" | "blocked" | "error", { icon: ReactNode; tone: str
   error: { icon: <CloudOff aria-hidden className="size-6" />, tone: "bg-raised text-muted", title: "Cannot verify your access right now", again: "Retry" },
 };
 
-/** Signed in, but not (or no longer) let in: waiting for approval, blocked, or the question could not be asked. */
+const since = (at: number, now: number) => (now - at < 15_000 ? "just now" : `${formatDistanceToNowStrict(at)} ago`);
+
+/** Signed in, but not (or no longer) let in: waiting for approval, blocked, or the question could not be answered. */
 function Waiting({ status }: { status: "pending" | "blocked" | "error" }) {
   const email = useAccess((s) => s.email);
   const busy = useAccess((s) => s.busy);
   const checkedAt = useAccess((s) => s.checkedAt);
+  const okAt = useAccess((s) => s.okAt);
   const problem = useAccess((s) => s.error);
   const [leaving, setLeaving] = useState(false);
   const now = useNow(10_000);
   const c = COPY[status];
-  const ago = checkedAt ? (now - checkedAt < 15_000 ? "just now" : `${formatDistanceToNowStrict(checkedAt)} ago`) : null;
+  const ago = checkedAt ? since(checkedAt, now) : null;
+  const lastAnswer = status === "error" && okAt ? ` · last answer ${since(okAt, now)}` : "";
 
   return (
     <Shell>
@@ -147,15 +168,15 @@ function Waiting({ status }: { status: "pending" | "blocked" | "error" }) {
 
         {status === "pending" && (
           <p className="mt-3 text-pretty text-muted">
-            An administrator will approve it. This page checks by itself every half minute, so you can leave it open — or close it and sign in again later.
+            An administrator will look at your request and decide. This page checks by itself every half minute, so you can leave it open — or close it and sign in again later.
           </p>
         )}
         {status === "blocked" && (
           <p className="mt-3 text-pretty text-muted">
-            An administrator has switched off access for this account. If you think this is a mistake, please get in touch with the person who invited you.
+            An administrator has switched off access for this account. This page checks again by itself every minute. If you think this is a mistake, please get in touch with the person who invited you.
           </p>
         )}
-        {status === "error" && <p role="alert" className="mt-3 text-pretty text-muted">{problem ?? "Something went wrong. Please try again."}</p>}
+        {status === "error" && <p role="alert" className="mt-3 text-pretty text-muted">{problem ?? "Something went wrong. This page tries again by itself."}</p>}
 
         {email && (
           <p className="mt-5 text-sm text-muted">
@@ -172,11 +193,15 @@ function Waiting({ status }: { status: "pending" | "blocked" | "error" }) {
           </button>
         </div>
 
-        <p role="status" aria-live="polite" className="mt-4 h-4 text-xs text-faint">{busy ? "Checking…" : ago ? `Last checked ${ago}` : ""}</p>
+        <p role="status" aria-live="polite" className="mt-4 min-h-4 text-xs text-faint">{busy ? "Checking…" : ago ? `Last checked ${ago}${lastAnswer}` : ""}</p>
       </div>
       {status === "pending" && (
-        <p className="mt-4 text-center text-xs text-faint">Signed in with the wrong address? Sign out and use the one you were invited with.</p>
+        <div className="mt-4 space-y-1 text-center text-xs text-faint">
+          <p>If you were invited, tell the person who invited you that you have signed in.</p>
+          <p>Signed in with the wrong address? Sign out and use the one you were invited with.</p>
+        </div>
       )}
+      <PrivacyNote className="mx-auto mt-6 w-full max-w-sm" />
     </Shell>
   );
 }

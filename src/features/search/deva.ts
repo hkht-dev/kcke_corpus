@@ -52,6 +52,59 @@ export function devanagariToIast(text: string): string {
   return out.replace(/\s+/g, " ").trim();
 }
 
+/* ------------------------------------------------------------------ everyday spellings */
+/**
+ * Names and words of Sanskrit as they are commonly written in English, and as the texts spell them once diacritics
+ * are set aside (Kṛṣṇa → krsna). The texts use the scholarly spelling almost everywhere; "Krishna", "Chaitanya" or
+ * "Vrindavan" are found mostly in letters, where the spelling is the writer's (review finding A4a-07: "Krishna"
+ * 3,711 results against 29,330 for "krsna"). Only whole words are looked up; a shorter form finds the longer ones
+ * by itself ("vrndavan" finds vṛndāvana).
+ */
+const EVERYDAY: Record<string, string> = Object.fromEntries(Object.entries({
+  krsna: "krishna krisna krishn krshna", krsnas: "krishnas", krsnaloka: "krishnaloka", krsnadasa: "krishnadas krishnadasa", radhakrsna: "radhakrishna",
+  caitanya: "chaitanya chaitanyas", caritamrta: "charitamrita charitamrta", caitanyacaritamrta: "chaitanyacharitamrita", mahaprabhu: "mahaprabhu",
+  vrndavana: "vrindavan vrindavana vrindaban vrindabana brindavan brindaban brindavana", vraja: "braj brij vraj", navadvipa: "navadwip navadvip nabadwip",
+  dvaraka: "dwarka dwaraka dvarka", kuruksetra: "kurukshetra", jagannatha: "jagannath jagnnath", prabhupada: "prabhupad prabhupadji",
+  sri: "shri shree", srila: "shrila", srimad: "shrimad", srimati: "shrimati", bhagavata: "bhagwat bhagvat", bhagavatam: "bhagwatam bhagvatam",
+  bhagavad: "bhagvad bhagwad", bhagavan: "bhagwan bhagvan", gita: "geeta", siva: "shiva shiv", visnu: "vishnu", vaisnava: "vaishnava vaishnav vaisnav",
+  vaisnavas: "vaishnavas", narayana: "narayan", nrsimha: "nrisimha nrisingha narsingh narasingha", prahlada: "prahlad", dhruva: "dhruv", prthu: "prithu",
+  hrsikesa: "hrishikesh hrishikesha", rsi: "rishi", rsis: "rishis", maharsi: "maharishi", upanisad: "upanishad", upanisads: "upanishads",
+  isopanisad: "ishopanishad isopanishad", sastra: "shastra", sastras: "shastras", sloka: "shloka", slokas: "shlokas", asrama: "ashram ashrama",
+  asramas: "ashrams ashramas", varnasrama: "varnashram varnashrama", grhastha: "grihastha grihasta", grhasthas: "grihasthas", brahmacari: "brahmachari",
+  brahmacaris: "brahmacharis", brahmacarya: "brahmacharya", sannyasa: "sanyas sannyas sanyasa", sannyasi: "sanyasi", acarya: "acharya", acaryas: "acharyas",
+  ksatriya: "kshatriya", ksatriyas: "kshatriyas", vaisya: "vaishya", sudra: "shudra", sudras: "shudras", kirtana: "kirtan", sankirtana: "sankirtan",
+  harinama: "harinam", prasada: "prasad", svami: "swami", svamis: "swamis", isvara: "ishwar ishvara iswara", sakti: "shakti", sankara: "shankar shankara",
+  sankaracarya: "shankaracharya", canakya: "chanakya", candra: "chandra", laksmi: "lakshmi laxmi", laksmana: "lakshman lakshmana", dhrtarastra: "dhritarashtra",
+  yudhisthira: "yudhishthir yudhishthira yudhistir", bhisma: "bhishma", moksa: "moksha", amrta: "amrita", smrti: "smriti", sruti: "shruti", prakrti: "prakriti",
+  krpa: "kripa", ramayana: "ramayan", mahabharata: "mahabharat", nityananda: "nityanand", gauranga: "gaurang", haridasa: "haridas", kesava: "keshava keshav",
+}).flatMap(([corpus, everyday]) => everyday.split(" ").map((e) => [e, corpus])));
+/** Lower case, diacritics off, punctuation out: how a word is looked up in the table above. */
+const plainWord = (w: string) => w.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[’']s$/, "s").replace(/[^a-z0-9]/g, "");
+/** The query again with the texts' spelling of every everyday name in it ("Krishna consciousness" → "krsna consciousness"); null when there is none. */
+export function spellingsOf(text: string): string | null {
+  if (/^\s*".+"\s*$/.test(text) || hasDevanagari(text)) return null;
+  let changed = false;
+  const out = text.trim().split(/\s+/).map((w) => {
+    const parts = w.split(/-/);
+    const mapped = parts.map((p) => { const k = plainWord(p); const c = EVERYDAY[k]; if (c) { changed = true; return c; } return p; });
+    return mapped.join("-");
+  });
+  return changed ? out.join(" ") : null;
+}
+/**
+ * A forgiving key for comparing a typed word with a head-word of the dictionary or the śloka index (review idea
+ * A1b-19): Devanagari read as IAST, diacritics off, and the common English ways of writing Sanskrit sounds made one —
+ * sh/ṣ/ś → s, ch → c (chh → ch), w → v, ee → i, oo → u, a ṛ written "ri" → r, a final a dropped. Use it on BOTH sides:
+ * looseKey("Krishna") === looseKey("kṛṣṇa") === "krsn".
+ */
+export function looseKey(s: string): string {
+  let t = (hasDevanagari(s) ? devanagariToIast(s) : s).normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z\s]/g, "");
+  t = t.split(/\s+/).map((w) => EVERYDAY[w] ?? w).join(" ");
+  t = t.replace(/chh/g, "\u0001").replace(/ch/g, "c").replace(/\u0001/g, "ch").replace(/sh/g, "s").replace(/w/g, "v").replace(/ee/g, "i").replace(/oo/g, "u")
+    .replace(/(^|\s|[^aeiou\s])ri(?=[^aeiouy\s])/g, "$1r");
+  return t.split(/\s+/).map((w) => (w.length > 3 ? w.replace(/a$/, "") : w)).join(" ").trim();
+}
+
 export interface QueryPlan {
   /** what to search first */
   primary: string;

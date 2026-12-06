@@ -1,8 +1,8 @@
 # Audit build — progress
 
-Written by `scripts/audit/progress.py` at 2026-12-06 06:03 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
+Written by `scripts/audit/progress.py` at 2026-12-06 06:14 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
 
-**730 findings: 56 fixed, 4 partly, 0 need the owner, 0 upstream, 0 deferred, 0 left as they are, 0 not reproduced, 670 open (56 closed, 7 %).**
+**730 findings: 96 fixed, 7 partly, 0 need the owner, 0 upstream, 0 deferred, 0 left as they are, 0 not reproduced, 627 open (96 closed, 13 %).**
 
 ## By severity
 
@@ -10,9 +10,9 @@ Written by `scripts/audit/progress.py` at 2026-12-06 06:03 UTC. Source: `docs/au
 |---|---|---|---|---|---|---|---|---|---|
 | critical | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 |
 | high | 19 | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 14 |
-| medium | 243 | 31 | 1 | 0 | 0 | 0 | 0 | 0 | 211 |
-| low | 318 | 20 | 2 | 0 | 0 | 0 | 0 | 0 | 296 |
-| upgrade ideas | 144 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 143 |
+| medium | 243 | 46 | 3 | 0 | 0 | 0 | 0 | 0 | 194 |
+| low | 318 | 43 | 3 | 0 | 0 | 0 | 0 | 0 | 272 |
+| upgrade ideas | 144 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 141 |
 
 ## By package
 
@@ -21,25 +21,25 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | Package | All | fixed | partly | not-reproduced | wontfix | needs-owner | upstream | deferred | open | Builder |
 |---|---|---|---|---|---|---|---|---|---|---|
 | talks-text | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 05:52 |
-| talks-ui | 19 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | at work since 06 Dec 05:52 |
+| talks-ui | 19 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | at work since 06 Dec 05:52 |
 | letters-people | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 | at work since 06 Dec 05:52 |
 | reader-verse | 25 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | at work since 06 Dec 05:52 |
 | reader-books | 8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 7 | at work since 06 Dec 05:52 |
 | language | 5 | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
-| timeplace-days | 25 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | at work since 06 Dec 05:52 |
-| timeplace-places | 12 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | at work since 06 Dec 05:52 |
-| home-journeys-network | 20 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | at work since 06 Dec 05:52 |
+| timeplace-days | 25 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | at work since 06 Dec 05:52 |
+| timeplace-places | 12 | 8 | 1 | 0 | 0 | 0 | 0 | 0 | 3 | at work since 06 Dec 05:52 |
+| home-journeys-network | 20 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 11 | at work since 06 Dec 05:52 |
 | search | 28 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 26 | at work since 06 Dec 05:52 |
 | palette | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 05:52 |
-| sem | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 | at work since 06 Dec 05:52 |
-| explore | 22 | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 05:52 |
-| kg-panel | 8 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 05:52 |
-| kg-atlas | 25 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | at work since 06 Dec 05:52 |
+| sem | 14 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | at work since 06 Dec 05:52 |
+| explore | 22 | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | at work since 06 Dec 05:52 |
+| kg-panel | 8 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 4 | at work since 06 Dec 05:52 |
+| kg-atlas | 25 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 19 | at work since 06 Dec 05:52 |
 | kg-catalogs | 12 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 11 | at work since 06 Dec 05:52 |
 | kg-generator | 27 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 27 | at work since 06 Dec 05:52 |
 | index-a | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | at work since 06 Dec 05:52 |
 | index-b | 30 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 30 | at work since 06 Dec 05:52 |
-| songs | 31 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 29 | at work since 06 Dec 05:52 |
+| songs | 31 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 27 | at work since 06 Dec 05:52 |
 | me-page | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | at work since 06 Dec 05:53 |
 | me-data | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | at work since 06 Dec 05:53 |
 | gate-client | 31 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 31 | at work since 06 Dec 05:53 |
@@ -54,11 +54,11 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | shared-text | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | at work since 06 Dec 05:53 |
 | shared-build | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | at work since 06 Dec 05:53 |
 | qa-smoke | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | at work since 06 Dec 05:53 |
-| qa-flows | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | at work since 06 Dec 05:53 |
-| release-ops | 19 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | at work since 06 Dec 05:53 |
+| qa-flows | 13 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | at work since 06 Dec 05:53 |
+| release-ops | 19 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | at work since 06 Dec 05:53 |
 | sync | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | at work since 06 Dec 05:53 |
 | docs-records | 41 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 41 | at work since 06 Dec 05:53 |
-| docs-guides | 9 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | at work since 06 Dec 05:53 |
+| docs-guides | 9 | 5 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | at work since 06 Dec 05:53 |
 | upstream | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | at work since 06 Dec 05:53 |
 | fidelity | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:53 |
 
@@ -132,6 +132,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | U9a | coordinator | needs-owner | Roadmap U9a (roles: reader, reviewer, administrator). Needs the owner's decision 2 (who administers and who reviews) and a database change that only the owner can apply in the Lovable project; the findings on the administrators' page that need no database change (A8a-19, A8a-20, A8a-21) are with gat |
 | docs-guides-x1 | docs-guides | fixed | docs/SEO.md said three more untrue things, checked against the code: (1) index.html 'default description, Open Graph and Twitter tags pointing to /og/default.png' — index.html carries the plain title/description 'A private library, by invitation.', twitter:card summary and no og:image (owner's decis |
 | docs-guides-x2 | docs-guides | fixed | docs/LOVABLE_SUPABASE.md §1 said a visitor sees 'six key numbers about the corpus, what members find' and §6 that 'six generic share pictures' are sent to every visitor — both untrue since the owner's decision of 6 Dec: Landing.tsx shows only the name, the sign-in card and 'How you get in' (3 steps) |
+| language-x1 | language | fixed | Phone targets of the word pages and the dictionary (R12: standalone controls at least 44 px), found by measuring every control inside <main> at 375 px. Word page: each book row of 'Where it appears' is a 44 px link on a phone (padding taken from the space between the rows); both halves of a verse ch |
 
 ## Needs the owner
 

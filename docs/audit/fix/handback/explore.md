@@ -25,12 +25,26 @@ Ports 5324/5325.
 
 (Filled in as each is closed; the status line of each is in `docs/audit/fix/status/explore.jsonl`.)
 
+Checked by the second builder in Chromium on the scratch build (port 5324) and marked, 06:00–06:10 UTC:
+- **fixed** A4b-03 (sunburst focus; second builder added the ring drawn above all arcs between two bands of the card
+  colour — the in-place stroke alone did not show on the verses arc in the light theme), A4b-04, A4b-07, A4b-09,
+  A4b-14, A4b-15, A4b-06, A4b-08, A4b-17, A10c-09, A4b-16 (second builder: 44 px summary on `/meaning`, sem's file),
+  A3a-06 (second builder: "On this day" honours the lens, timeplace-days' file), A9d-23 (`/source/*` row ended up
+  done by provenance under A6a-38; their rewrite replaced my one-line edit there).
+- Probes (scratch `probe/`): `b1.cjs` desktop (A4b-03/04/07/09/14/15/17, A10c-09), `b2.cjs` + `b2b.cjs` phone
+  (A4b-06/08/16, A9d-23), `b3.cjs` ring + source row, `b4/b5.cjs` home under a lens, `b6.cjs` meaning summary.
+
 ## Foreign files touched
 
 By the first builder (small Edits): `src/features/lectures/LecturesPage.tsx`, `src/features/lectures/QaPage.tsx`,
 `src/features/letters/LettersExplorer.tsx` (LensNotice in place of the lens banner), `src/features/timeplace/TimelinePage.tsx`
 (empty state offers; lane row), `src/features/journeys/GalleryPage.tsx`, `src/features/lectures/YearCategoryChart.tsx`,
 `src/features/embed/Configurator.tsx` (one-row scrolling rows on phones).
+
+By the second builder: `src/features/sem/SemPage.tsx` (one class on the "How this works" summary: `max-sm:-my-3
+max-sm:py-3`), `src/features/timeplace/OnThisDay.tsx` (7 lines: filter the groups by `useLensFilter().test`, the line
+"Within the time lens (…)", "within the time lens" in the empty message), `src/features/provenance/SourceBrowser.tsx`
+(one class on the action row — since replaced by the provenance builder's own one-row version).
 
 ## Requests
 

@@ -36,7 +36,7 @@ export default function Library() {
   const prose = m.data?.proseBooks ?? [];
   /* the prose books counted as /books counts them (./proseText: census): "chapters" are the numbered chapters, a
      chapter stored in parts once — not the 402 files. The manifest carries the figure once the index writes it. */
-  const proseIndex = useBooks();
+  const proseIndex = useBooks(!!m.data && !m.data.prose);
   const proseChapters = m.data?.prose?.chapters ?? (proseIndex.data ? censusOf(proseIndex.data).chapters : null);
   /* four books by length, named as examples (the texts before the Gītā's chapters are not a book of their own) */
   const named = [...prose].filter((p) => !followedBy(p.code)).sort((a, b) => b.words - a.words).slice(0, 4).map((p) => p.title);

@@ -88,11 +88,14 @@ export function useExplorer(name: CatalogName, opts: ExplorerOpts = {}) {
 export type Explorer = ReturnType<typeof useExplorer>;
 
 /* ------------------------------------------------------------------ pieces of the chrome */
-export function SurpriseButton({ ex, className }: { ex: Explorer; className?: string }) {
+/** `compact`: the dice alone, 44 × 44 px — on a phone it stands in the one row of the toolbar instead of taking a row
+    of its own under the title (design rule R12; review finding A5b-11). */
+export function SurpriseButton({ ex, className, compact }: { ex: Explorer; className?: string; compact?: boolean }) {
   return (
     <button type="button" onClick={() => void ex.surprise()} disabled={ex.drawing || (!ex.loaded.rows.length && !ex.loaded.order.length)}
-      className={cn("btn max-sm:h-11", className)}>
-      {ex.drawing ? <Loader2 className="size-4 animate-spin motion-reduce:animate-none" aria-hidden /> : <Dices className="size-4" aria-hidden />}Surprise me
+      aria-label={compact ? "Surprise me" : undefined} title={compact ? "Surprise me: an entry drawn at random" : undefined}
+      className={cn("btn max-sm:h-11", compact && "btn-icon size-11 shrink-0", className)}>
+      {ex.drawing ? <Loader2 className="size-4 animate-spin motion-reduce:animate-none" aria-hidden /> : <Dices className="size-4" aria-hidden />}{!compact && "Surprise me"}
     </button>
   );
 }
@@ -114,16 +117,19 @@ function DomainRail({ ex }: { ex: Explorer }) {
       : ex.shard ? (key === ex.shard && ex.exact ? ex.view.list.length : null)
       : L.status.get(key) === "ok" && !L.busy ? ex.view.byShard.get(key) ?? 0 : null;
   const allFigure = !narrowed ? L.catalogTotal : !ex.shard && ex.exact ? ex.view.list.length : null;
-  const chip = (active: boolean, dim = false) => cn("chip shrink-0 !py-1 transition-colors max-sm:min-h-11 max-sm:!px-3.5", active ? "!border-accent/50 !bg-accent-soft !text-accent" : "hover:border-faint hover:text-ink", dim && !active && "opacity-55");
+  // a domain without a match is marked by a dashed rim, not by fading its text (which would fall below 4.5:1 contrast)
+  const chip = (active: boolean, dim = false) => cn("chip shrink-0 !py-1 transition-colors max-sm:min-h-11 max-sm:!px-3.5", active ? "!border-accent/50 !bg-accent-soft !text-accent" : "hover:border-faint hover:text-ink", dim && !active && "!border-dashed");
+  // the figure of the chosen chip takes the chip's own colour: grey on the tinted ground fell below 4.5:1
+  const fig = (active: boolean, n: number) => <> <span className={cn("tabular-nums", !active && "text-faint")}>{nf(n)}</span></>;
   return (
     <nav aria-label="Domains" className="mb-4">
       <div className={cn("flex gap-1.5 pb-1", open ? "flex-wrap" : "overflow-x-auto scrollbar-thin sm:flex-wrap sm:overflow-visible")}>
-        <Link to={`${kgTo.catalog(ex.name)}${qs}`} aria-current={!ex.shard ? "page" : undefined} className={chip(!ex.shard)}>All domains{allFigure != null && <> <span className="tabular-nums text-faint">{nf(allFigure)}</span></>}</Link>
+        <Link to={`${kgTo.catalog(ex.name)}${qs}`} aria-current={!ex.shard ? "page" : undefined} className={chip(!ex.shard)}>All domains{allFigure != null && fig(!ex.shard, allFigure)}</Link>
         {shown.map((s) => {
           const n = figure(s.key);
           return (
             <Link key={s.key} to={`${kgTo.catalog(ex.name, s.key)}${qs}`} aria-current={ex.shard === s.key ? "page" : undefined} className={chip(ex.shard === s.key, narrowed && n === 0)}>
-              {s.label}{n != null && <> <span className="tabular-nums text-faint">{nf(n)}</span></>}
+              {s.label}{n != null && fig(ex.shard === s.key, n)}
             </Link>
           );
         })}
@@ -164,13 +170,18 @@ function YearBars({ years, y1, y2 }: { years: Map<number, number>; y1: number | 
 const selectCls = "h-11 rounded-full border border-line bg-surface px-2.5 text-xs text-ink outline-none focus-visible:border-accent sm:h-8";   // 44 px on a phone (R12)
 /** A row of filter chips. It wraps: on a wide screen under the toolbar, on a phone inside the "Filters" sheet. */
 export const ROW = "flex flex-wrap items-center gap-1.5";
-function Toolbar({ ex, slot, search = true, placeholder }: { ex: Explorer; slot?: ReactNode; search?: boolean; placeholder?: string }) {
+function Toolbar({ ex, slot, search = true, placeholder, progress = true, wide }: {
+  ex: Explorer; slot?: ReactNode; search?: boolean; placeholder?: string;
+  /** say how much of the catalogue is read, and offer to read the rest (off where the page says it in its own way) */ progress?: boolean;
+  /** 640 px and wider; below, one row: the text box, "Filters" and the dice */ wide: boolean;
+}) {
   const { f, view, set } = ex;
   const L = ex.loaded;
-  const wide = useMedia("(min-width: 640px)");
   const [sheet, setSheet] = useState(false);
   useEffect(() => { if (wide) setSheet(false); }, [wide]);
   const narrowed = ex.activeCount > 0 || ex.lensOn;
+  /** the page of all domains shows what is read so far: the largest domain first, the others when they are needed */
+  const partial = progress && !ex.shard && !narrowed && !ex.needAll && !L.complete;
   /* Figures and years of the whole list: counted when everything is read; from the index while only part is read
      (if the index carries them); otherwise not shown — never a figure counted from a part. */
   const fromIndex = !ex.exact && !narrowed ? ex.index : undefined;
@@ -223,31 +234,50 @@ function Toolbar({ ex, slot, search = true, placeholder }: { ex: Explorer; slot?
             {ex.text && <button type="button" aria-label="Clear the text filter" onClick={() => ex.setText("")} className="absolute right-0 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-faint hover:text-ink sm:right-2 sm:size-7"><X className="size-4" /></button>}
           </label>
         )}
-        {wide ? <>{kinds}{yearBoxes}{order}</> : (
+        {wide ? <>{kinds}{yearBoxes}{order}</> : <>
           <button type="button" onClick={() => setSheet(true)} aria-haspopup="dialog" className="btn h-11 shrink-0">
             <SlidersHorizontal className="size-4" aria-hidden />Filters
             {inSheet > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-accent-soft px-1.5 text-xs font-semibold tabular-nums text-accent">{inSheet}<span className="sr-only"> set</span></span>}
           </button>
-        )}
+          <SurpriseButton ex={ex} compact />
+        </>}
       </div>
       {wide && slot && <div className="mt-2.5">{slot}</div>}
-      <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted" aria-live="polite">
-        {L.done === 0 && L.busy ? <span>Reading {ex.shard ? "this domain" : ex.needAll ? "the domains" : "the largest domain"}…</span> : (
+      {/* one line says how much is listed and how much of the catalogue is read (it was a box of its own as well: on a
+          phone the two pushed the first entry below the screen — review finding A5b-11) */}
+      {/* on a phone the controls of this line keep the height of the text and get a 44 px touch area around it
+          (.touch-target, design rule R12); the line keeps 14 px from the row above, so the areas never overlap it */}
+      <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted max-sm:mt-3.5 max-sm:gap-y-3" aria-live="polite">
+        {L.done === 0 && L.busy ? <span>Reading {ex.shard ? "this domain" : ex.needAll ? "the domains" : "the largest domain"}…</span> : partial ? (
+          <span><span className="font-semibold tabular-nums text-ink">{nf(L.rows.length)}</span> of {nf(L.total)} {ex.meta.many} read
+            {L.busy ? <> · reading the next domain…</> : <span className="max-sm:hidden"> — the largest domain first; the others are read as you scroll on, search or filter</span>}</span>
+        ) : (progress || ex.exact || narrowed || ex.shard) ? (
           <span><span className="font-semibold tabular-nums text-ink">{nf(n)}</span> {n === 1 ? ex.meta.one : ex.meta.many}
             {ex.exact
               ? (narrowed ? <> of {nf(L.total)}</> : null)
-              : L.busy ? <> so far · reading {ex.shard ? "this domain" : "the other domains"}</>
+              : L.busy ? <> so far · reading {ex.shard ? "this domain" : <>the other domains ({L.done} of {L.order.length} read)</>}</>
               : <> read so far, of {nf(L.total)}</>}</span>
+        ) : null}
+        {progress && !ex.shard && !L.busy && L.failed > 0 && (
+          <span className="inline-flex flex-wrap items-center gap-x-2">{L.failed} {L.failed === 1 ? "domain" : "domains"} could not be read
+            <button type="button" onClick={L.retry} className="touch-target inline-flex items-center text-accent hover:underline sm:min-h-6">Try again</button></span>
         )}
+        {partial && !L.busy && <button type="button" onClick={L.more} className="touch-target inline-flex items-center text-accent hover:underline sm:min-h-6">Read all {L.order.length} domains</button>}
         {ex.lensOn && (
           <span className="inline-flex flex-wrap items-center gap-x-1.5 rounded-xl bg-accent-soft/60 px-2 py-0.5 text-ink">
             Time lens {ex.lens.from?.slice(0, 7) ?? "…"} – {ex.lens.to?.slice(0, 7) ?? "…"}
             {view.undated > 0 && <> · {nf(view.undated)} from sources without a date (verses, books, undated letters) not shown</>}
-            <button type="button" onClick={ex.lens.clearLens} className="inline-flex min-h-11 items-center underline decoration-dotted underline-offset-2 hover:text-accent sm:min-h-6">clear</button>
+            <button type="button" onClick={ex.lens.clearLens} className="touch-target inline-flex items-center underline decoration-dotted underline-offset-2 hover:text-accent sm:min-h-6">clear</button>
           </span>
         )}
-        {ex.activeCount > 0 && <button type="button" onClick={ex.clear} className="inline-flex min-h-11 items-center gap-1 text-accent hover:underline sm:min-h-6"><X className="size-3" />Clear filters</button>}
+        {ex.activeCount > 0 && <button type="button" onClick={ex.clear} className="touch-target inline-flex items-center gap-1 text-accent hover:underline sm:min-h-6"><X className="size-3" />Clear filters</button>}
       </div>
+      {/* every domain is being read (a search, a filter, an order by date, the time lens): how far it has come */}
+      {progress && !ex.shard && ex.needAll && L.busy && L.order.length > 1 && (
+        <div className="mt-2 h-0.5 overflow-hidden rounded-full bg-line" aria-hidden>
+          <div className="h-full rounded-full bg-accent transition-[width] duration-500 motion-reduce:transition-none" style={{ width: `${Math.max(3, ((L.done + L.failed) / L.order.length) * 100)}%` }} />
+        </div>
+      )}
       {!wide && (
         <Sheet open={sheet} onClose={() => setSheet(false)} side="bottom" title="Filters"
           footer={<>
@@ -262,33 +292,6 @@ function Toolbar({ ex, slot, search = true, placeholder }: { ex: Explorer; slot?
           </div>
         </Sheet>
       )}
-    </div>
-  );
-}
-
-/** What has been read on the page of all domains, and the way to read the rest. */
-function LoadProgress({ ex }: { ex: Explorer }) {
-  const L = ex.loaded;
-  if (ex.shard || (L.complete && !L.failed)) return null;
-  const all = L.order.length;
-  const got = L.order.reduce((a, s) => a + (L.status.get(s.key) === "ok" ? L.countOf(s.key) : 0), 0);
-  return (
-    <div role="status" aria-live="polite" className="mb-4 rounded-xl border border-line bg-surface px-3 py-2 text-xs text-muted">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="inline-flex min-w-0 items-center gap-2">
-          {L.busy && <Loader2 className="size-3.5 shrink-0 animate-spin text-accent motion-reduce:animate-none" aria-hidden />}
-          <span>
-            {L.done} of {all} domains read · {nf(got)} of {nf(L.total)} {ex.meta.many}
-            {L.failed ? <> · {L.failed} could not be read</> : null}
-            {!L.busy && !L.complete && <> — the largest first. The others are read as you scroll on, search or filter.</>}
-          </span>
-        </span>
-        <span className="flex shrink-0 gap-2">
-          {L.failed > 0 && !L.busy && <button type="button" onClick={L.retry} className="btn btn-sm max-sm:h-11">Try again</button>}
-          {!L.busy && !L.complete && <button type="button" onClick={L.more} className="btn btn-sm max-sm:h-11">Read all {all} domains</button>}
-        </span>
-      </div>
-      <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-line" aria-hidden><div className="h-full rounded-full bg-accent transition-[width] duration-500 motion-reduce:transition-none" style={{ width: `${Math.max(2, (got / Math.max(1, L.total)) * 100)}%` }} /></div>
     </div>
   );
 }
@@ -332,15 +335,22 @@ function Spotlight({ ex, render }: { ex: Explorer; render: (r: Row) => ReactNode
 }
 
 /** One sentence under the lede: the catalogue is a selection of what was extracted, and how it was chosen (review
-    finding A5b-06). The larger figure is the manifest's — the one the knowledge hub shows — or the index's own. */
+    finding A5b-06). The larger figure is the index's: what this catalogue was chosen from (scripts/build_kg.py: every
+    kind of source gets a share of the space, and inside it the entries ranked highest are taken). Where the manifest —
+    the figure the knowledge hub shows — counts otherwise, the difference is named: for the questions it counts every
+    question the extraction noted, the same wording found again included, while the catalogue chooses among the different
+    wordings. */
 function Selection({ ex }: { ex: Explorer }) {
   const manifest = useKgManifest().data;
-  const extracted = manifest?.counts?.[ex.name] ?? ex.index?.extracted;
+  const pool = ex.index?.extracted;
+  const noted = manifest?.counts?.[ex.name];
   const held = ex.loaded.catalogTotal;
-  if (!ex.index || !extracted || extracted <= held) return null;
+  if (!ex.index || !pool || pool <= held) return null;
+  const other = noted != null && noted > pool;
   return (
     <span className="mt-2 block text-sm">
-      A selection: {nf(held)} of the {nf(extracted)} {ex.meta.many} the extraction found are held here — from each kind of source (verses, books, talks, letters) the ones it ranked highest, as many as the site can carry.
+      A selection of {nf(held)} from {nf(pool)} {other ? `different ${ex.meta.many}` : "extracted"}: the highest ranked of each kind of source.
+      {other && <> The knowledge hub’s {nf(noted)} counts every {ex.meta.one} the extraction noted, repeats included.</>}
     </span>
   );
 }
@@ -358,6 +368,8 @@ export function ExplorerShell({ ex, children, filters, hero, search = true, plac
   const { meta, loaded, view } = ex;
   const manifestQ = useKgManifest();
   const domain = ex.domain?.label;
+  // below 640 px the dice stand in the toolbar's one row rather than on a row of their own under the title (A5b-11)
+  const wide = useMedia("(min-width: 640px)");
   const crumbsBase = [{ label: "Knowledge", to: kgTo.hub() }, { label: "Catalogues", to: BROWSE }];
 
   // the address names a domain this catalogue does not have: say so, and request nothing (review finding A9a-14)
@@ -385,7 +397,8 @@ export function ExplorerShell({ ex, children, filters, hero, search = true, plac
         // the figure is that of this page: of the domain on a domain page, of the whole catalogue otherwise (review finding A5b-02)
         eyebrow={<>Knowledge layer · {ex.index ? <>{nf(total)} {total === 1 ? meta.one : meta.many}{domain ? <> in {domain}</> : null}</> : "catalogue"}</>}
         // the tab title follows the h1 (components/Layout): name the domain there too, so a domain page is not titled like the whole catalogue
-        title={domain ? <>{meta.title}<span className="sr-only"> — {domain}</span></> : meta.title} lede={<>{meta.lede}<Selection ex={ex} /></>} actions={<SurpriseButton ex={ex} />} />
+        title={domain ? <>{meta.title}<span className="sr-only"> — {domain}</span></> : meta.title} lede={<>{meta.lede}<Selection ex={ex} /></>}
+        actions={wide || !toolbar ? <SurpriseButton ex={ex} /> : undefined} />
       <KgNotice className="mb-6" />
       {ex.indexQ.isLoading ? <Loading label="Opening the catalogue…" />
         : !ex.index ? (
@@ -397,8 +410,7 @@ export function ExplorerShell({ ex, children, filters, hero, search = true, plac
           <CatalogProvider name={ex.name} domains={ex.index.shards}>
             {rail && <DomainRail ex={ex} />}
             {hero}
-            {toolbar && <Toolbar ex={ex} slot={filters} search={search} placeholder={placeholder} />}
-            {progress && <LoadProgress ex={ex} />}
+            {toolbar && <Toolbar ex={ex} slot={filters} search={search} placeholder={placeholder} progress={progress} wide={wide} />}
             <Spotlight ex={ex} render={card} />
             {heading && <h2 className="sr-only">{domain ? `${meta.short}: ${domain}` : `${meta.short}: all domains`}</h2>}
             {loaded.missing ? <ErrorState error={loaded.error} title={<>The domain “{domain}” could not be read.</>} onRetry={loaded.retry} />

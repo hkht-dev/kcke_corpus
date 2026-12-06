@@ -147,10 +147,16 @@ const viewer = fs.readFileSync(path.join(ROOT, "src/features/pipeline/RawJson.ts
 if (!/return s4Redact\(text\)/.test(viewer)) { out.code.ok = false; fail("src/features/pipeline/RawJson.tsx: fetchRaw no longer returns s4Redact(text)"); }
 if (!/withheld\.length > 0\s*\?\s*<button[^\n]*saveText\(/.test(viewer)) { out.code.ok = false; fail("src/features/pipeline/RawJson.tsx: Download no longer comes from the withheld text when something was withheld"); }
 
-/* ── 4: generated data ── */
+/* ── 4: generated data ──
+   Text data (JSON, text, the gzip-packed page fragments of the full-text index) is searched with the broad detector and for
+   the addresses found in step 1. Binary files (the vectors of search by meaning, the word tables of the full-text index) and
+   the full-text index's own program files are searched for those addresses, byte for byte: in a binary file the broad
+   detector would only find chance byte sequences, and the program files are third-party code that names its authors. */
+const TEXT_DATA = /\.(json|txt|csv|tsv|xml|html?|md|pf_fragment)$/i;
 const lowerAddrs = [...addresses];
+const latinAddrs = lowerAddrs.map((a) => Buffer.from(a, "utf8").toString("latin1"));
 function scanTree(dir, { broad }) {
-  const res = { files: 0, bytes: 0, opened: 0, leaks: 0 };
+  const res = { files: 0, bytes: 0, opened: 0, textFiles: 0, leaks: 0 };
   if (!fs.existsSync(dir)) return { missing: true };
   for (const f of walkFiles(dir)) {
     let buf = fs.readFileSync(f);
@@ -158,8 +164,14 @@ function scanTree(dir, { broad }) {
     if (buf.length > 2 && buf[0] === 0x1f && buf[1] === 0x8b) { try { buf = zlib.gunzipSync(buf); res.opened += 1; } catch { /* not gzip after all */ } }
     res.bytes += buf.length;
     const latin = buf.toString("latin1");
-    const atSign = AT_RAW.test(latin);
-    if (!atSign) continue;
+    const isText = TEXT_DATA.test(f);
+    if (isText) res.textFiles += 1;
+    if (!AT_RAW.test(latin)) continue;
+    if (!isText) {
+      const low = latin.toLowerCase();
+      if (latinAddrs.some((a) => low.includes(a))) { res.leaks += 1; fail(`${rel(f)}: holds an address found in stage 4`); }
+      continue;
+    }
     const text = buf.toString("utf8");
     const low = unescape(text).toLowerCase();
     if (lowerAddrs.some((a) => low.includes(a))) { res.leaks += 1; fail(`${rel(f)}: holds an address found in stage 4`); continue; }
@@ -184,7 +196,7 @@ console.log(`  other at signs (not e-mail-like; letters and digits shown as x): 
 for (const [ctx, n] of others.slice(0, 12)) console.log(`    ${n} × ${JSON.stringify(ctx)}`);
 console.log(`viewer (redact.ts) run over ${nf(out.viewer.filesRun)} files: ${nf(out.viewer.withheldFiles)} with something withheld (${nf(out.viewer.withheldPlaces)} places; layout kept ${nf(out.viewer.layoutKept)}, rewritten whole ${nf(out.viewer.rewrittenWhole)}), ${nf(out.viewer.unchanged)} handed out unchanged; the other ${nf(out.files - out.viewer.filesRun)} files have no at sign and are handed out unchanged`);
 console.log(`code: ${out.code.ok ? "only the raw-file viewer reaches raw stage 4 files, through redact.ts" : `PROBLEM in ${out.code.files.join(", ") || "RawJson.tsx"}`}`);
-for (const [d, r] of Object.entries(out.generated)) console.log(`generated ${d}: ${r.missing ? "not there (skipped)" : `${nf(r.files)} files${r.opened ? ` (${nf(r.opened)} gzip opened)` : ""}, ${nf(r.leaks)} with an address`}`);
+for (const [d, r] of Object.entries(out.generated)) console.log(`generated ${d}: ${r.missing ? "not there (skipped)" : `${nf(r.files)} files (${nf(r.textFiles)} text data${r.opened ? `, ${nf(r.opened)} gzip opened` : ""}), ${nf(r.leaks)} with an address`}`);
 if (JSON_OUT) { fs.mkdirSync(path.dirname(path.resolve(JSON_OUT)), { recursive: true }); fs.writeFileSync(JSON_OUT, JSON.stringify(out, null, 1) + "\n"); console.log(`inventory written to ${JSON_OUT}`); }
 if (failures.length) {
   console.log(`\nFAIL — ${failures.length} problem(s):`);

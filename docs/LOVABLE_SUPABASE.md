@@ -317,9 +317,8 @@ deployments leave it out; that counts as true); `valid` — this request carries
 
 | `VANI_REQUIRE_ACCESS` (server) | The lock is |
 |---|---|
-| not set — the normal case | **ON** whenever it can work, i.e. the server has a signing secret, the database address and its public key. Lovable Cloud provides all three (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`), so **on Lovable Cloud it is on by itself**. Also **ON whenever `GITHUB_DATA_TOKEN` is set**, even if it cannot work: a host that holds the key to a private data repository never serves it unguarded (data is then refused). Otherwise off. |
-| `1` (also `true`, `on`, `yes`) | **ON, always.** If a setting is missing, nobody can open the data — it is refused, never served unguarded. |
-| `0` (also `false`, `off`, `no`) | **OFF, always — even when `GITHUB_DATA_TOKEN` is set.** Never set this on a host that holds a token for a private repository: it would hand the private files to everyone. |
+| not set — the normal case (also `1` or any other value) | **ON, always — and it fails closed.** To check people it needs a signing secret, the database address and its public key; Lovable Cloud provides all three (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`). If one of them is missing or blank (a key rotated, Lovable Cloud reconnected, a variable renamed), the lock stays on: data is refused (503, or 401 while passes can still be checked), nobody can open a session ("Cannot verify your access right now"), and the health check says `"ready":false`. Data is never served unguarded because a setting got lost (since the audit build of 6 Dec 2026; before, a missing setting switched the lock off). |
+| `0` (also `false`, `off`, `no`) | **OFF** — for a local copy without a login backend. **Ignored while `GITHUB_DATA_TOKEN` is set:** a host that holds the key to a private data repository never serves it unguarded. Never set it on the published site. |
 
 `VANI_ACCESS_SECRET` (server, secret, optional): at least 32 random characters, e.g. from `openssl rand -base64 48`. It
 signs the passes. Without it the signing key is derived from `SUPABASE_SERVICE_ROLE_KEY`, so nothing has to be set. A
@@ -334,7 +333,7 @@ The page calls `GET /api/access/session` and shows one line. Five wordings:
 |---|---|---|
 | Green dot: "Server lock on — data files are refused without a pass" | `enforced` and `ready` | Nothing. This is the intended state. |
 | Warning box: "**Server lock is on but not fully configured** — nobody can open the data until this is fixed. Ask the developer." | `enforced`, not `ready`: the server has no signing secret or no database address | Check that Lovable Cloud is enabled for the project (it provides the three `SUPABASE_…` values), re-publish. In this state readers are normally stopped earlier, at "Cannot verify your access right now", so this line is rarely seen. |
-| Warning box: "**Server lock OFF on this host** — the pages are hidden but the data files are not protected. Ask the developer." | `enforced` is false: `VANI_REQUIRE_ACCESS=0`, or the server has no database settings and no data token | Remove `VANI_REQUIRE_ACCESS=0` / enable Lovable Cloud, re-publish. |
+| Warning box: "**Server lock OFF on this host** — the pages are hidden but the data files are not protected. Ask the developer." | `enforced` is false: `VANI_REQUIRE_ACCESS=0` (a deployment older than the audit build also showed it when the database settings were missing) | Remove `VANI_REQUIRE_ACCESS=0`, re-publish. |
 | Grey dot: "This host has no access server (local or static copy)" | there is no `/api/access/session` here | Normal for `npm run dev`. On a public address it means the data is not protected (section 10). |
 | Amber dot: "Server lock: could not be checked" + **Retry** | network error, or the server answered with an error | Retry. If it stays, read the server log (lines starting `[access]`). |
 
@@ -406,7 +405,7 @@ What stays true even then:
 | `VITE_REQUIRE_ACCESS` | browser, build time | no | leave unset | `0` switches the browser gate off (sign-in becomes optional). See "The two switches must agree". |
 | `VITE_GOOGLE_AUTH` | browser, build time | no | leave unset on Lovable | `1` shows "Continue with Google" on a copy that does not run on Lovable and has a Google provider set up by hand in Supabase. |
 | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY` | server | the last one | Lovable Cloud provides them | Let the lock check people and sign passes. |
-| `VANI_REQUIRE_ACCESS` | server | no | normally unset | `1` insists on the lock, `0` switches it off (section 5). |
+| `VANI_REQUIRE_ACCESS` | server | no | leave unset | The lock is on unless this is `0`; `0` switches it off, except while `GITHUB_DATA_TOKEN` is set (section 5). |
 | `VANI_ACCESS_SECRET` | server | **yes** | optional | Signs the passes (section 5). |
 | `GITHUB_DATA_TOKEN` | server | **yes** | the owner, once the repository is to be private | Reads the data repository; turns the lock on by default (section 6). |
 | `DATA_REPO`, `DATA_REF`, `DATA_ORIGIN`, `DATA_ORIGIN_STAGE4` | server | no | see `docs/LOVABLE_DEPLOY.md` | Where the data comes from. |

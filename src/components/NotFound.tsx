@@ -13,7 +13,7 @@ const WAYS = [
   { to: to.library(), label: "Scriptures", icon: BookOpen, cls: "text-verses" },
   { to: to.lectures(), label: "Talks", icon: MicVocal, cls: "text-lectures" },
   { to: to.letters(), label: "Letters", icon: Mail, cls: "text-letters" },
-  { to: to.explore(), label: "Explore", icon: Compass, cls: "text-convo" },
+  { to: to.explore(), label: "Explore", icon: Compass, cls: "text-muted" },
 ] as const;
 
 export const NotFound = () => {

@@ -10,6 +10,9 @@ import { CardFoot, CardHead, CardMessage, CardSkeleton, EmbedShell, Md, Ornament
 import { MONTHS, canonVerseId, coveringId, dayNumber, excerpt, guessCol, isFullDate, monthDay, monthDayLabel, pickDaily, refLabel, type VerseLayer } from "./lib";
 
 const AUTHOR = "His Divine Grace A. C. Bhaktivedanta Swami Prabhupāda";
+/** Bengali script (the Caitanya-caritāmṛta) takes the bundled Bengali face and lang="bn", as in the reader
+ *  (isBengali in features/reader/lib, repeated here so the frame does not load the reader's helpers). */
+const isBengali = (s: string) => /[ঀ-৿]/.test(s);
 const dateLabel = (d: string | null | undefined) => (isFullDate(d) ? fmtDate(d) : d ? d.replace(/-00/g, "") : "Undated");
 const dot = <span className="px-1.5 text-faint" aria-hidden>·</span>;
 
@@ -46,7 +49,7 @@ function VerseCard({ rawId, pending, opts, kicker, msgId }: { rawId: string | un
   const purport = show("purport") && d?.purport_paragraphs?.length ? excerpt(d.purport_paragraphs[0].text, c ? 420 : 900) : null;
   const morePurport = !!purport && (purport.cut || (d?.purport_paragraphs?.length ?? 0) > 1);
   return (
-    <EmbedShell id={msgId ?? v.id} opts={opts} tone={opts.accent ? "var(--accent)" : "var(--c-verses)"} label={ref ? `${ref} — ${bookTitle}` : "Verse"}>
+    <EmbedShell id={msgId ?? v.id} opts={opts} tone={opts.accent ? "var(--accent)" : "var(--c-verses)"} label={ref ? `${ref} — ${bookTitle}` : "Verse"} shown={!pending && !v.loading && !!d}>
       {pending || v.loading ? <CardSkeleton compact={c} lines={5} /> : !d ? (
         <>
           <CardMessage compact={c} title="This verse could not be found">{rawId ? <>No verse file matches “{rawId}”.</> : "No verse was selected."}</CardMessage>
@@ -59,7 +62,7 @@ function VerseCard({ rawId, pending, opts, kicker, msgId }: { rawId: string | un
           <div className={cn(c ? "px-4 pb-4 pt-3" : "px-5 pb-6 pt-5 sm:px-7")}>
             {(deva || iast) && (
               <div className="text-center">
-                {deva && <p lang={book === "CC" ? "bn" : "sa"} className={cn("deva whitespace-pre-line text-ink", c ? "text-[1rem]" : "text-[1.2rem]")}>{deva}</p>}
+                {deva && <p lang={isBengali(deva) ? "bn" : "sa"} className={cn(isBengali(deva) ? "beng" : "deva", "whitespace-pre-line text-ink", c ? "text-[1rem]" : "text-[1.2rem]")}>{deva}</p>}
                 {iast && <p lang="sa-Latn" className={cn("whitespace-pre-line font-serif italic text-muted", deva && (c ? "mt-2" : "mt-3"), c ? "text-[0.9rem] leading-relaxed" : "text-[1.02rem] leading-[1.7]")}>{iast}</p>}
               </div>
             )}
@@ -120,7 +123,7 @@ export function EmbedLetter() {
   }, [d, m, c]);
   const to_ = m?.recipient_name?.trim();
   return (
-    <EmbedShell id={id} opts={opts} tone={opts.accent ? "var(--accent)" : "var(--c-letters)"} label={to_ ? `Letter to ${to_}` : "Letter"}>
+    <EmbedShell id={id} opts={opts} tone={opts.accent ? "var(--accent)" : "var(--c-letters)"} label={to_ ? `Letter to ${to_}` : "Letter"} shown={!q.isLoading && !!d && !!body}>
       {q.isLoading ? <CardSkeleton compact={c} lines={6} /> : !d || !body ? (
         <>
           <CardMessage compact={c} title="This letter could not be found">No letter file matches “{id}”.</CardMessage>
@@ -193,7 +196,7 @@ export function EmbedTalk() {
   const place = stub?.loc ?? lec?.location;
   const col = stub?.col ?? guessCol(id);
   return (
-    <EmbedShell id={id} opts={opts} tone={opts.accent ? "var(--accent)" : col === "CONV" ? "var(--c-convo)" : "var(--c-lectures)"} label={title}>
+    <EmbedShell id={id} opts={opts} tone={opts.accent ? "var(--accent)" : "var(--c-lectures)"} label={title} shown={!loading && !!lec}>
       {loading ? <CardSkeleton compact={c} lines={6} /> : !lec ? (
         <>
           <CardMessage compact={c} title="This talk could not be found">No lecture or conversation matches “{id}”.</CardMessage>
@@ -253,7 +256,7 @@ export function EmbedToday() {
   const max = Math.max(1, ...top.map((r) => r.talks + r.letters));
   const title = monthDayLabel(md);
   return (
-    <EmbedShell id="today" opts={opts} tone="var(--accent)" label={`On this day, ${title}`}>
+    <EmbedShell id="today" opts={opts} tone="var(--accent)" label={`On this day, ${title}`} shown={!days.isLoading && !days.isError}>
       {days.isLoading ? <CardSkeleton compact={c} lines={5} /> : days.isError ? (
         <CardMessage compact={c} title="The calendar could not be loaded">Please try again in a moment.</CardMessage>
       ) : (

@@ -1,6 +1,6 @@
 /** Site map: the single source for the header mega-menu, the mobile menu sheet, the tab bar and the footer. */
 import {
-  BookMarked, BookOpen, Braces, BrainCircuit, CalendarDays, CalendarRange, ClipboardCheck, CodeXml, Compass, Database, Globe, Highlighter, House, Info,
+  BookMarked, BookOpen, Braces, BrainCircuit, CalendarDays, CalendarRange, ClipboardCheck, Compass, Database, Globe, Highlighter, House, Info,
   LayoutDashboard, Languages, Library, Lightbulb, Mail, MapPin, MessageCircleQuestion, MicVocal, Music, Orbit, Route, ScrollText, Search, Shapes, Sparkles,
   TextSearch, TrendingUp, UserRound, Users, Waypoints, Workflow, type LucideIcon,
 } from "lucide-react";
@@ -69,19 +69,21 @@ export const NAV_GROUPS: NavGroup[] = [
       },
       { to: "/knowledge/asked", label: "Question atlas", desc: "The questions of the talks, mapped by year, kind, theme and asker", icon: MessageCircleQuestion, tone: "accent" },
       { to: "/knowledge/time", label: "Themes over time", desc: "How subject areas and concepts rise and fall across the years", icon: TrendingUp, tone: "accent" },
-      { to: kgTo.review(), label: "Review status", desc: "What a person has checked, and what is still pending", icon: ClipboardCheck, tone: "accent" },
+      { to: kgTo.review(), label: "Review status", desc: "How far the extraction has got and what awaits review", icon: ClipboardCheck, tone: "accent" },
     ],
   },
   {
     id: "more", label: "More", short: "More", blurb: "Your own reading, and how this site is made: every page is traceable to its unaltered source file.",
     items: [
       { to: to.me(), label: "My Atlas", desc: "Reading time, streaks and saved items", icon: LayoutDashboard, tone: "accent" },
-      { to: to.highlights(), label: "Highlights", desc: "Passages you have marked", icon: Highlighter, tone: "accent" },
+      // each label is the page's own h1 (design rule "nav label = page h1"; the tab title follows the label)
+      { to: to.highlights(), label: "Highlights & notes", desc: "Passages you have marked", icon: Highlighter, tone: "accent" },
       { to: to.whatsNew(), label: "What’s new", desc: "Recent additions and changes", icon: Sparkles, tone: "accent" },
       { to: to.sources(), label: "Source files", desc: "Browse the original JSON, untouched", icon: Braces, tone: "accent" },
       { to: to.pipeline(), label: "Extraction coverage", desc: "Which texts have a knowledge file, and which are waiting", icon: Workflow, tone: "accent" },
-      { to: to.openData(), label: "Open data", desc: "Download the indexes", icon: Database, tone: "accent" },
-      { to: to.embed(), label: "Embed", desc: "Put a verse or a talk on your own site", icon: CodeXml, tone: "accent" },
+      // not "Open data": the files are served to signed-in, approved readers only (the page says so); "open data" stays a palette word
+      { to: to.openData(), label: "Data files", desc: "The JSON files behind the site, for approved readers", icon: Database, tone: "accent" },
+      // Embed (/embed) is not listed while it is on hold: on a locked site an embed frame shows the sign-in page (STATUS_REPORT 9.5)
       { to: to.about(), label: "About", desc: "The project and its sources", icon: Info, tone: "accent" },
     ],
   },
@@ -116,13 +118,36 @@ export const activeGroup = (pathname: string): string | null => {
   return a ? NAV_GROUPS.find((g) => g.items.some((i) => i.to === a))?.id ?? null : null;
 };
 
-export interface TabDef { to: string; label: string; icon: LucideIcon; match: (p: string) => boolean }
+/**
+ * The tab a page lights in the bottom bar. The bar has five places and the menu five groups, so every page of the menu
+ * belongs to one tab, by the menu's own grouping: Read → Read; Listen & Letters, and the pages that place the talks and
+ * letters in time and space (timeline, globe, places, days) → Talks; the rest of Explore and the knowledge layer → Search
+ * (ways of finding); More → Me (your own reading, and how the site is made — where an app keeps its "about" pages).
+ * Only a page that is in no menu (the not-found page) lights nothing.
+ */
+const TALKS_TOO = new Set<string>([to.timeline(), to.globe(), to.places(), to.today()]);
+export function tabOf(pathname: string): string | null {
+  if (pathname === "/") return "home";
+  if (/^\/search(\/|$)/.test(pathname)) return "search";
+  if (/^\/(login|admin|embed)(\/|$)/.test(pathname)) return "me";
+  const item = activeNav(pathname);
+  const group = item ? NAV_GROUPS.find((g) => g.items.some((i) => i.to === item))?.id : null;
+  switch (group) {
+    case "read": return "read";
+    case "listen": return "talks";
+    case "explore": return TALKS_TOO.has(item!) ? "talks" : "search";
+    case "knowledge": return "search";
+    case "more": return "me";
+    default: return null;
+  }
+}
+export interface TabDef { id: string; to: string; label: string; icon: LucideIcon }
 export const TABS: TabDef[] = [
-  { to: to.home(), label: "Home", icon: House, match: (p) => p === "/" },
-  { to: to.library(), label: "Read", icon: BookMarked, match: (p) => /^\/(read|verse|compare|books|songs|slokas|dictionary)(\/|$)/.test(p) },
-  { to: to.lectures(), label: "Talks", icon: MicVocal, match: (p) => /^\/(lectures|qa)(\/|$)/.test(p) },
-  { to: to.search(), label: "Search", icon: Search, match: (p) => /^\/(search|meaning)(\/|$)/.test(p) },
-  { to: to.me(), label: "Me", icon: UserRound, match: (p) => /^\/(me|login)(\/|$)/.test(p) },
+  { id: "home", to: to.home(), label: "Home", icon: House },
+  { id: "read", to: to.library(), label: "Read", icon: BookMarked },
+  { id: "talks", to: to.lectures(), label: "Talks", icon: MicVocal },
+  { id: "search", to: to.search(), label: "Search", icon: Search },
+  { id: "me", to: to.me(), label: "Me", icon: UserRound },
 ];
 
 /** Tailwind classes per collection tone (kept literal so the compiler sees them). */

@@ -7,10 +7,12 @@
    one stated way (`readSource`). Everything a check reports is a difference between those two.
 
    The stated reading of a source text (the same for every kind; each check names what it adds):
-     · Unicode NFC; a run of white space is one space (line breaks and blank lines are layout, not words);
+     · Unicode NFC; a run of white space is one space (line breaks and blank lines are layout, not words), and so is a
+       space before a closing mark (" ;", " .", " )") or after an opening bracket;
      · a long or short dash ("—", "–") is a word of its own: spaces around it are layout;
      · link code of the source's conversion, `[[target|label]]`, reads as its label (the app shows the label);
-     · `*`/`**` around a passage mark emphasis: the page sets it in italics or bold, so the marks are not words.
+     · a pair of asterisks around a passage within one line (`*…*`, `**…**`) marks emphasis: the page sets it in
+       italics or bold, so the marks are not words. An asterisk without a partner is a character (a footnote mark).
    Nothing else is changed: a character the page adds, drops or re-types is a difference.
 
    Known faults of the SOURCE (and only those) are listed in ./known.json, each with its reason; a difference listed
@@ -148,21 +150,31 @@ export function textOf(node, skip = invisible) {
 }
 
 /* ------------------------------------------------------------------ words */
-/** The words of a text: NFC, white space collapsed, a dash a word of its own. */
+/** The words of a text: NFC, white space collapsed, a dash a word of its own, no space before a closing mark
+ *  ("heat ;" = "heat;") or after an opening bracket. */
 export function words(s) {
-  return s.normalize("NFC").replace(/\s*([—–])\s*/g, " $1 ").split(/[\s    ]+/).filter(Boolean);
+  return s.normalize("NFC").replace(/[    ]/g, " ").replace(/\s*([—–])\s*/g, " $1 ")
+    .replace(/\s+(?=[;:,.!?)\]’”])/g, "").replace(/([([‘“])\s+/g, "$1").split(/\s+/).filter(Boolean);
 }
-/** Link code `[[target|label]]` → label (a label may hold [...] or (...) of its own; inner code first). */
-const LINK = /\[\[([^[\]|\n]*)\|((?:[^[\]\n]|\[[^[\]\n]*\])*)\]\]/g;
+/** Emphasis marks: a pair of asterisks around a passage within one line (`*…*` italic, `**…**` bold) — how the pages
+ *  read them. An asterisk without a partner in its line is a character of the text (a footnote mark, "***"). */
+export const unstar = (s) => (s.includes("*") ? s.split("\n").map((l) => l.replace(/\*\*([^*\n]+)\*\*|\*([^*\n]+)\*/g, (_, b, i) => b ?? i)).join("\n") : s);
+/** Link code `[[target|label]]` → label: everything between "|" and the next "]]", every character of it (a label
+ *  may hold brackets of its own: "[[bg/9/4|[Bg. 9.4] ]]" → "[Bg. 9.4]"). A target has no space in it ("[[Someone may
+ *  say …" in a transcript is text). Code inside a label is read first. */
+const LINK = /\[\[([^\s[\]|]+)\|((?:(?!\[\[)[^\n])*?)\]\]/g;
 export function unlink(s) {
   for (let k = 0; k < 4 && s.includes("[["); k++) { const t = s.replace(LINK, (_, _t, label) => label.trim()); if (t === s) break; s = t; }
   return s;
 }
-/** The stated reading of a source text (see the head of this file). `stars: false` keeps asterisks (a text that does
- *  not use them as marks). */
-export function readSource(s, { stars = true } = {}) {
+/** The stated reading of a source text (see the head of this file). `stars`: "pairs" — asterisks in pairs within a
+ *  line are emphasis marks, a lone one is a character (purports, prose, letters); "all" — every asterisk is a mark
+ *  (a field whose convention is that, such as the word-for-word and the translation of a verse); false — every
+ *  asterisk is a character. */
+export function readSource(s, { stars = "pairs" } = {}) {
   let t = unlink(String(s ?? ""));
-  if (stars) t = t.replace(/\*+/g, "");
+  if (stars === "all") t = t.replace(/\*+/g, "");
+  else if (stars) t = unstar(t);
   return words(t);
 }
 /** Words of a page text in the same reading (the page's own asterisks, if any, are kept: a raw "*" is a difference). */

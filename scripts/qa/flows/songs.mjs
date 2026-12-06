@@ -1,6 +1,6 @@
 /* Section 13 of the feature tracker — songs: the song page, its stanza addresses and the sing-along view; a song found
  * by its title in the jump palette. */
-import { fold, heading, inView, nf, num, until } from "./lib.mjs";
+import { SkipFlow, fold, heading, inView, nf, num, until } from "./lib.mjs";
 
 const SONG = "src/features/songs/SongPage.tsx";
 
@@ -78,7 +78,7 @@ export default [
       const books = t.index("public/index/songs/books.json") ?? [], idx = t.index("public/index/songs/index.json")?.songs ?? [], authors = t.index("public/index/songs/authors.json") ?? [];
       const byId = new Map(idx.map((x) => [x.id, x]));
       const b = books.filter((x) => (x.chapters?.length ?? 0) > 1 && x.songs.length >= 20 && x.songs.length <= 120).sort((x, y) => y.songs.length - x.songs.length)[0];
-      if (!b) { t.warn("no songbook with sections and 20–120 songs in the index"); return; }
+      if (!b) throw new SkipFlow("no songbook with sections and 20–120 songs in the index");
       const LISTS = "src/features/songs/SongLists.tsx";
       const counter = page.locator("main [aria-live]").filter({ hasText: /^\s*[\d,]+ of [\d,]+\s*$/ }).first();
       const shown = async () => ((await counter.innerText().catch(() => "")) ?? "").split(" of ").map(num);
@@ -90,7 +90,8 @@ export default [
       const [x0, y0] = await until(async () => { const v = await shown(); return v[1] ? v : null; }, "the “x of y” line of the songbook");
       t.expect(x0 === b.songs.length && y0 === b.songs.length, `${nf(b.songs.length)} of ${nf(b.songs.length)} songs (songs/books.json)`, `${x0} of ${y0}`, LISTS);
       const sid = b.songs[b.songs.length - 1][1], song = byId.get(sid);
-      if (!song) { t.warn(`${sid} of ${b.id} is not in songs/index.json`); return; }
+      // two files of the same generator (scripts/build_songs.py) that disagree are a fault, not a reason to stop quietly
+      t.expect(!!song, `${sid}, the last song of ${b.id} in songs/books.json, also in songs/index.json`, "not there", "scripts/build_songs.py");
       t.step(`filter the songbook by “${song.t}”`);
       await page.getByPlaceholder("Filter this songbook…").fill(song.t);
       const [x1] = await until(async () => { const v = await shown(); return v[0] < y0 ? v : null; }, "fewer songs shown");

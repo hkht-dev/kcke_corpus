@@ -1,0 +1,12 @@
+{
+  "//": "Stricter type check, adopted file by file: node scripts/qa/tsc_strict.mjs compares its errors with scripts/qa/tsc_strict.baseline.json (counts per file may only shrink). Not used by the build or the release type check (tsconfig.json).",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "noUncheckedIndexedAccess": true
+  }
+}

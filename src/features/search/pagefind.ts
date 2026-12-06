@@ -2,9 +2,18 @@
  * Runtime loader for the static Pagefind bundle (built by scripts/build_search.mjs into public/pagefind).
  * The bundle is NOT part of the app bundle: it is fetched on first use from PAGEFIND_BASE — "/pagefind/" unless
  * VITE_PAGEFIND_BASE points somewhere else (a proxied path or a CDN). Nothing else in the search code knows the location.
+ *
+ * Pagefind finds the records that hold the words; everything else — what kind of text a record is, counting,
+ * filtering, sorting by date, the time lens, one result per talk — is done with the record table (table.ts).
  */
 import { BOOK_TITLES, catLabel } from "@/lib/refs";
 import { passNeedsHeader } from "@/features/me/pass";
+import { withMark } from "@/features/sem/arrive";
+import { KINDS, PAGEFIND_BASE, type Kind } from "./base";
+import { FACETS, SearchTable, loadTable, tableInMemory, type Facet } from "./table";
+import { spellingsOf } from "./deva";
+
+export { KINDS, PAGEFIND_BASE, FACETS, type Kind, type Facet };
 
 export type FilterCounts = Record<string, Record<string, number>>;
 export interface PagefindDoc {
@@ -39,7 +48,7 @@ export interface PagefindApi {
   preload: (q: string, o?: PagefindSearchOptions) => Promise<void>;
 }
 
-/** Thrown when pagefind.js is not there (e.g. dev server before `npm run search-index`). */
+/** Thrown when pagefind.js cannot be loaded: not built (development), or not reachable (network, an expired pass). */
 export class SearchIndexMissing extends Error {
   constructor(cause?: unknown) {
     super("The full-text search index is not available here.");
@@ -48,25 +57,24 @@ export class SearchIndexMissing extends Error {
   }
 }
 
-/** Where the bundle is served from, always with a trailing slash. Override with VITE_PAGEFIND_BASE. */
-export const PAGEFIND_BASE = ((import.meta.env.VITE_PAGEFIND_BASE as string | undefined)?.trim() || "/pagefind/").replace(/\/*$/, "/");
 /**
- * Three independent Pagefind instances (each with its own worker):
- *  - "fast"   never loads the filter index → a search for a very common word still answers in well under a second;
- *  - "facets" has every filter loaded → it returns per-facet counts and runs filtered searches, but Pagefind's counting
- *             is slow for words with tens of thousands of hits, so it must never hold up the result list;
- *  - "kinds"  only ever loads the "kind" filter and never a word index: it lists the records of each kind once per visit
- *             (see loadKindIndex), after which any result list can be split by kind without a filtered search.
+ * Two independent Pagefind instances (each with its own worker):
+ *  - "fast"   every word search. It never loads a filter: once an instance has a filter loaded, Pagefind counts it for
+ *             every search, and a search for a common word then takes ten times as long (measured 6 Dec 2026:
+ *             "krsna" 1.1 s against 10.1 s, "love" 0.11 s against 1.6 s on a busy machine).
+ *  - "browse" lists the records of a kind when nothing is typed (a filter-only search on the "kind" filter). Only a
+ *             visit that browses without words starts it.
+ * The kinds, counts and filters of a result list come from the record table, never from Pagefind.
  */
-export type Instance = "fast" | "facets" | "kinds";
+export type Instance = "fast" | "browse";
 const instances: Partial<Record<Instance, Promise<PagefindApi>>> = {};
 
-/** Load (once) and initialise Pagefind. Rejects with SearchIndexMissing when the bundle is absent. */
+/** Load (once) and initialise Pagefind. Rejects with SearchIndexMissing when the bundle cannot be loaded. */
 export function loadPagefind(which: Instance = "fast"): Promise<PagefindApi> {
   if (!instances[which]) {
     const p = (async () => {
       // A variable specifier + @vite-ignore keeps the bundler from resolving or bundling the file.
-      // The query string gives the facets and kinds instances their own module scope, hence their own workers.
+      // The query string gives the browse instance its own module scope, hence its own worker.
       const url = `${PAGEFIND_BASE}pagefind.js${which === "fast" ? "" : `?${which}`}`;
       let mod: PagefindApi;
       try {
@@ -89,14 +97,44 @@ export function loadPagefind(which: Instance = "fast"): Promise<PagefindApi> {
       const noWorker = await passNeedsHeader().catch(() => false);
       await mod.options({ excerptLength: 34, basePath: PAGEFIND_BASE, baseUrl: "/", ...(noWorker ? { noWorker: true } : {}) });
       await mod.init();
-      if (which === "facets") await mod.filters();
       return mod;
     })();
     instances[which] = p;
-    // allow a retry after a failure (e.g. the index is built while the dev server is running)
+    // allow a retry after a failure (a dropped connection, the index built while the dev server is running)
     p.catch(() => { delete instances[which]; });
   }
   return instances[which]!;
+}
+
+/* ------------------------------------------------------------------ the same words, the same results */
+/** A search text as Pagefind reads it: lower case, punctuation out, diacritics off, split into words. */
+function pagefindWords(text: string): string[] {
+  return text.toLocaleLowerCase().replace(/[\p{Pd}\p{Pe}\p{Pf}\p{Pi}\p{Po}\p{Ps}]/gu, "").split(/\s+/)
+    .map((w) => w.normalize("NFD").replace(/(?![゙゚])\p{M}/gu, "")).filter(Boolean);
+}
+/** a word whose longer forms fill more index chunks than this is too short to be extended (two letters, "the") */
+const MAX_SPAN = 8;
+/**
+ * Pagefind finds longer words that begin with a word typed ("surrender" → surrendered), but only in the index chunks
+ * it has loaded, and for a word it loads only the chunk the word itself falls in: "Krishna" counted 3,711 on a fresh
+ * page and 3,759 once a search for "krsna" had loaded the next chunk (review finding A4a-37). So before a search every
+ * chunk that holds longer forms of a typed word is loaded too — the first word of each such chunk, preloaded, loads it.
+ */
+function extensionProbes(text: string, starts: string[]): string[] {
+  if (!starts.length || /^\s*".+"\s*$/.test(text)) return [];
+  const chunkOf = (w: string) => {
+    let lo = 0, hi = starts.length - 1, at = 0;
+    while (lo <= hi) { const mid = (lo + hi) >> 1; if (starts[mid] <= w) { at = mid; lo = mid + 1; } else hi = mid - 1; }
+    return at;
+  };
+  const out = new Set<string>();
+  for (const w of pagefindWords(text)) {
+    if (w.length < 3) continue;
+    const first = chunkOf(w), last = chunkOf(`${w}￿`);
+    if (last - first + 1 > MAX_SPAN) continue;
+    for (let j = first + 1; j <= last; j++) out.add(starts[j]);
+  }
+  return [...out];
 }
 
 /* ------------------------------------------------------------------ searches, kept for a moment */
@@ -105,18 +143,67 @@ const searches = new Map<string, Promise<PagefindResponse>>();
 /**
  * `search` on one instance, the last few kept: the search page gets at once what the palette has just searched (its
  * "all results" row opens the page on the same words), or what its own route started while the page's code was loading
- * (features/search/routes.tsx). Pagefind would search again for every call.
+ * (features/search/routes.tsx). Pagefind would search again for every call. A word search first loads every index
+ * chunk the words' longer forms lie in, so the same words give the same results whatever was searched before.
  */
 export function pagefindSearch(which: Instance, text: string | null, opts?: PagefindSearchOptions): Promise<PagefindResponse> {
   const o = opts && Object.keys(opts).length ? opts : undefined;
   const key = JSON.stringify([which, text, o ?? null]);
   const had = searches.get(key);
   if (had) { searches.delete(key); searches.set(key, had); return had; }      // most recently used last
-  const p = loadPagefind(which).then((pf) => pf.search(text, o));
+  const p = (async () => {
+    const pf = await loadPagefind(which);
+    if (text) {
+      const t = await loadTable().catch(() => null);
+      const probes = extensionProbes(text, t?.chunkStarts ?? []);
+      if (probes.length) await pf.preload(probes.join(" ")).catch(() => {});
+    }
+    return pf.search(text, o);
+  })();
   searches.set(key, p);
   p.catch(() => { if (searches.get(key) === p) searches.delete(key); });
   while (searches.size > SEARCHES_KEPT) searches.delete(searches.keys().next().value as string);
   return p;
+}
+
+const kindLists = new Map<Kind, Promise<Map<string, PagefindHit>>>();
+/**
+ * Every record of one kind, by id: a filter-only search in the "browse" instance, once per visit. Used to draw a list
+ * that is browsed without words (the record table says which records it holds; Pagefind has their text).
+ */
+export function recordsOfKind(kind: Kind): Promise<Map<string, PagefindHit>> {
+  let p = kindLists.get(kind);
+  if (!p) {
+    const q = loadPagefind("browse").then((pf) => pf.search(null, { filters: { kind } })).then((res) => new Map(res.results.map((h) => [h.id, h])));
+    kindLists.set(kind, q);
+    q.catch(() => { if (kindLists.get(kind) === q) kindLists.delete(kind); });
+    p = q;
+  }
+  return p;
+}
+
+/** A word search together with the texts' own spelling of everyday names ("Krishna" → krsna): what was found. */
+export interface WordSearch {
+  /** the hits of every spelling searched, best first, each record once */
+  results: PagefindHit[];
+  /** the other spelling searched, when it found something the words as typed did not; else null */
+  also: string | null;
+}
+/**
+ * The words as typed and, where the texts spell a name otherwise ("Krishna", "Chaitanya", "Vrindavan" — the texts
+ * write Kṛṣṇa, Caitanya, Vṛndāvana), the texts' spelling as well; the two lists merged by score (review finding A4a-07:
+ * "Krishna" alone found about 3,700 passages, "krsna" 29,330).
+ */
+export async function searchWords(text: string): Promise<WordSearch> {
+  const other = spellingsOf(text);
+  const [typed, alt] = await Promise.all([pagefindSearch("fast", text), other ? pagefindSearch("fast", other) : Promise.resolve(null)]);
+  if (!alt || !alt.results.length) return { results: typed.results, also: null };
+  const seen = new Set(typed.results.map((h) => h.id));
+  const added = alt.results.filter((h) => !seen.has(h.id));
+  if (!added.length) return { results: typed.results, also: null };
+  // best first across both lists; within one list Pagefind's order stands
+  const merged = [...typed.results, ...added].sort((a, b) => b.score - a.score);
+  return { results: merged, also: other };
 }
 
 /** The stanza a song hit should open at: the stanza anchor whose text holds the most matches. */
@@ -136,15 +223,32 @@ function bestStanza(d: PagefindDoc): string | null {
   return best > 0 && bestN > head ? anchors[best].id : null;
 }
 
-/** The route for a hit — the URL exactly as written by the index build (never rewritten by Pagefind). */
+/** An excerpt as plain text (Pagefind escapes < and > of the text and wraps the matches in <mark>). */
+export const excerptText = (html: string) => html.replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+/**
+ * The words a link carries so that the reading page opens at the passage and marks it (src/features/sem/arrive.ts):
+ * from a few words before the first match on. An excerpt without a match (a list browsed without words) carries none.
+ */
+function arrivalWords(d: PagefindDoc): string {
+  const html = d.excerpt ?? "";
+  const at = html.indexOf("<mark>");
+  if (at < 0) return "";
+  const before = excerptText(html.slice(0, at)).split(/\s+/).filter(Boolean).slice(-5).join(" ");
+  return `${before} ${excerptText(html.slice(at))}`.replace(/\s+/g, " ").trim();
+}
+/**
+ * The route for a hit: the address written by the index build (never rewritten by Pagefind) — a talk at its passage,
+ * a song at the stanza that holds the words — with the words found, so that the page opens where they stand and marks
+ * them (review finding A4a-10).
+ */
 export const hitHref = (d: PagefindDoc) => {
-  const u = (d.raw_url || d.url).replace(/^https?:\/\/[^/]+/, "");
-  if (u.startsWith("/songs/") && !u.includes("#")) { const st = bestStanza(d); if (st) return `${u}#${st}`; }
-  return u;
+  let u = (d.raw_url || d.url).replace(/^https?:\/\/[^/]+/, "");
+  if (u.startsWith("/songs/") && !u.includes("#")) { const st = bestStanza(d); if (st) u = `${u}#${st}`; }
+  return withMark(u, arrivalWords(d));
 };
 
 /** letters and digits only, diacritics folded: "Jaya Rādhā-Mādhava" → "jaya radha madhava" */
-const titleKey = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const titleKey = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 /**
  * Pagefind's best-match order, except that records titled exactly what was typed lead the page: "Jaya Radha Madhava"
  * opens with that song, not with the longer title that merely repeats the words more often.
@@ -155,162 +259,34 @@ export function exactTitleFirst(docs: PagefindDoc[], typed: string): PagefindDoc
   return exact.length && exact.length < docs.length ? [...exact, ...docs.filter((d) => !exact.includes(d))] : docs;
 }
 
-/* ------------------------------------------------------------------ kinds & labels */
-export type Kind = "Verse" | "Talk" | "Letter" | "Book" | "Song";
-/** Reading order: scripture first, then what was spoken, written, published and sung. The "All" tab deals results in this order. */
-export const KINDS: Kind[] = ["Verse", "Talk", "Letter", "Book", "Song"];
-
 /* ------------------------------------------------------------------ results by kind */
-/** Pagefind result id → kind, for every record that is not a talk passage (the largest kind is "whatever is left"). */
-export type KindIndex = Map<string, Kind>;
-const LISTED: Kind[] = ["Book", "Song", "Letter", "Verse"];      // smallest first
-const UNLISTED: Kind = "Talk";
-let kindIndex: Promise<KindIndex> | null = null;
-/** the index once it is in memory */
-let kindIndexNow: KindIndex | null = null;
-
-/* The index is kept between visits (localStorage, ids only — no text), under the stamp of the search bundle it was made
-   from: a rebuilt bundle has another stamp and the index is worked out afresh. */
-const KIND_CACHE = "vani-search-kinds";
-let stamp: Promise<string | null> | null = null;
-/** The stamp of the search bundle on the server (the hash in pagefind-entry.json), or null when it cannot be read. */
-function bundleStamp(): Promise<string | null> {
-  stamp ??= (async () => {
-    try {
-      const res = await fetch(`${PAGEFIND_BASE}pagefind-entry.json`, { cache: "no-cache" });
-      if (!res.ok) return null;
-      const entry = (await res.json()) as { version?: string; languages?: Record<string, { hash?: string }> };
-      const hashes = Object.values(entry.languages ?? {}).map((l) => l.hash).filter(Boolean);
-      return hashes.length ? `${entry.version ?? ""}:${hashes.join("+")}` : null;
-    } catch { return null; }
-  })();
-  return stamp;
-}
-function readKindCache(stamp: string): KindIndex | null {
-  try {
-    const saved = JSON.parse(localStorage.getItem(KIND_CACHE) ?? "null") as ({ stamp?: string } & Partial<Record<Kind, string>>) | null;
-    if (!saved || saved.stamp !== stamp) return null;
-    const index: KindIndex = new Map();
-    for (const kind of LISTED) for (const id of (saved[kind] ?? "").split(",")) if (id) index.set(id, kind);
-    return index.size ? index : null;
-  } catch { return null; }
-}
-function writeKindCache(stamp: string, index: KindIndex) {
-  try {
-    const ids: Record<string, string[]> = {};
-    for (const [id, kind] of index) (ids[kind] ??= []).push(id);
-    localStorage.setItem(KIND_CACHE, JSON.stringify({ stamp, ...Object.fromEntries(Object.entries(ids).map(([k, v]) => [k, v.join(",")])) }));
-  } catch { /* private mode, or no room: the index is simply worked out again next time */ }
-}
-let kept: Promise<KindIndex | null> | null = null;
-/**
- * The kind index if it can be had without work: in memory already, or kept from an earlier visit (one small request,
- * for the stamp of the bundle). Never starts a Pagefind instance, so it may run beside the very first search.
- */
-export function keptKindIndex(): Promise<KindIndex | null> {
-  if (kindIndexNow) return Promise.resolve(kindIndexNow);
-  kept ??= bundleStamp().then((st) => (st ? readKindCache(st) : null)).then((index) => { if (index) kindIndexNow ??= index; return kindIndexNow; });
-  return kept;
-}
-const kindLists = new Map<Kind, Promise<string[]>>();
-/** Every record of one listed kind (a filter-only search in the "kinds" instance), once per visit. */
-function listKind(kind: Kind): Promise<string[]> {
-  let p = kindLists.get(kind);
-  if (!p) {
-    const q = loadPagefind("kinds").then((pf) => pf.search(null, { filters: { kind } })).then((res) => res.results.map((h) => h.id));
-    kindLists.set(kind, q);
-    q.catch(() => { if (kindLists.get(kind) === q) kindLists.delete(kind); });
-    p = q;
-  }
-  return p;
-}
-/**
- * Which kind every record is, worked out once from four filter-only searches (about a second, in a worker of its own)
- * and then kept between visits. Pagefind ranks a short song far above a verse or a talk that says the same word, and
- * its own per-kind counting takes seconds for a common word; with this index a result list is split by kind at once,
- * so the kind tabs get exact counts immediately and the "All" tab can take the best of each kind in turn.
- * On a first visit this starts a third Pagefind instance: call it only once the first result list is on screen
- * (a list that is waiting uses keptKindIndex).
- */
-export function loadKindIndex(): Promise<KindIndex> {
-  if (!kindIndex) {
-    const p = (async () => {
-      const had = await keptKindIndex();
-      if (had) return had;
-      const index: KindIndex = new Map();
-      for (const kind of LISTED) for (const id of await listKind(kind)) index.set(id, kind);
-      if (!index.size) throw new Error("the search index has no kind filter");
-      kindIndexNow = index;
-      const st = await bundleStamp();
-      if (st) writeKindCache(st, index);
-      return index;
-    })();
-    kindIndex = p;
-    p.catch(() => { kindIndex = null; });
-  }
-  return kindIndex;
-}
+/** Which kind every record is. The record table answers it (older code used a Map: only `get` is called). */
+export interface KindIndex { get(id: string): Kind | undefined }
+/** The kind index if it is at hand: the record table, loaded (one request) if need be; null when it cannot be had. */
+export const keptKindIndex = (): Promise<KindIndex | null> => (tableInMemory() ? Promise.resolve(tableInMemory()) : loadTable());
+/** The kind index, or a rejection when the record table cannot be had. */
+export const loadKindIndex = (): Promise<KindIndex> => keptKindIndex().then((t) => { if (!t) throw new Error("the search index has no record table"); return t; });
 /** `p`, or null when it has not answered within `ms`. */
 export const within = <T,>(p: Promise<T>, ms: number): Promise<T | null> => Promise.race([p, new Promise<null>((r) => setTimeout(() => r(null), ms))]);
-/** How long a list that is ready waits for a kind index that is on its way. */
+/** How long a list that is ready waits for the kind index that is on its way. */
 export const KIND_GRACE_MS = 300;
-/** The kind index for a list that is ready to be shown: the kept or finished one, or null — never a wait of more than the grace. */
-export const kindIndexSoon = (): Promise<KindIndex | null> =>
-  within((kindIndex ?? keptKindIndex()).catch(() => null), KIND_GRACE_MS);
-/** The kind index if it is in memory now (kept from an earlier visit and read, or worked out on this one). */
-export const kindIndexInMemory = (): KindIndex | null => kindIndexNow;
+/** The kind index for a list that is ready to be shown: at hand, or null — never a wait of more than the grace. */
+export const kindIndexSoon = (): Promise<KindIndex | null> => within(keptKindIndex().catch(() => null), KIND_GRACE_MS);
+/** The kind index if it is in memory now. */
+export const kindIndexInMemory = (): KindIndex | null => tableInMemory();
 
-/** The kind a record is filed under in the kind index: its "kind" filter when that is a listed kind, else a talk. */
-const filedKind = (d: PagefindDoc): Kind => {
-  const k = (d.filters?.kind?.[0] ?? d.meta.kind) as Kind;
-  return LISTED.includes(k) ? k : UNLISTED;
-};
-/** The hits of one kind found so far: every one of them (`complete`) or only the first; `docs`: the records of those read. */
-export interface KindList { hits: PagefindHit[]; docs?: PagefindDoc[]; complete: boolean }
-const SCAN = [24, 48, 72];                  // records read per round, at most 144 in all
-/** Kinds that fill most result lists (talks, then verses): their first hits are found quickest by reading the top records. */
-const SCANNED: Kind[] = ["Talk", "Verse"];
-/** The first `n` hits of `kind` by reading the hits' own records in turn (each names its kind); null when they are rare. */
-async function scanForKind(hits: PagefindHit[], kind: Kind, n: number, stop: () => boolean): Promise<KindList | null> {
-  const found: { hit: PagefindHit; doc: PagefindDoc }[] = [];
-  let at = 0;
-  for (const size of SCAN) {
-    if (at >= hits.length || found.length >= n || stop()) break;
-    const batch = hits.slice(at, at + size);
-    const docs = await Promise.all(batch.map((h) => h.data()));
-    docs.forEach((d, i) => { if (filedKind(d) === kind) found.push({ hit: batch[i], doc: d }); });
-    at += batch.length;
-  }
-  const complete = at >= hits.length;
-  return !stop() && (found.length >= n || complete) ? { hits: found.map((f) => f.hit), docs: found.map((f) => f.doc), complete } : null;
+/** Talk passages of one talk collapsed to the first (best) of them, when the index knows which talk a passage is of. */
+export function onePerTalk(hits: PagefindHit[], index: KindIndex): PagefindHit[] {
+  if (!(index instanceof SearchTable)) return hits;
+  const seen = new Set<number>();
+  return hits.filter((h) => { const u = index.unitOf(h.id); if (u < 0) return true; if (seen.has(u)) return false; seen.add(u); return true; });
 }
-/** The first of the promises to give a value (not null); null when none does. */
-function firstValue<T>(ps: Promise<T | null>[]): Promise<T | null> {
-  return new Promise((resolve) => {
-    let left = ps.length;
-    if (!left) resolve(null);
-    const none = () => { if (--left === 0) resolve(null); };
-    for (const p of ps) p.then((v) => (v ? resolve(v) : none()), none);
-  });
-}
-/**
- * The hits of one kind for a list that should not wait for the whole kind index (a first visit that opens on a link
- * with ?kind=): that kind's own list (books, songs and letters are small and known within a few hundred milliseconds;
- * verses take longer), or — for talks and verses, which fill most result lists — the first `n` of the hits whose
- * records say they are of that kind. Whichever comes first (the other way then stops); null when neither does.
- */
-export function firstOfKind(hits: PagefindHit[], kind: Kind, n: number): Promise<KindList | null> {
-  if (kindIndexNow) { const index = kindIndexNow; return Promise.resolve({ hits: hits.filter((h) => (index.get(h.id) ?? UNLISTED) === kind), complete: true }); }
-  let done = false;
-  const ways: Promise<KindList | null>[] = [];
-  if (SCANNED.includes(kind)) ways.push(scanForKind(hits, kind, n, () => done).catch(() => null));
-  if (kind !== UNLISTED) ways.push(listKind(kind).then((ids) => { const set = new Set(ids); return { hits: hits.filter((h) => set.has(h.id)), complete: true }; }).catch(() => null));
-  return firstValue(ways).finally(() => { done = true; });
-}
+/** How many results a hit list is: one per verse, letter, book chapter and song, one per talk however many of its passages. */
+export const resultCount = (hits: PagefindHit[], index: KindIndex | null): number => (index ? onePerTalk(hits, index).length : hits.length);
 /** Split a result list by kind, keeping Pagefind's order inside each kind. */
 export function splitByKind(hits: PagefindHit[], index: KindIndex): Record<Kind, PagefindHit[]> {
   const out: Record<Kind, PagefindHit[]> = { Verse: [], Talk: [], Letter: [], Book: [], Song: [] };
-  for (const h of hits) out[index.get(h.id) ?? UNLISTED].push(h);
+  for (const h of hits) out[index.get(h.id) ?? "Talk"].push(h);
   return out;
 }
 /** The first of each list, then the second of each, … — lists that run out drop out. */
@@ -322,11 +298,16 @@ export function inTurn<T>(lists: T[][]): T[] {
   for (let i = 0; i < longest; i++) for (const l of live) if (i < l.length) out.push(l[i]);
   return out;
 }
-/** Best match within each kind, the kinds taking turns in reading order: verse, talk, letter, book chapter, song, verse, … */
+/**
+ * Best match within each kind, the kinds taking turns in reading order: verse, talk, letter, book chapter, song,
+ * verse, … — one row per talk (its best passage), as on the search page.
+ */
 export const bestOfEachKind = (hits: PagefindHit[], index: KindIndex, kinds: Kind[] = KINDS): PagefindHit[] => {
-  const by = splitByKind(hits, index);
+  const by = splitByKind(onePerTalk(hits, index), index);
   return inTurn(KINDS.filter((k) => kinds.includes(k)).map((k) => by[k]));
 };
+
+/* ------------------------------------------------------------------ kinds & labels */
 /** One colour per collection (verses, talks, letters, books, songs): the badge and the dot carry it, nothing else on a card. */
 export const KIND_META: Record<Kind, { label: string; plural: string; text: string; badge: string; dot: string }> = {
   Verse: { label: "Verse", plural: "Verses", text: "text-verses", badge: "bg-verses/15 text-verses border-verses/30", dot: "bg-verses" },
@@ -346,18 +327,16 @@ export const COLLECTION_LABEL: Record<string, string> = {
   BG: "Bhagavad-gītā classes", SB: "Śrīmad-Bhāgavatam classes", CC: "Caitanya-caritāmṛta classes", CONV: "Conversations & other talks",
 };
 
-/** Facets shown on the search page, in order. */
-export const FACETS = ["kind", "book", "author", "collection", "category", "year"] as const;
-export type Facet = (typeof FACETS)[number];
-export const FACET_TITLE: Record<Facet, string> = { kind: "Type", book: "Book or songbook", author: "Song author", collection: "Talk collection", category: "Occasion", year: "Year" };
+export const FACET_TITLE: Record<Facet, string> = { kind: "Type", book: "Book or songbook", author: "Song author", collection: "Talk collection", category: "Occasion", year: "Year", place: "Place" };
 
-/** `books` maps prose-book codes and songbook ids to their titles (both come from vani-refs.json). */
+/** `books` maps prose-book codes and songbook ids to their titles (both come from vani-refs.json); places come from the table. */
 export function facetLabel(facet: Facet, value: string, books?: Record<string, string>): string {
   switch (facet) {
     case "kind": return KIND_META[value as Kind]?.plural ?? value;
     case "book": return BOOK_TITLES[value] ?? books?.[value] ?? value.replace(/^SONGBK_/, "").replace(/_/g, " ");
     case "collection": return COLLECTION_LABEL[value] ?? value;
     case "category": return catLabel(value);
+    case "place": return tableInMemory()?.placeNames[value] ?? value;
     default: return value;
   }
 }

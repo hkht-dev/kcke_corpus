@@ -1,5 +1,5 @@
 /**
- * The title of the browser tab.
+ * The title of the browser tab — and, on arrival at a new page, where keyboard focus goes.
  *
  * A page may name itself — `usePageTitle("Open data")`, or a plain `document.title = …` in an effect — and that title is
  * kept for as long as the reader stays on that page. Every other page is named here:
@@ -9,14 +9,21 @@
  *     ("Room Conversation · 9 December 1973", "Bg. 2.13 · Knowledge").
  * While a page has neither a name nor a heading, the tab shows the site's own title — never the previous page's.
  *
+ * After a link inside the site has opened another page (not after Back or Forward, not for a link to a place on a
+ * page), focus moves to the new page's heading as soon as it is there, so that a screen reader says where the reader
+ * has arrived and the next Tab starts at the top of the new page (WCAG 2.4.3). Focus that the page or the reader has
+ * already put somewhere is left alone. After Back and Forward the new title is announced instead.
+ *
  * The layout calls `useTabTitle(location.key)`; nothing else is needed.
  */
 import { useEffect, useLayoutEffect } from "react";
+import { useNavigationType } from "react-router-dom";
 import { NAV_GROUPS } from "@/components/shell/nav";
 import { fmtDate } from "@/lib/refs";
 
 export const SITE = "Vāṇī Atlas";
-export const SITE_TITLE = `${SITE} — The Prabhupāda Corpus`;
+/** The site's own title, inside the site only: the sign-in page has its own and says nothing about what is inside. */
+export const SITE_TITLE = `${SITE} — The teachings of Śrīla Prabhupāda`;
 /** pageTitle("Open data") → "Open data — Vāṇī Atlas" · pageTitle("“surrender”", "Search") → "“surrender” · Search — Vāṇī Atlas" */
 export function pageTitle(...parts: (string | null | undefined | false)[]): string {
   const said = parts.filter(Boolean);
@@ -92,6 +99,7 @@ function sync() {
   if (own?.path === path) want = own.title;
   else { own = null; want = derive(path); ours.add(want); }
   if (now !== want) document.title = want;
+  arrive();
 }
 
 if (typeof document !== "undefined") {
@@ -102,13 +110,60 @@ if (typeof document !== "undefined") {
     .observe(document.head, { childList: true, subtree: true, characterData: true });
 }
 
+/* ---------- arriving at a new page ---------- */
+/** The page a link has just opened, until its heading has taken focus (or 8 s have passed without one). */
+let arriving: { path: string; until: number } | null = null;
+let lastPath: string | null = null;
+/** Nobody has put focus anywhere: it is on <body>, or on an element the old page took away with it. */
+const focusIsLost = () => { const a = document.activeElement; return !a || a === document.body || !a.isConnected; };
+function arrive() {
+  if (!arriving) return;
+  if (currentPath() !== arriving.path || performance.now() > arriving.until || !focusIsLost()) { arriving = null; return; }
+  const h1 = document.querySelector<HTMLElement>("main h1");
+  if (!h1) return;                                   // not there yet: the next change of the page calls again
+  arriving = null;
+  if (!h1.hasAttribute("tabindex")) {
+    // focusable for this visit only, without a ring (it is not a control); both go again when focus moves on
+    h1.setAttribute("tabindex", "-1");
+    h1.style.outline = "none";
+    h1.addEventListener("blur", () => { h1.removeAttribute("tabindex"); h1.style.outline = ""; }, { once: true });
+  }
+  h1.focus({ preventScroll: true });
+}
+/** A polite live region (created on first use) that says which page Back or Forward has opened. */
+function announce(text: string) {
+  let region = document.getElementById("vani-page-announcer");
+  if (!region) {
+    region = Object.assign(document.createElement("div"), { id: "vani-page-announcer", className: "sr-only" });
+    region.setAttribute("role", "status");
+    region.setAttribute("aria-live", "polite");
+    region.setAttribute("aria-atomic", "true");
+    document.body.appendChild(region);
+  }
+  const el = region;
+  el.textContent = "";
+  window.setTimeout(() => { el.textContent = text; }, 60);
+}
+const titleWithoutSite = () => document.title.replace(new RegExp(`\\s+—\\s+${SITE}.*$`), "").trim() || SITE;
+
 /** Keeps the tab title right: at once on every navigation (back and forward included), and whenever the page changes. */
 export function useTabTitle(locationKey: string) {
+  const how = useNavigationType();
   useEffect(() => {
     layouts++;
     const page = new MutationObserver(sync);
     page.observe(document.getElementById("root") ?? document.body, { childList: true, subtree: true, characterData: true });
     return () => { layouts--; page.disconnect(); };
   }, []);
-  useEffect(sync, [locationKey]);
+  useEffect(() => {
+    const path = currentPath(), moved = lastPath !== null && path !== lastPath;
+    lastPath = path;
+    // a link to a place on a page (#…) is that page's business; a new page reached by Back or Forward is announced
+    arriving = moved && how !== "POP" && !window.location.hash ? { path, until: performance.now() + 8000 } : null;
+    sync();
+    if (moved && how === "POP") {
+      const t = window.setTimeout(() => announce(`${titleWithoutSite()} — page opened`), 700);
+      return () => window.clearTimeout(t);
+    }
+  }, [locationKey]);      // eslint-disable-line react-hooks/exhaustive-deps -- `how` belongs to the same navigation
 }

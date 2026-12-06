@@ -13,7 +13,8 @@
  *   3. pages that merely relate to the words;
  *   4. the texts: "See all results" first, so that plain words and Enter is a search, then the best hit of each kind;
  *   5. concepts; names that match only inside a word; the same words in the other search pages.
- * Nothing heavy is loaded until the palette is opened for the first time; the concept list waits for a third letter.
+ * Nothing heavy is loaded until the palette is opened for the first time; the concept list waits for a word of three
+ * letters (not a reference).
  */
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ComponentType, type KeyboardEvent, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
@@ -171,7 +172,7 @@ const MENU: { label: string; note?: NavNote; pages: Page[] }[] = [
 const PAGES: Page[] = MENU.flatMap((g) => g.pages);
 const PAGE_AT = new Map(PAGES.map((p) => [p.href, p]));
 /** Administrators only (the page itself and the server decide who may use it; this row is a way to find it by name). */
-const ADMIN_PAGE: Page = { href: "/admin/access", label: "Access", sub: "Administration · who may read the atlas", Icon: ShieldCheck, typed: true, also: ["admin", "administration", "manage access", "members", "requests"] };
+const ADMIN_PAGE: Page = { href: to.admin(), label: "Access", sub: "Administration · who may read the atlas", Icon: ShieldCheck, typed: true, also: ["admin", "administration", "manage access", "members", "requests"] };
 
 /* ------------------------------------------------------------------ commands */
 const THEMES: { theme: Theme; label: string; Icon: Icon; also: string[] }[] = [
@@ -194,12 +195,19 @@ const runShortcut = (id: string) => shell.runShortcut?.(id) ?? false;
  * transliterations folded into the scholarly one — Krishna = Kṛṣṇa, Vrindavan = Brindaban = Vṛndāvana, Chaitanya =
  * Caitanya, Swami = Svāmī, Geeta = Gītā. A final -a, -e or -am does not count (Rama = Ram, Aṣṭaka = Aṣṭakam).
  */
-function wordKey(w: string): string {
+function keyOf(w: string): string {
   if (w.length < 2 || /^\d/.test(w)) return w;
   let k = w.replace(/w/g, "v").replace(/b(?!h)/g, "v").replace(/chh?/g, "c").replace(/sh/g, "s").replace(/aa/g, "a").replace(/ee/g, "i").replace(/oo/g, "u")
     .replace(/(^|[^aeiou])ri(?=[^aeiou])/g, "$1r");
   if (k.length >= 6 && k.endsWith("am")) k = k.slice(0, -2);
   else if (k.length >= 4 && /[ae]$/.test(k)) k = k.slice(0, -1);
+  return k;
+}
+/** The names repeat their words (dāsa, śrī, kṛṣṇa…): each word is worked out once per visit. */
+const KEYS = new Map<string, string>();
+function wordKey(w: string): string {
+  let k = KEYS.get(w);
+  if (k === undefined) { k = keyOf(w); if (KEYS.size < 60_000) KEYS.set(w, k); }
   return k;
 }
 const wordsOf = (s: string) => fold(s).replace(/['’`]/g, "").split(/[^a-z0-9]+/).filter(Boolean);
@@ -265,6 +273,19 @@ function best(names: Name[], t: Typed): number {
   for (let i = 1; i < names.length && r < 99; i++) r = Math.max(r, rank(names[i], t) - 1);
   return r;
 }
+/** All of an item's names, word keys and run-together forms, in one string: the quick test before `rank`. */
+const hayOf = (names: Name[]) => names.map((n) => `${n.w.join(" ")} ${n.sq}`).join("  ");
+/**
+ * False only where `rank` is 0 for every name in the hay — each way of matching needs every typed word (the last one
+ * perhaps unfinished) inside one of its words, or the typed text run together inside its run-together form. About
+ * twenty thousand names are looked at per keystroke; this test lets `rank` see only the few hundred that can match.
+ */
+function may(hay: string, t: Typed): boolean {
+  const end = t.w.length - 1;
+  let ok = t.last.some((p) => hay.includes(p));
+  for (let i = 0; i < end && ok; i++) ok = hay.includes(t.w[i]);
+  return ok || (t.sq[0].length >= 4 && t.sq.some((p) => hay.includes(p)));
+}
 /** From here on the typed text names the thing (whole words, or the beginnings of words); below, it only occurs inside a word. */
 const STRONG = 50;
 function pick<T>(items: T[], rankOf: (x: T) => number, weightOf: (x: T) => number, n: number): { best: number; list: T[] } {
@@ -304,21 +325,24 @@ function useNameSources(enabled: boolean, deep: boolean) {
   // same query key as useConceptSearch() in src/lib/kg.ts: the knowledge pages share the file
   const kg = useQuery({ queryKey: ["kg", "concepts/search.json"], queryFn: () => getJSON<ConceptSearchRow[]>(kgUrl("concepts/search.json")), enabled: enabled && deep, staleTime: Infinity, retry: 0 });
   const light = useMemo(() => ({
-    people: (people.data ?? []).map((p) => ({ p, n: [nameOf(p.name)] })),
-    places: (places.data ?? []).map((p) => ({ p, n: [p.name, ...(PLACE_ALSO[p.slug] ?? [])].map(nameOf) })),
-    books: (books.data ?? []).map((b) => ({ b, n: [b.title, b.code.replace(/_/g, " "), ...(BOOK_ALSO[b.code] ?? [])].map(nameOf) })),
+    people: (people.data ?? []).map((p) => { const n = [nameOf(p.name)]; return { p, n, hay: hayOf(n) }; }),
+    places: (places.data ?? []).map((p) => { const n = [p.name, ...(PLACE_ALSO[p.slug] ?? [])].map(nameOf); return { p, n, hay: hayOf(n) }; }),
+    books: (books.data ?? []).map((b) => { const n = [b.title, b.code.replace(/_/g, " "), ...(BOOK_ALSO[b.code] ?? [])].map(nameOf); return { b, n, hay: hayOf(n) }; }),
     // a song is found by its title, by its other names, or by its first line
-    songs: (songs.data?.songs ?? []).map((row) => ({ row, n: [row[1], ...(SONG_ALSO[row[0]] ?? [])].map(nameOf), aka: row.slice(4).filter((a) => /[a-z]/i.test(a)).map(nameOf), first: nameOf(row[2] ?? "") })),
+    songs: (songs.data?.songs ?? []).map((row) => {
+      const n = [row[1], ...(SONG_ALSO[row[0]] ?? [])].map(nameOf), aka = row.slice(4).filter((a) => /[a-z]/i.test(a)).map(nameOf), first = nameOf(row[2] ?? "");
+      return { row, n, aka, first, hay: hayOf([...n, ...aka, first]) };
+    }),
   }), [people.data, places.data, books.data, songs.data]);
   const concepts = useMemo(() => {
-    const seen = new Set<string>(), out: { row: ConceptSearchRow; n: Name[] }[] = [];
+    const seen = new Set<string>(), out: { row: ConceptSearchRow; n: Name[]; hay: string }[] = [];
     // The extraction often made several concepts of one name: the most used one stands for them here.
     for (const row of [...(kg.data ?? [])].sort((a, b) => b[3] - a[3])) {
       const m = /^(.*?)\s*\(([^)]+)\)\s*$/.exec(row[1]);      // "Devotional service (bhakti)" answers to both
       const n = (m ? [m[1], m[2]] : [row[1]]).map(nameOf), key = n[0].w.join(" ");
       if (!key || seen.has(key)) continue;
       seen.add(key);
-      out.push({ row, n });
+      out.push({ row, n, hay: hayOf(n) });
     }
     return out;
   }, [kg.data]);
@@ -329,16 +353,17 @@ type NameSources = ReturnType<typeof useNameSources>;
 function findNames(src: NameSources, t: Typed): NameGroup[] {
   const out: NameGroup[] = [];
   const add = <T,>(kind: NameKind, got: { best: number; list: T[] }, entry: (x: T) => Entry) => { if (got.list.length) out.push({ kind, heading: HEADING[kind], best: got.best, entries: got.list.map(entry) }); };
-  add("book", pick(src.books, (x) => best(x.n, t), (x) => x.b.words, 4), ({ b }) => ({ id: `book:${b.code}`, label: b.title, href: to.proseBook(b.code), icon: "book", sub: plural(b.chapters.length, "chapter", "chapters") }));
-  add("place", pick(src.places, (x) => best(x.n, t), (x) => x.p.lectures + x.p.letters, 4), ({ p }) => ({
+  add("book", pick(src.books, (x) => (may(x.hay, t) ? best(x.n, t) : 0), (x) => x.b.words, 4), ({ b }) => ({ id: `book:${b.code}`, label: b.title, href: to.proseBook(b.code), icon: "book", sub: plural(b.chapters.length, "chapter", "chapters") }));
+  add("place", pick(src.places, (x) => (may(x.hay, t) ? best(x.n, t) : 0), (x) => x.p.lectures + x.p.letters, 4), ({ p }) => ({
     id: `place:${p.slug}`, label: p.name, href: to.place(p.slug), icon: "place",
     sub: [p.country, p.lectures ? plural(p.lectures, "talk", "talks") : "", p.letters ? plural(p.letters, "letter", "letters") : ""].filter(Boolean).join(" · ") || undefined,
   }));
-  add("person", pick(src.people, (x) => best(x.n, t), (x) => x.p.letters + x.p.talks, 5), ({ p }) => ({
+  add("person", pick(src.people, (x) => (may(x.hay, t) ? best(x.n, t) : 0), (x) => x.p.letters + x.p.talks, 5), ({ p }) => ({
     id: `person:${p.slug}`, label: p.name, href: to.person(p.slug), icon: "person",
     sub: [p.letters ? plural(p.letters, "letter", "letters") : "", p.talks ? plural(p.talks, "talk", "talks") : ""].filter(Boolean).join(" · ") || undefined,
   }));
   add("song", pick(src.songs, (x) => {
+    if (!may(x.hay, t)) return 0;
     let r = 0;
     for (const n of x.n) r = Math.max(r, rank(n, t));
     for (const n of x.aka) { if (r >= 99) break; r = Math.max(r, rank(n, t) - 1); }
@@ -347,7 +372,7 @@ function findNames(src: NameSources, t: Typed): NameGroup[] {
     const line = rank(x.first, t);
     return line >= 70 || (line >= STRONG && t.w.length > 1) ? Math.max(r, line - 2) : r;
   }, (x) => -x.row[1].length, 5), ({ row }) => ({ id: `song:${row[0]}`, label: row[1], href: songTo.song(row[0]), icon: "song", sub: [songAuthor(row[3]), row[2]].filter(Boolean).join(" · ") || undefined }));
-  add("concept", pick(src.concepts, (x) => best(x.n, t), (x) => x.row[3], 4), ({ row }) => ({
+  add("concept", pick(src.concepts, (x) => (may(x.hay, t) ? best(x.n, t) : 0), (x) => x.row[3], 4), ({ row }) => ({
     id: `concept:${row[0]}`, label: row[1], href: kgTo.concept(row[0]), icon: "concept",
     sub: `${row[2].charAt(0).toUpperCase()}${row[2].slice(1).replace(/_/g, " ")} · ${plural(row[3], "mention", "mentions")}`,
   }));
@@ -393,15 +418,6 @@ function useLiveHits(q: string, fallback: string | null, enabled: boolean, n = 6
   }, [q, fallback, enabled, n]);
   return state;
 }
-/**
- * An excerpt reads as the page does. The index is built from the source text, which carries link markup
- * ("[[bg/18/69|(Bg. 18.69)]]"), the "> " of quoted lines, and in a few Hindi talks "<br>" and a transcription marker;
- * the reading pages strip all of it. Only text is removed: the excerpt's own <mark> tags stay whole.
- */
-const cleanExcerpt = (html: string) => html
-  .replace(/\[\[[^\]|<>\s]*\|/g, "").replace(/\[\[|\]\]/g, "")
-  .replace(/(^|\s)&gt;(?=\s|$)/g, "$1").replace(/&lt;br\s*\/?&gt;/gi, " ").replace(/={3,}[^=<]*={3,}/g, " ")
-  .replace(/\s{2,}/g, " ");
 
 /* ------------------------------------------------------------------ palette */
 const PLACEHOLDER = "Search the teachings, or jump: bg 2.13 · 19 apr 1975 · a name · a song…";
@@ -478,7 +494,6 @@ function PaletteDialog() {
   const plan = useMemo(() => planQuery(typed), [typed]);
   const query = plan.primary;
   const t = useMemo(() => typedOf(query), [query]);
-  useEffect(() => { if (query.length >= 3) setDeep(true); }, [query]);
 
   // light indexes, fetched on first open only
   const src = useNameSources(true, deep);
@@ -514,6 +529,8 @@ function PaletteDialog() {
     const r = resolveRef(parseRef(query), refs.data);
     return r ? { id: `jump:${r.href}`, label: r.label, sub: r.sub, href: r.href, icon: r.type === "verse" ? "verse" : r.type === "day" ? "day" : "chapter", hint: "Jump" } : null;
   }, [query, refs.data]);
+  // The concepts (a large list) are fetched once a word of three letters is typed — not for a reference such as "bg 2.13"
+  useEffect(() => { if (!jump && t?.w.some((w) => /[a-z]{3}/.test(w))) setDeep(true); }, [jump, t]);
 
   /** Everything the typed text names, in the order it is listed. */
   const found = useMemo(() => {
@@ -663,7 +680,8 @@ function PaletteDialog() {
                       <span className="truncate font-medium text-ink">{d.meta.title}</span>
                       {sub && <span className="hidden shrink-0 truncate text-xs text-faint sm:inline">{sub}</span>}
                     </span>
-                    <span className="line-clamp-1 text-[13px] text-muted [&_mark]:rounded-sm [&_mark]:bg-accent-soft [&_mark]:px-0.5 [&_mark]:text-ink" dangerouslySetInnerHTML={{ __html: cleanExcerpt(d.excerpt) }} />
+                    {/* the index holds the text without its source markup (scripts/build_search.mjs plain()), as the search page shows it */}
+                    <span className="line-clamp-1 text-[13px] text-muted [&_mark]:rounded-sm [&_mark]:bg-accent-soft [&_mark]:px-0.5 [&_mark]:text-ink" dangerouslySetInnerHTML={{ __html: d.excerpt }} />
                   </span>
                 </Command.Item>
               );

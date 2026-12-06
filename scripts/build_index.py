@@ -1478,28 +1478,68 @@ def speaker_class(name):
     return "cand"
 
 
+def spread_by_book(vids, limit):
+    """At most `limit` of the verse ids (they come in corpus order), chosen across the books: each book in which the
+    word occurs gets its share of the places (at least one), and inside a book the verses are taken at even steps —
+    so that the list shows where the word lives, not merely where the corpus begins."""
+    if len(vids) <= limit:
+        return list(vids)
+    by_book = defaultdict(list)
+    for vid in vids:
+        by_book[vid.split("_")[0]].append(vid)
+    books = [bk for bk in BOOK_ORDER if by_book.get(bk)] + sorted(bk for bk in by_book if bk not in BOOK_ORDER)
+    exact = {bk: limit * len(by_book[bk]) / len(vids) for bk in books}
+    quota = {bk: max(1, int(exact[bk])) for bk in books}
+    rest = limit - sum(quota.values())
+    for bk in sorted(books, key=lambda x: (-(exact[x] - int(exact[x])), books.index(x))):   # largest remainder first
+        if rest <= 0:
+            break
+        if quota[bk] < len(by_book[bk]):
+            quota[bk] += 1
+            rest -= 1
+    while rest < 0:                                   # the "at least one" of small books is taken from the largest
+        big = max(books, key=lambda x: (quota[x], -books.index(x)))
+        quota[big] -= 1
+        rest += 1
+    out = []
+    for bk in books:
+        ids, q = by_book[bk], min(quota[bk], len(by_book[bk]))
+        out.extend(ids[(i * len(ids)) // q] for i in range(q))
+    return out
+
+
 # --------------------------------------------------------------------------- output
 WRITTEN = set()
+DIGESTS = {}      # file → SHA-256 of what this run wrote: together they are the fingerprint of the index
+REWRITTEN = []    # files whose bytes this run changed (a rebuild from unchanged sources changes none)
+
+
+def _put(rel, data):
+    """Write the bytes — unless the file already holds exactly them: an unchanged file is not touched, so a rebuild
+    from unchanged sources leaves the folder as it was (nothing for git to see, no release data pin moved)."""
+    path = os.path.join(OUT, rel)
+    WRITTEN.add(rel)
+    DIGESTS[rel] = hashlib.sha256(data).hexdigest()
+    try:
+        with open(path, "rb") as f:
+            if f.read() == data:
+                return
+    except OSError:
+        pass
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp%d" % os.getpid()
+    with open(tmp, "wb") as f:
+        f.write(data)
+    os.replace(tmp, path)
+    REWRITTEN.append(rel)
 
 
 def write_json(rel, obj):
-    path = os.path.join(OUT, rel)
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    tmp = path + ".tmp%d" % os.getpid()
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
-    os.replace(tmp, path)
-    WRITTEN.add(rel)
+    _put(rel, json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
 
 
 def write_text(rel, text):
-    path = os.path.join(OUT, rel)
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    tmp = path + ".tmp%d" % os.getpid()
-    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
-        f.write(text)
-    os.replace(tmp, path)
-    WRITTEN.add(rel)
+    _put(rel, text.encode("utf-8"))
 
 
 def list_mirror():
@@ -1518,24 +1558,32 @@ def main():
     if not os.path.isdir(MIRROR):
         sys.exit("mirror not found: %s" % MIRROR)
     files = list_mirror()
-    prev_own = None
+    prev_own, prev_fingerprint, prev_generated = None, None, None
     try:
         with open(os.path.join(OUT, "build_report.json"), encoding="utf-8") as f:
-            prev_own = json.load(f).get("ownFiles")
-    except (OSError, ValueError):
-        prev_own = None
+            prev_report = json.load(f)
+        prev_own = prev_report.get("ownFiles")
+        prev_fingerprint = (prev_report.get("output") or {}).get("fingerprint")
+        with open(os.path.join(OUT, "manifest.json"), encoding="utf-8") as f:
+            prev_generated = json.load(f).get("generatedAt")
+    except (OSError, ValueError, AttributeError):
+        pass
     procs = int(os.environ.get("INDEX_JOBS") or 0) or min(8, os.cpu_count() or 2)
     with Pool(procs) as pool:
         results = pool.map(parse_file, files, chunksize=96)
     print("parsed %d files in %.1fs (%d procs)" % (len(files), time.time() - t0, procs), flush=True)
 
-    verses, lectures, letters, prose, errors = [], [], [], [], []
+    verses, lectures, letters, prose, songs, errors = [], [], [], [], [], []
     sums, sizes = [], {}
+    not_items = []          # files of a known folder that are no verse, talk, letter, book section or song
     for rel, sha, size, rec in results:
         sums.append((sha, rel))
         sizes[rel] = size
-        if not rec:
-            continue
+        if not rec or rec["k"] == "ERR":
+            if rel.split("/")[0] in KNOWN_FOLDERS and "/" in rel:
+                not_items.append(rel)
+            if not rec:
+                continue
         k = rec["k"]
         if k == "V":
             verses.append(rec)
@@ -1545,9 +1593,16 @@ def main():
             letters.append(rec)
         elif k == "B":
             prose.append(rec)
+        elif k == "S":
+            songs.append(rec)
         else:
             errors.append(rec)
     del results
+    # every file of the mirror is accounted for: a known folder (shown, counted) or an unknown one (held back, reported)
+    unknown_folders = Counter(rel.split("/")[0] if "/" in rel else "(top level)" for rel in files
+                              if "/" not in rel or rel.split("/")[0] not in KNOWN_FOLDERS)
+    mirror_files = len(files)
+    files = [rel for rel in files if "/" in rel and rel.split("/")[0] in KNOWN_FOLDERS]
     verses.sort(key=lambda v: order_key(v["id"]))
     lectures.sort(key=lambda r: (r["id"]))
     letters.sort(key=lambda r: (r["id"]))
@@ -1587,8 +1642,10 @@ def main():
         pl = places.get(slug)
         if not pl:
             pl = places[slug] = {"slug": slug, "name": name, "country": country, "lat": lat, "lng": lng, "lectures": 0,
-                                 "letters": 0, "first": None, "last": None, "byYear": {}, "_raw": Counter()}
+                                 "letters": 0, "first": None, "last": None, "byYear": {}, "_raw": Counter(), "_as": set()}
         pl["_raw"][squash(raw)] += 1
+        if isinstance(raw, str):
+            pl["_as"].add(raw)      # the string as the file writes it (places.json `as`)
         pl["lectures" if kind == "L" else "letters"] += 1
         if d:
             if not pl["first"] or d < pl["first"]:
@@ -1610,6 +1667,24 @@ def main():
 
     def label_of(key, v1):
         return "_".join(str(x) for x in key) + "_" + str(v1)
+
+    # every reference that finds no text: where it stands and why (→ unresolved.json, a work list for the source)
+    missed = defaultdict(list)       # (division tuple, first verse) → [[kind, source id, segment or None], …]
+
+    def miss(kind, key, v1, src, seg=None):
+        missed[(tuple(key), v1)].append([kind, src, seg])
+
+    def why_unresolved(key):
+        if key in vmap:
+            return "verse"
+        if key[0] in ("ISO", "NOI"):
+            return "verse"
+        group, ch = key[:-1], key[-1]
+        if group not in BOOK_CHAPTERS or not (1 <= ch <= BOOK_CHAPTERS[group]):
+            return "book"
+        if key[0] == "SB" and not any(k[:2] == group for k in vmap):
+            return "canto"
+        return "chapter"
 
     def add_xref(vid, kind, src, seg, flow_from):
         e = (kind, src, seg)
@@ -1814,6 +1889,7 @@ def main():
                 ids = resolve(*pr)
                 if not ids:
                     unresolved["L"][ref] += 1
+                    miss("L", pr[0], pr[1], r["id"], idx)
                     continue
                 resolved_n["L"] += 1
                 for vid in ids:
@@ -1827,6 +1903,7 @@ def main():
                 ids = resolve(key, v1, v2)
                 if not ids:
                     unresolved_text[label_of(key, v1)] += 1
+                    miss("L", key, v1, r["id"], idx)
                     continue
                 text_refs["resolved"] += 1
                 for vid in ids:
@@ -1849,6 +1926,7 @@ def main():
             ids = resolve(*pr)
             if not ids:
                 unresolved["L"][ref] += 1
+                miss("L", pr[0], pr[1], r["id"])
                 continue
             resolved_n["L"] += 1
             for vid in ids:
@@ -1942,6 +2020,7 @@ def main():
             ids = resolve(key, v1, v2)
             if not ids:
                 unresolved["T"][label_of(key, v1)] += 1
+                miss("T", key, v1, r["id"])
                 continue
             resolved_n["T"] += 1
             for vid in ids:
@@ -1972,6 +2051,7 @@ def main():
             ids = resolve(key, v1, v2)
             if not ids:
                 unresolved["B"][label_of(key, v1)] += 1
+                miss("B", key, v1, r["id"])
                 continue
             resolved_n["B"] += 1
             for vid in ids:
@@ -1989,15 +2069,33 @@ def main():
             return (1, r["n"], int(pm.group(1)) if pm else 0, tail)
         return (2, 0, 0, tail)
 
+    # pieces somebody else wrote (reviewed list, checked against the text): the chapter entry says who, and under which code
+    by_others, authorship_report = authorship(prose)
+    notes["authorship"] = authorship_report
+
+    def chapter_row(c):
+        row = {"id": c["id"], "n": c["n"], "title": c["title"], "wc": c["wc"]}
+        o = by_others.get(c["id"])
+        if o:
+            row["by"], row["tier"] = o["by"], o["tier"]
+            if o["byNote"]:
+                row["byNote"] = o["byNote"]
+        return row
+
     book_rows = []
+    book_title = {}
     for code in sorted(books):
         b = books[code]
         chs = sorted(b["chapters"], key=chapter_sort)
         title = b["titles"].most_common(1)[0][0]
         if code.endswith("_FRONT_MATTER"):
             title += " — Front Matter"
+        book_title[code] = title
         book_rows.append({"code": code, "title": title, "words": sum(c["wc"] for c in chs),
-                          "chapters": [{"id": c["id"], "n": c["n"], "title": c["title"], "wc": c["wc"]} for c in chs]})
+                          "chapters": [chapter_row(c) for c in chs]})
+    by_others_rows = [{"id": c["id"], "code": c["code"], "book": book_title[c["code"]], "title": c["title"], "wc": c["wc"],
+                       "by": by_others[c["id"]]["by"], "tier": by_others[c["id"]]["tier"], "filed": by_others[c["id"]]["filed"]}
+                      for code in sorted(books) for c in sorted(books[code]["chapters"], key=chapter_sort) if c["id"] in by_others]
 
     # verse purports -------------------------------------------------------
     for v in verses:
@@ -2008,6 +2106,7 @@ def main():
             ids = resolve(key, v1, v2)
             if not ids:
                 unresolved["V"][label_of(key, v1)] += 1
+                miss("V", key, v1, v["id"])
                 continue
             resolved_n["V"] += 1
             for vid in ids:
@@ -2072,6 +2171,53 @@ def main():
         dv["cites"] += cites.get(v["id"], 0)
     div_keys = sorted(divisions, key=order_key)
 
+    # Chapter titles. The title is the one the verse files carry (`chapter_title`) — except for the chapters of the
+    # reviewed list, whose files carry a title that is not theirs. And a standing guard, written into build_report.json
+    # and printed: every chapter's title is held against the chapter's own closing line (the Bhāgavatam's states the
+    # title), and no two chapters of one canto / līlā / book may share a title.
+    retitled, titles_report = chapter_titles(divisions, verse_by_id)
+    for dk, o in retitled.items():
+        divisions[dk]["title"] = o["title"]
+        if o["describes"]:
+            divisions[dk]["describes"] = o["describes"]
+    closing = {"with": 0, "statingATitle": 0, "same": 0}
+    title_conflicts, title_variants, closing_elsewhere, without_closing = [], [], [], []
+    for dk in div_keys:
+        dv = divisions[dk]
+        ends = [(v["id"], v["end"]) for v in dv["verses"] if v["end"]]
+        if not ends:
+            if dv["book"] in ("BG", "SB", "CC"):
+                without_closing.append(dk)
+            continue
+        closing["with"] += 1
+        if ends[-1][0] != dv["verses"][-1]["id"] or len(ends) > 1:
+            closing_elsewhere.append({"chapter": dk, "in": [e[0] for e in ends], "lastFile": dv["verses"][-1]["id"]})
+        stated = closing_title(ends[-1][1])
+        if not stated:
+            continue
+        closing["statingATitle"] += 1
+        a_w, b_w = title_words(dv["title"]), title_words(stated)
+        if a_w == b_w:
+            closing["same"] += 1
+            continue
+        both = len(set(a_w) & set(b_w)) / max(1, len(set(a_w) | set(b_w)))
+        row = {"chapter": dk, "title": dv["title"], "closingLine": stated, "in": ends[-1][0], "verseFiles": len(dv["verses"])}
+        # the same words but for an article, "Śrī", "King", a subtitle …: listed, not a fault (the books differ so themselves)
+        (title_variants if both >= 0.5 or set(b_w) <= set(a_w) or (dv["title"] and set(a_w) <= set(b_w)) else title_conflicts).append(row)
+    title_groups = defaultdict(list)
+    for dk in div_keys:
+        if divisions[dk]["title"] and divisions[dk]["book"] in ("BG", "SB", "CC"):
+            p = dk.split("_")
+            title_groups[("_".join(p[:2]) if p[0] in ("SB", "CC") else p[0], " ".join(title_words(divisions[dk]["title"])))].append(dk)
+    title_duplicates = [{"in": g, "title": divisions[ks[0]]["title"], "chapters": ks} for (g, _), ks in sorted(title_groups.items()) if len(ks) > 1]
+    titles_report.update({
+        "closingLines": dict(closing, chapters=len(div_keys)),
+        "conflicts": title_conflicts, "duplicates": title_duplicates, "variants": title_variants,
+        "closingLineNotOnlyInTheLastFile": closing_elsewhere, "withoutClosingLine": without_closing,
+        "withoutTitle": [dk for dk in div_keys if not divisions[dk]["title"] and divisions[dk]["book"] in ("BG", "SB", "CC")],
+    })
+    notes["chapterTitles"] = titles_report
+
     def div_label(dk):
         p = dk.split("_")
         if p[0] == "BG":
@@ -2109,10 +2255,13 @@ def main():
         prev = div_keys[i - 1] if i > 0 and divisions[div_keys[i - 1]]["book"] == book else None
         nxt = div_keys[i + 1] if i + 1 < len(div_keys) and divisions[div_keys[i + 1]]["book"] == book else None
         label = BOOK_PLAIN[book] if book in ("ISO", "NOI") else "%s · %s" % (BOOK_PLAIN[book], div_label(dk))
-        write_json("verses/ch/%s.json" % dk, {
+        ch_file = {
             "key": dk, "book": book, "title": dv["title"], "label": label, "prev": prev, "next": nxt,
             "verses": [{"id": v["id"], "label": verse_label(v), "iast": v["iast"], "tr": v["tr"], "cites": cites.get(v["id"], 0)}
-                       for v in dv["verses"]]})
+                       for v in dv["verses"]]}
+        if dv.get("describes"):
+            ch_file["describes"] = dv["describes"]
+        write_json("verses/ch/%s.json" % dk, ch_file)
         p = dk.split("_")
         if book == "SB":
             gkey, glabel = "SB_" + p[1], "Canto %d" % num(p[1])
@@ -2125,6 +2274,8 @@ def main():
             t["groups"].append({"key": gkey, "label": glabel, "divisions": []})
         t["groups"][-1]["divisions"].append({"key": dk, "chapter": div_chapter(dk), "title": dv["title"],
                                              "count": len(dv["verses"]), "words": dv["words"], "cites": dv["cites"]})
+        if dv.get("describes"):
+            t["groups"][-1]["divisions"][-1]["describes"] = dv["describes"]
     for book in BOOK_ORDER:
         write_json("verses/toc/%s.json" % book, toc.get(book) or {"book": book, "title": BOOK_TITLES[book], "groups": []})
 
@@ -2137,26 +2288,65 @@ def main():
         write_json("slokas/%s.json" % letter, rows)
     sloka_total = sum(len(r) for r in slokas.values())
 
+    # Dictionary: one entry for each headword of the word-for-word lists.
+    #   n  verse files in which the word is given          u  times it is given (only when more than n: twice in a verse)
+    #   m  its renderings with the number of uses, the 12 most frequent      mn  how many renderings there are (when more)
+    #   b  verse files per book — the whole count, whatever is listed below
+    #   v  verse ids: all of them up to DICT_LISTED; of a word with more, DICT_LISTED chosen across the books
+    #   f  (words with more) the file dict/w/<f>.json holds every verse, with the rendering used in each
     dic = {}
     for v in verses:
+        here = {}
         for w, meaning in v["syn"]:
             e = dic.get(w)
             if not e:
-                e = dic[w] = [0, Counter(), []]
+                e = dic[w] = [0, Counter(), [], []]   # uses, renderings, verse ids, the rendering in each verse (the first)
             e[0] += 1
             if meaning:
                 e[1][meaning] += 1
-            if len(e[2]) < 60:
+            if w not in here:
+                here[w] = 1
                 e[2].append(v["id"])
+                e[3].append(meaning)
     dict_shards = defaultdict(dict)
+    dict_files = {}
+    dict_stats = {"uses": 0, "links": 0, "listed": 0, "withAsterisk": []}
     for w in sorted(dic, key=lambda x: (fold(x), x)):
-        n, meanings, vids = dic[w]
-        dict_shards[dict_letter(w)][w] = {"n": n, "m": [[m, c] for m, c in meanings.most_common(12)], "v": vids}
+        uses, meanings, vids, glosses = dic[w]
+        n = len(vids)
+        ranked = meanings.most_common()
+        per_book = Counter(vid.split("_")[0] for vid in vids)
+        e = {"n": n, "m": [[m, c] for m, c in ranked[:DICT_MEANINGS]], "v": spread_by_book(vids, DICT_LISTED),
+             "b": {bk: per_book[bk] for bk in BOOK_ORDER if per_book[bk]}}
+        if uses != n:
+            e["u"] = uses
+        if len(ranked) > DICT_MEANINGS:
+            e["mn"] = len(ranked)
+        if n > DICT_LISTED:
+            base = slugify(w) or "word"
+            name, k = base, 1
+            while name in dict_files:
+                k += 1
+                name = "%s-%d" % (base, k)
+            dict_files[name] = w
+            e["f"] = name
+            at = {m: i for i, (m, _) in enumerate(ranked)}
+            write_json("dict/w/%s.json" % name, {"w": w, "n": n, "u": uses, "b": e["b"], "m": [[m, c] for m, c in ranked],
+                                                 "v": vids, "g": [at.get(g, -1) for g in glosses]})
+        dict_stats["uses"] += uses
+        dict_stats["links"] += n
+        dict_stats["listed"] += len(e["v"])
+        if "*" in w or any("*" in m for m in meanings):
+            dict_stats["withAsterisk"].append(w)
+        dict_shards[dict_letter(w)][w] = e
     for letter, shard in dict_shards.items():
         write_json("dict/%s.json" % letter, shard)
     write_json("dict/index.json", {
         "total": len(dic), "letters": {k: len(dict_shards[k]) for k in sorted(dict_shards)},
-        "top": [[w, e[0]] for w, e in sorted(dic.items(), key=lambda kv: (-kv[1][0], kv[0]))[:300]]})
+        "top": [[w, len(e[2])] for w, e in sorted(dic.items(), key=lambda kv: (-len(kv[1][2]), kv[0]))[:300]],
+        # the whole dictionary in figures: times a word is given · word-to-verse links · how many verses a shard lists
+        # for one word at most · words with more (each has its own file dict/w/…)
+        "uses": dict_stats["uses"], "links": dict_stats["links"], "listed": DICT_LISTED, "files": len(dict_files)})
 
     # ------------------------------------------------------------------ xref shards, citecounts
     kind_order = {"L": 0, "T": 1, "B": 2, "V": 3}
@@ -2178,14 +2368,36 @@ def main():
     write_json("books.json", book_rows)
 
     # ------------------------------------------------------------------ places, days, journey
+    # talks of a place count recordings, as every page does: the second file of a recording (dupOf) is not counted
+    # again — in `lectures` and in the first number of each `byYear` pair (`talkFiles`: the files, where they differ)
+    second_at = defaultdict(Counter)
+    for r in lecture_rows:
+        if r["place"] and r.get("dupOf"):
+            second_at[r["place"]][(r["d"] or r.get("dp") or "")[:4]] += 1
     place_rows = []
     for pl in places.values():
         row = {k: pl[k] for k in ("slug", "name", "country", "lat", "lng", "lectures", "letters", "first", "last")}
-        row["byYear"] = {y: pl["byYear"][y] for y in sorted(pl["byYear"])}
+        row["byYear"] = {y: list(pl["byYear"][y]) for y in sorted(pl["byYear"])}
+        twice = second_at.get(pl["slug"])
+        if twice:
+            row["talkFiles"] = row["lectures"]
+            row["lectures"] -= sum(twice.values())
+            for y, n in twice.items():
+                if y in row["byYear"]:               # an undated file is in no year
+                    row["byYear"][y][0] -= n
+        if pl["name"] in REGION_PLACES:          # a country, state or district: listed, not drawn (see REGION_PLACES)
+            row["lat"] = row["lng"] = None
+            row["region"] = True
+            row["kind"] = REGION_PLACES[pl["name"]]
+        # every way the source files write this place (`location` of a talk, `place_written` of a letter), character
+        # for character: the search table holds the same strings and finds the place by them
+        row["as"] = sorted(pl["_as"])
         place_rows.append(row)
     place_rows.sort(key=lambda r: (-(r["lectures"] + r["letters"]), r["slug"]))
     write_json("places.json", place_rows)
     geo = {r["slug"]: (r["lat"], r["lng"]) for r in place_rows if r["lat"] is not None}
+    region_slugs = {r["slug"] for r in place_rows if r.get("region")}
+    country_of = {r["slug"]: r["country"] for r in place_rows}
 
     days_out = {}
     seq = []
@@ -2198,8 +2410,10 @@ def main():
             o["T"] = sorted(e["T"])
         pick = None
         if e["_p"]:
-            top = max(e["_p"].values())
-            cands = sorted(s for s, c in e["_p"].items() if c == top)
+            # the place of the day: where most of its records are — a town before a name that gives only the country
+            named = {s: c for s, c in e["_p"].items() if s not in region_slugs} or e["_p"]
+            top = max(named.values())
+            cands = sorted(s for s, c in named.items() if c == top)
             pick = max(cands, key=lambda s: (e["_pl"].get(s, 0), s)) if len(cands) > 1 else cands[0]
             o["place"] = pick
         days_out[d] = o
@@ -2223,6 +2437,34 @@ def main():
             if stays and stays[-1]["place"] == slug:
                 gap_splits += 1
             stays.append({"from": d, "to": d, "place": slug, "n": n, "days": 1})
+    # days known only by a country, state or district (REGION_PLACES): no stop of their own when a town of that country
+    # stands before or after them — the stays around them are joined again where they are one stay
+    region_days = {"stays": 0, "keptAsStops": [], "foldedAway": []}
+    if region_slugs:
+        towns = [i for i, st in enumerate(stays) if st["place"] not in region_slugs]
+        kept = []
+        for i, st in enumerate(stays):
+            if st["place"] not in region_slugs:
+                kept.append(st)
+                continue
+            region_days["stays"] += 1
+            before = max((j for j in towns if j < i), default=None)
+            after = min((j for j in towns if j > i), default=None)
+            near = [stays[j]["place"] for j in (before, after) if j is not None]
+            row = [st["place"], st["from"], st["to"], st["n"]] + near
+            if any(country_of.get(pl) == country_of.get(st["place"]) for pl in near):
+                region_days["foldedAway"].append(row)
+            else:
+                region_days["keptAsStops"].append(row)
+                kept.append(st)
+        stays = []
+        for st in kept:
+            if stays and stays[-1]["place"] == st["place"] and day_gap(stays[-1]["to"], st["from"]) <= STAY_GAP_DAYS:
+                stays[-1]["to"] = st["to"]
+                stays[-1]["n"] += st["n"]
+                stays[-1]["days"] += st["days"]
+            else:
+                stays.append(st)
     # absorb single-item outliers: A, X(1 item), A within 4 days where X is > 1000 km from A (a mis-dated item)
     smoothed = 0
     changed = True
@@ -2301,7 +2543,7 @@ def main():
         dir_rows.append({"path": dpath, "dirs": sorted(node["dirs"]), "files": len(node["files"]),
                          "bytes": sum(s for _, s in node["files"]), "totalFiles": len(below),
                          "totalBytes": sum(sizes[r] for r in below), "shard": shard})
-    write_json("files.json", {"base": "corpus/stage3", "files": len(files), "bytes": sum(sizes.values()), "dirs": dir_rows})
+    write_json("files.json", {"base": "corpus/stage3", "files": len(files), "bytes": sum(sizes[r] for r in files), "dirs": dir_rows})
 
     # ------------------------------------------------------------------ stats (+ atlas)
     def node(name, key, href, words, items, children=None):
@@ -2358,13 +2600,17 @@ def main():
     atlas = node("Vāṇī Atlas", "root", "/", sum(c["words"] for c in tops), sum(c["items"] for c in tops), tops)
 
     top_cited = sorted(cites.items(), key=lambda kv: (-kv[1], order_key(kv[0])))[:200]
-    ungeocoded = [r for r in place_rows if r["lat"] is None]
+    ungeocoded = [r for r in place_rows if r["lat"] is None and not r.get("region")]
     stats = {
         "byYear": {y: by_year[y] for y in sorted(by_year)},
         "wordsByCollection": {k: words_col.get(k, 0) for k in ("verses", "lectures", "letters", "books")},
         "topCited": [[k, n] for k, n in top_cited],
         "flows": [{"from": f, "to": t, "n": n} for (f, t), n in sorted(flows.items(), key=lambda kv: (-kv[1], kv[0]))],
         "authority": dict(authority_c.most_common()),
+        # Files whose own authority code says "Śrīla Prabhupāda" although somebody else wrote the piece — counted inside
+        # `authority` under the code the file carries (`filed`); here: who wrote each, and the code to show instead.
+        "authorship": {"files": len(by_others_rows), "words": sum(r["wc"] for r in by_others_rows),
+                       "byTier": dict(sorted(Counter(r["tier"] for r in by_others_rows).items())), "units": by_others_rows},
         "verification": dict(verification_c.most_common()),
         "categories": dict(categories.most_common()),
         "quality": {"undatedLetters": undated_letters, "unresolvedReplies": unresolved_replies,
@@ -2373,7 +2619,75 @@ def main():
                     "duplicateRecordings": len(dup_of)},
         "atlas": atlas,
     }
+
+    # The songs have their own index (scripts/build_songs.py); here they are counted, so that the library's totals name them.
+    # All of them carry the code of their English rendering (S5: a translator who is not named); the code of the lyric
+    # itself — an ācārya's song, a song of Śrīla Prabhupāda's own … — is counted beside it.
+    def tally(key):
+        return dict(sorted(Counter(sg[key] for sg in songs).items(), key=lambda kv: (-kv[1], kv[0])))
+
+    stats["songs"] = {
+        "files": len(songs), "stanzas": sum(sg["n"] for sg in songs), "words": sum(sg["wc"] for sg in songs),
+        "authors": len({sg["aid"] for sg in songs if sg["aid"]}), "noAuthorNamed": sum(1 for sg in songs if not sg["aid"]),
+        "songbooks": len({bk for sg in songs for bk in sg["books"]}),
+        "authority": tally("au"), "lyricAuthority": tally("lyric"), "verification": tally("ve"), "extraction": tally("ext"),
+    }
     write_json("stats.json", stats)
+
+    # The prose books counted once, for every page — the rule of the Books page (src/features/reader/proseText.ts:
+    # census, headingOnly): a file that holds nothing but its own heading is a heading; of the others, those with a
+    # chapter number are chapter files (a chapter stored in parts is one chapter) and the rest are other sections.
+    def prose_census(chapters):
+        def bare(t):
+            return re.sub(r"^(?:\d+|[IVXL]+)\s*[.:)]\s*", "", re.sub(r"[\x00-\x1f]", "", t).strip())
+        readable = [c for c in chapters if c["wc"] > max(1, len(bare(c["title"]).split()))]
+        numbered = [c for c in readable if c["n"] is not None]
+        return {"files": len(chapters), "chapters": len({c["n"] for c in numbered}), "chapterFiles": len(numbered),
+                "sections": len(readable) - len(numbered), "headings": len(chapters) - len(readable)}
+
+    census = {b["code"]: prose_census(b["chapters"]) for b in book_rows}
+    prose_totals = {"books": len(book_rows)}
+    for k in ("files", "chapters", "chapterFiles", "sections", "headings"):
+        prose_totals[k] = sum(c[k] for c in census.values())
+    # ---- references that find no text: a work list for the source, and the reason a page can give the reader
+    def ref_label(key, v1):
+        if key[0] == "BG":
+            return "Bg. %d.%d" % (key[1], v1)
+        if key[0] == "SB":
+            return "SB %d.%d.%d" % (key[1], key[2], v1)
+        if key[0] == "CC":
+            return "Cc. %s %d.%d" % (LILA_LABEL.get(key[1], key[1].title()), key[2], v1)
+        return "%s %d" % ("Īśo" if key[0] == "ISO" else "NOI", v1)
+
+    kind_order = {"L": 0, "T": 1, "B": 2, "V": 3}
+    unresolved_rows = []
+    for (key, v1), at in missed.items():
+        # a talk lists its references once for the whole talk and again in the segment where each stands: the segment
+        # is the place; the entry for the whole talk is kept only when no segment names the reference
+        in_segment = {x[1] for x in at if x[0] == "L" and x[2] is not None}
+        at = sorted({(k, src, seg) for k, src, seg in at if not (k == "L" and seg is None and src in in_segment)},
+                    key=lambda x: (kind_order[x[0]], x[1], x[2] or 0))
+        kinds = Counter(x[0] for x in at)
+        unresolved_rows.append({
+            "ref": label_of(key, v1), "label": ref_label(key, v1), "reason": why_unresolved(key), "n": len(at),
+            "in": {k: kinds[k] for k in "LTBV" if kinds[k]},
+            # every place it stands: [kind, source id] or, in a talk, [kind, talk id, segment]
+            "at": [[k, src] + ([seg] if seg is not None else []) for k, src, seg in at]})
+    unresolved_rows.sort(key=lambda r: (-r["n"], r["ref"]))
+    last_sb = max((k for k in vmap if k[0] == "SB"), default=("SB", 0, 0))
+    reasons = dict(UNRESOLVED_REASONS, canto=UNRESOLVED_REASONS["canto"] % (last_sb[1], last_sb[2]))
+    by_reason = {}
+    for r in unresolved_rows:
+        e = by_reason.setdefault(r["reason"], {"refs": 0, "occurrences": 0})
+        e["refs"] += 1
+        e["occurrences"] += r["n"]
+    write_json("unresolved.json", {
+        "about": "References to a verse that find no text in the library, each with every place it stands (L a talk — "
+                 "with the segment, where the transcript names one —, T a letter, B a section of a prose book, V a "
+                 "purport) and the reason. References to scriptures outside the five books are not listed here.",
+        "occurrences": sum(r["n"] for r in unresolved_rows), "refs": len(unresolved_rows),
+        "reasons": reasons, "byReason": {k: by_reason[k] for k in UNRESOLVED_REASONS if k in by_reason},
+        "list": unresolved_rows})
 
     # ------------------------------------------------------------------ manifest
     src = {}
@@ -2384,17 +2698,88 @@ def main():
         src = {}
     all_dates = [r["d"] for r in lecture_rows if r["d"]] + [r["d"] for r in letter_rows if r["d"]]
     total_words = sum(words_col.values())
+
+    # ---- the headline figures, each with what it counts: one place for every page that states a number
+    def fig(value, counts):
+        return {"value": value, "counts": counts}
+
+    second_files = [r for r in lecture_rows if r.get("dupOf")]
+    song_words = stats["songs"]["words"]
+    figures = {
+        "sourceFiles": fig(len(files), "files of the source: verse files, talk files, letters, files of the prose books and songs (the five add up to it)"),
+        "verseFiles": fig(len(verses), "verse files of the five books of scripture; verses the book prints together are one file"),
+        "verses": fig(sum(v["v2"] - v["v1"] + 1 for v in verses), "single verses: every verse of a file that holds several is counted"),
+        "talkFiles": fig(len(lecture_rows), "transcript files of talks and conversations"),
+        "talks": fig(len(lecture_rows) - len(second_files), "talks and conversations; a recording the source holds in two files is counted once"),
+        "letters": fig(len(letter_rows), "letters"),
+        "letterRecipients": fig(sum(1 for r in people_rows if r["letters"]), "people and bodies to whom at least one letter is addressed"),
+        "letterPlaces": fig(sum(1 for r in place_rows if r["letters"]), "places from which at least one letter is headed"),
+        "people": fig(len(people_rows), "everyone with a page: recipients of letters and speakers in talks; who is both is counted once"),
+        "speakers": fig(sum(1 for r in people_rows if r["talks"]), "people who speak in at least one talk (transcript files)"),
+        "books": fig(len(book_rows), "prose books"),
+        "bookFiles": fig(prose_totals["files"], "files of the prose books = chapter files + other sections + files that hold only a heading"),
+        "bookChapters": fig(prose_totals["chapters"], "numbered chapters of the prose books; a chapter stored in several files is counted once"),
+        "bookSections": fig(prose_totals["sections"], "prefaces, introductions, forewords, dedications and appendix pieces of the prose books (texts without a chapter number)"),
+        "bookHeadings": fig(prose_totals["headings"], "files of the prose books that hold nothing but their own heading (title pages)"),
+        "songs": fig(len(songs), "songs, one file each"),
+        "songStanzas": fig(stats["songs"]["stanzas"], "stanzas of the songs"),
+        "words": fig(total_words, "words of the verse files (verse, word-for-word, translation, purport), the talk files, the letters and the prose books — the songs are not in it, and a recording held in two files is counted twice"),
+        "wordsVerses": fig(words_col.get("verses", 0), "words of the verse files: verse, word-for-word, translation and purport"),
+        "wordsTalks": fig(words_col.get("lectures", 0), "words of all transcript files of talks and conversations"),
+        "wordsTalksOnce": fig(words_col.get("lectures", 0) - sum(r["wc"] for r in second_files), "words of the talks and conversations, each recording counted once"),
+        "wordsLetters": fig(words_col.get("letters", 0), "words of the letters"),
+        "wordsBooks": fig(words_col.get("books", 0), "words of all files of the prose books"),
+        "wordsSongs": fig(song_words, "words of the song files (lyrics and their English renderings)"),
+        "wordsAll": fig(total_words + song_words, "words of every source file, songs included"),
+        "questions": fig(len(qa_all), "entries of the questions index (questions put to Śrīla Prabhupāda in the talks)"),
+        "dictionaryWords": fig(len(dic), "headwords of the word-for-word lists"),
+        "firstLines": fig(sloka_total, "first lines in the śloka index (a file that holds several verses gives one for each)"),
+        "places": fig(len(place_rows), "names of places in the headings of talks and letters = towns + names that give only a country, state or district"),
+        "towns": fig(sum(1 for r in place_rows if not r.get("region")), "cities, towns, villages and farms named in the headings of talks and letters"),
+        "regionNames": fig(sum(1 for r in place_rows if r.get("region")), "names that give only a country, a state or a district (no point on the map)"),
+        "countries": fig(len({r["country"] for r in place_rows if r["country"]}), "countries of the places named"),
+        "stays": fig(len(stays), "stays on the journey: consecutive days with records at one place"),
+        "versesCited": fig(len(cites), "verse files cited at least once in a talk, a letter, a prose book or another purport"),
+        "citations": fig(sum(cites.values()), "places where a verse of the library is cited"),
+        "referencesWithoutText": fig(sum(r["n"] for r in unresolved_rows), "references to a verse that find no text in the library (unresolved.json lists them)"),
+        "textsByOthers": fig(len(by_others_rows), "files of the prose books written by somebody else (forewords by the publishers, newspaper articles …), from the reviewed list"),
+        "wordsByOthers": fig(sum(r["wc"] for r in by_others_rows), "words of those files (they are inside wordsBooks and words)"),
+        "firstYear": fig(int(min(all_dates)[:4]) if all_dates else 0, "year of the earliest dated talk or letter"),
+        "lastYear": fig(int(max(all_dates)[:4]) if all_dates else 0, "year of the latest dated talk or letter"),
+    }
+    write_json("figures.json", {
+        "about": "Every headline number of the library with what exactly it counts. A page that states a number takes "
+                 "it from here (or from the list it shows), so that one thing has one number.",
+        "figures": figures})
+
     manifest = {
-        "generatedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "generatedAt": None,   # set below: the time this content was first built, not the time of this run
         "source": {"repo": src.get("repo") or DEFAULT_REPO, "commit": src.get("commit") or "", "commitDate": src.get("commitDate") or "",
                    "path": src.get("path") or DEFAULT_PATH},
+        # files = verses + lectures + letters + bookChapters + songs (each a count of source files); `words` are those
+        # of the first four — the songs' words are counts.songWords
         "counts": {"verses": len(verses), "lectures": len(lecture_rows), "letters": len(letter_rows), "bookChapters": len(prose),
                    "files": len(files), "words": total_words, "qa": len(qa_all), "dictWords": len(dic), "places": len(place_rows),
-                   "people": len(people_rows)},
+                   "people": len(people_rows), "songs": len(songs), "songWords": stats["songs"]["words"]},
         "verseBooks": verse_books,
-        "proseBooks": [{"code": b["code"], "title": b["title"], "chapters": len(b["chapters"]), "words": b["words"]} for b in book_rows],
+        # chapters = files of the book (as before); numbered = its chapters, sections = prefaces, introductions, appendix pieces
+        "proseBooks": [{"code": b["code"], "title": b["title"], "chapters": len(b["chapters"]), "numbered": census[b["code"]]["chapters"],
+                        "sections": census[b["code"]]["sections"], "words": b["words"]} for b in book_rows],
+        "prose": prose_totals,
+        "slokaLetters": {k: len(slokas[k]) for k in sorted(slokas)},   # first lines per letter file of the śloka index
+        # the chapters whose title is NOT the one their verse files carry (reviewed list, see chapter_titles()): a place
+        # that shows one verse (side panel, verse page, card) reads the file's title unless the chapter stands here
+        "chapterTitles": {dk: retitled[dk]["title"] for dk in div_keys if dk in retitled},
         "years": [int(min(all_dates)[:4]), int(max(all_dates)[:4])] if all_dates else [0, 0],
     }
+    # generatedAt says when the index last CHANGED. The fingerprint covers every file written above and the manifest
+    # itself; when it is the one of the previous run, the previous time stands — so a rebuild from unchanged sources
+    # leaves manifest.json (and with it the date the About page shows) exactly as it was.
+    fingerprint = hashlib.sha256(json.dumps(
+        [{k: v for k, v in manifest.items() if k != "generatedAt"}, sorted(DIGESTS.items())],
+        ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:32]
+    unchanged = bool(prev_generated) and prev_fingerprint == fingerprint
+    manifest["generatedAt"] = prev_generated if unchanged else datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     write_json("manifest.json", manifest)
 
     # ------------------------------------------------------------------ build report (numbers quoted in docs/INDEX_NOTES.md)
@@ -2411,10 +2796,11 @@ def main():
         "talkTextRefs": dict(text_refs, unresolved={"distinct": len(unresolved_text), "occurrences": sum(unresolved_text.values()),
                                                     "top": unresolved_text.most_common(25)}),
         "xref": {"versesCited": len(cites), "entries": sum(cites.values()),
-                 "byKind": dict(Counter(e[0] for es in xref.values() for e in es))},
+                 "byKind": dict(sorted(Counter(e[0] for es in xref.values() for e in es).items()))},
         "dates": {"invalidLectureDatesSetToNull": bad_dates["lectures"], "invalidLetterDatesSetToNull": bad_dates["letters"],
                   "undatedLetters": undated_letters, "partial": partial_dates},
-        "places": {"total": len(place_rows), "geocoded": len(place_rows) - len(ungeocoded), "itemsWithPlace": all_items,
+        "places": {"total": len(place_rows), "geocoded": sum(1 for r in place_rows if r["lat"] is not None),
+                   "regions": [[r["name"], r["lectures"] + r["letters"]] for r in place_rows if r.get("region")], "itemsWithPlace": all_items,
                    "itemsGeocoded": geo_items, "placesWith2PlusItems": len(multi),
                    "placesWith2PlusItemsGeocoded": sum(1 for r in multi if r["lat"] is not None),
                    "ungeocoded": [[r["name"], r["lectures"] + r["letters"]] for r in ungeocoded],
@@ -2422,7 +2808,8 @@ def main():
                    "rawVariants": {pl["name"]: sorted(pl["_raw"]) for pl in places.values() if len(pl["_raw"]) > 1}},
         "journey": {"stays": len(stays), "smoothedOutliers": smoothed, "splitOnGaps": gap_splits, "gapDays": STAY_GAP_DAYS,
                     "longest": sorted(([day_gap(st["from"], st["to"]) + 1, st["place"], st["from"], st["to"], st["n"], st["days"]] for st in stays),
-                                      reverse=True)[:8]},
+                                      reverse=True)[:8],
+                    "daysKnownOnlyByCountryOrState": region_days},
         "people": {"total": len(people_rows), "recipients": sum(1 for r in people_rows if r["letters"]),
                    "speakers": sum(1 for r in people_rows if r["talks"]), "both": sum(1 for r in people_rows if r["letters"] and r["talks"])},
         "qa": {"total": len(qa_all), "withPersonPage": sum(1 for q in qa_all if q["whoSlug"]), "duplicatesDropped": qa_dupes,
@@ -2448,6 +2835,16 @@ def main():
                      "namedOnceWithoutAPage": {"distinct": len(junk_speakers), "turns": sum(junk_speakers.values()),
                                                "top": junk_speakers.most_common(25)}},
         "slokas": sloka_total, "dictWords": len(dic),
+        "unresolvedByReason": by_reason,
+        # every file of the mirror: the five collections add up to the files shown; nothing is left over
+        "files": {"inTheMirror": mirror_files, "shown": len(files),
+                  "byCollection": {"verses": len(verses), "lectures": len(lecture_rows), "letters": len(letter_rows),
+                                   "bookChapters": len(prose), "songs": len(songs)},
+                  "ofAKnownFolderButNoItem": not_items[:100], "inUnknownFoldersHeldBack": dict(sorted(unknown_folders.items()))},
+        "prose": dict(prose_totals, perBook=census),
+        "dict": {"words": len(dic), "uses": dict_stats["uses"], "wordToVerseLinks": dict_stats["links"],
+                 "linksListedInTheLetterFiles": dict_stats["listed"], "wordsWithAFileOfTheirOwn": len(dict_files),
+                 "listedPerWord": DICT_LISTED, "headwordsOrMeaningsWithAnAsterisk": dict_stats["withAsterisk"][:50]},
     })
 
     # ------------------------------------------------------------------ prune stale files in owned directories
@@ -2491,26 +2888,67 @@ def main():
                 sizes_out[top] = sizes_out.get(top, 0) + s
                 biggest.append((s, rel))
     biggest.sort(reverse=True)
-    notes["output"] = {"files": len(WRITTEN) + 1, "bytes": total_out, "byTopLevel": dict(sorted(sizes_out.items(), key=lambda kv: -kv[1])),
-                       "largest": [[rel, s] for s, rel in biggest[:15]], "staleFilesRemoved": removed,
-                       "seconds": round(time.time() - t0, 1)}
+    # nothing of the run itself (how long it took, what it removed) goes into the file: it is committed, and a rebuild
+    # from unchanged sources must leave it byte for byte as it was. Those facts are printed below.
+    notes["output"] = {"files": len(WRITTEN) + 1, "bytes": total_out, "byTopLevel": dict(sorted(sizes_out.items(), key=lambda kv: (-kv[1], kv[0]))),
+                       "largest": [[rel, s] for s, rel in biggest[:15]], "fingerprint": fingerprint}
     notes["ownFiles"] = sorted(WRITTEN | {"build_report.json"})
     write_json("build_report.json", notes)
 
     print("verses %d · lectures %d · letters %d · book chapters %d · files %d · words %d" % (
         len(verses), len(lecture_rows), len(letter_rows), len(prose), len(files), total_words))
     print("xref: %d verses cited, %d entries · qa %d · dict %d · slokas %d · places %d (%d geocoded) · people %d · stays %d" % (
-        len(cites), sum(cites.values()), len(qa_all), len(dic), sloka_total, len(place_rows), len(place_rows) - len(ungeocoded),
+        len(cites), sum(cites.values()), len(qa_all), len(dic), sloka_total, len(place_rows), sum(1 for r in place_rows if r["lat"] is not None),
         len(people_rows), len(stays)))
     print("talks with Q&A %d · duplicate recordings flagged %d · partial dates %d · categories inferred %d · stale files removed %d" % (
         sum(1 for r in lecture_rows if r["qa"]), len(dup_of), len(partial_dates["lectures"]) + len(partial_dates["letters"]),
         len(cat_inferred), removed))
     print("unresolved refs: " + ", ".join("%s %d" % (k, sum(c.values())) for k, c in unresolved.items()) +
           " · other-scripture lecture refs %d · malformed %d" % (sum(other_scripture.values()), sum(malformed.values())))
+    print("chapter titles: %d of %d entries of the list applied (%d verse files) · closing lines %d of %d chapters, %d state a title, %d as the files have it, %d small variants" % (
+        titles_report["applied"], titles_report["entries"], titles_report["verseFiles"], closing["with"], len(div_keys),
+        closing["statingATitle"], closing["same"], len(title_variants)))
+    for pr in titles_report["problems"]:
+        print("WARNING: chapter title list, %s: %s" % (pr["chapter"], pr["problem"]), file=sys.stderr)
+    for pr in titles_report["noLongerNeeded"]:
+        print("NOTE: chapter title list, %s: the files now carry “%s” — entry not applied, remove it" % (pr["chapter"], pr["filesSayNow"]), file=sys.stderr)
+    for row in title_conflicts:
+        print("WARNING: chapter %s is titled “%s” but its closing line (%s) says “%s” — add it to scripts/overrides/chapter_titles.json" % (
+            row["chapter"], row["title"], row["in"], row["closingLine"]), file=sys.stderr)
+    for row in title_duplicates:
+        print("WARNING: one title for several chapters of %s: “%s” (%s)" % (row["in"], row["title"], ", ".join(row["chapters"])), file=sys.stderr)
+    parts_sum = len(verses) + len(lecture_rows) + len(letter_rows) + len(prose) + len(songs)
+    print("files: %d in the mirror = verses %d + talks %d + letters %d + book files %d + songs %d%s" % (
+        mirror_files, len(verses), len(lecture_rows), len(letter_rows), len(prose), len(songs),
+        "" if parts_sum == mirror_files else " + %d that are none of these" % (mirror_files - parts_sum)))
+    if parts_sum != len(files):
+        print("WARNING: %d files of the known folders are no verse, talk, letter, book section or song, e.g. %s" % (
+            len(files) - parts_sum, ", ".join(not_items[:3])), file=sys.stderr)
+    for top, n in sorted(unknown_folders.items()):
+        print("WARNING: %d files in the folder “%s”, which is not a collection this index knows (KNOWN_FOLDERS) — "
+              "held back: not read, not counted, not in the source browser" % (n, top), file=sys.stderr)
+    if prose_totals["files"] != prose_totals["chapterFiles"] + prose_totals["sections"] + prose_totals["headings"]:
+        print("WARNING: the prose books do not add up: %s" % prose_totals, file=sys.stderr)
+    print("dictionary: %d words · given %d times in %d verse entries · %d words with more than %d verses have a file of their own" % (
+        len(dic), dict_stats["uses"], dict_stats["links"], len(dict_files), DICT_LISTED))
+    if dict_stats["withAsterisk"]:
+        print("WARNING: %d dictionary entries still carry an asterisk, e.g. %s" % (
+            len(dict_stats["withAsterisk"]), ", ".join(dict_stats["withAsterisk"][:5])), file=sys.stderr)
+    print("authorship list: %d of %d entries applied (%d words by other authors: %s)" % (
+        authorship_report["applied"], authorship_report["entries"], authorship_report["words"],
+        ", ".join("%s %d" % kv for kv in sorted(authorship_report["byTier"].items())) or "none"))
+    for pr in authorship_report["problems"]:
+        print("WARNING: authorship list, %s: %s" % (pr["unit"], pr["problem"]), file=sys.stderr)
+    for pr in authorship_report["noLongerNeeded"]:
+        print("NOTE: authorship list, %s: the file now carries %s (the entry corrected %s) — entry not applied, remove it" % (
+            pr["unit"], pr["fileSaysNow"], pr["corrects"]), file=sys.stderr)
     if errors:
         print("WARNING: %d files could not be parsed, e.g. %s" % (len(errors), errors[0]), file=sys.stderr)
-    print("wrote %d files, %.1f MB to %s in %.1fs (largest: %s %.2f MB)" % (
-        len(WRITTEN), total_out / 1e6, os.path.relpath(OUT, ROOT), time.time() - t0, biggest[0][1], biggest[0][0] / 1e6))
+    print("%d files, %.1f MB in %s — %s · %.1fs (largest: %s %.2f MB)" % (
+        len(WRITTEN), total_out / 1e6, os.path.relpath(OUT, ROOT),
+        "nothing changed (index of %s)" % manifest["generatedAt"] if not REWRITTEN and not removed else
+        "%d files written anew, %d stale files removed" % (len(REWRITTEN), removed),
+        time.time() - t0, biggest[0][1], biggest[0][0] / 1e6))
 
 
 if __name__ == "__main__":

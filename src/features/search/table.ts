@@ -13,6 +13,8 @@
  *    second year can be added to a first.
  *  - The place of a talk or letter is stored as the source file writes it; the place it belongs to comes from the
  *    places index (public/index/places.json: `as`, every spelling as found — else the name must match).
+ *  - The time lens limits the texts that carry a date (talks and letters); verses, book chapters and songs carry none
+ *    and are not limited by it.
  */
 import { indexUrl } from "@/lib/data";
 import { fold } from "@/lib/refs";
@@ -27,6 +29,8 @@ export type FacetCounts = Record<Facet, Record<string, number>>;
 /** A period (the time lens): ISO dates, either end open. */
 export interface Period { from: string | null; to: string | null }
 export const UNDATED = "Undated";
+/** The kinds that carry a date: only these are listed under a date sort, and only these does the time lens limit. */
+export const DATED_KINDS: Kind[] = ["Talk", "Letter"];
 
 interface TableFile {
   v: number; stamp: string; prefix: string;
@@ -39,10 +43,12 @@ interface TableFile {
   talk: { segs: number[]; date: string[]; place: number[]; coll: number[]; cat: number[]; colls: string[]; cats: string[] };
   song: { book: number[][]; author: number[]; books: string[]; authors: string[] };
   places: string[];
+  /** the first word of every index chunk of the bundle, in order (tables written before 6 Dec 2026 have none) */
+  chunks?: string[];
 }
 
 const KIND_NO: Record<Kind, number> = { Verse: 0, Talk: 1, Letter: 2, Book: 3, Song: 4 };
-const emptyCounts = (): FacetCounts => ({ kind: {}, book: {}, author: {}, collection: {}, category: {}, year: {}, place: {} });
+export const emptyCounts = (): FacetCounts => ({ kind: {}, book: {}, author: {}, collection: {}, category: {}, year: {}, place: {} });
 export const emptySelection = (): Selection => ({ kind: [], book: [], author: [], collection: [], category: [], year: [], place: [] });
 
 /** The days a date covers: a whole year for "1966-00-00", a month for "1974-07-00"; null without a year. */
@@ -60,7 +66,7 @@ export interface Tally {
   /** the units that pass the selection and the period, in the order given */
   pass: number[];
   counts: FacetCounts;
-  /** units that pass the selection but lie outside the period, or carry no date while a period is set */
+  /** talks and letters that pass the selection but lie outside the period, or carry no date while a period is set */
   outside: number;
 }
 
@@ -77,9 +83,16 @@ export class SearchTable {
   readonly values: Record<Facet, string[]>;
   /** place value (the slug of the places index, or the name as found) → what to call it */
   readonly placeNames: Record<string, string> = {};
+  /** place values that are places of the places index (they have a page: /places/<slug>) */
+  readonly placeSlugs = new Set<string>();
+  /** the first word of every index chunk, in order ([] when the table does not say) */
+  readonly chunkStarts: string[];
 
+  private readonly ids: string[];
   private readonly rows = new Map<string, number>();
   private readonly unitOfRow: Int32Array;
+  /** unit → its first record (a talk's passages follow it) */
+  private readonly firstRow: Int32Array;
   private readonly kinds: Uint8Array;
   private readonly dates: string[];
   private readonly cols: Record<Exclude<Facet, "kind">, Int32Array>;
@@ -89,23 +102,27 @@ export class SearchTable {
 
   constructor(f: TableFile, places: Place[] | null) {
     this.stamp = f.stamp;
-    const ids = f.ids.split(" ");
+    const ids = f.ids.split(" ").map((x) => f.prefix + x);
+    this.ids = ids;
     this.records = ids.length;
+    this.chunkStarts = Array.isArray(f.chunks) ? f.chunks : [];
     const nV = f.n.verse, nL = f.n.letter, nB = f.n.book, nT = f.talk.segs.length, nS = f.n.song;
     this.units = nV + nL + nB + nT + nS;
     this.unitsOf = { Verse: nV, Letter: nL, Book: nB, Talk: nT, Song: nS };
     this.passages = f.n.talk;
     const uL = nV, uB = uL + nL, uT = uB + nB, uS = uT + nT;
 
-    // record → unit
+    // record → unit, unit → first record
     const unitOfRow = new Int32Array(ids.length);
+    const firstRow = new Int32Array(this.units);
     let row = 0;
-    for (let u = 0; u < uT; u++) unitOfRow[row++] = u;
-    for (let t = 0; t < nT; t++) for (let k = f.talk.segs[t]; k > 0; k--) unitOfRow[row++] = uT + t;
-    for (let s = 0; s < nS; s++) unitOfRow[row++] = uS + s;
+    for (let u = 0; u < uT; u++) { firstRow[u] = row; unitOfRow[row++] = u; }
+    for (let t = 0; t < nT; t++) { firstRow[uT + t] = row; for (let k = f.talk.segs[t]; k > 0; k--) unitOfRow[row++] = uT + t; }
+    for (let s = 0; s < nS; s++) { firstRow[uS + s] = row; unitOfRow[row++] = uS + s; }
     if (row !== ids.length) throw new Error("the search table does not add up");
     this.unitOfRow = unitOfRow;
-    for (let i = 0; i < ids.length; i++) this.rows.set(f.prefix + ids[i], i);
+    this.firstRow = firstRow;
+    for (let i = 0; i < ids.length; i++) this.rows.set(ids[i], i);
 
     // unit → kind, date
     const kinds = new Uint8Array(this.units);
@@ -152,10 +169,10 @@ export class SearchTable {
 
     // places: the place of the places index a name as found belongs to; a name it does not know stands for itself
     const byAsFound = new Map<string, Place>(), byName = new Map<string, Place>();
-    for (const p of places ?? []) { byName.set(placeKey(p.name), p); for (const a of p.as ?? []) byAsFound.set(a, p); }
+    for (const p of places ?? []) { byName.set(placeKey(p.name), p); byName.set(placeKey(p.slug), p); for (const a of (p as Place & { as?: string[] }).as ?? []) byAsFound.set(a, p); }
     const placeOf = f.places.map((raw) => {
       const p = byAsFound.get(raw) ?? byName.get(placeKey(raw));
-      if (p) { this.placeNames[p.slug] = p.name; return place.at(p.slug); }
+      if (p) { this.placeNames[p.slug] = p.name; this.placeSlugs.add(p.slug); return place.at(p.slug); }
       const name = raw.trim();
       if (!name || /^unknown/i.test(name)) return -1;
       this.placeNames[name] = name;
@@ -176,6 +193,11 @@ export class SearchTable {
   }
   /** Where a record stands in the index (verses in the order of the books, letters and talks by date within their collection). */
   rowOf(id: string): number { return this.rows.get(id) ?? -1; }
+  /** The records of a result: one, or every passage of a talk in order. */
+  idsOfUnit(unit: number): string[] {
+    const from = this.firstRow[unit], to = unit + 1 < this.units ? this.firstRow[unit + 1] : this.ids.length;
+    return this.ids.slice(from, to);
+  }
   /** The kind of a record — the same call as on a Map, which this table replaces in older code. */
   get(id: string): Kind | undefined {
     const u = this.unitOf(id);
@@ -185,10 +207,26 @@ export class SearchTable {
   /** "" when the text carries no date (verses, books, songs, undated letters). */
   dateOf(unit: number): string { return this.dates[unit]; }
   hasYear(unit: number): boolean { return /^\d{4}/.test(this.dates[unit]); }
+  /** Talks and letters are dated texts; verses, book chapters and songs are not. */
+  isDatedKind(unit: number): boolean { const k = this.kinds[unit]; return k === KIND_NO.Talk || k === KIND_NO.Letter; }
+  /** Inside the period: a talk or letter whose date touches it; any verse, book chapter or song (they carry no date). */
   inPeriod(unit: number, p: Period): boolean {
     if (!p.from && !p.to) return true;
+    if (!this.isDatedKind(unit)) return true;
     const s = span(this.dates[unit]);
     return !!s && (!p.to || s[0] <= p.to) && (!p.from || s[1] >= p.from);
+  }
+  /** The units with a year, oldest or newest first (a whole-year or whole-month date stands at its first day); ties keep their order. */
+  byDate(units: number[], newestFirst: boolean): number[] {
+    const dated = units.filter((u) => this.hasYear(u));
+    const at = new Map(dated.map((u, i) => [u, i]));
+    const key = (u: number) => this.dates[u].slice(0, 10).replace(/-00/g, "-01");
+    return dated.sort((a, b) => { const c = key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0; return (newestFirst ? -c : c) || at.get(a)! - at.get(b)!; });
+  }
+  /** The value a unit has for a filter, as it stands in the address (the first songbook of a song); null when it has none. */
+  valueOf(f: Exclude<Facet, "kind">, unit: number): string | null {
+    const v = this.cols[f][unit];
+    return v >= 0 ? this.values[f][v] : null;
   }
 
   /** The selection as sets of value numbers, one per filter (null: the filter is open). A value the table does not know selects nothing. */
@@ -205,7 +243,7 @@ export class SearchTable {
   }
   private add(counts: FacetCounts, f: Facet, unit: number) {
     const c = counts[f];
-    if (f === "kind") { const k = KINDS.find((x) => KIND_NO[x] === this.kinds[unit])!; c[k] = (c[k] ?? 0) + 1; return; }
+    if (f === "kind") { const k = this.kindOf(unit); c[k] = (c[k] ?? 0) + 1; return; }
     const v = this.cols[f][unit];
     if (v >= 0) { const name = this.values[f][v]; c[name] = (c[name] ?? 0) + 1; }
     if (f === "book") { const more = this.moreBooks.get(unit); if (more) for (const b of more) { const name = this.values.book[b]; c[name] = (c[name] ?? 0) + 1; } }
@@ -256,7 +294,7 @@ async function bundleStamp(): Promise<string | null> {
 /**
  * The record table, loaded once per visit — or null when it cannot be had (an older bundle without one, a failed
  * request). A table that belongs to another bundle than the one on the server (the two were fetched across a release)
- * is fetched afresh once, then given up: counts from the wrong table would be wrong.
+ * is fetched afresh once, then given up: counts from the wrong table would be wrong. A later call tries again.
  */
 export function loadTable(): Promise<SearchTable | null> {
   if (!table) {

@@ -117,6 +117,7 @@ export function ShareCard({ verse, id, onClose }: { verse: RawVerse; id: string;
     if (n != null && n !== cur.cut) setFit({ key: fitKey, level: cur.level, cut: n });
   }, [fitKey, cur.level, cur.cut, showScript, showIast, tr, shownTr]);
   const droppedScript = script && !!dev && !long && !showScript, droppedIast = !long && !showIast;
+  const dropped = droppedScript && droppedIast ? `the ${scriptName} script and the transliteration` : droppedScript ? `the ${scriptName} script` : droppedIast ? "the transliteration" : "";
 
   async function render(kind: "png" | "copy") {
     if (!card.current) return;
@@ -203,11 +204,11 @@ export function ShareCard({ verse, id, onClose }: { verse: RawVerse; id: string;
             Include {scriptName} script
           </label>
         )}
-        {(droppedScript || droppedIast || cur.cut != null) && (
+        {(dropped || cur.cut != null) && (
           <p role="status" className="text-xs leading-snug text-muted">
             {cur.cut != null
-              ? <>The translation is too long for one card: the card shows its beginning, up to “…”, and says that it continues.</>
-              : <>Without {droppedScript && droppedIast ? `the ${scriptName} script and the transliteration` : droppedScript ? `the ${scriptName} script` : "the transliteration"}: with {droppedScript && droppedIast ? "them" : "it"} the text would be too small to read on this card.</>}
+              ? `The translation is too long for one card${dropped ? `, even without ${dropped}` : ""}: the card shows its beginning, up to “…”, and says that it continues.`
+              : `Without ${dropped}: with ${droppedScript && droppedIast ? "them" : "it"} the text would be too small to read on this card.`}
             {shape !== "story" && " The 9:16 shape holds the most text."}
           </p>
         )}

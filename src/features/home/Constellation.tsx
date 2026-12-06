@@ -2,8 +2,8 @@ import { useEffect, useRef } from "react";
 
 interface Star { x: number; y: number; vx: number; vy: number; r: number; c: number; tw: number }
 
-const VARS = ["--c-verses", "--c-lectures", "--c-letters", "--c-books", "--c-convo"] as const;
-/** Decorative mix of the five collection colours (verses, talks, letters, books, conversations). */
+const VARS = ["--c-verses", "--c-lectures", "--c-letters", "--c-books", "--c-songs"] as const;
+/** Decorative mix of the five collection colours (verses, talks, letters, books, songs). */
 const WEIGHTS = [0.42, 0.14, 0.22, 0.08, 0.14];
 
 function pickColour(): number {
@@ -12,10 +12,15 @@ function pickColour(): number {
   return 0;
 }
 
+/** How long the stars drift (ms of drifting actually shown) before they come to rest, and the slowing at the end of it.
+ *  Movement that starts by itself stops by itself within five seconds (WCAG 2.2.2): the page needs no pause button. */
+const DRIFT_MS = 4500, EASE_MS = 1200;
+
 /**
  * Hero background: a slowly drifting constellation — every star a text, every line a cross-reference.
  * Theme-aware (re-reads the CSS variables when the theme class changes), DPR-aware, pauses when off-screen or
- * when the tab is hidden, and renders a single still frame for `prefers-reduced-motion`.
+ * when the tab is hidden, comes to rest after DRIFT_MS, and renders a single still frame for `prefers-reduced-motion`.
+ * At rest the reader's pointer still draws its lines (movement the reader makes, not movement that starts by itself).
  */
 export function Constellation({ className }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -27,6 +32,8 @@ export function Constellation({ className }: { className?: string }) {
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     let w = 0, h = 0, raf = 0, visible = true, last = 0;
+    // `vt`: the picture's own clock (twinkle and drift), which slows to a stop; `ran`: how long it has moved so far
+    let vt = performance.now(), ran = 0, rested = false, still = 0;
     let stars: Star[] = [];
     let colours: string[] = [];
     let ink = "#888";
@@ -58,7 +65,7 @@ export function Constellation({ className }: { className?: string }) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (first || grew) seed();
       else for (const s of stars) { s.x = Math.min(s.x, w); s.y = Math.min(s.y, h); }
-      draw(performance.now(), 0);
+      draw(vt, 0);
     };
 
     const draw = (t: number, dt: number) => {
@@ -105,30 +112,38 @@ export function Constellation({ className }: { className?: string }) {
     };
 
     const frame = (t: number) => {
-      const dt = last ? Math.min(48, t - last) / 16.67 : 1;
+      const ms = last ? Math.min(48, t - last) : 16.67;
       last = t;
-      draw(t, dt);
+      ran += ms;
+      // full speed, then an easing to rest over the last EASE_MS
+      const k = ran <= DRIFT_MS - EASE_MS ? 1 : Math.max(0, (DRIFT_MS - ran) / EASE_MS);
+      vt += ms * k;
+      draw(vt, (ms / 16.67) * k);
+      if (ran >= DRIFT_MS) { rested = true; stop(); return; }
       raf = requestAnimationFrame(frame);
     };
     const stop = () => { cancelAnimationFrame(raf); raf = 0; last = 0; };
     const sync = () => {
-      const shouldRun = visible && !document.hidden && !reduce.matches;
+      const shouldRun = visible && !document.hidden && !reduce.matches && !rested;
       if (shouldRun && !raf) raf = requestAnimationFrame(frame);
-      else if (!shouldRun) { stop(); draw(performance.now(), 0); }
+      else if (!shouldRun) { stop(); draw(vt, 0); }
     };
+    // a still picture answers the pointer with one frame per movement
+    const redraw = () => { if (raf || still) return; still = requestAnimationFrame(() => { still = 0; draw(vt, 0); }); };
 
     readTheme();
     resize();
 
     const ro = new ResizeObserver(resize); ro.observe(canvas);
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }); io.observe(canvas);
-    const mo = new MutationObserver(() => { readTheme(); draw(performance.now(), 0); });
+    const mo = new MutationObserver(() => { readTheme(); draw(vt, 0); });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     const onMove = (e: PointerEvent) => {
       const r = canvas.getBoundingClientRect();
       pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top;
+      redraw();
     };
-    const onLeave = () => { pointer.x = pointer.y = -9999; };
+    const onLeave = () => { pointer.x = pointer.y = -9999; redraw(); };
     const host = canvas.parentElement;
     host?.addEventListener("pointermove", onMove);
     host?.addEventListener("pointerleave", onLeave);
@@ -137,7 +152,7 @@ export function Constellation({ className }: { className?: string }) {
     sync();
 
     return () => {
-      stop(); ro.disconnect(); io.disconnect(); mo.disconnect();
+      stop(); cancelAnimationFrame(still); ro.disconnect(); io.disconnect(); mo.disconnect();
       host?.removeEventListener("pointermove", onMove);
       host?.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("visibilitychange", sync);

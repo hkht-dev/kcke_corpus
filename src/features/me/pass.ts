@@ -36,6 +36,8 @@ const RENEW_BEFORE_MS = 2 * 60_000;
 const DEFAULT_LIFE_MS = 15 * 60_000;
 /** after a refused data request could not be repaired, do not ask again for this long (a page fires many at once) */
 const RETRY_PAUSE_MS = 5_000;
+/** a request for a pass is given up after this long (the server allows the database 10 s, then answers 503 itself) */
+const REQUEST_TIMEOUT_MS = 12_000;
 
 const hasWindow = typeof window !== "undefined";
 /** the fetch that was in place before the wrapper (so the wrapper never calls itself) */
@@ -47,9 +49,13 @@ let inflight: Promise<PassResult> | null = null;
 let lastFailure: { result: PassResult; at: number } | null = null;
 let renewTimer: ReturnType<typeof setTimeout> | undefined;
 let onDenied: ((reason: PassResult) => void) | null = null;
-/** why the last request for a pass ended in "unavailable": a short code from the server, for support */
+/** why the last request for a pass ended in "unavailable": a short code from the server, for support; "network" when
+ *  the request never reached a server (no connection), "timeout" when it got no answer in time */
 let problem: string | null = null;
 export const passProblem = (): string | null => problem;
+/** the server's own answer with the pass held now: is this reader an administrator (null while no pass is held) */
+let serverAdmin: boolean | null = null;
+export const passAdmin = (): boolean | null => serverAdmin;
 
 /**
  * Called when a renewal learns that this reader may no longer enter, or when a data request was refused and no
@@ -63,6 +69,7 @@ export const holdsPass = (): boolean => held !== null;
 
 function drop(): void {
   held = null;
+  serverAdmin = null;
   if (renewTimer !== undefined) { clearTimeout(renewTimer); renewTimer = undefined; }
 }
 function hold(pass: string, exp: number): void {
@@ -84,7 +91,7 @@ async function renew(): Promise<void> {
   }
 }
 
-interface SessionAnswer { ok?: unknown; enforced?: unknown; ready?: unknown; pass?: unknown; exp?: unknown; reason?: unknown; valid?: unknown; detail?: unknown }
+interface SessionAnswer { ok?: unknown; enforced?: unknown; ready?: unknown; pass?: unknown; exp?: unknown; reason?: unknown; valid?: unknown; detail?: unknown; is_admin?: unknown }
 async function readJson(res: Response): Promise<SessionAnswer | null> {
   if (!/json/i.test(res.headers.get("content-type") ?? "")) return null;
   try { const v: unknown = await res.json(); return v && typeof v === "object" ? (v as SessionAnswer) : null; } catch { return null; }
@@ -97,15 +104,21 @@ async function request(): Promise<PassResult> {
   try { token = (await supabase.auth.getSession()).data.session?.access_token; } catch { /* treated as signed out */ }
   if (!token) { drop(); return "signed_out"; }
   let res: Response;
+  let body: SessionAnswer | null;
   problem = null;
+  // a server that never answers must not hold the gate on "Checking…" for ever (finding A14-15)
+  const deadline = new AbortController();
+  const timer = setTimeout(() => deadline.abort(), REQUEST_TIMEOUT_MS);
   try {
-    res = await send(ENDPOINT, { method: "POST", headers: { Authorization: `Bearer ${token}`, Accept: "application/json" }, credentials: "same-origin", cache: "no-store" });
-  } catch { problem = "network"; return "unavailable"; }
-  const body = await readJson(res);
+    res = await send(ENDPOINT, { method: "POST", headers: { Authorization: `Bearer ${token}`, Accept: "application/json" }, credentials: "same-origin", cache: "no-store", signal: deadline.signal });
+    body = await readJson(res);
+  } catch { problem = deadline.signal.aborted ? "timeout" : "network"; return "unavailable"; }
+  finally { clearTimeout(timer); }
+  if (deadline.signal.aborted) { problem = "timeout"; return "unavailable"; } // cut off while the answer was being read
   if (res.status === 404 || res.status === 405 || !body || typeof body.ok !== "boolean") { server = "absent"; drop(); return "absent"; }
   if (res.ok && body.ok && body.enforced === false) { server = "absent"; drop(); return "absent"; } // the guard is switched off here
   server = "present";
-  if (res.ok && body.ok && typeof body.pass === "string" && body.pass) { hold(body.pass, Number(body.exp)); return "ok"; }
+  if (res.ok && body.ok && typeof body.pass === "string" && body.pass) { hold(body.pass, Number(body.exp)); serverAdmin = body.is_admin === true; return "ok"; }
   const reason = String(body.reason ?? "");
   if (reason === "pending" || reason === "blocked") { drop(); return reason; }
   if (reason === "signed_out" || res.status === 401) { drop(); return "signed_out"; }

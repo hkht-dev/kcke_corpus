@@ -167,22 +167,23 @@ export function NameChip({ voice, href, className }: { voice: Voice; href?: stri
 
 /** One turn of a talk (exported for pages that show passages of several talks side by side, such as /compare/:id).
  *  Śrīla Prabhupāda's words and words the transcript marks for no one are running text; the others' words are replies.
- *  `data-voice` (P · other · none) says under whom the words stand; scripts/qa/fidelity/talks.mjs reads it. */
+ *  `data-voice` (P · other · none) and `data-speaker` say under whom the words stand, `data-name` marks the name shown
+ *  above them; scripts/qa/fidelity/talks.mjs reads these to prove every page against its file. */
 export const TurnView = memo(function TurnView({ turn, voice, showName, href, dim }: { turn: Turn; voice: Voice; showName: boolean; href?: string; dim: boolean }) {
   const blocks = turn.blocks.map((b, i) => <BlockView key={i} b={b} />);
   if (turn.isP || !turn.speaker) {
     return (
-      <div data-voice={turn.isP ? "P" : "none"} className={cn("transition-opacity duration-300", dim && "opacity-30")}>
+      <div data-voice={turn.isP ? "P" : "none"} data-speaker={turn.speaker} className={cn("transition-opacity duration-300", dim && "opacity-30")}>
         {showName && (turn.isP
-          ? <div className="mb-1 mt-5 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-accent sm:text-[11px]">{P_NAME}</div>
+          ? <div data-name className="mb-1 mt-5 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-accent sm:text-[11px]">{P_NAME}</div>
           : <div data-nofind className="mb-1 mt-5 font-sans text-xs italic text-muted">Speaker not marked in the transcript</div>)}
         <div className="prose-reading text-ink [&>p:last-child]:mb-3">{blocks}</div>
       </div>
     );
   }
   return (
-    <div data-voice="other" className={cn("ml-4 transition-opacity duration-300 sm:ml-10", showName ? "mt-4" : "mt-1.5", "mb-3", dim && "opacity-30")}>
-      {showName && <div className="mb-1 pl-1"><NameChip voice={voice} href={href} /></div>}
+    <div data-voice="other" data-speaker={turn.speaker} className={cn("ml-4 transition-opacity duration-300 sm:ml-10", showName ? "mt-4" : "mt-1.5", "mb-3", dim && "opacity-30")}>
+      {showName && <div data-name className="mb-1 pl-1"><NameChip voice={voice} href={href} /></div>}
       <div className="w-fit max-w-full rounded-2xl rounded-tl-md border border-line bg-raised/50 px-4 py-2.5 font-serif leading-[1.6] text-ink/90 [&_p]:mb-2 [&_p:last-child]:mb-0"
         style={{ fontSize: "calc(1rem * var(--reading-scale, 1))" }}>
         {blocks}

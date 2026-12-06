@@ -57,10 +57,20 @@ export function verseEnd(v: RawVerse): number {
   const n = typeof v.verse_num === "number" ? v.verse_num : parseInt(String(v.verse_num), 10);
   return Math.max(Number(e) || 0, n || 0);
 }
-/** The Invocation of Śrī Īśopaniṣad is the file ISO_00; it has a name, not a number. */
-const isInvocation = (id: string) => /^ISO_0+$/.test(id);
-/** verseLabel() of @/lib/refs, with the one verse that has no number named: "Īśo Invocation". */
-export const shortLabel = (id: string) => (isInvocation(id) ? "Īśo Invocation" : verseLabel(id));
+/** A file stem in the form the corpus names its verse files (see canonicalId); anything else — a bare book code
+ *  ("BG", "SB"), a chapter ("BG_2"), a book that is not one of the five — is no verse, and nothing is asked for it. */
+export const isVerseStem = (id: string) => /^(BG_\d+_\d{2}|SB_\d+_\d{2}_\d{3}|CC_(ADI|MADHYA|ANTYA)_\d{2}_\d{3}|(ISO|NOI)_\d{2})$/.test(id);
+/** The two invocations are files numbered 0 — ISO_00 (Śrī Īśopaniṣad) and SB_2_01_000 (before the first verse of
+ *  Canto 2): they have a name, not a number. There is no verse 0. */
+export const isInvocation = (id: string) => /^(ISO_0+|SB_\d+_\d+_0+)$/.test(id);
+/** verseLabel() of @/lib/refs, with an invocation named: "Īśo Invocation", "SB 2.1 Invocation". */
+export const shortLabel = (id: string) => {
+  if (!isInvocation(id)) return verseLabel(id);
+  const p = id.split("_");
+  return p[0] === "ISO" ? "Īśo Invocation" : `SB ${parseInt(p[1], 10)}.${parseInt(p[2], 10)} Invocation`;
+};
+/** The label of a chapter-index entry after "Text": "2.13", "1.16–18" — and for an invocation its name. */
+export const textLabel = (s: Pick<VerseStub, "id" | "label">) => (isInvocation(s.id) ? "Invocation" : `Text ${s.label}`);
 /** "Bg. 1.16–18" when the file is a range, else the plain label. `v`: the verse file, or — before it has arrived —
  *  its entry in the chapter index, which already knows the range. */
 export function fullLabel(id: string, v?: RawVerse | Pick<VerseStub, "id" | "label"> | null): string {
@@ -74,7 +84,7 @@ export function longLabel(id: string, v?: RawVerse | null): string {
   const p = parseId(id);
   const short = fullLabel(id, v);
   if (!p) return short;
-  if (isInvocation(id)) return `${BOOK_TITLES[p.book] ?? p.book}, Invocation`;
+  if (isInvocation(id)) return p.book === "ISO" ? `${BOOK_TITLES[p.book]}, Invocation` : `${BOOK_TITLES[p.book] ?? p.book} ${p.nums[0]}.${p.nums[1]}, Invocation`;
   const nums = short.replace(/^[^\d]*/, "");
   const lila = p.group ? `${p.group[0]}${p.group.slice(1).toLowerCase()}`.replace("Adi", "Ādi") + "-līlā " : "";
   return `${BOOK_TITLES[p.book] ?? p.book} ${lila}${nums}`;

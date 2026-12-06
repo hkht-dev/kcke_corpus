@@ -104,6 +104,11 @@ export const KIND: Record<KgKind, { one: string; many: string; units: string; pa
 /** The same in a sentence: "counted once in each verse, talk segment, letter and book passage that mentions it". */
 export const PARTS_SENTENCE = "verse, talk segment, letter and book passage";
 
+/** Where the hub lists every subject area: the id of its section, and the address of it (the breadcrumb of a subject
+    area leads there, not to the top of the hub: review finding A5a-23). */
+export const SUBJECT_AREAS_ID = "subject-areas";
+export const SUBJECT_AREAS = `${kgTo.hub()}#${SUBJECT_AREAS_ID}`;
+
 /* ------------------------------------------------------------------ links back to the source texts */
 export interface SrcInfo { kind: KgKind; id: string; href: string; label: string; sub: string | null }
 const prettyId = (id: string) => id.replace(/_/g, " ");
@@ -188,7 +193,8 @@ export function useSize<T extends HTMLElement>() {
 
 /* ------------------------------------------------------------------ charts */
 const niceMax = (m: number) => { if (m <= 4) return 4; const p = 10 ** Math.floor(Math.log10(m)); const f = m / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; };
-const short = (n: number) => (n >= 10000 ? `${Math.round(n / 1000)}k` : n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, "")}k` : String(n));
+/** 153,289 -> "153k", 5,264 -> "5.3k": a figure where the space is short (an axis, a bar on a phone) */
+export const short = (n: number) => (n >= 10000 ? `${Math.round(n / 1000)}k` : n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, "")}k` : String(n));
 
 /** R11: no chart with fewer than five marks. The number is kept here only. */
 export const MIN_MARKS = 5;

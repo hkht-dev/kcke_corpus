@@ -7,7 +7,8 @@
     <!-- Dark is the default theme; the inline script below keeps this in step with the light / sepia / dark themes. -->
     <meta name="theme-color" content="#0a0b14" />
     <meta name="description" content="A private library, by invitation." />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <!-- The library is private: noindex. Only an open build (VITE_REQUIRE_ACCESS=0, see vite.config.ts) asks to be indexed. -->
+    <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />

@@ -100,7 +100,14 @@ export function Tracker() {
   // offline support: a small hand-written service worker (public/sw.js), production builds only
   useEffect(() => {
     if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
-    const register = () => { navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => undefined); };
+    // then hand the worker the files this page loaded before it was in control: it keeps their code (/assets/**, fonts;
+    // never data), so after a single visit the app starts offline too (public/sw.js, message "vani-keep-code")
+    const register = () => {
+      navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`)
+        .then(() => navigator.serviceWorker.ready)
+        .then((reg) => reg.active?.postMessage({ type: "vani-keep-code", urls: performance.getEntriesByType("resource").map((e) => e.name) }))
+        .catch(() => undefined);
+    };
     if (document.readyState === "complete") register();
     else { window.addEventListener("load", register, { once: true }); return () => window.removeEventListener("load", register); }
   }, []);

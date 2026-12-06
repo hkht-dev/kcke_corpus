@@ -1,14 +1,15 @@
 /** /embed — "Embed the Vāṇī": what the widgets are, live previews of each, and a configurator that turns a typed
  *  reference ("bg 2.13") into a canonical id, a preview and a copy-paste snippet. */
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { BookOpenText, CalendarDays, Check, CircleAlert, Mail, MicVocal, Search, SlidersHorizontal, Sparkles } from "lucide-react";
-import { Page, PageHeader, SectionTitle, Spinner } from "@/components/ui";
+import { BookOpenText, CalendarDays, Check, CircleAlert, Lock, Mail, MicVocal, Search, SlidersHorizontal, Sparkles } from "lucide-react";
+import { Empty, Page, PageHeader, SectionTitle, Spinner } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { useLecture, useLetter, useVerseChapter } from "@/lib/data";
 import { divisionKey } from "@/lib/refs";
 import { Configurator } from "./Configurator";
 import { EmbedPreview } from "./Preview";
 import { DEFAULT_OPTS, EMBED_MAX_WIDTH, canonVerseId, coveringId, guessCol, parseRef, refLabel, targetKey, type EmbedOpts, type EmbedTarget } from "./lib";
+import { accessRequired } from "@/features/me/access";
 
 /* ---------- typed references ---------- */
 
@@ -102,7 +103,29 @@ const OPTIONS: { attr: string; param: string; values: string; note: string }[] =
 
 const code = "rounded-md border border-line bg-raised/60 px-1.5 py-0.5 font-mono text-[0.8125rem] text-ink";
 
+/**
+ * Embeds are paused while the library is private (open decision 7, HANDOFF.md §8): on the locked site a card placed on
+ * another website could show its visitors only a sign-in notice, and the copy-paste code would carry the passage
+ * itself outside the lock. So while the access gate is on, this page hands out no code and starts no preview frames,
+ * and item pages show no Embed button (EmbedButton). An open build keeps the whole feature.
+ */
 export default function EmbedPage() {
+  return accessRequired ? <EmbedsPaused /> : <EmbedStudio />;
+}
+
+function EmbedsPaused() {
+  return (
+    <Page>
+      <PageHeader eyebrow="For websites & blogs" title="Embed the Vāṇī" />
+      <Empty icon={<Lock />} title="Embeds are paused while the library is private" className="card px-5 py-12">
+        A card placed on another website would show its visitors only a note that this library is private, so no embed code
+        is offered for now.
+      </Empty>
+    </Page>
+  );
+}
+
+function EmbedStudio() {
   const [text, setText] = useState("bg 2.13");
   const typed = useDeferredValue(text);
   const resolved = useResolved(typed);

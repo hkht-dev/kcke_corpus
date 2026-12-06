@@ -19,7 +19,10 @@
  *                                                                           without one, the branch claude/kind-dirac-nvp8a3
  *   GITHUB_DATA_TOKEN   SECRET. Read-only token for the data repository. Required while it is private; recommended
  *                       anyway (anonymous raw.githubusercontent.com is heavily rate-limited). Only ever sent to
- *                       raw.githubusercontent.com — never to DATA_ORIGIN and never to the browser.
+ *                       raw.githubusercontent.com (as  Authorization: Bearer <token>) — never to DATA_ORIGIN and never
+ *                       to the browser. Setting it also keeps the lock on (access.ts). A private repository answers
+ *                       404 — not 401 — to a request without a working token: the server log then says so
+ *                       ("[data-proxy] the data repository answered 404 …").
  *   DATA_ORIGIN         replaces GitHub: a base URL that serves the SITE layout (index/, corpus/stage3/, kg/, pagefind/),
  *                       e.g. a CDN / bucket, or for a local test  `python3 -m http.server 9123 -d kcke_corpus/public`
  *                       → DATA_ORIGIN=http://127.0.0.1:9123
@@ -52,7 +55,9 @@ const EDGE_TTL = 86_400;
 const EDGE_TTL_PINNED = 2_592_000;
 const NEGATIVE_TTL_MS = 60_000; // a path the source answered 404 for is not asked again for a minute
 const NEGATIVE_MAX = 5_000;
-const BREAKER_MS = 30_000; // after 401 / 403 / 429 from upstream, stop asking for half a minute
+const BREAKER_MS = 30_000; // after BREAKER_AFTER refusals in a row (401 / 403 / 429) from one data source, stop asking it for half a minute
+const BREAKER_AFTER = 3;
+const HINT_EVERY_MS = 60_000; // the "repository answered 404" hint is logged at most once a minute
 const UPSTREAM_TIMEOUT_MS = 25_000;
 const MAX_PATH = 1_024;
 const DEFAULT_REPO = "hkht-dev/kcke_corpus";
@@ -121,21 +126,42 @@ function segments(pathname: string, prefix: DataPrefix): string[] | null {
   return out.length ? out : null;
 }
 
-/** Where a request path lives: the URL to fetch, and whether it is GitHub (the only place the token may go). */
-function upstream(src: Source, prefix: DataPrefix, segs: string[]): { url: string; github: boolean } {
+/** Where a request path lives: the URL to fetch, whether it is GitHub (the only place the token may go), and which
+ *  data source answers it (each source has its own breaker). */
+function upstream(src: Source, prefix: DataPrefix, segs: string[]): { url: string; github: boolean; source: string } {
   const enc = (parts: string[]) => parts.map(encodeURIComponent).join("/");
   const stage4 = prefix === "corpus" && segs[0] === "stage4";
   if (src.origin) {
-    if (stage4 && src.originStage4) return { url: `${src.originStage4}/${enc(segs.slice(1))}`, github: false };
-    return { url: `${src.origin}/${prefix}/${enc(segs)}`, github: false };
+    if (stage4 && src.originStage4) return { url: `${src.originStage4}/${enc(segs.slice(1))}`, github: false, source: src.originStage4 };
+    return { url: `${src.origin}/${prefix}/${enc(segs)}`, github: false, source: src.origin };
   }
   const inRepo = stage4 ? `data/stage4/${enc(segs.slice(1))}` : `public/${prefix}/${enc(segs)}`;
-  return { url: `https://raw.githubusercontent.com/${src.repo}/${src.ref}/${inRepo}`, github: true };
+  return { url: `https://raw.githubusercontent.com/${src.repo}/${src.ref}/${inRepo}`, github: true, source: `github:${src.repo}` };
 }
 
 /* ---- small in-memory safeguards (per isolate) ---- */
 const negative = new Map<string, number>(); // key -> expiry
-let breakerUntil = 0;
+/** Per data source: refusals in a row, and until when it is not asked at all. One refused file does not close the
+ *  others: only BREAKER_AFTER refusals in a row (an expired token, a rate limit) open the breaker. */
+const breakers = new Map<string, { refusals: number; until: number }>();
+function breakerOpen(source: string, now = Date.now()) {
+  const b = breakers.get(source);
+  return !!b && b.until > now;
+}
+/** A refusal from `source`; true when it has now opened that source's breaker. */
+function refusedBy(source: string, now = Date.now()): boolean {
+  const b = breakers.get(source) ?? { refusals: 0, until: 0 };
+  b.refusals++;
+  if (b.refusals >= BREAKER_AFTER) { b.refusals = 0; b.until = now + BREAKER_MS; }
+  breakers.set(source, b);
+  return b.until > now;
+}
+/** Any answer that is not a refusal (a file, 304, 404, an error) ends a run of refusals. */
+function answeredBy(source: string) {
+  const b = breakers.get(source);
+  if (b) b.refusals = 0;
+}
+let lastHint = 0;
 function rememberMissing(key: string) {
   if (negative.size >= NEGATIVE_MAX) for (const k of negative.keys()) { negative.delete(k); if (negative.size < NEGATIVE_MAX * 0.9) break; }
   negative.set(key, Date.now() + NEGATIVE_TTL_MS);
@@ -209,7 +235,7 @@ async function fetchData(request: Request, prefix: DataPrefix, segs: string[], u
     } catch { /* a broken cache must never break the site */ }
   }
 
-  if (Date.now() < breakerUntil) return plain(503, "Data source temporarily unavailable", { "Cache-Control": "no-store", "Retry-After": "30" });
+  if (breakerOpen(target.source)) return plain(503, "Data source temporarily unavailable", { "Cache-Control": "no-store", "Retry-After": "30" });
 
   // 2. upstream
   const headers = new Headers({ Accept: "*/*", "User-Agent": "vani-atlas-data-proxy" });
@@ -239,15 +265,20 @@ async function fetchData(request: Request, prefix: DataPrefix, segs: string[], u
     clearTimeout(timer);
   }
 
+  if (up.status === 401 || up.status === 403 || up.status === 429) {
+    const opened = refusedBy(target.source);
+    console.error(`[data-proxy] upstream answered ${up.status} for ${scope} — check GITHUB_DATA_TOKEN (set: ${src.token ? "yes" : "no"}), DATA_REF and rate limits${opened ? `; not asked again for ${BREAKER_MS / 1000} s` : ""}`);
+    return plain(503, "Data source refused the request", { "Cache-Control": "no-store", "Retry-After": "30" });
+  }
+  answeredBy(target.source);
   if (up.status === 304) return notModified(new Headers({ etag: up.headers.get("etag") ?? inm ?? "", "cache-control": life.header }));
   if (up.status === 404) {
     rememberMissing(key);
+    if (target.github && Date.now() - lastHint > HINT_EVERY_MS) {
+      lastHint = Date.now();
+      console.error(`[data-proxy] the data repository answered 404 for /${prefix}/${file} (${scope}, token set: ${src.token ? "yes" : "no"}) — if every file is missing, the repository is private and cannot be read: GITHUB_DATA_TOKEN missing, expired, for another repository, or without "Contents: read-only"`);
+    }
     return plain(404, "Not found", { "Cache-Control": CACHE_MISSING, "X-Data-Cache": "MISS" });
-  }
-  if (up.status === 401 || up.status === 403 || up.status === 429) {
-    breakerUntil = Date.now() + BREAKER_MS;
-    console.error(`[data-proxy] upstream answered ${up.status} for ${scope} — check GITHUB_DATA_TOKEN (set: ${src.token ? "yes" : "no"}), DATA_REF and rate limits`);
-    return plain(503, "Data source refused the request", { "Cache-Control": "no-store", "Retry-After": "30" });
   }
   if (!up.ok) {
     console.error(`[data-proxy] upstream answered ${up.status} for /${prefix}/${file}`);

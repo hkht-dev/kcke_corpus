@@ -1,5 +1,5 @@
 /* Rows 11.5 and 11.6 — the talks list and the letters list: filters, their counts, and the state in the address. */
-import { fold, heading, nf, num, settledTally, until, sleep } from "./lib.mjs";
+import { SkipFlow, fold, heading, nf, num, settledTally, until, sleep } from "./lib.mjs";
 
 const TALKS = "src/features/lectures/LecturesPage.tsx";
 const facet = (page, row, re) => page.locator(`main [role="group"][aria-label="${row}"] button[aria-pressed]`).filter({ hasText: re });
@@ -117,7 +117,7 @@ export default [
       t.expect(n === ch.verses.length, `${ch.verses.length} verses (verses/ch/${ch.key}.json)`, n, "src/features/reader/Chapter.tsx");
       const books = t.index("public/index/books.json") ?? [];
       const b = books.find((x) => x.chapters.filter((c) => c.n != null).length >= 3);
-      if (!b) { t.warn("no prose book with three numbered chapters in books.json"); return; }
+      if (!b) throw new SkipFlow("no prose book with three numbered chapters in books.json (the scripture part passed)");
       await t.go("/books", { wait: "main h1" });
       await page.locator('main a[href^="/books/"]').first().waitFor({ timeout: 10_000 });
       const codes = await page.locator('main a[href^="/books/"]').evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute("href").split("/")[2]))]);
@@ -136,7 +136,7 @@ export default [
       await page.locator(`main a[href="/books/${b.code}/${first.id}"]`).first().click();
       await page.waitForURL(`**/books/${b.code}/${first.id}`);
       const h1 = await heading(page, (s) => fold(s) !== fold(b.title), `the chapter “${first.title}”`);
-      if (!fold(h1).includes(fold(first.title))) t.warn(`chapter ${first.id} is headed “${h1}”, books.json calls it “${first.title}”`);
+      t.expect(fold(h1).includes(fold(first.title)), `the chapter headed with its title in books.json, “${first.title}”`, `“${h1}”`, "src/features/reader/Prose.tsx");
       const next = page.locator('main a[rel="next"]').first();
       await next.waitFor({ timeout: 10_000 });
       const href = await next.getAttribute("href");

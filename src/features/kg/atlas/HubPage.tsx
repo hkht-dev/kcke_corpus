@@ -1,17 +1,17 @@
-/* /knowledge — the knowledge hub: live numbers, a teaser of the concept galaxy, the domain wheel, the catalogues,
+/* /knowledge — the knowledge hub: live numbers, a teaser of the concept galaxy, the subject areas, the catalogues,
    an instant concept search and the most discussed concepts. */
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { animate, motion, useReducedMotion } from "framer-motion";
-import { arc, scaleRadial } from "d3";
 import { Activity, ArrowRight, BookOpen, Compass, Lightbulb, ListOrdered, MessageCircleQuestion, Orbit, ShieldX, TrendingUp, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { fmtDate, fold } from "@/lib/refs";
-import { Page, PageHeader, nf } from "@/components/ui";
+import { useManifest } from "@/lib/data";
+import { fmtDate, fold, to } from "@/lib/refs";
+import { Page, PageHeader, Stat, nf } from "@/components/ui";
 import { KgNotice } from "@/features/kg/KgNotice";
-import { kgTo, useConceptTop, useKgAskedIndex, useKgManifest, type CatalogName, type ConceptStub, type KgManifest } from "@/lib/kg";
+import { kgTo, useConceptTop, useKgAskedIndex, useKgManifest, type CatalogName, type ConceptStub, type KgKind, type KgManifest } from "@/lib/kg";
 import { GalaxyCanvas } from "./GalaxyCanvas";
-import { ConceptSearch, HBars, KIND, KIND_ORDER, KgPreparing, SHAPES, Section, Skeleton, familyMark, labelOf, pill, tile, usePal, useSize } from "./shared";
+import { ConceptSearch, HBars, KIND, KIND_ORDER, KgPreparing, PARTS_SENTENCE, SHAPES, SUBJECT_AREAS_ID, Section, Skeleton, familyMark, labelOf, pill, tile, useMedia, usePal } from "./shared";
 
 const CATALOGS: { name: CatalogName; count: keyof KgManifest["counts"]; title: string; text: string; icon: LucideIcon }[] = [
   { name: "questions", count: "questions", title: "Questions the teachings answer", text: "The questions each passage answers: start from what you want to know.", icon: MessageCircleQuestion },
@@ -42,10 +42,14 @@ function CountUp({ value }: { value: number }) {
 
 export default function HubPage() {
   const manifest = useKgManifest();
+  const library = useManifest().data;   // 2 KB: how many texts the library holds, beside how many were read
   const top = useConceptTop();
   const asked = useKgAskedIndex();   // 3 KB: the count on the "Question atlas" tile
   const navigate = useNavigate();
+  const { hash } = useLocation();
   const m = manifest.data;
+  // an address that names a section (the breadcrumb of a subject area: /knowledge#subject-areas) opens at it once it is drawn
+  useEffect(() => { if (m && hash.length > 1) document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ block: "start" }); }, [hash, m]);
   // the same name is often recorded under several concept ids ("Kṛṣṇa" six times): show a name once, with its most-mentioned record
   const mostDiscussed = useMemo(() => {
     const seen = new Set<string>(); const out: ConceptStub[] = [];
@@ -54,47 +58,52 @@ export default function HubPage() {
   }, [top.data]);
   // the big figures are everything the extraction found; a catalogue holds a ranked selection of it — say how many
   const held = (name: CatalogName, fallback: string) => { const n = m?.catalogued?.[name]; return n != null ? `${nf(n)} in the catalogue` : fallback; };
-  const numbers: { label: string; value: number; to?: string; sub: string }[] = m ? [
+  /* every figure is a <Stat> (R10) and a way in: the claims lead to how sure the extraction is of them (there is no list of
+     claims: they are read on each concept page and beside each text) — review finding A5a-23 */
+  const numbers: { label: string; value: number; to: string; sub: string }[] = m ? [
     { label: "Concepts", value: m.counts.concepts, to: kgTo.atlas(), sub: `${nf(m.counts.conceptMentions)} mentions` },
-    { label: "Claims", value: m.counts.claims, sub: "each traced to a source" },
+    { label: "Claims", value: m.counts.claims, to: `${kgTo.review()}#confidence`, sub: "each traced to a source" },
     { label: "Questions", value: m.counts.questions, to: kgTo.catalog("questions"), sub: held("questions", "what each passage answers") },
     { label: "Analogies", value: m.counts.analogies, to: kgTo.catalog("analogies"), sub: held("analogies", "pictures that explain") },
     { label: "Processes", value: m.counts.chains, to: kgTo.catalog("chains"), sub: held("chains", "how one thing leads to another") },
     { label: "Views answered", value: m.counts.refuted, to: kgTo.catalog("refuted"), sub: held("refuted", "positions answered") },
     { label: "Stories", value: m.counts.stories, to: kgTo.catalog("stories"), sub: held("stories", "histories and anecdotes") },
+    { label: "Instructions", value: m.counts.instructions, to: kgTo.catalog("instructions"), sub: held("instructions", "practical directions") },
   ] : [];
+  /* how many texts the library holds of each kind, beside how many were read ("3,716 of the 3,854 talks") */
+  const inLibrary: Partial<Record<KgKind, number>> = library ? { v: library.counts.verses, l: library.counts.lectures, t: library.counts.letters, b: library.counts.bookChapters } : {};
+  const unread = m ? KIND_ORDER.some((k) => (inLibrary[k] ?? 0) > (m.units[k] ?? 0)) : false;
 
   return (
     <Page wide className="pb-14">
       <PageHeader eyebrow="Knowledge layer" title="Knowledge hub"
-        lede="The teachings as a map of ideas. Every verse, talk, letter and chapter has been read for the ideas it carries: the concepts it names, what it says about them, the questions it answers and the pictures it uses. Explore them as one connected map, and step from any point straight back to the original words."
+        lede="The teachings as a map of ideas. Nearly every verse, talk, letter and chapter has been read for the ideas it carries: the concepts it names, what it says about them, the questions it answers and the pictures it uses. Explore them as one connected map, and step from any point straight back to the original words."
         actions={<Link to={kgTo.review()} className="btn max-sm:h-11"><Activity className="size-4" aria-hidden />Review status</Link>} />
       <KgNotice className="mb-6" />
-      <ConceptSearch onPick={(r) => navigate(kgTo.concept(r[0]))} placeholder="Look up a concept — try “karma”, “guru”, “ātmā”…" className="mb-8 max-w-xl" limit={12} />
+      <ConceptSearch onPick={(r) => navigate(kgTo.concept(r[0]))} label="Look up a concept" placeholder="Look up a concept — try “karma”, “guru”, “ātmā”…" shortPlaceholder="Look up a concept" className="mb-8 max-w-xl" limit={12} />
 
       {manifest.isError ? <KgPreparing what="The knowledge hub" /> : (
         <>
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            {(m ? numbers : Array.from({ length: 7 }, () => null)).map((s, i) => {
+            {(m ? numbers : Array.from({ length: 8 }, () => null)).map((s, i) => {
               if (!s) return <li key={i}><Skeleton className="h-[104px] rounded-2xl" /></li>;
-              const body = (
-                <>
-                  <div className="label">{s.label}</div>
-                  <div className="mt-1 font-display text-3xl font-semibold tabular-nums text-ink"><CountUp value={s.value} /></div>
-                  <div className="mt-0.5 text-xs text-muted">{s.sub}</div>
-                </>
-              );
               return (
                 <motion.li key={s.label} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04, duration: 0.3 }}>
-                  {s.to ? <Link to={s.to} className={cn(tile, "block h-full p-4")}>{body}</Link> : <div className="card h-full p-4">{body}</div>}
+                  <Link to={s.to} className="group block h-full rounded-2xl">
+                    <Stat label={s.label} value={<CountUp value={s.value} />} sub={s.sub} className="card-hover h-full group-hover:border-accent/60" />
+                  </Link>
                 </motion.li>
               );
             })}
           </ul>
           {m && (
             <p className="mt-3 text-sm text-muted">
-              Drawn from {KIND_ORDER.filter((k) => m.units[k]).map((k, i, a) => <span key={k}>{i > 0 && (i === a.length - 1 ? " and " : ", ")}<span className="tabular-nums text-ink">{nf(m.units[k])}</span> {KIND[k].units.toLowerCase()}</span>)}
+              Drawn from {KIND_ORDER.filter((k) => m.units[k]).map((k, i, a) => {
+                const all = inLibrary[k] ?? 0; const read = m.units[k] ?? 0;
+                return <span key={k}>{i > 0 && (i === a.length - 1 ? " and " : ", ")}<span className="tabular-nums text-ink">{nf(read)}</span>{all > read ? <> of the <span className="tabular-nums">{nf(all)}</span></> : null} {KIND[k].units.toLowerCase()}</span>;
+              })}
               {m.generatedAt ? <> · digest of {fmtDate(m.generatedAt.slice(0, 10))}</> : null}.
+              {unread && <> The others await extraction: <Link to={to.pipeline()} className="text-accent underline-offset-2 hover:underline">Extraction coverage</Link>.</>}
             </p>
           )}
 
@@ -103,22 +112,8 @@ export default function HubPage() {
           </Section>
 
           {m && m.domains.length > 0 && (
-            <Section title="The domains of the teaching" hint={`${nf(m.domains.length)} subject areas · click one to explore it`}>
-              <div className="card grid grid-cols-1 items-center gap-6 p-4 sm:p-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-                <DomainWheel domains={m.domains} />
-                <div>
-                  <h3 className="label mb-3">Most discussed domains · tagged passages</h3>
-                  <HBars unit="tagged passages" rows={m.domains.slice(0, 12).map((d) => ({ key: d.slug, label: labelOf(d.tag), value: d.n, href: kgTo.domain(d.slug) }))} />
-                  {m.domains.length > 12 && (
-                    <details className="mt-4 text-sm">
-                      <summary className="flex min-h-11 cursor-pointer items-center text-accent hover:underline sm:min-h-0">All {nf(m.domains.length)} domains</summary>
-                      <div className="scrollbar-thin mt-3 flex max-h-64 flex-wrap gap-1.5 overflow-y-auto">
-                        {m.domains.map((d, i) => <Link key={`${d.slug}-${i}`} to={kgTo.domain(d.slug)} className={cn(pill, "px-2.5 py-0.5 text-xs")}>{labelOf(d.tag)} <span className="tabular-nums text-faint">{nf(d.n)}</span></Link>)}
-                      </div>
-                    </details>
-                  )}
-                </div>
-              </div>
+            <Section id={SUBJECT_AREAS_ID} className="scroll-mt-20" title="The subject areas of the teaching" hint={`${nf(m.domains.length)} subject areas · tagged passages`}>
+              <SubjectAreas domains={m.domains} />
             </Section>
           )}
 
@@ -214,62 +209,31 @@ function GalaxyTeaser({ stubs, failed }: { stubs?: ConceptStub[]; failed: boolea
   );
 }
 
-/* ------------------------------------------------------------------ domain wheel */
-function DomainWheel({ domains }: { domains: KgManifest["domains"] }) {
-  const navigate = useNavigate();
-  const [ref, { w }] = useSize<HTMLDivElement>();
-  const [hot, setHot] = useState<number | null>(null);
-  const top = useMemo(() => domains.slice(0, 24), [domains]);
-  const N = top.length; const max = Math.max(1, ...top.map((d) => d.n));
-  const labels = w >= 430;
-  const r0 = 58, R = 150, V = labels ? 272 : 158;
-  const scale = useMemo(() => scaleRadial().domain([0, max]).range([r0, R]), [max]);
-  const wedge = useMemo(() => arc<{ a0: number; a1: number; r: number }>().innerRadius(r0).outerRadius((d) => d.r).startAngle((d) => d.a0).endAngle((d) => d.a1).cornerRadius(3), []);
-  const h = hot != null ? top[hot] : null;
-  // the hovered domain's name, wrapped to the width of the hub (≤ 16 characters a line, at most three lines)
-  const lines = useMemo(() => {
-    if (!h) return [];
-    const out: string[] = []; let cur = "";
-    for (const word of labelOf(h.tag).split(/\s+/)) { if (cur && word !== "/" && `${cur} ${word}`.length > 16) { out.push(cur); cur = word; } else cur = cur ? `${cur} ${word}` : word; }
-    if (cur) out.push(cur);
-    return out.length > 3 ? [out[0], out[1], out.slice(2).join(" ")] : out;
-  }, [h]);
+/* ------------------------------------------------------------------ subject areas
+   One list with every subject area, its full name, an exact figure and a bar on a linear scale — two columns on a wide
+   screen, the first twelve and "Show all" on a narrower one. A wheel used to stand beside the first twelve of the same
+   list: it repeated it with 13 of 24 names cut, no figures, lengths on a square-root scale and 24 tab stops (review
+   findings A9d-25, A5a-33; R11: no chart that only repeats the list beside it). */
+function SubjectAreas({ domains }: { domains: KgManifest["domains"] }) {
+  const roomy = useMedia("(min-width: 1024px)");
+  const [all, setAll] = useState(false);
+  const FIRST = 12;
+  const rows = useMemo(() => domains.map((d) => ({ key: d.slug, label: labelOf(d.tag), value: d.n, href: kgTo.domain(d.slug) })), [domains]);
+  const max = Math.max(1, ...rows.map((r) => r.value));
+  const shown = roomy || all ? rows : rows.slice(0, FIRST);
+  const half = roomy ? Math.ceil(shown.length / 2) : shown.length;
   return (
-    <div ref={ref} className="mx-auto w-full max-w-[560px]">
-      <svg viewBox={`${-V} ${-V} ${V * 2} ${V * 2}`} className="block w-full" role="group" aria-label={`Radial chart of the ${N} most discussed domains`} onPointerLeave={() => setHot(null)}>
-        {top.map((d, i) => {
-          const a0 = (i / N) * Math.PI * 2 + 0.012, a1 = ((i + 1) / N) * Math.PI * 2 - 0.012; const mid = (a0 + a1) / 2;
-          const deg = (mid * 180) / Math.PI - 90; const flip = mid > Math.PI;
-          const name = labelOf(d.tag);
-          return (
-            <g key={`${d.slug}-${i}`} role="link" tabIndex={0} aria-label={`${name}: ${nf(d.n)} tagged passages`} className="cursor-pointer outline-none"
-              onClick={() => navigate(kgTo.domain(d.slug))} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigate(kgTo.domain(d.slug)); } }}
-              onPointerEnter={() => setHot(i)} onFocus={() => setHot(i)} onBlur={() => setHot(null)}>
-              <path d={wedge({ a0, a1, r: R }) ?? ""} fill="var(--raised)" opacity={hot === i ? 0.9 : 0.45} />
-              <path d={wedge({ a0, a1, r: Math.max(r0 + 3, scale(d.n)) }) ?? ""} fill="var(--accent)" opacity={hot == null || hot === i ? 0.9 : 0.4} />
-              {labels && (
-                <text transform={`rotate(${deg}) translate(${R + 8},0)${flip ? " rotate(180)" : ""}`} textAnchor={flip ? "end" : "start"} dominantBaseline="middle" fontSize={11.5} fill={hot === i ? "var(--ink)" : "var(--muted)"} fontWeight={hot === i ? 600 : 400}>
-                  {name.length > 16 ? `${name.slice(0, 15)}…` : name}
-                </text>
-              )}
-            </g>
-          );
-        })}
-        <g pointerEvents="none" textAnchor="middle">
-          {h ? (
-            <>
-              {lines.map((l, i) => <text key={i} y={(i - (lines.length - 1) / 2) * 14 - 8} fontSize={12} fontWeight={600} fill="var(--ink)">{l.length > 16 ? `${l.slice(0, 15)}…` : l}</text>)}
-              <text y={lines.length > 2 ? 30 : lines.length > 1 ? 24 : 14} fontSize={12} fill="var(--muted)" className="tabular-nums">{nf(h.n)}</text>
-            </>
-          ) : (
-            <>
-              <text y={-2} fontSize={24} fontWeight={600} fill="var(--ink)" className="font-display tabular-nums">{nf(domains.length)}</text>
-              <text y={16} fontSize={11} fill="var(--muted)">domains</text>
-            </>
-          )}
-        </g>
-      </svg>
-      <p className={cn("mt-1 text-center text-xs text-faint", !labels && "mt-2")}>The {N} most discussed domains — bar length shows how many passages carry the tag.</p>
+    <div className="card p-4 sm:p-6">
+      <div className="grid grid-cols-1 gap-x-10 gap-y-1.5 lg:grid-cols-2">
+        <HBars unit="tagged passages" max={max} rows={shown.slice(0, half)} />
+        {half < shown.length && <HBars unit="tagged passages" max={max} rows={shown.slice(half)} />}
+      </div>
+      {!roomy && rows.length > FIRST && (
+        <button type="button" aria-expanded={all} onClick={() => setAll((x) => !x)} className="mt-3 min-h-11 px-1 text-sm text-accent hover:underline">
+          {all ? "Show fewer" : `Show all ${nf(rows.length)} subject areas`}
+        </button>
+      )}
+      <p className="mt-3 text-xs text-muted">Bar length: how many passages carry the subject area’s tag — each {PARTS_SENTENCE} counts once. Choose one to explore it.</p>
     </div>
   );
 }

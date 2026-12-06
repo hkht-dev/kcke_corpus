@@ -312,4 +312,68 @@ export default [
       t.expect((await page.evaluate(() => document.documentElement.scrollWidth)) <= 376, "no sideways scroll", await page.evaluate(() => document.documentElement.scrollWidth), PLACES);
     },
   },
+  {
+    id: "audit-globe-hover", rows: ["3.3"], desktop: true, title: "A3b-24 — the 3D globe: the label of the place under the pointer lies above the names of its neighbours",
+    async run(t) {
+      const { page } = t;
+      await t.go("/globe", { wait: "main aside ol li" });
+      if (!(await has3d(page))) { t.warn("this browser has no WebGL: there is no 3D globe to hover"); throw new SkipFlow("no WebGL"); }
+      await until(async () => (await page.locator(`${stage3d} span`).count()) >= 6, "the names of the places on the globe", { timeout: 20_000 });
+      await sleep(1500);      // the first view settles
+      const pins = await page.evaluate((sel) => [...document.querySelectorAll(`${sel} span`)].filter((s) => s.getBoundingClientRect().width > 0)
+        .map((s) => { const b = s.parentElement.getBoundingClientRect(); return { name: s.textContent, x: b.left, y: b.top }; }), stage3d);
+      /* the label shown on hover, and every place name its box meets: which of the two is painted on top there? */
+      const tip = () => page.evaluate((sel) => {
+        const t = [...document.querySelectorAll(".float-tooltip-kap")].find((e) => getComputedStyle(e).display !== "none" && e.textContent.trim());
+        if (!t) return null;
+        const b = t.getBoundingClientRect(); const pe = t.style.pointerEvents; t.style.pointerEvents = "auto";
+        const met = [...document.querySelectorAll(`${sel} span`)].filter((s) => !t.contains(s)).map((s) => {
+          const r = s.getBoundingClientRect(); const x0 = Math.max(r.left, b.left), x1 = Math.min(r.right, b.right), y0 = Math.max(r.top, b.top), y1 = Math.min(r.bottom, b.bottom);
+          if (x1 - x0 < 2 || y1 - y0 < 2) return null;
+          const hit = document.elementFromPoint((x0 + x1) / 2, (y0 + y1) / 2);
+          return { name: s.textContent, labelOnTop: !!hit && (t === hit || t.contains(hit)) };
+        }).filter(Boolean);
+        t.style.pointerEvents = pe;
+        return { text: t.textContent.trim(), met };
+      }, stage3d);
+      let seen = null, tried = 0;
+      // hover the named places one by one (a little around each pin: the column stands on it) until a label meets a name
+      for (const p of pins) {
+        if (tried++ >= 10) break;
+        let got = null;
+        for (let r = 0; r <= 6 && !got; r += 2) for (let a = 0; a < 360 && !got; a += r ? 90 : 360) {
+          await page.mouse.move(p.x + r * Math.cos((a * Math.PI) / 180), p.y + r * Math.sin((a * Math.PI) / 180), { steps: 2 }); await sleep(160);
+          const g = await tip(); if (g && fold(g.text).startsWith(fold(p.name))) got = g;
+        }
+        if (!got) continue;
+        seen = seen ?? { place: p.name, ...got };
+        if (got.met.length) { seen = { place: p.name, ...got }; break; }
+      }
+      if (!seen) throw new FlowError("no hover label appeared over any of the named places", { expected: "a label “<place> N talks & letters” when the pointer rests on a place", actual: `tried ${tried} places`, file: GLOBE3D });
+      t.metric("names met by the hover label", seen.met.length ? seen.met.map((m) => m.name).join(", ") : "none");
+      const under = seen.met.filter((m) => !m.labelOnTop);
+      t.expect(under.length === 0, `the hover label of ${seen.place} painted above the place names it meets`, under.length ? `covered by ${under.map((m) => m.name).join(", ")}` : "above", GLOBE3D);
+      if (!seen.met.length) t.warn("the hover label met no place name in this view: only that it appears was checked");
+    },
+  },
+  {
+    id: "audit-globe-script", rows: ["3.3"], title: "A9c-07 — the 3D globe's script holds no WebGPU renderer and no hexagon library",
+    async run(t) {
+      const { page } = t;
+      await t.go("/globe", { wait: "main aside ol li" });
+      if (!(await has3d(page))) { t.warn("this browser has no WebGL: the 3D globe's script was not loaded"); throw new SkipFlow("no WebGL"); }
+      const got = await page.evaluate(async () => {
+        const urls = performance.getEntriesByType("resource").map((e) => e.name).filter((u) => /\/Globe3D-[^/]*\.js$/.test(new URL(u).pathname));
+        const out = [];
+        for (const u of urls) { const s = await (await fetch(u)).text(); out.push({ url: new URL(u).pathname, kb: Math.round(s.length / 1024), webgpu: s.includes("isWebGPUBackend"), h3: s.includes("getHexagonEdgeLengthAvg") }); }
+        return out;
+      });
+      if (!got.length) throw new FlowError("the script of the 3D globe was not found among the loaded files", { expected: "a file Globe3D-*.js", actual: "none", file: GLOBE3D });
+      for (const g of got) {
+        t.metric("globe script (KiB, unpacked)", g.kb);
+        t.expect(!g.webgpu, "no three.js WebGPU renderer in the globe's script (src/features/timeplace/vendor/globe-gl.js leaves it out)", `${g.url}: WebGPU renderer inside`, GLOBE3D);
+        t.expect(!g.h3, "no h3 hexagon library in the globe's script", `${g.url}: h3 inside`, GLOBE3D);
+      }
+    },
+  },
 ];

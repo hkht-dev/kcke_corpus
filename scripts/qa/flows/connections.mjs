@@ -1,5 +1,5 @@
 /* Section 2 of the feature tracker — connections: the verse hub, talks side by side, the verse drawer. */
-import { inView, num, sleep, until } from "./lib.mjs";
+import { fold, inView, num, sleep, until } from "./lib.mjs";
 
 const HUB = "src/features/reader/VerseHub.tsx";
 const DRAWER = "src/components/VerseDrawer.tsx";
@@ -15,18 +15,34 @@ async function drawerFrom(t, scope, what) {
   if (!(await refs.count())) return false;
   const ref = refs.first();
   const text = (await ref.innerText()).trim();
-  const url = page.url();
+  const vid = await ref.getAttribute("data-verse");      // the verse the reference stands for (RichText → VerseRef)
+  // the page itself (its #paragraph may follow the scroll position: a reading place, not another page)
+  const at = () => { const u = new URL(page.url()); return u.pathname + u.search; };
+  const url = at();
   t.step(`click the verse reference “${text}” in the ${what}`);
   await ref.scrollIntoViewIfNeeded();
   await ref.click();
   const drawer = page.getByRole("dialog", { name: /^Verse / });
   await drawer.waitFor({ timeout: 8000 });
   await until(async () => (await drawer.innerText()).replace(/\s+/g, " ").length > 120, `the verse text inside the panel opened from the ${what}`, { timeout: 8000 });
-  t.expect(page.url() === url, "the page to stay where it is while the panel is open", page.url(), DRAWER);
+  t.expect(at() === url, "the page to stay where it is while the panel is open", page.url(), DRAWER);
+  // the panel must show THE verse clicked — not the next one, nor the first of its chapter: its name, and the beginning
+  // of its translation as the source file has it (a reference with no file of its own: the panel says so)
+  t.expect(!!vid, `the reference “${text}” to name its verse (data-verse)`, "no data-verse", "src/components/RichText.tsx");
+  const nums = vid.split("_").filter((p) => /^\d+$/.test(p)).map(Number).join(".");
+  const name = (await drawer.getAttribute("aria-label")) ?? "";
+  t.expect(/Invocation/.test(name) || name.endsWith(` ${nums}`), `the panel named after the reference clicked, ${vid} (“… ${nums}”)`, `“${name}”`, DRAWER);
+  const file = t.index(`public/corpus/stage3/verses/${vid.split("_")[0]}/${vid}.json`);
+  const words = (s) => fold(s).replace(/[^a-z0-9]+/g, " ").trim();
+  const body = await until(async () => { const b = words(await drawer.innerText()); return /opening the verse/.test(b) ? null : b; }, "the verse loaded in the panel", { timeout: 15_000 });
+  if (file?.translation) {
+    const want = words(file.translation).split(" ").slice(0, 8).join(" ");
+    t.expect(body.includes(want), `the translation of ${vid} in the panel (“${want} …”)`, body.slice(0, 160), DRAWER);
+  } else t.expect(/not found|translated together/.test(body), `${vid} has no file of its own: the panel to say it was not found, or to name the verses it is translated with`, body.slice(0, 160), DRAWER);
   t.step("Esc");
   await page.keyboard.press("Escape");
   await drawer.waitFor({ state: "detached", timeout: 5000 });
-  t.expect(page.url() === url, "the same page after closing the panel", page.url(), DRAWER);
+  t.expect(at() === url, "the same page after closing the panel", page.url(), DRAWER);
   return true;
 }
 
@@ -121,7 +137,8 @@ export default [
         ["book chapter", (t.ids.citingProse ?? []).map((c) => `/books/${c.code}/${c.stem}`), "main"],
       ];
       for (const [what, routes, scope] of sources) {
-        if (!routes.length) { t.warn(`no ${what} that cites a verse in the index`); continue; }
+        // the index lists hundreds of each: none means the index or the pick in ids.mjs is broken, not a pass
+        t.expect(routes.length > 0, `a ${what} that cites a verse in the index (scripts/qa/flows/ids.mjs)`, "none", "scripts/qa/flows/ids.mjs");
         let done = false;
         for (const route of routes.slice(0, 4)) {
           await t.go(route, { wait: "main h1" });

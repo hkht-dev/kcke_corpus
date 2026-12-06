@@ -243,22 +243,44 @@ export default [
       t.expect(fold(clip).replace(/\s+/g, " ").includes(fold(tr).replace(/\s+/g, " ").slice(0, 30)), "the translation in the copied text", clip.slice(0, 160), VERSE_FILE);
       await page.keyboard.press("Escape");
       const para = page.locator('main section[aria-label="Purport"] button[aria-label^="Copy link to paragraph"]').first();
-      if (await para.count()) {
-        const label = await para.getAttribute("aria-label");
-        const n = label.match(/\d+/)[0];
-        t.step(`copy the link to paragraph ${n}`);
-        await para.click({ force: true });
-        await until(async () => (await page.evaluate(() => navigator.clipboard.readText())).endsWith(`/verse/${v.id}#p${n}`), `the paragraph link (#p${n}) on the clipboard`, { timeout: 4000 });
-      }
+      // the verse has a purport (ids.mjs picks a much-cited Bhagavad-gītā verse): its paragraphs carry the link button
+      t.expect(await para.count() > 0, "a “Copy link to paragraph” button in the purport", "none", VERSE_FILE);
+      const label = await para.getAttribute("aria-label");
+      const n = label.match(/\d+/)[0];
+      t.step(`copy the link to paragraph ${n}`);
+      await para.click({ force: true });
+      await until(async () => (await page.evaluate(() => navigator.clipboard.readText())).endsWith(`/verse/${v.id}#p${n}`), `the paragraph link (#p${n}) on the clipboard`, { timeout: 4000 });
       t.step("Verse actions → Share card → Download PNG");
       await actions.click();
       await menu.getByRole("button", { name: "Share card", exact: true }).click();
       const dlg = page.getByRole("dialog", { name: "Share this verse as an image" });
       await dlg.waitFor();
+      // the card shows THIS verse: the beginning of its translation as the source file has it
+      const words = (s) => fold(s).replace(/[^a-z0-9]+/g, " ").trim();
+      const src = t.index(`public/corpus/stage3/verses/${v.id.split("_")[0]}/${v.id}.json`);
+      const want = words(src?.translation ?? "").split(" ").slice(0, 6).join(" ");
+      const onCard = await until(async () => { const s = words(await dlg.innerText()); return s.includes(want) ? s : null; }, "the translation on the card", { timeout: 8000 }).catch(async () => words(await dlg.innerText()));
+      t.expect(!!want && onCard.includes(want), `the card to show the translation of ${v.id} (“${want} …”)`, onCard.slice(0, 160), "src/features/reader/ShareCard.tsx");
       const [dl] = await Promise.all([page.waitForEvent("download", { timeout: 25_000 }), dlg.getByRole("button", { name: /Download PNG/ }).click()]);
       const file = await dl.path();
       const size = file ? fs.statSync(file).size : 0;
       t.expect(/\.png$/i.test(dl.suggestedFilename()) && size > 5000, "a PNG image of the verse", `${dl.suggestedFilename()} (${size} bytes)`, "src/features/reader/ShareCard.tsx");
+      // …and the image holds that text: decoded in the browser, the middle of the card must have the sharp edges of
+      // letters (its background is a soft gradient, its ornament faint) — an image with an empty text area fails here
+      const ink = await page.evaluate(async (b64) => {
+        const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+        const bmp = await createImageBitmap(new Blob([bytes], { type: "image/png" }));
+        const cv = new OffscreenCanvas(bmp.width, bmp.height), g = cv.getContext("2d");
+        g.drawImage(bmp, 0, 0);
+        const { data, width, height } = g.getImageData(0, 0, bmp.width, bmp.height);
+        const lum = (i) => 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+        let edges = 0, all = 0;
+        for (let y = Math.round(height * 0.3); y < Math.round(height * 0.75); y += 2)
+          for (let x = Math.round(width * 0.15); x < Math.round(width * 0.85) - 2; x += 2) { const i = (y * width + x) * 4; all++; if (Math.abs(lum(i) - lum(i + 8)) > 40) edges++; }
+        return { w: width, h: height, share: edges / Math.max(1, all) };
+      }, fs.readFileSync(file).toString("base64"));
+      t.metric("cardInkShare", Math.round(ink.share * 10000) / 10000);
+      t.expect(ink.share > 0.01, "letters in the middle of the PNG", `${(ink.share * 100).toFixed(2)} % of its points on an edge (${ink.w} × ${ink.h})`, "src/features/reader/ShareCard.tsx");
       await dlg.getByRole("button", { name: "Close share card" }).click();
       await dlg.waitFor({ state: "detached" });
     },

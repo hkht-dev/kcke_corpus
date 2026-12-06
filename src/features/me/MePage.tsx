@@ -1,7 +1,7 @@
 /**
- * /me — "My Atlas": reading time, streak, bookmarks and notes, progress, offline books, and the reader's own data.
- * On the locked site the reader is always signed in here and everything syncs to the account; on a copy of the
- * site without sign-in it works from this device alone.
+ * /me — "My Atlas": reading time, streak, progress and what to read next, bookmarks and notes, highlights, offline
+ * books, and the reader's own data. On the locked site the reader is always signed in here and everything syncs to
+ * the account; on a copy of the site without sign-in it works from this device alone.
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
@@ -10,33 +10,47 @@ import { format, formatDistanceToNow } from "date-fns";
 import { ArrowRight, BookOpen, Check, Download, Flame, LogOut, Minus, Pencil, Plus, RefreshCw, ShieldCheck, Trash2, Trophy, Undo2, WifiOff } from "lucide-react";
 import { Page, PageHeader, Stat, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import { useManifest } from "@/lib/data";
-import { BOOK_TITLES, fmtDate, to } from "@/lib/refs";
+import { useManifest, useVerseChapter, useVerseToc } from "@/lib/data";
+import { BOOK_TITLES, fmtDate, to, verseLabel } from "@/lib/refs";
+import type { VerseBook, VerseStub } from "@/lib/types";
 import { KgNotice } from "@/features/kg/KgNotice";
-import { useHighlights } from "@/features/highlights/store";
+import { hlHref, useHighlights, type Highlight } from "@/features/highlights/store";
+import { useHlSync } from "@/features/highlights/sync";
+import { ensureStyle } from "@/features/highlights/paint";
 import { Ring } from "./Ring";
 import { DayBars, Heatmap, SectionBars, type DayPoint } from "./charts";
-import { fmtBytes, offlineSupported, OFFLINE_BOOKS, readOfflineMeta, removeBookOffline, saveBookOffline, type OfflineBook, type OfflineInfo } from "./offline";
-import { addDays, dayKey, fmtDur, fmtLong, kindMeta, SAVED_GROUPS, useProgress, useSaved, useTime, type SavedGroup, type SavedItem, type Section } from "./store";
+import { deviceStorage, fmtBytes, KEPT_MAX, offlineSupported, OFFLINE_BOOKS, readOfflineMeta, removeBookOffline, saveBookOffline, verifyOffline, type DeviceStorage, type OfflineBook, type OfflineInfo } from "./offline";
+import { addDays, dayKey, DEVICE_TRACES, fmtDur, fmtLeft, fmtLong, kindMeta, SAVED_GROUPS, savedKey, useProgress, useSaved, useTime, type SavedGroup, type SavedItem, type Section } from "./store";
 import { dateOfId, places, readLast, streaks, tidyTitle, totals } from "./stats";
 import { buildExport, downloadJson, summarise } from "./mydata";
 import { accessRequired, signOut, useAccess } from "./access";
 import { displayName, useSession } from "./supabase";
 import { deleteAllData, syncNow, useSyncStatus, type DeleteResult } from "./sync";
 
-const VERSE_BOOKS = ["BG", "SB", "CC", "ISO", "NOI"] as const;
+const VERSE_BOOKS = ["BG", "SB", "CC", "ISO", "NOI"] as const satisfies readonly VerseBook[];
 /** Buttons of this page: the shared look, and a full 44 px target on phones (design rule R12). */
 const BTN = "btn btn-sm max-sm:h-11 max-sm:px-4";
 const ICON_BTN = "grid size-8 shrink-0 place-items-center rounded-full text-faint transition-colors hover:bg-raised hover:text-ink max-sm:size-11";
+/** A small round link or filter among its peers (the jumps under the title, the bookmark filters): one look on the page. */
+const CHIP = "inline-flex shrink-0 items-center gap-1 rounded-full border px-3 py-1 text-xs transition-colors max-sm:min-h-11 max-sm:px-3.5";
+const CHIP_IDLE = "border-line bg-surface text-muted hover:text-ink";
+const NONE: string[] = [];
+/** "1 day" · "3 days" */
+const pl = (n: number, one: string, many: string) => `${nf(n)} ${n === 1 ? one : many}`;
+/** "a", "a and b", "a, b and c" */
+const joinList = (a: string[]) => (a.length <= 1 ? (a[0] ?? "") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`);
 
-function Card({ title, hint, actions, children, className, i = 0 }: { title?: ReactNode; hint?: ReactNode; actions?: ReactNode; children: ReactNode; className?: string; i?: number }) {
+function Card({ id, title, hint, actions, children, className, i = 0 }: { id?: string; title?: ReactNode; hint?: ReactNode; actions?: ReactNode; children: ReactNode; className?: string; i?: number }) {
   const reduce = useReducedMotion();
   return (
-    <motion.section initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: Math.min(i * 0.04, 0.3) }} className={cn("card min-w-0 p-5", className)}>
+    <motion.section id={id} aria-labelledby={id && title ? `${id}-title` : undefined}
+      initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: Math.min(i * 0.04, 0.3) }}
+      className={cn("card min-w-0 scroll-mt-20 p-5", className)}>
       {(title || actions) && (
         <div className="mb-4 flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
           <div className="min-w-0">
-            {title && <h2 className="h-card">{title}</h2>}
+            {/* focusable from script only: where focus goes when the row it was on disappears */}
+            {title && <h2 id={id ? `${id}-title` : undefined} tabIndex={-1} className="h-card">{title}</h2>}
             {hint && <p className="mt-0.5 text-sm text-muted">{hint}</p>}
           </div>
           {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -49,11 +63,18 @@ function Card({ title, hint, actions, children, className, i = 0 }: { title?: Re
 const EmptyNote = ({ children }: { children: ReactNode }) => <p className="py-6 text-center text-sm text-muted">{children}</p>;
 const unit = (n: number, one: string, many: string) => <span className="ml-1.5 font-sans text-sm font-normal text-muted">{n === 1 ? one : many}</span>;
 
+/** The parts of the page, in page order: a row of jumps under the title, so that a long page on a phone is one tap deep. */
+const JUMPS: [id: string, label: string][] = [
+  ["today", "Today"], ["year", "Year"], ["start", "Start reading"], ["progress", "Progress"], ["recent", "Recently read"], ["offline", "Offline"],
+  ["bookmarks", "Bookmarks"], ["highlights", "Highlights"], ["data", "Your data"],
+];
+
 export default function MePage() {
   const days = useTime((s) => s.days);
   const items = useTime((s) => s.items);
   const goal = useTime((s) => s.goalMinutes);
   const setGoal = useTime((s) => s.setGoal);
+  const opened = useProgress((s) => s.books);
   const { user, configured } = useSession();
   const todayKey = dayKey();
   const goalSeconds = goal * 60;
@@ -78,7 +99,11 @@ export default function MePage() {
   }, [days, range, todayKey]); // eslint-disable-line react-hooks/exhaustive-deps
   const recent = useMemo(() => places(items).slice(0, 8), [items]);
   const last = useMemo(() => readLast(), [items]); // eslint-disable-line react-hooks/exhaustive-deps
+  // time read is counted in whole minutes done, time to go is rounded up: the two always add up to the goal (store.ts)
   const left = Math.max(0, goalSeconds - today);
+  // nothing read at all: one card that says where to begin, instead of three empty charts and seven rings at 0 %
+  const fresh = t.allTime === 0 && !Object.keys(items).length && !Object.values(opened).some((l) => l?.length);
+  const parts = JUMPS.map(([id]) => id).filter((id) => (fresh ? id !== "progress" && id !== "recent" : id !== "start"));
 
   return (
     <Page>
@@ -87,10 +112,14 @@ export default function MePage() {
           ? "A quiet record of the time you spend with these teachings — your streak, what you have opened, and the passages you saved. It belongs to your account and follows you to every device where you sign in."
           : "A quiet record of the time you spend with these teachings — your streak, what you have opened, and the passages you saved. It lives on this device; signing in is optional."} />
 
+      <nav aria-label="Parts of this page" className="scrollbar-thin -mx-1 mb-4 flex gap-1.5 overflow-x-auto px-1 pb-1">
+        {JUMPS.filter(([id]) => parts.includes(id)).map(([id, label]) => <a key={id} href={`#${id}`} className={cn(CHIP, CHIP_IDLE)}>{label}</a>)}
+      </nav>
+
       <AccountBar configured={configured} signedIn={!!user} name={displayName(user)} email={user?.email ?? ""} />
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <Card i={0} className="lg:col-span-1">
+        <Card id="today" i={0} className="lg:col-span-1">
           <div className="flex items-center gap-5 max-[400px]:gap-4">
             <Ring value={today / goalSeconds} size={124} stroke={10}>
               <span>
@@ -102,14 +131,18 @@ export default function MePage() {
               <h2 className="h-card">{left === 0 ? "Goal reached" : "Today"}</h2>
               <p className="mt-1 text-sm text-muted">
                 {left === 0 ? <span className="inline-flex items-center gap-1"><Check className="size-4 shrink-0 text-accent" /> {fmtLong(today)} of attentive reading.</span>
-                  : today > 0 ? <>{fmtLong(left)} to go for your daily goal.</> : <>Open any verse, talk or letter — only active reading is counted.</>}
+                  : today > 0 ? <>{fmtLeft(left)} to go for your daily goal.</> : <>Open any verse, talk or letter — only active reading is counted.</>}
               </p>
-              <div className="mt-3 flex items-center gap-1" role="group" aria-label="Daily goal">
-                <button type="button" aria-label="Lower the daily goal by 5 minutes" disabled={goal <= 5} onClick={() => setGoal(Math.max(5, goal - 5))} className="btn btn-icon btn-sm max-sm:size-11"><Minus className="size-3.5" /></button>
-                <span className="min-w-[5.5rem] text-center text-sm tabular-nums text-ink" aria-live="polite">Goal {goal} min</span>
-                <button type="button" aria-label="Raise the daily goal by 5 minutes" disabled={goal >= 240} onClick={() => setGoal(Math.min(240, goal - (goal % 5) + 5))} className="btn btn-icon btn-sm max-sm:size-11"><Plus className="size-3.5" /></button>
-              </div>
             </div>
+          </div>
+          {/* the goal has a row of its own: beside the ring it ran past the card on a phone */}
+          <div className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-3" role="group" aria-label="Daily goal">
+            <span className="label" aria-hidden="true">Daily goal</span>
+            <span className="flex items-center gap-1">
+              <button type="button" aria-label="Lower the daily goal by 5 minutes" disabled={goal <= 5} onClick={() => setGoal(Math.max(5, goal - 5))} className="btn btn-icon btn-sm max-sm:size-11"><Minus className="size-3.5" /></button>
+              <span className="min-w-[4.5rem] text-center text-sm tabular-nums text-ink" aria-live="polite"><span className="sr-only">Daily goal </span>{goal} min</span>
+              <button type="button" aria-label="Raise the daily goal by 5 minutes" disabled={goal >= 240} onClick={() => setGoal(Math.min(240, goal - (goal % 5) + 5))} className="btn btn-icon btn-sm max-sm:size-11"><Plus className="size-3.5" /></button>
+            </span>
           </div>
         </Card>
 
@@ -136,81 +169,184 @@ export default function MePage() {
         </motion.div>
       )}
 
-      <Card i={5} className="mt-4" title="Your year" hint="Each square is a day; the deeper the colour, the closer you came to your daily goal.">
+      <Card id="year" i={5} className="mt-4" title="Your year" hint="Each square is a day; the deeper the colour, the closer you came to your daily goal.">
         <Heatmap days={days} goalMinutes={goal} />
       </Card>
 
-      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <Card i={6} title="Last 30 days" hint="Minutes of active reading per day.">
-          <DayBars data={last30} goalSeconds={goalSeconds} />
-        </Card>
-        <Card i={7} title="Where the time went" hint="Reading time by part of the site."
-          actions={<div className="flex items-center gap-0.5 rounded-full border border-line bg-surface p-0.5" role="group" aria-label="Period">
-            {([[7, "7 days"], [30, "30 days"], [0, "All time"]] as const).map(([v, label]) => (
-              <button key={v} type="button" aria-pressed={range === v} onClick={() => setRange(v)}
-                className={cn("tab !px-3 !py-1 text-xs max-sm:min-h-11", range === v && "is-active")}>{label}</button>
-            ))}
-          </div>}>
-          <SectionBars totals={sectionTotals} empty={range === 7 ? "No reading in the last 7 days yet." : range === 30 ? "No reading in the last 30 days yet." : "No reading recorded yet."} />
-        </Card>
-      </div>
+      {fresh ? (
+        <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <StartCard />
+          <OfflineSection />
+        </div>
+      ) : (
+        <>
+          <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <Card i={6} title="Last 30 days" hint="Minutes of active reading per day.">
+              <DayBars data={last30} goalSeconds={goalSeconds} />
+            </Card>
+            <Card i={7} title="Where the time went" hint="Reading time by part of the site."
+              actions={<div className="flex items-center gap-0.5 rounded-full border border-line bg-surface p-0.5" role="group" aria-label="Period">
+                {([[7, "7 days"], [30, "30 days"], [0, "All time"]] as const).map(([v, label]) => (
+                  <button key={v} type="button" aria-pressed={range === v} onClick={() => setRange(v)}
+                    className={cn("tab !px-3 !py-1 text-xs max-sm:min-h-11", range === v && "is-active")}>{label}</button>
+                ))}
+              </div>}>
+              <SectionBars totals={sectionTotals} empty={range === 7 ? "No reading in the last 7 days yet." : range === 30 ? "No reading in the last 30 days yet." : "No reading recorded yet."} />
+            </Card>
+          </div>
 
-      <ProgressSection />
+          <ProgressSection />
 
-      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <Card i={9} title="Recently read" hint="The pages you spent time on most recently.">
-          {recent.length ? (
-            <ul className="-mx-2">
-              {recent.map((r) => {
-                const meta = kindMeta(r.kind, r.href);
-                const when = dateOfId(r.kind, r.href);
-                return (
-                  <li key={r.href}>
-                    <Link to={r.href} className="flex min-h-11 items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-raised">
-                      <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ background: meta.color }} />
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm text-ink">{r.title}</span>
-                        <span className="block truncate text-xs text-faint">{meta.label}{when && !r.title.includes(when) ? ` · ${when}` : ""} · {formatDistanceToNow(r.last, { addSuffix: true })}</span>
-                      </span>
-                      <span className="shrink-0 text-xs tabular-nums text-muted">{fmtLong(r.seconds)}</span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          ) : <EmptyNote>Nothing yet. <Link to={to.library()} className="text-accent hover:underline">Open the scriptures</Link> or <Link to={to.lectures()} className="text-accent hover:underline">a talk</Link> and it will appear here.</EmptyNote>}
-        </Card>
-        <OfflineSection />
-      </div>
+          <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <Card id="recent" i={9} title="Recently read" hint="The pages you spent time on most recently.">
+              {recent.length ? (
+                <ul className="-mx-2">
+                  {recent.map((r) => {
+                    const meta = kindMeta(r.kind, r.href);
+                    const when = dateOfId(r.kind, r.href);
+                    return (
+                      <li key={r.href}>
+                        <Link to={r.href} className="flex min-h-11 items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-raised">
+                          <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ background: meta.color }} />
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate text-sm text-ink">{r.title}</span>
+                            <span className="block truncate text-xs text-faint">{meta.label}{when && !r.title.includes(when) ? ` · ${when}` : ""} · {formatDistanceToNow(r.last, { addSuffix: true })}</span>
+                          </span>
+                          <span className="shrink-0 text-xs tabular-nums text-muted">{fmtLong(r.seconds)}</span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : <EmptyNote>Nothing yet. <Link to={to.library()} className="text-accent hover:underline">Open the scriptures</Link> or <Link to={to.lectures()} className="text-accent hover:underline">a talk</Link> and it will appear here.</EmptyNote>}
+            </Card>
+            <OfflineSection />
+          </div>
+        </>
+      )}
 
       <SavedSection />
+      <HighlightsSection />
       <PrivacySection signedIn={!!user} account={user ? displayName(user) : null} />
     </Page>
   );
 }
 
+/* ------------------------------------------------------------------ nothing read yet */
+const STARTS: { href: string; label: string; sub: string; color: string }[] = [
+  { href: to.book("BG"), label: BOOK_TITLES.BG ?? "Bhagavad-gītā As It Is", sub: "Verse by verse, with translation and purport", color: "var(--c-verses)" },
+  { href: to.lectures(), label: "Talks", sub: "Lectures, walks and conversations · 1966–1977", color: "var(--c-lectures)" },
+  { href: to.letters(), label: "Letters", sub: "Letters of Śrīla Prabhupāda · 1947–1977", color: "var(--c-letters)" },
+  { href: to.proseBooks(), label: "Books", sub: "The books in prose, chapter by chapter", color: "var(--c-books)" },
+];
+function StartCard() {
+  return (
+    <Card id="start" i={6} title="Nothing read yet" hint="Your time, streak, progress and recent pages fill in as you read. Only active reading is counted.">
+      <ul className="-mx-2">
+        {STARTS.map((s) => (
+          <li key={s.href}>
+            <Link to={s.href} className="group flex min-h-11 items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-raised">
+              <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ background: s.color }} />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm text-ink group-hover:text-accent">{s.label}</span>
+                <span className="block truncate text-xs text-faint">{s.sub}</span>
+              </span>
+              <ArrowRight aria-hidden className="size-4 shrink-0 text-faint" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
 /* ------------------------------------------------------------------ account */
+type Problem = "offline" | "unreachable" | "refused" | "other";
+/** What a failed sync means for the reader, in two plain cases and two less common ones; the message itself stays technical. */
+function problemOf(error: string | null, online: boolean): Problem | null {
+  if (!online) return "offline";
+  if (!error) return null;
+  if (/failed to fetch|networkerror|load failed|network request failed|fetch failed|err_(network|internet|connection)|timed? ?out|aborted/i.test(error)) return "unreachable";
+  if (/jwt|token|\b40[13]\b|42501|pgrst30\d|permission|not allowed|forbidden|row-level security|policy|unauthori[sz]ed/i.test(error)) return "refused";
+  return "other";
+}
+const PROBLEM: Record<Problem, string> = {
+  offline: "Not synced — this device is offline",
+  unreachable: "Not synced — your account could not be reached",
+  refused: "Not synced — your account did not accept the last changes",
+  other: "Not synced — the last attempt did not go through",
+};
+function useOnline(): boolean {
+  const [on, setOn] = useState(() => typeof navigator === "undefined" || navigator.onLine !== false);
+  useEffect(() => {
+    const up = () => setOn(true); const down = () => setOn(false);
+    window.addEventListener("online", up); window.addEventListener("offline", down);
+    return () => { window.removeEventListener("online", up); window.removeEventListener("offline", down); };
+  }, []);
+  return on;
+}
+/** What this device holds that the account does not have yet (the stores' own lists of unsent changes). */
+function usePending(): string[] {
+  const saved = useSaved((s) => s.dirty.length + s.removed.length);
+  const progress = useProgress((s) => s.dirty.length);
+  const days = useTime((s) => s.dirtyDays.length);
+  const goal = useTime((s) => s.goalDirty);
+  const hl = useHighlights((s) => Object.keys(s.dirty).length + Object.keys(s.removed).length);
+  return [
+    saved ? pl(saved, "change to your bookmarks and notes", "changes to your bookmarks and notes") : "",
+    hl ? pl(hl, "change to your highlights", "changes to your highlights") : "",
+    days ? `the reading time of ${pl(days, "day", "days")}` : "",
+    progress ? "the list of texts you opened" : "",
+    goal ? "your daily goal" : "",
+  ].filter(Boolean);
+}
+/** Sync is not getting through right now (signed in only): the page then says what waits, and marks it. */
+function useSyncPaused(signedIn: boolean): { problem: Problem | null; technical: string } {
+  const { syncing, error } = useSyncStatus();
+  const hl = useHlSync();
+  const gateOffline = useAccess((s) => s.offline);
+  const online = useOnline();
+  if (!signedIn || syncing) return { problem: null, technical: "" };
+  return { problem: problemOf(error ?? hl.error, online && !gateOffline), technical: [error, hl.error].filter(Boolean).join(" · ") };
+}
+
 function AccountBar({ configured, signedIn, name, email }: { configured: boolean; signedIn: boolean; name: string; email: string }) {
-  const { syncing, lastSyncAt, error } = useSyncStatus();
+  const { syncing, lastSyncAt } = useSyncStatus();
   const isAdmin = useAccess((s) => s.isAdmin);
   const offline = useAccess((s) => s.offline);
+  const { problem, technical } = useSyncPaused(signedIn);
+  const waiting = usePending();
   const [leaving, setLeaving] = useState(false);
   if (signedIn) {
+    const status = syncing ? "Syncing…" : problem ? PROBLEM[problem]
+      : lastSyncAt ? `Synced across your devices · ${formatDistanceToNow(lastSyncAt, { addSuffix: true })}` : "Syncing across your devices";
     return (
-      <div className="card mb-4 flex flex-wrap items-center gap-3 p-4 text-sm">
-        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-accent-soft font-semibold text-accent">{name.slice(0, 1).toUpperCase()}</span>
-        <div className="min-w-0 flex-1">
-          <div className="truncate text-ink">{name}{email && email !== name && <span className="text-faint"> · {email}</span>}</div>
-          <div className="text-xs text-muted" aria-live="polite">
-            {syncing ? "Syncing…" : error ? `Sync paused — ${error}` : lastSyncAt ? `Synced across your devices · ${formatDistanceToNow(lastSyncAt, { addSuffix: true })}` : "Syncing across your devices"}
-            {accessRequired && <span className="text-faint"> · {isAdmin ? "Administrator" : "Member"}</span>}
+      <section aria-label="Your account" className="card mb-4 p-4 text-sm">
+        <div className="flex flex-wrap items-center gap-3">
+          <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-accent-soft font-semibold text-accent">{name.slice(0, 1).toUpperCase()}</span>
+          {/* the text keeps at least 12rem: on a phone the buttons go to the next row instead of squeezing the name */}
+          <div className="min-w-[12rem] flex-1">
+            <div className="truncate text-ink">{name}{email && email !== name && <span className="text-faint"> · {email}</span>}</div>
+            <div className="text-xs text-muted" aria-live="polite" title={problem && technical ? `What the account said: ${technical}` : undefined}>
+              {status}{accessRequired && <span className="text-faint"> · {isAdmin ? "Administrator" : "Member"}</span>}
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2 max-sm:w-full max-sm:*:flex-1">
+            {accessRequired && isAdmin && <Link to="/admin/access" className={BTN}><ShieldCheck className="size-4" />Manage access</Link>}
+            <button type="button" className={BTN} disabled={syncing} onClick={() => void syncNow({ pull: true })}><RefreshCw className={cn("size-4", syncing && "animate-spin")} />Sync now</button>
+            <button type="button" className={BTN} disabled={leaving} title={accessRequired ? "Signs you out and removes what was saved for reading on this device" : undefined}
+              onClick={() => { setLeaving(true); void signOut().finally(() => setLeaving(false)); }}><LogOut className="size-4" />{leaving ? "Signing out…" : "Sign out"}</button>
           </div>
         </div>
-        {accessRequired && isAdmin && <Link to="/admin/access" className={BTN}><ShieldCheck className="size-4" />Manage access</Link>}
-        <button type="button" className={BTN} disabled={syncing} onClick={() => void syncNow({ pull: true })}><RefreshCw className={cn("size-4", syncing && "animate-spin")} />Sync now</button>
-        <button type="button" className={BTN} disabled={leaving} title={accessRequired ? "Signs you out and removes what was saved for reading on this device" : undefined}
-          onClick={() => { setLeaving(true); void signOut().finally(() => setLeaving(false)); }}><LogOut className="size-4" />{leaving ? "Signing out…" : "Sign out"}</button>
-      </div>
+        {problem && (
+          <p className="mt-3 border-t border-line pt-3 text-xs text-muted">
+            {waiting.length > 0 && <><span className="text-ink">Not yet in your account:</span> {joinList(waiting)}. </>}
+            {problem === "offline" ? "Nothing is lost: it is kept on this device and sent to your account when the connection is back."
+              : problem === "refused" ? "Nothing is lost: it is kept on this device and sent again at the next sync. If this goes on, sign out and sign in again."
+              : "Nothing is lost: it is kept on this device and sent again at the next sync."}
+          </p>
+        )}
+      </section>
     );
   }
   return (
@@ -222,7 +358,7 @@ function AccountBar({ configured, signedIn, name, email }: { configured: boolean
       ) : configured ? (
         <>
           <span className="min-w-0 flex-1">Everything here is saved on this device only. <span className="text-ink">Sign in to keep it across devices</span> — optional, and nothing changes if you don't.</span>
-          <Link to="/login" className="btn btn-primary btn-sm max-sm:h-11">Sign in</Link>
+          <Link to={to.login()} className="btn btn-primary btn-sm max-sm:h-11">Sign in</Link>
         </>
       ) : (
         <span className="min-w-0 flex-1">Everything here is saved on this device only — no account needed. Optional sign-in, to keep it across devices, has not been switched on for this site yet.</span>
@@ -232,16 +368,93 @@ function AccountBar({ configured, signedIn, name, email }: { configured: boolean
 }
 
 /* ------------------------------------------------------------------ progress */
+/** "Bg. 2.13", "Bg. 1.16–18" (a verse file that holds several verses), "Īśo Invocation" */
+function stubLabel(v: VerseStub): string {
+  const base = verseLabel(v.id);
+  if (!/\d/.test(v.label)) return `${base.replace(/\s*\d+$/, "")} ${v.label}`;
+  return base.replace(/\d+$/, v.label.split(".").pop() ?? "");
+}
+/** The progress entry of a verse id ("BG_2_13" → "2_13") and the chapter it belongs to ("2_13" → "BG_2"). */
+const entryOf = (book: string, id: string) => id.slice(book.length + 1);
+const divisionOf = (book: string, entry: string) => { const i = entry.lastIndexOf("_"); return i > 0 ? `${book}_${entry.slice(0, i)}` : book; };
+
+/**
+ * What to read next in a scripture already begun: the first verse, in the order of the book, not yet opened
+ * ("Next unread"), and a strip of the chapters (or cantos), each bar filled by the share of its verses read.
+ */
+function BookPlan({ book, read }: { book: VerseBook; read: string[] }) {
+  const toc = useVerseToc(book);
+  const plan = useMemo(() => {
+    const tc = toc.data;
+    if (!tc) return null;
+    const per = new Map<string, number>();
+    for (const e of new Set(read)) { const k = divisionOf(book, e); per.set(k, (per.get(k) ?? 0) + 1); }
+    const divs = tc.groups.flatMap((g) => g.divisions.map((d) => ({ key: d.key, group: g.label, chapter: d.chapter, total: d.count, read: Math.min(per.get(d.key) ?? 0, d.count) })));
+    const next = divs.find((d) => d.read < d.total) ?? null;
+    // one bar per chapter when there are 5 to 70 of them, else one per canto or līlā when there are at least 5 (design rule R11)
+    let bars: { key: string; label: string; read: number; total: number }[] = [];
+    let by = "";
+    if (divs.length >= 5 && divs.length <= 70) {
+      const many = tc.groups.length > 1;
+      bars = divs.map((d) => ({ key: d.key, label: many ? `${d.group} · Chapter ${d.chapter}` : `Chapter ${d.chapter}`, read: d.read, total: d.total }));
+      by = "chapter";
+    } else if (tc.groups.length >= 5) {
+      bars = tc.groups.map((g) => {
+        const own = divs.filter((d) => g.divisions.some((x) => x.key === d.key));
+        return { key: g.key, label: g.label, read: own.reduce((a, d) => a + d.read, 0), total: own.reduce((a, d) => a + d.total, 0) };
+      });
+      by = tc.groups[0]?.label.split(" ")[0]?.toLowerCase() ?? "part";
+    }
+    return { next, bars, by };
+  }, [toc.data, read, book]);
+  const ch = useVerseChapter(plan?.next?.key);
+  const nextVerse = useMemo(() => {
+    if (!ch.data || ch.data.key !== plan?.next?.key) return null;
+    const have = new Set(read);
+    return ch.data.verses.find((v) => !have.has(entryOf(book, v.id))) ?? null;
+  }, [ch.data, plan, read, book]);
+
+  if (!plan) return <span aria-hidden className="block h-8" />;
+  const begun = plan.bars.filter((b) => b.read > 0);
+  const summary = plan.bars.length
+    ? `Verses read by ${plan.by}: ${begun.map((b) => `${b.label}, ${b.read === b.total ? `all ${nf(b.total)}` : `${nf(b.read)} of ${nf(b.total)}`}`).join("; ")}${begun.length < plan.bars.length ? `; ${pl(plan.bars.length - begun.length, `other ${plan.by}`, `other ${plan.by}s`)} not begun` : ""}.`
+    : "";
+  return (
+    <div className="mt-2.5 space-y-2">
+      {plan.bars.length > 0 && (
+        <div>
+          <div role="img" aria-label={summary} className="flex h-4 items-end gap-px">
+            {plan.bars.map((b) => (
+              <span key={b.key} title={`${b.label}: ${nf(b.read)} of ${nf(b.total)} verses`}
+                className="relative h-full min-w-0 flex-1 overflow-hidden rounded-[2px] bg-[color-mix(in_oklab,var(--c-verses)_16%,transparent)]">
+                {/* linear; a part begun keeps at least 2 px so that it shows */}
+                {b.read > 0 && <span className="absolute inset-x-0 bottom-0 bg-[var(--c-verses)]" style={{ height: `max(2px, ${(b.read / Math.max(b.total, 1)) * 100}%)` }} />}
+              </span>
+            ))}
+          </div>
+          <p className="mt-1 text-xs tabular-nums text-faint">By {plan.by}, the share of its verses read · {nf(begun.length)} of {pl(plan.bars.length, plan.by, `${plan.by}s`)} begun</p>
+        </div>
+      )}
+      {!plan.next ? <p className="text-sm text-muted">Every verse read.</p>
+        : nextVerse ? (
+          <Link to={to.verse(nextVerse.id)} className="inline-flex min-h-8 items-center gap-1 text-sm font-medium text-accent hover:underline max-sm:min-h-11">
+            Next unread: {stubLabel(nextVerse)}<ArrowRight aria-hidden className="size-3.5" />
+          </Link>
+        ) : <span aria-hidden className="block h-8" />}
+    </div>
+  );
+}
+
 function ProgressSection() {
   const books = useProgress((s) => s.books);
   const manifest = useManifest();
   const m = manifest.data;
   const n = (k: string) => books[k]?.length ?? 0;
   const started = Object.keys(books).filter((k) => k.startsWith("p:") && books[k].length).map((k) => k.slice(2));
-  const rows: { key: string; title: string; href: string; read: number; total?: number; unit: string; extra?: string; color: string }[] = [
+  const rows: { key: string; title: string; href: string; read: number; total?: number; unit: string; extra?: string; color: string; book?: VerseBook }[] = [
     ...VERSE_BOOKS.map((b) => {
       const info = m?.verseBooks.find((v) => v.book === b);
-      return { key: b, title: info?.title ?? BOOK_TITLES[b], href: to.book(b), read: n(`v:${b}`), total: info?.verses, unit: "verses",
+      return { key: b, book: b, title: info?.title ?? BOOK_TITLES[b], href: to.book(b), read: n(`v:${b}`), total: info?.verses, unit: "verses",
         extra: `${nf(n(`c:${b}`))}${info ? ` of ${nf(info.divisions)}` : ""} ${b === "ISO" || b === "NOI" ? "overview" : "chapters"} opened`, color: "var(--c-verses)" };
     }),
     { key: "lectures", title: "Talks", href: to.lectures(), read: n("lectures"), total: m?.counts.lectures, unit: "talks", color: "var(--c-lectures)" },
@@ -252,25 +465,28 @@ function ProgressSection() {
     }),
   ];
   return (
-    <Card i={8} className="mt-4" title="How far you have read" hint="Counted when you spend a few attentive seconds on a verse, chapter, talk or letter."
+    <Card id="progress" i={8} className="mt-4" title="How far you have read" hint="Counted when you spend a few attentive seconds on a verse, chapter, talk or letter. In a scripture you have begun, the next verse not yet read is one tap away."
       actions={!started.length ? <Link to={to.proseBooks()} className={BTN}>Start a book<ArrowRight className="size-4" /></Link> : undefined}>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {rows.map((r) => {
           const read = r.total ? Math.min(r.read, r.total) : r.read;
           const frac = r.total ? read / r.total : 0;
           const pct = !r.total ? "–" : frac > 0 && frac < 0.01 ? "<1%" : `${Math.floor(frac * 100)}%`;
           return (
-            <Link key={r.key} to={r.href} className="flex items-center gap-3.5 rounded-2xl border border-line bg-bg/40 p-3.5 transition-colors hover:border-accent/60">
-              <Ring value={frac} size={56} stroke={6} color={r.color}><span className="text-[13px] font-semibold tabular-nums text-ink">{pct}</span></Ring>
-              <span className="min-w-0">
-                <span className="block truncate font-display text-base text-ink">{r.title}</span>
-                <span className="block text-xs tabular-nums text-muted">{nf(read)}{r.total ? ` of ${nf(r.total)}` : ""} {r.unit}</span>
-                {r.extra && <span className="block truncate text-xs tabular-nums text-faint">{r.extra}</span>}
-              </span>
-            </Link>
+            <li key={r.key} className="min-w-0 rounded-2xl border border-line bg-bg/40 p-3.5 transition-colors hover:border-accent/60">
+              <Link to={r.href} className="flex items-center gap-3.5">
+                <Ring value={frac} size={56} stroke={6} color={r.color}><span className="text-[13px] font-semibold tabular-nums text-ink">{pct}</span></Ring>
+                <span className="min-w-0">
+                  <span className="block truncate font-display text-base text-ink">{r.title}</span>
+                  <span className="block text-xs tabular-nums text-muted">{nf(read)}{r.total ? ` of ${nf(r.total)}` : ""} {r.unit}</span>
+                  {r.extra && <span className="block truncate text-xs tabular-nums text-faint">{r.extra}</span>}
+                </span>
+              </Link>
+              {r.book && r.read > 0 && <BookPlan book={r.book} read={books[`v:${r.book}`] ?? NONE} />}
+            </li>
           );
         })}
-      </div>
+      </ul>
       {manifest.isError && <p className="mt-3 text-xs text-faint">Totals appear once the corpus index has been generated.</p>}
     </Card>
   );
@@ -278,22 +494,38 @@ function ProgressSection() {
 
 /* ------------------------------------------------------------------ offline books */
 function OfflineSection() {
+  // the note in this browser says which books were saved; until the caches themselves have been looked at, a saved book
+  // is shown as "checking" — the browser may have dropped a cache since (storage pressure, "clear site data")
   const [meta, setMeta] = useState<Partial<Record<OfflineBook, OfflineInfo>>>(() => readOfflineMeta());
+  const [verified, setVerified] = useState(false);
+  const [device, setDevice] = useState<DeviceStorage | null>(null);
   const [busy, setBusy] = useState<{ book: OfflineBook; done: number; total: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const abort = useRef<AbortController | null>(null);
-  useEffect(() => () => abort.current?.abort(), []);
   const supported = offlineSupported();
+  const look = useRef<() => void>(() => undefined);
+  look.current = () => {
+    if (busy) return; // a book being saved has a cache but no note yet: look again when it is done
+    void verifyOffline().then((m) => { setMeta(m); setVerified(true); }, () => setVerified(true));
+    void deviceStorage().then(setDevice, () => undefined);
+  };
+  useEffect(() => {
+    look.current();
+    const again = () => { if (document.visibilityState === "visible") look.current(); };
+    document.addEventListener("visibilitychange", again);
+    return () => { document.removeEventListener("visibilitychange", again); abort.current?.abort(); };
+  }, []);
   const save = async (book: OfflineBook) => {
     setError(null); setBusy({ book, done: 0, total: 1 });
     const ctl = new AbortController(); abort.current = ctl;
     try { await saveBookOffline(book, (done, total) => setBusy({ book, done, total }), ctl.signal); setMeta(readOfflineMeta()); }
     catch (e) { if (!ctl.signal.aborted) setError(`${BOOK_TITLES[book]} could not be saved: ${(e as Error).message}`); }
-    finally { setBusy(null); }
+    finally { setBusy(null); void deviceStorage().then(setDevice, () => undefined); }
   };
-  const remove = async (book: OfflineBook) => { await removeBookOffline(book); setMeta(readOfflineMeta()); };
+  const remove = async (book: OfflineBook) => { await removeBookOffline(book); setMeta(readOfflineMeta()); void deviceStorage().then(setDevice, () => undefined); };
+  const kept = device?.keptPages ?? null; const used = device?.usage ?? null;
   return (
-    <Card i={10} title="Read offline" hint="Pages you open are kept for offline reading automatically (the most recent ~300). The three short scriptures can be saved whole.">
+    <Card id="offline" i={10} title="Read offline" hint={`Pages you open are kept for offline reading automatically (the most recent ${nf(KEPT_MAX)}). The three short scriptures can be saved whole.`}>
       {!supported ? <EmptyNote><WifiOff className="mx-auto mb-2 size-5 text-faint" />This browser does not offer offline storage here.</EmptyNote> : (
         <ul className="space-y-2.5">
           {OFFLINE_BOOKS.map((book) => {
@@ -306,6 +538,7 @@ function OfflineSection() {
                     <div className="truncate font-display text-base text-ink">{BOOK_TITLES[book]}</div>
                     <div className="text-xs tabular-nums text-muted" aria-live="polite">
                       {working && busy ? `Saving… ${nf(busy.done)} of ${nf(busy.total)} files`
+                        : info && !verified ? "Checking this device…"
                         : info ? <span className="inline-flex items-center gap-1"><Check className="size-3.5 text-accent" />Saved · {nf(info.files)} files · {fmtBytes(info.bytes)} · {format(info.savedAt, "d MMM yyyy")}</span>
                         : "Not saved on this device"}
                     </div>
@@ -321,6 +554,12 @@ function OfflineSection() {
         </ul>
       )}
       {error && <p className="mt-3 text-sm text-muted" role="alert">{error}</p>}
+      {supported && (kept !== null || used !== null) && (
+        <p className="mt-3 text-xs text-muted">
+          {kept !== null && <>On this device now: <span className="tabular-nums text-ink">{pl(kept, "text", "texts")}</span> you opened, kept for offline reading. </>}
+          {used !== null && <>This site uses <span className="tabular-nums text-ink">{fmtBytes(used)}</span> of the browser&rsquo;s storage here.</>}
+        </p>
+      )}
       {!import.meta.env.PROD && supported && <p className="mt-3 text-xs text-faint">Offline reading is active on the published site; in development the files are saved but not served offline.</p>}
     </Card>
   );
@@ -330,13 +569,19 @@ function OfflineSection() {
 type SavedFilter = "all" | "notes" | SavedGroup;
 function SavedSection() {
   const items = useSaved((s) => s.items);
+  const dirty = useSaved((s) => s.dirty);
   const remove = useSaved((s) => s.remove);
   const restore = useSaved((s) => s.restore);
   const setNote = useSaved((s) => s.setNote);
+  const { user } = useSession();
+  const { problem } = useSyncPaused(!!user);
   const [filter, setFilter] = useState<SavedFilter>("all");
   const [editing, setEditing] = useState<string | null>(null);
   const [limit, setLimit] = useState(30);
-  const [undo, setUndo] = useState<SavedItem | null>(null);
+  // the bookmark just removed and the place it had in the list (focus goes back there when "Undo" expires)
+  const [undo, setUndo] = useState<{ item: SavedItem; at: number } | null>(null);
+  const list = useRef<HTMLUListElement>(null);
+  const undoBtn = useRef<HTMLButtonElement>(null);
   // the filters follow one fixed order (store.SAVED_GROUPS); only groups that hold something are offered
   const groups = useMemo(() => {
     const c = new Map<SavedGroup, number>();
@@ -349,7 +594,22 @@ function SavedSection() {
     if (filter === "all" || (filter === "notes" ? notes > 0 : groups.some((g) => g.id === filter))) return;
     setFilter("all");
   }, [filter, groups, notes]);
-  useEffect(() => { if (!undo) return; const t = window.setTimeout(() => setUndo(null), 9000); return () => window.clearTimeout(t); }, [undo]);
+  /** keyboard focus to the row now at `at` (the one that took the removed row's place), else the last row, else the heading */
+  const focusRow = (at: number) => {
+    const rows = list.current ? [...list.current.querySelectorAll<HTMLElement>(":scope > li a")] : [];
+    (rows[Math.min(at, rows.length - 1)] ?? document.getElementById("bookmarks-title"))?.focus();
+  };
+  // a removal offers "Undo" for 9 seconds, and puts the keyboard on it; when it goes, the keyboard goes back to the list
+  useEffect(() => {
+    if (!undo) return;
+    undoBtn.current?.focus({ preventScroll: true });
+    const t = window.setTimeout(() => {
+      const had = document.activeElement === undoBtn.current;
+      setUndo(null);
+      if (had) requestAnimationFrame(() => focusRow(undo.at));
+    }, 9000);
+    return () => window.clearTimeout(t);
+  }, [undo]); // eslint-disable-line react-hooks/exhaustive-deps
   const shown = useMemo(() => (filter === "all" ? items : filter === "notes" ? items.filter((i) => i.note) : items.filter((i) => kindMeta(i.kind, i.href).group === filter)), [items, filter]);
   const visible = shown.slice(0, limit);
   const anyKg = visible.some((i) => kindMeta(i.kind, i.href).kg);
@@ -357,20 +617,25 @@ function SavedSection() {
     exportedAt: new Date().toISOString(), source: location.origin,
     items: items.map((i) => ({ kind: i.kind, id: i.id, title: i.title, href: i.href, savedAt: new Date(i.savedAt).toISOString(), note: i.note ?? null })),
   });
+  const undoIt = () => {
+    if (!undo) return;
+    const key = savedKey(undo.item.kind, undo.item.id);
+    restore(undo.item); setUndo(null);
+    requestAnimationFrame(() => list.current?.querySelector<HTMLElement>(`li[data-key="${CSS.escape(key)}"] a`)?.focus());
+  };
   const chip = (id: SavedFilter, label: string, n: number) => (
     <button key={id} type="button" aria-pressed={filter === id} onClick={() => { setFilter(id); setLimit(30); }}
-      className={cn("inline-flex shrink-0 items-center gap-1 rounded-full border px-3 py-1 text-xs transition-colors max-sm:min-h-11 max-sm:px-3.5",
-        filter === id ? "border-accent/40 bg-accent-soft text-accent" : "border-line bg-surface text-muted hover:text-ink")}>
+      className={cn(CHIP, filter === id ? "border-accent/40 bg-accent-soft text-accent" : CHIP_IDLE)}>
       {label} <span className="tabular-nums opacity-70">{nf(n)}</span>
     </button>
   );
   return (
-    <Card i={11} className="mt-4" title="Bookmarks & notes" hint="Saved with the bookmark button on any verse, chapter, talk, letter or song."
+    <Card id="bookmarks" i={11} className="mt-4" title="Bookmarks & notes" hint="Saved with the bookmark button on any verse, chapter, talk, letter or song."
       actions={<button type="button" className={BTN} disabled={!items.length} onClick={exportJson}><Download className="size-4" />Export bookmarks</button>}>
       {undo && (
         <div role="status" className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-line bg-raised/60 px-3 py-2 text-sm text-muted">
-          <span className="min-w-0 flex-1 truncate">Removed “{tidyTitle(undo.title).head}”.</span>
-          <button type="button" className={BTN} onClick={() => { restore(undo); setUndo(null); }}><Undo2 className="size-4" />Undo</button>
+          <span className="min-w-0 flex-1 truncate">Removed “{tidyTitle(undo.item.title).head}”.</span>
+          <button ref={undoBtn} type="button" className={BTN} onClick={undoIt}><Undo2 className="size-4" />Undo</button>
         </div>
       )}
       {!items.length ? <EmptyNote>No bookmarks yet. Use <span className="text-ink">Save</span> on any page, and add a note if something strikes you.</EmptyNote> : (
@@ -381,10 +646,13 @@ function SavedSection() {
             {notes > 0 && chip("notes", "With notes", notes)}
           </div>
           {anyKg && <KgNotice compact className="mb-2" />}
-          <ul className="divide-y divide-line">
-            {visible.map((it) => <SavedRow key={`${it.kind}:${it.id}`} it={it} editing={editing === `${it.kind}:${it.id}`}
-              onEdit={(on) => setEditing(on ? `${it.kind}:${it.id}` : null)} onNote={(text) => setNote(it.kind, it.id, text)}
-              onRemove={() => { remove(it.kind, it.id); setUndo(it); }} />)}
+          <ul ref={list} className="divide-y divide-line">
+            {visible.map((it, at) => {
+              const key = savedKey(it.kind, it.id);
+              return <SavedRow key={key} it={it} editing={editing === key} waiting={!!problem && dirty.includes(key)}
+                onEdit={(on) => setEditing(on ? key : null)} onNote={(text) => setNote(it.kind, it.id, text)}
+                onRemove={() => { remove(it.kind, it.id); setUndo({ item: it, at }); }} />;
+            })}
           </ul>
           {!shown.length && <EmptyNote>Nothing in this filter.</EmptyNote>}
           {shown.length > limit && <button type="button" className={cn(BTN, "mt-3")} onClick={() => setLimit(limit + 50)}>Show more ({nf(shown.length - limit)} left)</button>}
@@ -393,24 +661,32 @@ function SavedSection() {
     </Card>
   );
 }
-function SavedRow({ it, editing, onEdit, onNote, onRemove }: { it: SavedItem; editing: boolean; onEdit: (on: boolean) => void; onNote: (t: string) => void; onRemove: () => void }) {
+function SavedRow({ it, editing, waiting, onEdit, onNote, onRemove }: { it: SavedItem; editing: boolean; waiting: boolean; onEdit: (on: boolean) => void; onNote: (t: string) => void; onRemove: () => void }) {
   const meta = kindMeta(it.kind, it.href);
   const { head, tail } = tidyTitle(it.title);
   const when = dateOfId(it.kind, it.id);
   const plain = tail ? `${head} — ${tail}` : head;
+  const pencil = useRef<HTMLButtonElement>(null);
+  const wasEditing = useRef(editing);
+  // the note editor closed (Esc, Done, Delete note) while the keyboard was in it: back to this row's pencil.
+  // Not when another row's editor opened — that one has the keyboard now.
+  useEffect(() => {
+    if (wasEditing.current && !editing && (!document.activeElement || document.activeElement === document.body)) pencil.current?.focus();
+    wasEditing.current = editing;
+  }, [editing]);
   return (
-    <li className="py-3">
+    <li className="py-3" data-key={savedKey(it.kind, it.id)}>
       <div className="flex items-start gap-3">
         <span aria-hidden className="mt-1.5 size-2 shrink-0 rounded-full" style={{ background: meta.color }} />
         <div className="min-w-0 flex-1">
           <Link to={it.href} className="group block">
             <span className="line-clamp-2 text-ink group-hover:text-accent">{head}{tail && <span className="text-muted"> — {tail}</span>}</span>
-            <span className="block text-xs text-faint">{meta.label}{when && !it.title.includes(when) ? ` · ${when}` : ""} · saved {format(it.savedAt, "d MMM yyyy")}</span>
+            <span className="block text-xs text-faint">{meta.label}{when && !it.title.includes(when) ? ` · ${when}` : ""} · saved {format(it.savedAt, "d MMM yyyy")}{waiting && <span className="text-muted"> · not yet in your account</span>}</span>
           </Link>
           {editing ? (
             <div className="mt-2">
               <textarea autoFocus rows={3} maxLength={4000} value={it.note ?? ""} onChange={(e) => onNote(e.target.value)} aria-label={`Note on ${plain}`} placeholder="What struck you here?"
-                onKeyDown={(e) => { if (e.key === "Escape") onEdit(false); }}
+                onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); onEdit(false); } }}
                 className="w-full resize-y rounded-xl border border-line bg-bg p-2.5 font-serif text-[15px] leading-relaxed text-ink outline-none placeholder:text-faint focus:border-accent" />
               <div className="mt-1.5 flex flex-wrap gap-2">
                 <button type="button" className="btn btn-primary btn-sm max-sm:h-11" onClick={() => onEdit(false)}>Done</button>
@@ -421,11 +697,62 @@ function SavedRow({ it, editing, onEdit, onNote, onRemove }: { it: SavedItem; ed
         </div>
         {/* on a phone the two 44 px buttons stand one above the other, so the title keeps most of the line */}
         <div className="flex shrink-0 items-center gap-1 max-sm:-my-1.5 max-sm:flex-col max-sm:gap-0">
-          {!editing && <button type="button" onClick={() => onEdit(true)} aria-label={it.note ? `Edit note on ${plain}` : `Add a note to ${plain}`} title={it.note ? "Edit note" : "Add a note"} className={ICON_BTN}><Pencil className="size-4" /></button>}
+          {!editing && <button ref={pencil} type="button" onClick={() => onEdit(true)} aria-label={it.note ? `Edit note on ${plain}` : `Add a note to ${plain}`} title={it.note ? "Edit note" : "Add a note"} className={ICON_BTN}><Pencil className="size-4" /></button>}
           <button type="button" onClick={onRemove} aria-label={`Remove bookmark: ${plain}`} title="Remove bookmark" className={ICON_BTN}><Trash2 className="size-4" /></button>
         </div>
       </div>
     </li>
+  );
+}
+
+/* ------------------------------------------------------------------ highlights & notes */
+/**
+ * A highlight made on AI-extracted text (the knowledge layer). Such text is never shown as a passage of the work it
+ * is about without the notice (CLAUDE.md rule 7). The highlights store is to mark these itself (finding A7b-01, the
+ * highlights package); until it does, a highlight on a knowledge page or a stage-4 page is taken as one, and so is
+ * one that carries a mark of the knowledge layer in any of the forms that fix may give it.
+ */
+function aiHighlight(h: Highlight): boolean {
+  const x = h as Highlight & { kg?: unknown; kind?: unknown; source?: unknown; section?: unknown };
+  return x.kg === true || x.kind === "kg" || x.source === "kg" || /^\/(knowledge|stage4)(\/|$)/.test(h.path)
+    || (typeof x.section === "string" && /knowledge layer|ai-extracted|study notes/i.test(x.section));
+}
+function HighlightsSection() {
+  const items = useHighlights((s) => s.items);
+  useEffect(() => { ensureStyle(); }, []);
+  const pages = useMemo(() => new Set(items.map((h) => h.path)).size, [items]);
+  const withNote = useMemo(() => items.filter((h) => h.note.trim()).length, [items]);
+  const latest = useMemo(() => [...items].sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 3), [items]);
+  return (
+    <Card id="highlights" i={12} className="mt-4" title="Highlights & notes"
+      hint={items.length ? `${pl(items.length, "passage", "passages")} marked on ${pl(pages, "page", "pages")} · ${nf(withNote)} with a note. The latest:` : "Passages you mark on a reading page, with your private notes."}
+      actions={items.length ? <Link to={to.highlights()} className={BTN}>All highlights &amp; notes<ArrowRight className="size-4" /></Link> : undefined}>
+      {!items.length ? (
+        <EmptyNote>Nothing marked yet. Select a few words on any verse, talk or letter and choose a colour. <Link to={to.highlights()} className="text-accent hover:underline">How highlights work</Link></EmptyNote>
+      ) : (
+        <ul className="divide-y divide-line">
+          {latest.map((h) => {
+            const ai = aiHighlight(h);
+            return (
+              <li key={h.id} className="py-3">
+                {/* the whole entry opens the page at the passage, which is shown marked there */}
+                <Link to={hlHref(h)} state={{ vaniHl: h.id }} className="group block rounded-xl">
+                  <span className="flex flex-wrap items-baseline gap-x-2 text-xs text-faint">
+                    <span className="font-medium text-muted group-hover:text-accent">{h.title || h.path}</span>
+                    <span>{format(h.createdAt, "d MMM yyyy")}</span>
+                  </span>
+                  <span className="mt-1 line-clamp-3 font-serif text-[15px] leading-relaxed text-ink">
+                    <span className="rounded-[0.2em] box-decoration-clone px-0.5" style={{ background: `var(--vani-hl-${h.color})` }}>{h.quote}</span>
+                  </span>
+                </Link>
+                {ai && <KgNotice compact className="mt-1.5" />}
+                {h.note.trim() && <p className="mt-1.5 whitespace-pre-wrap break-words border-l-2 border-accent/50 pl-3 text-sm leading-relaxed text-muted"><span className="sr-only">Your note: </span>{h.note}</p>}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </Card>
   );
 }
 
@@ -455,16 +782,19 @@ function PrivacySection({ signedIn, account }: { signedIn: boolean; account: str
     sum.highlights ? `${nf(sum.highlights)} ${sum.highlights === 1 ? "highlight" : "highlights"}` : null,
   ].filter(Boolean).join(" · ");
   return (
-    <Card i={12} className="mt-4" title="Your data, plainly">
+    <Card id="data" i={13} className="mt-4" title="Your data, plainly">
       <ul className="max-w-3xl list-disc space-y-1.5 pl-5 text-sm text-muted">
-        <li><span className="text-ink">What is recorded:</span> seconds of active reading per day and per part of the site, which verses, chapters, talks and letters you opened, the last page you read and the place you reached in a chapter or talk, your bookmarks, notes and highlights.</li>
-        <li><span className="text-ink">What is not:</span> no advertising or analytics trackers, no keystrokes, nothing while the tab is hidden or you are idle for a minute.</li>
-        <li><span className="text-ink">Where it lives:</span> in this browser's own storage. {signedIn ? "Because you are signed in, a copy is kept in your private account so your other devices can show it; only you can read it." : "Nothing is sent anywhere unless you choose to sign in."}</li>
+        <li><span className="text-ink">What is recorded:</span> seconds of active reading per day and per part of the site; how long you spent on each of the last 150 pages you read (that is the list “Recently read”); which verses, chapters, talks and letters you opened; your daily goal; your bookmarks, notes and highlights. Kept in this browser only, never sent anywhere: {joinList(DEVICE_TRACES.map((d) => d.what))}.</li>
+        <li><span className="text-ink">What is not:</span> no keystrokes, and nothing while the tab is hidden or you have been idle for a minute. The site&rsquo;s own code has no advertising or analytics trackers.</li>
+        <li><span className="text-ink">The hosting:</span> the published site runs on Lovable, whose own visitor-statistics script is on every page. It reports to Lovable the address of each page opened, clicks, the time spent on a page and errors; the site&rsquo;s owner sees them there as visitor statistics. It belongs to the hosting, not to this site&rsquo;s code, and cannot be switched off from here.</li>
+        <li><span className="text-ink">Where it lives:</span> in this browser&rsquo;s own storage. {signedIn
+          ? "Because you are signed in, a copy of what is recorded (all but the things kept in this browser only) is kept in your account, in the site’s database, so your other devices can show it. Other readers and the administrators of the atlas cannot read it; the database itself is run by the site’s hosting service."
+          : "None of it is sent anywhere unless you choose to sign in."}</li>
       </ul>
       <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-4 text-sm">
         {step === "confirm" ? (
           <>
-            <p className="basis-full text-ink">Delete your reading time, what you opened, bookmarks, notes and highlights{signedIn ? ", here and in your account" : " from this device"}? The look of the site and books saved for offline stay.</p>
+            <p className="basis-full text-ink">Delete your reading time, what you opened, bookmarks, notes, highlights and the places you reached{signedIn ? ", here and in your account" : " from this device"}? The look of the site and books saved for offline stay.</p>
             <button type="button" onClick={() => void wipe()} className="btn btn-sm border-danger/40 bg-danger/12 text-danger shadow-none hover:border-danger/70 hover:bg-danger/20 max-sm:h-11"><Trash2 className="size-4" />Delete everything</button>
             <button type="button" className={BTN} onClick={() => setStep("idle")}>Keep it</button>
           </>

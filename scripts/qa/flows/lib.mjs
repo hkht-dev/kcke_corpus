@@ -16,13 +16,19 @@ export class FlowError extends Error {
 /** The flow cannot run here (no suitable data, a feature that is not on this build): reported as "skip", not "fail". */
 export class SkipFlow extends Error { constructor(message) { super(message); this.name = "SkipFlow"; } }
 
+/** How much slower than an idle one this machine is now: 1 to 4, set by scripts/qa/flows.mjs from the load (or --slow).
+ *  Every wait of until() — and so of settledTally() and heading() — and Playwright's default waits are stretched by it.
+ *  A wait is not an expectation: a fault whose result never shows still fails, only later; durations are reported as
+ *  metrics, and the few time limits that are expectations are not stretched. */
+export const pace = { factor: 1 };
+
 /** Poll `fn` until it returns a truthy value (returned) or the time is up (throws FlowError with `what`). */
 export async function until(fn, what, { timeout = 10_000, every = 100 } = {}) {
-  const t0 = Date.now();
+  const t0 = Date.now(), limit = Math.round(timeout * pace.factor);
   let last;
   for (;;) {
     try { last = await fn(); if (last) return last; } catch (e) { last = e; }
-    if (Date.now() - t0 > timeout) throw new FlowError(`${what} (waited ${timeout} ms)`, last instanceof Error ? String(last.message).slice(0, 300) : last);
+    if (Date.now() - t0 > limit) throw new FlowError(`${what} (waited ${limit} ms)`, last instanceof Error ? String(last.message).slice(0, 300) : last);
     await sleep(every);
   }
 }

@@ -29,11 +29,12 @@ export function BrandMark({ className, title }: { className?: string; title?: st
   );
 }
 
-/** Mark + wordmark, linking home. */
-export function Brand({ className, compact }: { className?: string; compact?: boolean }) {
+/** Mark + wordmark, linking home. A 44 px target wherever the tab bar shows (below lg); `replace` for a link inside a layer
+ *  that keeps its own history entry (shell/history). */
+export function Brand({ className, compact, replace }: { className?: string; compact?: boolean; replace?: boolean }) {
   const word = "whitespace-nowrap font-display text-[1.2rem] font-semibold leading-none tracking-tight";
   return (
-    <Link to="/" viewTransition aria-label="Vāṇī Atlas — home" className={cn("group flex items-center gap-1 rounded-xl max-sm:min-h-11 sm:gap-1.5", compact ? "min-w-8 shrink" : "shrink-0", className)}>
+    <Link to="/" viewTransition replace={replace} aria-label="Vāṇī Atlas — home" className={cn("group flex items-center gap-1 rounded-xl max-lg:min-h-11 sm:gap-1.5", compact ? "min-w-8 shrink" : "shrink-0", className)}>
       <BrandMark className="size-8 shrink-0 rounded-[9px] shadow-e1 transition-transform duration-300 ease-out group-hover:scale-105 group-hover:-rotate-3" />
       {/* The words sit on the first line of a wrapping row that is one line tall and clipped. Where the header runs out of room
           (compact), a word that no longer fits drops to the hidden second line: the name shortens word by word — "Vāṇī Atlas",

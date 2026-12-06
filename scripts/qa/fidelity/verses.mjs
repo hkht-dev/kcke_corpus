@@ -11,7 +11,11 @@
    is not text.
 
    The file's side is read as scripts/qa/fidelity/lib.mjs states (link code → its label, emphasis marks are not words,
-   white space is layout). A purport is compared paragraph by paragraph.
+   white space is layout). In the word-for-word and the translation every asterisk is a mark of emphasis (that is the
+   convention of these fields; a mark whose partner is missing in the file emphasises nothing and is not printed); in a
+   purport an asterisk without a partner in its line is a character — the footnote marks of the Śrīmad-Bhāgavatam
+   ("…before the material creation.*" and the note "* Śrīpāda Śaṅkarācārya …"). A purport is compared paragraph by
+   paragraph.
 
      node scripts/qa/fidelity/verses.mjs [--only=BG_2_13,SB_1_01_001] [--limit=N] [--out=report.json] [--show=N]
 
@@ -56,12 +60,12 @@ for (const file of files) {
 
   // 3. word for word
   const syn = (v.synonyms_text ?? "").trim();
-  if (syn) report.compare(id, "word-for-word", readSource(syn), readPage(textOf(section(tree, "Word-for-word") ?? { children: [] }, chrome)));
+  if (syn) report.compare(id, "word-for-word", readSource(syn, { stars: "all" }), readPage(textOf(section(tree, "Word-for-word") ?? { children: [] }, chrome)));
   else if (v.synonyms && Object.keys(v.synonyms).length) report.note(`${id}: no synonyms_text — the page draws the file's list of pairs (not compared)`);
 
   // 4. the translation
   const tr = (v.translation ?? "").trim();
-  if (tr) report.compare(id, "translation", readSource(tr), readPage(textOf(section(tree, "Translation") ?? { children: [] }, chrome)));
+  if (tr) report.compare(id, "translation", readSource(tr, { stars: "all" }), readPage(textOf(section(tree, "Translation") ?? { children: [] }, chrome)));
 
   // 5. the purport, paragraph by paragraph (the page gives each paragraph its address #pN)
   const paras = v.purport_paragraphs?.length ? v.purport_paragraphs.map((p) => p.text ?? "")
@@ -75,3 +79,4 @@ for (const file of files) {
   }
 }
 report.finish("verse files");
+process.exit(process.exitCode ?? 0);

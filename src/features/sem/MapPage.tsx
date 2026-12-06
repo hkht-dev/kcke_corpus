@@ -104,8 +104,8 @@ export default function MapPage() {
           <MapCanvas d={d} sel={sel} hidden={hidden} onPick={pick} />
           <p className="measure mt-2 text-xs text-faint" data-map-note>
             {nf(d.man.counts.on_map)} passages in {d.regions.k} regions. Each region is named by words that are frequent in it and
-            rare elsewhere — names made by a program, not headings of the texts. Passages that hold no transcript, and the
-            second file of a recording, are not on the map.
+            rare elsewhere — names made by a program, not headings of the texts. Passages with nothing to compare (a talk
+            without a transcript, the title page of a book) and the second file of a recording are not on the map.
           </p>
         </div>
 

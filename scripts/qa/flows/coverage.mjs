@@ -1,31 +1,47 @@
 /* Section 15 of the feature tracker — extraction coverage (stage 4): the dashboard shows the numbers of the coverage
  * tables; a verse's marker leads to its file page; the raw file opens there. */
-import { nf, until } from "./lib.mjs";
-
-const text = async (page) => (await page.locator("main").innerText()).replace(/\s+/g, " ");
+import { heading, nf, until } from "./lib.mjs";
 
 export default [
   {
     id: "15.3-coverage", rows: ["15.3"], title: "Coverage dashboard and a collection page show the numbers of public/index/stage4/summary.json",
     async run(t) {
-      const { page } = t; const cov = t.need("coverage");
+      const { page } = t; t.need("coverage");
       const s4 = t.index("public/index/stage4/summary.json");
-      await t.go("/pipeline", { wait: "main h1" });
-      await until(async () => (await text(page)).includes(nf(cov.files)), `${nf(cov.files)} texts on the page`, { timeout: 15_000 });
-      const all = await text(page);
-      const checks = [
-        [`${nf(cov.complete)} of ${nf(cov.files)}`, `“${nf(cov.complete)} of ${nf(cov.files)}” texts with their knowledge file`],
-        [nf(cov.stage4Files), `${nf(cov.stage4Files)} knowledge files`],
-      ];
-      for (const [needle, what] of checks) t.expect(all.includes(needle), what, `not on the page (“${all.slice(0, 240)}…”)`, "src/features/pipeline/PipelinePage.tsx");
-      const key = (s4.order ?? Object.keys(s4.collections)).find((k) => s4.collections[k].stage3Files > 0 && s4.collections[k].complete > 0);
-      const c = s4.collections[key];
+      const PIPE = "src/features/pipeline/PipelinePage.tsx";
+      const order = s4.order ?? Object.keys(s4.collections);
+      /* Each figure is read from its own tile, by the tile's label — not looked for anywhere in the page's text, where
+         "402" is also found inside "1,402" and two figures swapped under their labels would still be "on the page". */
+      const check = async (where, colls) => {
+        const sum = (f) => colls.reduce((a, c) => a + f(c), 0);
+        const files = sum((c) => c.stage3Files), complete = sum((c) => c.complete), partial = sum((c) => c.partial), excluded = sum((c) => c.excluded);
+        const waiting = sum((c) => Math.max(0, c.none - c.excluded)), s4Files = sum((c) => c.stage4Files);
+        const r = complete / files, p = Math.round(r * 1000) / 10;      // src/lib/stage4.ts s4Pct
+        const pct = !files ? "–" : r >= 1 ? "100%" : r <= 0 ? "0%" : p >= 100 ? "99.9%" : p < 0.1 ? "<0.1%" : `${p.toFixed(1)}%`;
+        const tiles = await until(async () => {
+          const ts = await page.locator('main section[aria-label="Coverage in numbers"] > .card').evaluateAll((cs) => cs.map((c) => ({
+            label: (c.querySelector(".label")?.textContent ?? "").trim(),
+            value: (c.querySelector(".text-3xl, .text-5xl")?.textContent ?? "").trim(),
+            text: c.innerText.replace(/\s+/g, " "),
+          })));
+          return ts.length >= 3 && ts.every((x) => x.value) ? ts : null;
+        }, `the coverage tiles of ${where}`, { timeout: 15_000 });
+        const tile = (re) => tiles.find((x) => re.test(x.label));
+        const head = tiles[0];
+        t.expect(head.value === pct && head.text.includes(`${nf(complete)} of ${nf(files)} `), `the headline of ${where}: ${pct}, “${nf(complete)} of ${nf(files)} …”`, `${head.value}, “${head.text.slice(0, 120)}”`, PIPE);
+        const want = [[/^Knowledge files$/, nf(s4Files)], [/^Waiting$/, nf(waiting)], [/^Partly extracted$/, partial ? nf(partial) : null], [/^Not planned$/, excluded ? nf(excluded) : null]];
+        for (const [re, v] of want) {
+          const x = tile(re);
+          if (v == null) t.expect(!x, `no tile “${re.source.slice(1, -1)}” on ${where} (none in summary.json)`, x?.value, PIPE);
+          else t.expect(x?.value === v, `“${re.source.slice(1, -1)}” ${v} on ${where} (public/index/stage4/summary.json)`, x ? x.value : "no such tile", PIPE);
+        }
+      };
+      await t.go("/pipeline", { wait: 'main section[aria-label="Coverage in numbers"]' });
+      await check("/pipeline", order.map((k) => s4.collections[k]).filter(Boolean));
+      const key = order.find((k) => s4.collections[k].stage3Files > 0 && s4.collections[k].complete > 0);
       t.step(`open the collection ${key}`);
-      await t.go(`/pipeline/${key}`, { wait: "main h1" });
-      await until(async () => (await text(page)).includes(nf(c.stage3Files)), `${nf(c.stage3Files)} on the ${key} page`, { timeout: 15_000 });
-      const one = await text(page);
-      t.expect(one.includes(nf(c.complete)) && one.includes(nf(c.stage3Files)), `${nf(c.complete)} of ${nf(c.stage3Files)} for ${key}`, one.slice(0, 240), "src/features/pipeline/PipelinePage.tsx");
-      t.expect(one.includes(nf(c.stage4Files)), `${nf(c.stage4Files)} knowledge files for ${key}`, "not on the page", "src/features/pipeline/PipelinePage.tsx");
+      await t.go(`/pipeline/${key}`, { wait: 'main section[aria-label="Coverage in numbers"]' });
+      await check(`/pipeline/${key}`, [s4.collections[key]]);
     },
   },
   {
@@ -39,7 +55,9 @@ export default [
       await link.scrollIntoViewIfNeeded();
       await link.click();
       await page.waitForURL(`**/stage4/v/${v.id}`);
-      await page.locator("main h1").first().waitFor();
+      // the file page of THIS verse: its heading names the verse (the same numbers as the id)
+      const nums = v.id.split("_").filter((p) => /^\d+$/.test(p)).map(Number).join(".");
+      await heading(page, (s) => s.includes(nums), `the knowledge-file page of ${v.id} (a heading with ${nums})`);
       t.step("View raw JSON");
       const open = page.getByRole("button", { name: "View raw JSON" }).first();
       await open.waitFor({ timeout: 10_000 });

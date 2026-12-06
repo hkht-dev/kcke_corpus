@@ -20,7 +20,7 @@
     for (i = 0; i < KEYS.length; i++) if ((v = get(KEYS[i]))) q.push(KEYS[i] + "=" + encodeURIComponent(v.replace(/^#/, "")));
     f = d.createElement("iframe");
     f.title = "V\u0101\u1e47\u012b Atlas" + (kind ? ": " + get(kind) : "");
-    // Invisible until the card reports its height (the quote stays until then);
+    // Invisible until the card says it shows the item (the quote stays until then);
     // color-scheme:light keeps the frame transparent on dark pages.
     f.style.cssText = "display:block;width:100%;max-width:" + (get("width") || "640px") + ";height:1px;border:0;padding:0;margin:0 " +
       (get("align") == "center" ? "auto" : "0") + ";opacity:0;color-scheme:light;transition:opacity .3s";
@@ -41,6 +41,7 @@
     for (i = 0; i < frames.length; i++) {
       r = frames[i];
       if (r.f.contentWindow !== e.source) continue;
+      if (r.el && m.shown === false) continue; // loading, missing or not shown: keep the quote
       s = r.f.style;
       s.height = Math.ceil(m.height) + "px";
       if (r.el) {

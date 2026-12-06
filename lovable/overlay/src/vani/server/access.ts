@@ -9,21 +9,26 @@
  *            The server asks the database who this is — rpc my_access(), run AS THAT USER, so PostgREST verifies the
  *            token and the answer cannot be forged by the browser.
  *            200 { ok: true, enforced: true, pass, exp, status: "approved", is_admin }   + Set-Cookie vani_pass=<pass>
- *            200 { ok: true, enforced: false, pass: null, exp: null }    the guard is off: no pass is needed
+ *            200 { ok: true, enforced: false, pass: null, exp: null }    the guard was switched off ON PURPOSE
+ *                 (VANI_REQUIRE_ACCESS=0): no pass is needed
  *            401 { ok: false, reason: "signed_out" }      missing / invalid / expired token
  *            403 { ok: false, reason: "pending" | "blocked" }
  *            503 { ok: false, reason: "unavailable", detail }   the lock is on but could not check this person;
  *                 detail (a code for support, never a secret): not_configured · database_unreachable ·
- *                 database_<http status> · database_answer · server_error
+ *                 database_<http status> · database_answer · server_error · too_many_attempts
  *   GET    /api/access/session    → { ok: true, enforced, ready, valid, exp? }   diagnostics: `enforced` = data needs a
  *            pass on this host, `ready` = the lock has everything it needs to check people, `valid` = this request
  *            carries a good pass (says nothing about why not)
  *   DELETE /api/access/session    → clears the cookie
  *
  * Every data request (/index, /corpus, /kg, /pagefind — data-proxy.ts) must carry a valid pass: in the cookie, or
- * in the header  X-Vani-Pass  (some browsers drop cookies inside an embedded preview). Without one: 401.
- * Only the Pagefind LIBRARY files (/pagefind/*.js, *.css — open-source code, no corpus text) are exempt, because
- * they are loaded with import(), which cannot carry a header.
+ * in the header  X-Vani-Pass  (some browsers drop cookies inside an embedded preview). Either one is enough: a broken
+ * or empty header does not overrule a good cookie. Without one: 401 — JSON for the page's own requests, a short page
+ * in the library's words when a person opened the address itself (a raw-file link, a download).
+ * Only the two Pagefind LIBRARY files (/pagefind/pagefind.js and /pagefind/pagefind-worker.js — open-source code, no
+ * corpus text) are exempt, because they are loaded with import() and new Worker(), which cannot carry a header.
+ * Every other name under /pagefind needs a pass, so a visitor who is not let in cannot make this server ask the data
+ * source for anything.
  *
  *   pass = v1.<user id>.<expiry, epoch seconds>.<base64url( HMAC-SHA256(key, "v1.<user id>.<expiry>") )>
  *   key  = HMAC-SHA256(secret, "vani-atlas/access-pass/v1")  — the secret itself never signs anything
@@ -32,16 +37,19 @@
  * renews its pass shortly before it expires.
  *
  * Runtime configuration — read INSIDE the request handler, never at module scope (secrets are injected per request):
- *   VANI_REQUIRE_ACCESS         "1" forces the guard on, "0" switches it off. Not set: ON whenever a pass can be
- *                               signed and checked (always the case on Lovable Cloud), and ALSO whenever the data
- *                               comes from a private repository (GITHUB_DATA_TOKEN is set) — private data is never
- *                               served by a host that cannot check who is asking. OFF otherwise (local harness).
+ *   VANI_REQUIRE_ACCESS         Not set (the normal case), "1" or anything else: the guard is ON. It FAILS CLOSED:
+ *                               when a setting below is missing or blank it cannot check anyone, and then every data
+ *                               request is refused (503 without a signing secret, otherwise 401) and no session is
+ *                               opened (503 not_configured) — data is never served unguarded because a setting got
+ *                               lost (a key rotated, Lovable Cloud reconnected, a variable renamed).
+ *                               "0" (or false / off / no) switches the guard OFF on purpose — for a local copy
+ *                               without a login backend. It is ignored while GITHUB_DATA_TOKEN is set: a host that
+ *                               holds the key to a private data repository never serves it unguarded.
  *   VANI_ACCESS_SECRET          optional dedicated signing secret, at least 32 characters. Not set: the key is
  *                               derived from SUPABASE_SERVICE_ROLE_KEY, a server-only secret every Lovable Cloud
  *                               project has — so nothing needs to be configured.
  *   SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SERVICE_ROLE_KEY     provided by Lovable Cloud.
- * If the guard is forced on but cannot work (no secret / no database address) every data request is refused (503):
- * a lock that cannot check anyone stays shut.
+ * GET /api/access/session tells from outside which state a host is in: enforced:true ready:true is the only good one.
  */
 
 const PASS_TTL_S = 15 * 60;
@@ -51,6 +59,17 @@ const VERSION = "v1";
 const KEY_LABEL = "vani-atlas/access-pass/v1";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const DATABASE_TIMEOUT_MS = 10_000;
+/**
+ * The Pagefind library files the page loads with import() (pagefind.js, also as pagefind.js?facets / ?kinds) and with
+ * new Worker() (pagefind-worker.js): neither can carry a header. Exactly these names — kcke_corpus/src/features/search
+ * /pagefind.ts and Pagefind's own pagefind.js are the only loaders.
+ */
+const PUBLIC_LIBRARY = new Set(["pagefind.js", "pagefind-worker.js"]);
+/** Refused sign-in attempts from one address within a minute before the next ones are refused without asking the
+ *  database (per server instance; Cloudflare names the address in cf-connecting-ip). */
+const ATTEMPTS_PER_MINUTE = 30;
+const ATTEMPT_WINDOW_MS = 60_000;
+const ATTEMPT_TABLE_MAX = 5_000;
 
 type Bag = Record<string, unknown> | undefined;
 type RuntimeRequest = Request & { runtime?: { cloudflare?: { env?: Bag } } };
@@ -70,6 +89,7 @@ interface AccessConfig {
 function config(request: Request): AccessConfig {
   const hasProcess = typeof process !== "undefined" && !!process.env;
   const binding: Bag = (request as RuntimeRequest).runtime?.cloudflare?.env ?? (globalThis as unknown as { __env__?: Bag }).__env__;
+  // a value that is empty or only spaces counts as missing
   const pick = (fromProcess: unknown, name: string) => {
     for (const v of [fromProcess, binding?.[name]]) if (typeof v === "string" && v.trim()) return v.trim();
     return undefined;
@@ -83,9 +103,9 @@ function config(request: Request): AccessConfig {
   const privateData = !!pick(hasProcess ? process.env["GITHUB_DATA_TOKEN"] : undefined, "GITHUB_DATA_TOKEN");
   const secret = dedicated && dedicated.length >= 32 ? `dedicated:${dedicated}` : serviceKey ? `derived:${serviceKey}` : undefined;
   const able = !!secret && !!supabaseUrl && !!supabaseKey;
+  // Fail closed: ON unless switched off on purpose, and never off while the host holds a private-data token.
   const off = flag === "0" || flag === "false" || flag === "off" || flag === "no";
-  const on = flag === "1" || flag === "true" || flag === "on" || flag === "yes";
-  return { enforced: off ? false : on ? true : able || privateData, ready: able, secret, supabaseUrl, supabaseKey };
+  return { enforced: !off || privateData, ready: able, secret, supabaseUrl, supabaseKey };
 }
 
 /* ---------- the pass ---------- */
@@ -153,15 +173,69 @@ function readCookie(request: Request, name: string): string | undefined {
   }
   return undefined;
 }
+/** The pass this request carries: the header's when it verifies, otherwise the cookie's (either one is enough). */
+async function heldPass(secret: string, request: Request): Promise<{ userId: string; exp: number } | null> {
+  return (await verifyPass(secret, request.headers.get(PASS_HEADER))) ?? (await verifyPass(secret, readCookie(request, COOKIE)));
+}
 /** SameSite=None + Partitioned: the pass must also travel when the site runs inside the editor's preview frame.
  *  It only ever unlocks GET requests for JSON that no other site can read (no CORS headers, nosniff). */
 const cookieOn = (pass: string) => `${COOKIE}=${pass}; Path=/; Max-Age=${PASS_TTL_S}; HttpOnly; Secure; SameSite=None; Partitioned`;
 const cookieOff = () => `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=None; Partitioned`;
 
-function json(status: number, body: unknown, setCookie?: string) {
-  const headers = new Headers({ "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" });
+function json(status: number, body: unknown, setCookie?: string, extra?: Record<string, string>) {
+  const headers = new Headers({ "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", ...extra });
   if (setCookie) headers.set("Set-Cookie", setCookie);
   return new Response(JSON.stringify(body), { status, headers });
+}
+
+/* ---------- a refusal that a person reads ---------- */
+/** The address was opened by a person (a link or a download in the browser), not fetched by the page's own code. */
+function isNavigation(request: Request): boolean {
+  const mode = request.headers.get("sec-fetch-mode");
+  if (mode) return mode === "navigate";
+  return /\btext\/html\b/i.test(request.headers.get("accept") ?? "");
+}
+/**
+ * A small page in the library's own words, for a person who opened a data address without a valid pass. Like the
+ * sign-in page it says nothing about what is inside (owner's decision, 6 Dec 2026). Self-contained: no script, no
+ * outside file, nothing the page itself could load.
+ */
+function refusalPage(status: 401 | 503): Response {
+  const lines =
+    status === 401
+      ? ["This file belongs to a private library.", "Open Vāṇī Atlas, sign in, and follow the link again."]
+      : ["The library cannot check access right now.", "Please try again in a minute."];
+  const html = `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="dark light"><title>Vāṇī Atlas</title>
+<style>
+:root{color-scheme:dark light;--bg:#0a0b14;--ink:#ece8dd;--muted:#a9a497;--line:#2a2c3a;--accent:#e0b25c}
+@media (prefers-color-scheme:light){:root{--bg:#fbf8f1;--ink:#1d1b16;--muted:#5f5a4e;--line:#e2dccd;--accent:#8a5a12}}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+section{max-width:28rem;border:1px solid var(--line);border-radius:16px;padding:28px 24px;text-align:center}
+h1{font:600 1.5rem/1.3 Georgia,"Times New Roman",serif;margin:0 0 12px}
+p{margin:0 0 8px;color:var(--muted)}
+a{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;padding:0 20px;border-radius:999px;background:var(--accent);color:var(--bg);font-weight:600;text-decoration:none}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+</style></head>
+<body><main><section><h1>Vāṇī Atlas</h1><p>${lines[0]}</p><p>${lines[1]}</p><a href="/">Open Vāṇī Atlas</a></section></main></body></html>
+`;
+  return new Response(html, {
+    status,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "X-Robots-Tag": "noindex, nofollow",
+      "Referrer-Policy": "no-referrer",
+      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+      ...(status === 503 ? { "Retry-After": "60" } : {}),
+    },
+  });
+}
+function refused(request: Request, status: 401 | 503): Response {
+  if (isNavigation(request)) return refusalPage(status);
+  return json(status, { error: status === 401 ? "access_required" : "access_unavailable" });
 }
 
 /* ---------- used by the data proxy ---------- */
@@ -176,16 +250,14 @@ export interface DataAccess {
 export async function dataAccess(request: Request, prefix: string, segs: readonly string[]): Promise<DataAccess> {
   const cfg = config(request);
   if (!cfg.enforced) return { guarded: false, denied: null };
-  // the Pagefind library itself (loaded with import(), which cannot carry a header) is not corpus content
-  if (prefix === "pagefind" && segs.length === 1 && /\.(?:js|mjs|css)$/i.test(segs[0] ?? "")) return { guarded: false, denied: null };
+  // the Pagefind library itself (loaded with import() and new Worker(), which cannot carry a header) is not corpus content
+  if (prefix === "pagefind" && segs.length === 1 && PUBLIC_LIBRARY.has(segs[0] ?? "")) return { guarded: false, denied: null };
   if (!cfg.secret) {
-    console.error("[access] the lock is on but no signing secret is available (SUPABASE_SERVICE_ROLE_KEY or VANI_ACCESS_SECRET)");
-    return { guarded: true, denied: json(503, { error: "access_unavailable" }) };
+    console.error("[access] the lock is on but no signing secret is available (SUPABASE_SERVICE_ROLE_KEY or VANI_ACCESS_SECRET): data is refused");
+    return { guarded: true, denied: refused(request, 503) };
   }
-  const held = request.headers.get(PASS_HEADER) ?? readCookie(request, COOKIE);
-  const valid = await verifyPass(cfg.secret, held);
-  if (valid) return { guarded: true, denied: null };
-  return { guarded: true, denied: json(401, { error: "access_required" }) };
+  if (await heldPass(cfg.secret, request)) return { guarded: true, denied: null };
+  return { guarded: true, denied: refused(request, 401) };
 }
 
 /** A data answer for a guarded request: only the reader's own browser may keep it. */
@@ -203,17 +275,38 @@ export function privately(res: Response): Response {
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
 }
 
+/* ---------- refused sign-in attempts, per address (per server instance) ---------- */
+const attempts = new Map<string, { n: number; since: number }>();
+const clientAddress = (request: Request) => request.headers.get("cf-connecting-ip")?.trim() || undefined;
+function tooManyAttempts(address: string | undefined, nowMs = Date.now()): boolean {
+  if (!address) return false;
+  const a = attempts.get(address);
+  return !!a && nowMs - a.since < ATTEMPT_WINDOW_MS && a.n >= ATTEMPTS_PER_MINUTE;
+}
+function countRefusal(address: string | undefined, nowMs = Date.now()) {
+  if (!address) return;
+  const a = attempts.get(address);
+  if (a && nowMs - a.since < ATTEMPT_WINDOW_MS) { a.n++; return; }
+  if (attempts.size >= ATTEMPT_TABLE_MAX) for (const [k, v] of attempts) if (nowMs - v.since >= ATTEMPT_WINDOW_MS || attempts.size >= ATTEMPT_TABLE_MAX) attempts.delete(k);
+  attempts.set(address, { n: 1, since: nowMs });
+}
+
 /* ---------- /api/access/session ---------- */
 async function openSession(request: Request): Promise<Response> {
   const cfg = config(request);
-  // Guard switched off (or a host without a database): there is nothing to unlock — the page carries on without a pass.
+  // Guard switched off on purpose: there is nothing to unlock — the page carries on without a pass.
   if (!cfg.enforced) return json(200, { ok: true, enforced: false, pass: null, exp: null });
   if (!cfg.secret || !cfg.supabaseUrl || !cfg.supabaseKey) {
-    console.error("[access] cannot open a session: SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY / signing secret missing");
+    console.error("[access] cannot open a session: SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY / signing secret missing or blank — the lock stays shut");
     return json(503, { ok: false, reason: "unavailable", detail: "not_configured" });
   }
+  const address = clientAddress(request);
+  if (tooManyAttempts(address)) return json(503, { ok: false, reason: "unavailable", detail: "too_many_attempts" }, undefined, { "Retry-After": "60" });
   const token = /^Bearer\s+(\S+)$/i.exec(request.headers.get("authorization") ?? "")?.[1];
-  if (!token || token.length > 8_192 || token.split(".").length !== 3) return json(401, { ok: false, reason: "signed_out" }, cookieOff());
+  if (!token || token.length > 8_192 || token.split(".").length !== 3) {
+    countRefusal(address);
+    return json(401, { ok: false, reason: "signed_out" }, cookieOff());
+  }
 
   // Ask the database, as this user. PostgREST checks the token's signature and expiry before the function runs.
   let res: Response;
@@ -232,7 +325,10 @@ async function openSession(request: Request): Promise<Response> {
   } finally {
     clearTimeout(timer);
   }
-  if (res.status === 401 || res.status === 403) return json(401, { ok: false, reason: "signed_out" }, cookieOff());
+  if (res.status === 401 || res.status === 403) {
+    countRefusal(address);
+    return json(401, { ok: false, reason: "signed_out" }, cookieOff());
+  }
   if (!res.ok) {
     console.error(`[access] my_access answered ${res.status}`);
     return json(503, { ok: false, reason: "unavailable", detail: `database_${res.status}` });
@@ -251,8 +347,7 @@ async function openSession(request: Request): Promise<Response> {
 
 async function describeSession(request: Request): Promise<Response> {
   const cfg = config(request);
-  const held = request.headers.get(PASS_HEADER) ?? readCookie(request, COOKIE);
-  const valid = cfg.secret ? await verifyPass(cfg.secret, held) : null;
+  const valid = cfg.secret ? await heldPass(cfg.secret, request) : null;
   return json(200, { ok: true, enforced: cfg.enforced, ready: cfg.ready, valid: !!valid, ...(valid ? { exp: valid.exp } : {}) });
 }
 

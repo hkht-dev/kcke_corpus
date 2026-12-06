@@ -7,6 +7,10 @@
 //   SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SERVICE_ROLE_KEY   the login backend (here: mock_login_backend.mjs)
 //   DATA_ORIGIN                                                         where the data files are read from
 //   STRIP_COOKIES=1   imitates a browser that drops the pass cookie (an embedded preview without third-party cookies)
+//   GITHUB_RAW_STANDIN=<base address>   TEST ONLY: what the bundle asks of https://raw.githubusercontent.com/ goes to
+//                     <base address>/<same path> instead, with the same method and headers — so the data proxy's GitHub
+//                     path (a private repository read with GITHUB_DATA_TOKEN) runs against mock_login_backend.mjs
+//                     (/__github), never against GitHub. Without it nothing is redirected.
 // The bundle is loaded ONCE, when the harness starts: after a rebuild, stop the harness and start it again, or it keeps
 // answering with the old code. locktest.sh and test_server_lock.sh start a fresh one every time.
 import http from "node:http";
@@ -20,6 +24,18 @@ const PUB = path.join(OUT, "public");
 const STRIP_COOKIES = process.env.STRIP_COOKIES === "1";
 const ENTRY = path.join(OUT, "server/index.mjs");
 if (!fs.existsSync(ENTRY)) { console.error(`harness: ${ENTRY} does not exist — build the Lovable clone first (bunx vite build)`); process.exit(2); }
+const RAW = "https://raw.githubusercontent.com/";
+const STANDIN = process.env.GITHUB_RAW_STANDIN?.trim().replace(/\/+$/, "");
+if (STANDIN) {   // installed before the bundle is loaded, so every fetch() it makes passes through here
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = (input, init) => {
+    const href = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+    if (!href.startsWith(RAW)) return realFetch(input, init);
+    const to = `${STANDIN}/${href.slice(RAW.length)}`;
+    return realFetch(input instanceof Request ? new Request(to, input) : to, init);
+  };
+  console.log(`harness: requests for ${RAW}… go to ${STANDIN}/…`);
+}
 const worker = (await import(pathToFileURL(ENTRY).href)).default;
 const TYPES = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json", ".txt": "text/plain" };
 http.createServer(async (req, res) => {

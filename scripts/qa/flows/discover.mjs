@@ -22,10 +22,14 @@ export default [
       t.step("type “devotional service”");
       const t0 = Date.now();
       await box.pressSequentially("devotional service", { delay: 25 });
-      await page.locator(HITS).first().waitFor({ timeout: 20_000 });
+      // every letter typed must stay in the box, also on a slow phone (--cpu): the box must not lose keys while results load
+      t.expect((await box.inputValue()) === "devotional service", "the box to hold “devotional service” as typed", `“${await box.inputValue()}”`, "src/features/search/SearchPage.tsx");
+      // Time limits stop a release only when something is far off: about 1.5 s on an idle machine, so 30 s is a fault,
+      // not a busy machine (the time itself is reported: metric, note above 3 s, "Slowest" in summary.txt).
+      await page.locator(HITS).first().waitFor({ timeout: 30_000 }).catch(() => {});
       const first = Date.now() - t0;
       t.metric("firstResultsMs", first);
-      t.expect(first <= 8000, "first results within 8 s of typing (cold start, the index loads on demand)", `${first} ms`, "src/features/search/pagefind.ts");
+      t.expect(await page.locator(HITS).count() > 0, "first results within 30 s of typing (cold start, the index loads on demand; about 1.5 s on an idle machine)", `none after ${first} ms`, "src/features/search/pagefind.ts");
       if (first > 3000) t.warn(`first results after ${first} ms (cold start)`);
       const all = await count(page);
       // the kind tabs share the results out by kind, so their numbers add up to the number of results — once they are
@@ -34,7 +38,7 @@ export default [
       const tabTexts = () => page.locator(TABS).evaluateAll((ts) => ts.map((x) => x.textContent.replace(/\s+/g, " ").trim().replace(/^(\D*?)\s*([\d,]+)$/, "$1 $2")));
       const tabSum = (xs) => xs.reduce((a, x) => a + num((x.match(/([\d,]+)\s*$/) ?? [])[1]), 0);
       const tabs0 = await tabTexts(), t0tabs = Date.now();
-      const settled = await until(async () => { const c = await count(page); const xs = await tabTexts(); return tabSum(xs) === c.n ? { n: c.n, xs } : false; }, "kind tabs whose numbers add up to the number of results", { timeout: 10_000 })
+      const settled = await until(async () => { const c = await count(page); const xs = await tabTexts(); return tabSum(xs) === c.n ? { n: c.n, xs } : false; }, "kind tabs whose numbers add up to the number of results", { timeout: 30_000 })
         .catch(async () => ({ n: (await count(page)).n, xs: await tabTexts(), late: true }));
       const tabsLag = Date.now() - t0tabs;
       t.metric("kindTabsLagMs", tabsLag);
@@ -47,14 +51,15 @@ export default [
       await until(async () => { const hs = await page.locator(HITS).evaluateAll((as) => as.map((a) => a.getAttribute("href"))); return hs.length > 0 && hs.every((h) => h.startsWith("/letters/")) ? hs : null; }, "only letters in the results");
       const letterTab = async () => num(((await page.locator('main [data-kind-tab="Letter"]').textContent()) ?? "").match(/([\d,]+)\s*$/)?.[1]);
       const t0tab = Date.now();
-      const tabN = await until(async () => { const n = await letterTab(); return n === letters.n ? n : false; }, "the Letters tab to count the letters found", { timeout: 8000 }).catch(() => letterTab());
+      const tabN = await until(async () => { const n = await letterTab(); return n === letters.n ? n : false; }, "the Letters tab to count the letters found", { timeout: 30_000 }).catch(() => letterTab());
       t.metric("letterTabLagMs", Date.now() - t0tab);
       t.expect(tabN === letters.n, `the Letters tab to say ${nf(letters.n)}, the number of results`, nf(tabN), "src/features/search/SearchPage.tsx");
       if (Date.now() - t0tab > 800) t.warn(`after choosing Letters the tab showed another number than the ${nf(letters.n)} results for about ${Math.round((Date.now() - t0tab) / 100) / 10} s — src/features/search/SearchPage.tsx`);
       t.step("choose the busiest year in the filters");
       const years = page.locator('main aside[aria-label="Filters"] [role="checkbox"][aria-label$=" results"]:not([disabled])');
       if (t.mobile) await page.getByRole("button", { name: /Filters/ }).first().click().catch(() => {});
-      await years.first().waitFor({ timeout: 10_000 });
+      // the year boxes come with the counts of this search ("Updating counts…" while aria-busy): wait for them, not a clock
+      await until(async () => (await years.count()) > 0 && (await page.locator('main aside[aria-label="Filters"] [aria-busy="true"]').count()) === 0, "the year filters with this search's counts", { timeout: 30_000 });
       // the year counts are worked out after the results: until they describe the letters shown, they add up to more
       const t1 = Date.now();
       let prev = "", since = Date.now();
@@ -81,18 +86,43 @@ export default [
     },
   },
   {
-    id: "6.2-surprise", rows: ["6.2"], title: "Surprise me opens a real item; “A verse” opens a verse; r opens something at random",
+    id: "6.2-surprise", rows: ["6.2"], title: "Surprise me opens a real item, not the same one each time; “A verse” opens a verse; r opens something at random; the verse of the day",
     async run(t) {
       const { page } = t;
+      // the verse of the day: stats.json topCited[day number % its length] (src/features/home/Home.tsx), the device's
+      // clock set to a day: the same verse all that day, the next one the day after
+      const top = t.index("public/index/stats.json")?.topCited ?? [];
+      const dayVerse = (iso) => { const d = new Date(iso); return top.length ? top[Math.floor(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) / 86_400_000) % top.length][0] : null; };
+      const shown = async () => { const a = page.locator("main article", { hasText: "Verse of the day" }).locator('h2 a[href^="/verse/"]').first(); await a.waitFor({ timeout: 15_000 }); return (await a.getAttribute("href")).replace(/^\/verse\//, ""); };
+      const DAY1 = "2028-03-10T08:00:00Z", DAY2 = "2028-03-11T08:00:00Z";
+      await page.clock.setFixedTime(new Date(DAY1));
       await t.go("/", { wait: "main h1" });
       const home = (await page.locator("main h1").first().innerText()).trim();
-      for (const [name, re] of [["Surprise me", ITEM], ["A verse", /^\/verse\//]]) {
-        t.step(`click “${name}”`);
-        await page.locator("main").getByRole("button", { name, exact: true }).first().click();
-        await page.waitForURL((u) => re.test(new URL(u).pathname), { timeout: 10_000 });
-        const h1 = await heading(page, (s) => s !== home, "the heading of the item opened");
-        t.expect(!/not found|something went wrong/i.test(h1), "a real item", `${new URL(page.url()).pathname}: “${h1}”`, "src/features/home/");
-        await t.go("/", { wait: "main h1" });
+      if (top.length > 1) {
+        t.step(`the verse of the day on ${DAY1.slice(0, 10)}`);
+        const v1 = await shown();
+        t.expect(v1 === dayVerse(DAY1), `the verse of the day of ${DAY1.slice(0, 10)}, ${dayVerse(DAY1)} (stats.json topCited)`, v1, "src/features/home/Home.tsx");
+      }
+      const seen = [];
+      for (const [name, re, times] of [["Surprise me", ITEM, 3], ["A verse", /^\/verse\//, 1]]) {
+        for (let i = 0; i < times; i++) {
+          t.step(`click “${name}”`);
+          await page.locator("main").getByRole("button", { name, exact: true }).first().click();
+          await page.waitForURL((u) => re.test(new URL(u).pathname), { timeout: 10_000 });
+          const h1 = await heading(page, (s) => s !== home, "the heading of the item opened");
+          t.expect(!/not found|something went wrong/i.test(h1), "a real item", `${new URL(page.url()).pathname}: “${h1}”`, "src/features/home/");
+          if (name === "Surprise me") seen.push(new URL(page.url()).pathname);
+          await t.go("/", { wait: "main h1" });
+        }
+      }
+      // drawn at random: three draws that all open the same item mean it is not drawn at all
+      t.expect(new Set(seen).size >= 2, "“Surprise me” to open different items over three clicks", seen.join(", "), "src/features/home/Home.tsx");
+      if (top.length > 1) {
+        t.step(`the next day, ${DAY2.slice(0, 10)}: reload`);
+        await page.clock.setFixedTime(new Date(DAY2));
+        await page.reload({ waitUntil: "domcontentloaded" });
+        const v2 = await shown();
+        t.expect(v2 === dayVerse(DAY2) && v2 !== dayVerse(DAY1), `another verse the next day, ${dayVerse(DAY2)}`, v2, "src/features/home/Home.tsx");
       }
       if (!t.mobile) {
         t.step("press r");
@@ -173,7 +203,8 @@ export default [
       const status = (await page.locator("main [data-sem-status]").innerText()).replace(/\s+/g, " ");
       const ms = num((status.match(/([\d,]+)\s*ms/) ?? [])[1]);
       t.metric("scoringMs", ms);
-      t.expect(ms > 0 && ms < 250, "the ranking computed in under 250 ms", status, "src/features/sem/core.ts");
+      // 17–24 ms on an idle machine, up to 300 ms on a busy one: only ten times the idle figure is a fault
+      t.expect(ms > 0 && ms < 2500, "the ranking computed in under 2,500 ms (about 20 ms on an idle machine)", status, "src/features/sem/core.ts");
       if (ms >= 50) t.warn(`ranking took ${ms} ms (aim: under 50 ms) — src/features/sem/core.ts`);
       t.expect((await page.locator(CARD).count()) === 10, "10 passages first", await page.locator(CARD).count(), "src/features/sem/SemPage.tsx");
       await page.locator(`${CARD} [data-excerpt] [data-best]`).first().waitFor({ timeout: 20_000 });

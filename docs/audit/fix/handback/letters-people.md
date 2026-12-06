@@ -34,8 +34,14 @@ Step 1 (05:50–): re-check what the first builder left.
 - Done: niceDate old vs new over all 2,300 distinct letter dates: 0 differences; 487 ms → 9.5 ms (Node).
 - Done: fresh build `dist` (05:52), served on 5304.
 - Running: page-level check of 369 letter pages (the 54 of the review, 132 whose parse changed, 120 random):
-  `br2/pagetext.mjs` → `br2/sample_run.log`.
-- Drafted (not yet in the repository): the behaviour flows `flow/audit-letters-people.mjs` in the scratch folder.
+  `br2/pagetext2.mjs` → `br2/sample_run2.log` (325 of 369 identical so far, 06:16).
+- Done (06:16): the behaviour flows are in the repository: `scripts/qa/flows/audit-letters-people.mjs` (10 flows,
+  one per finding; picked up by `scripts/qa/flows.mjs` by name). Next: run them on 5304, desktop and phone.
+- Judged the first builder's change to the closing (`closingStart` in `letterText.ts`): sound. In 69 letters the file's
+  `closing_signature` begins mid-sentence ("… engaged | in the service of the Lord. …") and the old page set the rest
+  of the letter in the italic sign-off; now no sentence is cut. The 37 closings that differ from the file's mark are
+  all real formulas ("Your ever well wisher," ×11, "Yours obediently,", "Respectfully yours," …; `fid/closingline.mjs`).
+- Note written: `requests/shared-text--letters-people--A9c-06.md` (the same formatter pattern in `fmtDate`; not edited).
 
 ## Requests written (by the first builder, 05:05–05:20 UTC)
 

@@ -70,17 +70,39 @@ function linkCites(s: string, key: string, plain: Plain = asIs): ReactNode[] {
 }
 
 /* ---------- the link code of the source ---------- */
-/** Link code that the source's conversion left in the text: 3,211 links in 1,553 verse files and 89 prose chapters
+/** Link code that the source's conversion left in the text: 3,221 links in 1,550 verse files and 88 prose chapters
  *  (counted over the stage 3 mirror, 6 Dec 2026) — "[[bg/11/39|(Bg. 11.39)]]" and, with the label in square brackets,
  *  "[[sb/2/3/19|[SB 2.3.19] ]]". The page shows the label and links it to the verse the path names (wikiTarget).
- *  Read exactly as the search index reads it (scripts/build_search.mjs, WIKI and plain()): a path has no space in it,
- *  so the "[[Someone may say …" of 18 talk passages — words of the transcript — is left alone; a closing "]" that a
- *  label carries once too often ("[[sb/7/5/23|SB 7.5.23] ]]", "[Cc. Ādi 17.31] ] ]]") is not shown. */
-const WIKI = /\[\[([^\s\][|]+)\|\s*((?:[^\][]|\[[^\][]*\])*?)\]*\s*\]\]/g;
+ *  Read as the search index reads it (scripts/build_search.mjs, WIKI and plain()): a path has no space in it, so the
+ *  "[[Someone may say …" of 18 talk passages — words of the transcript — is left alone. Group 3: closing brackets
+ *  between the label and the link's "]]" — a "]" that ends a bracket the text opened before the link stays on the page
+ *  ("hearing [*śravaṇaṁ kīrtanaṁ viṣṇoḥ* [[sb/7/5/23|SB 7.5.23] ]]," in SB 10.6.3; "[\"Hari, Kṛṣṇa, is constantly to
+ *  be praised\" … [[cc/adi/17/31|[Cc. Ādi 17.31] ] ]]" in The Science of Self-Realization); any other is the
+ *  conversion's own and is not shown. */
+const WIKI = /\[\[([^\s\][|]+)\|\s*((?:[^\][]|\[[^\][]*\])*?)(\]*)\s*\]\]/g;
 /** What is left of a link whose other end the source lost: the opening of a link written around another link
- *  ("[[bg/2/13|[[bg/2/13|(Bg. 2.13)]]] ]]", once) and a closing "]]" right after a label ("(Bg. 15.15)]]", twice). */
+ *  ("[[bg/2/13|[[bg/2/13|(Bg. 2.13)]]] ]]", once) and a closing "]]" right after a label that closes no bracket of the
+ *  text ("(Bg. 15.15)]]", twice). */
 const WIKI_OPEN = /\[\[[^\s\][|]+\|/g;
 const WIKI_CLOSE = /(\([^()\n]{2,40}\)|\[[^\][\n]{2,40}\])\s?\]\](?!\])/g;
+/** How many square brackets the text has opened and not closed, after `s`, from `depth` before it. */
+function depthAfter(depth: number, s: string): number {
+  for (const c of s) depth = c === "[" ? depth + 1 : c === "]" ? Math.max(0, depth - 1) : depth;
+  return depth;
+}
+/** The text with each link replaced by what `put` makes of it (path, label without its outer spaces) and the link
+ *  code that lost its other end taken out. One reading for the page (Inline) and for plain text (unwiki). */
+function readLinks(raw: string, put: (path: string, label: string) => string): string {
+  let depth = 0, at = 0;
+  const text = raw.replace(WIKI, (all: string, path: string, label: string, extra: string, offset: number) => {
+    depth = depthAfter(depth, raw.slice(at, offset).replace(WIKI_OPEN, ""));
+    at = offset + all.length;
+    const l = label.trim(), keep = extra.slice(0, depth);
+    depth = depthAfter(depthAfter(depth, l), keep);
+    return put(path, l) + keep;
+  }).replace(WIKI_OPEN, "");
+  return text.replace(WIKI_CLOSE, (all: string, label: string, offset: number) => (depthAfter(0, text.slice(0, offset) + label) >= 2 ? all : label));
+}
 const hasWiki = (s: string) => s.includes("[[") || s.includes("]]");
 const num = (s: string | undefined) => (s && /^\d/.test(s) ? parseInt(s, 10) : NaN);
 const p2 = (n: number) => String(n).padStart(2, "0");
@@ -89,10 +111,10 @@ const p3 = (n: number) => String(n).padStart(3, "0");
  *  lives in the file of its first; the drawer finds the group of any verse in it); "cc/madhya/22/31" →
  *  CC_MADHYA_22_031; "iso/1" → ISO_01; "iso/0b", the Invocation → ISO_00; "noi/2" → NOI_02; "Bhāg./2/3/10" →
  *  SB_2_03_010. Anything else → null, and the label is read like any other text.
- *  The path is the target, not the number in the label: in 19 of the 3,211 links the label carries a slip of the source
+ *  The path is the target, not the number in the label: in 19 of the 3,221 links the label carries a slip of the source
  *  and the path names the verse that is quoted — "[Bg. 9.59]" (nine times; the Gītā's ninth chapter has 34 verses) for
  *  Bg. 2.59, "[Cc. Antya 20.29, Śikṣāṣṭaka 5]" (nine) for Antya 20.32 ("ayi nanda-tanuja"), "(Bg. 6.28)" for Bg. 6.27
- *  ("praśānta-manasaṁ"). Every one of the 3,211 paths names a verse of the library. */
+ *  ("praśānta-manasaṁ"). Every one of the 3,221 paths names a verse of the library. */
 export function wikiTarget(path: string): string | null {
   const [head, ...rest] = path.split("/");
   const book = fold(head ?? "").replace(/\.$/, "");
@@ -110,8 +132,7 @@ export function wikiTarget(path: string): string | null {
 /** The text as it reads, every link reduced to its label — for measuring a line, and for places that show the text
  *  plain (an excerpt, a list). The same words as the search index's plain() gives, as far as link code goes. */
 export function unwiki(text: string): string {
-  if (!hasWiki(text)) return text;
-  return text.replace(WIKI, (_all, _path: string, label: string) => label.trim()).replace(WIKI_OPEN, "").replace(WIKI_CLOSE, "$1");
+  return hasWiki(text) ? readLinks(text, (_path, label) => label) : text;
 }
 interface Wiki { id: string | null; label: string }
 /** While a line is read, the character PH + i stands for its link i — a character of Unicode's private use area, which
@@ -131,11 +152,11 @@ function wikiRef(w: Wiki, key: string): ReactNode {
  *  labels. Nothing of the text is dropped but the link code itself. */
 export function Inline({ text: raw }: { text: string }) {
   const links: Wiki[] = [];
-  const text = !hasWiki(raw) ? raw : raw.replace(WIKI, (_all, path: string, label: string) => {
-    if (PH + links.length > PH_LAST) return label.trim();
-    links.push({ id: wikiTarget(path), label: label.trim() });
+  const text = !hasWiki(raw) ? raw : readLinks(raw, (path, label) => {
+    if (PH + links.length > PH_LAST) return label;
+    links.push({ id: wikiTarget(path), label });
     return String.fromCharCode(PH + links.length - 1);
-  }).replace(WIKI_OPEN, "").replace(WIKI_CLOSE, "$1");
+  });
   const plain: Plain = !links.length ? asIs : (s, key) => {
     if (!PH_ANY.test(s)) return s;
     const out: ReactNode[] = []; let last = 0; let i = 0;

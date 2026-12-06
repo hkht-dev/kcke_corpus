@@ -4,10 +4,13 @@
 zelarhq/kkce-kg-poc (source of truth, never written to from here)
   data/stage3  the texts                         data/stage4  AI-extracted knowledge graph (pending review)
         │                                              │
-        │   bash scripts/sync_corpus.sh  — one run mirrors both, byte for byte (scripts/mirror_tool.py does the files)
+        │   SOURCE_DIR=<clone> bash scripts/ops/sync_source.sh — the one way in for a session (CLAUDE.md rule 1):
+        │   scripts/sync_corpus.sh (one run mirrors both, byte for byte; scripts/mirror_tool.py does the files),
+        │   then build_all.py, validate_kg.py --full and verify_mirror.py, under the repository lock
         ▼                                              ▼
-public/corpus/stage3/**   32,705 files, 675 MB    data/stage4/**   50,868 files, 5.96 GB (4 flat folders)
-public/corpus/SOURCE.json                         data/SOURCE_stage4.json            provenance (commit, trees, counts)
+public/corpus/stage3/**   32,705 files, 675 MB    data/stage4/**   50,933 files, 5.96 GB (4 flat folders)
+                          (sync of 5 Dec, 18:06)                   (sync of 5 Dec, 21:09; data/SOURCE_stage4.json)
+public/corpus/SOURCE.json                         data/SOURCE_stage4.json            provenance (commit, tree, counts)
 public/index/SHA256SUMS.txt                       data/stage4.SHA256SUMS.txt         sha256 of every mirrored file
 public/index/changelog.json                       public/index/changelog_stage4.json one entry per sync that changed files
         │                                              │
@@ -17,6 +20,7 @@ public/index/**  (build_index.py)                 public/index/stage4/**  (build
 public/index/songs/  (build_songs.py)             public/kg/**            (build_kg.py)
 public/index/related/, network/  (build_graph.py)
 public/pagefind/**  (build_search.mjs)            public/index/build_state.json  what was built from which inputs
+public/index/sem/**  (sem/build_sem.py: search by meaning, docs/SEM_NOTES.md)
 ```
 
 Upstream working folders whose name starts with `_` (`lectures/_archive`, `_repair_backup`, `_quarantine`, …) are not
@@ -26,7 +30,8 @@ corpus content and are never mirrored, at any depth (`SYNC_EXCLUDE`, default `_*
 
 | Command | What it does |
 | --- | --- |
-| `npm run sync` = `bash scripts/sync_corpus.sh` | mirror both stages, then run every stale builder |
+| `SOURCE_DIR=<clone of zelarhq/kkce-kg-poc> bash scripts/ops/sync_source.sh` | **the way a session brings in new source content** (CLAUDE.md rule 1): fast-forwards the local clone (never pushes), then — holding the repository lock of `scripts/ops/savepoint.sh` (`LOCK_DIR`) — mirrors both stages with `sync_corpus.sh` (`SKIP_BUILD=1`), runs `build_all.py`, validates the knowledge digest (`scripts/kg/validate_kg.py --full`), verifies both mirrors (`verify_mirror.py`) and counts files under `public/corpus/stage3` that git sees as modified (want 0). Afterwards: save (commit + push), then release |
+| `npm run sync` = `bash scripts/sync_corpus.sh` | the lower-level tool `sync_source.sh` wraps: mirror both stages, then run every stale builder — without the repository lock, the digest validation and the mirror verification. The scheduled workflow (below) calls it directly |
 | `npm run sync:stage3` = `bash scripts/sync_stage3.sh` | stage 3 only (thin wrapper: `STAGES=3`) |
 | `npm run sync:stage4` | stage 4 only (`STAGES=4`) |
 | `npm run sync:check` | cheap check only: which stage needs a sync? (`CHECK_ONLY=1`) |
@@ -80,11 +85,16 @@ mirror is redirected.
 
 ### Record formats
 
-* `SOURCE.json` / `SOURCE_stage4.json`: `repo`, `ref`, `path`, `commit` + `commitDate` (the commit that last touched the
-  folder), `head` + `headDate` (branch head at sync time), `tree` (git tree id of the folder), `trees` (tree id of each
-  top-level folder that is mirrored), `files`, `bytes`, `excluded` (upstream `_*` folders that were skipped),
-  `verified: true`, `syncedAt`, and for stage 4 the `note` "AI-extracted … pending review". `checkedAt` is added when
-  a later run found the trees unchanged and only refreshed `commit`/`head`.
+* `SOURCE.json` / `SOURCE_stage4.json` — what `scripts/mirror_tool.py` writes after a sync that copied files: `repo`,
+  `ref`, `path`, `commit` + `commitDate` (the commit that last touched the folder), `syncedAt`, `head` + `headDate`
+  (branch head at sync time), `tree` (git tree id of the folder), `trees` (tree id of each top-level folder that is
+  mirrored — only when the clone lists them), `files`, `bytes`, `excluded` (upstream `_*` folders that were skipped),
+  `verified: true`, and for stage 4 the `note` "AI-extracted … pending review". A later run that finds the trees
+  unchanged only refreshes `commit`/`head`/`tree`, adds `trees` and `checkedAt`, and keeps the rest.
+  **The two records differ today:** `data/SOURCE_stage4.json` has the full form above (without `trees`);
+  `public/corpus/SOURCE.json` was written by an earlier version of the tool and holds only `repo`, `ref`, `commit`,
+  `commitDate`, `path`, `syncedAt`, `head`, `headDate`, `tree` — the next stage 3 sync that copies files (or one run
+  with `FORCE=1`) rewrites it in the full form.
 * `SHA256SUMS.txt` / `stage4.SHA256SUMS.txt`: `sha256sum` format, `<hex>  <path relative to the mirror>`, sorted by
   path. `cd data/stage4 && sha256sum -c ../stage4.SHA256SUMS.txt` works.
 * `changelog.json` (stage 3) and `changelog_stage4.json` (stage 4) in `public/index/`: lists of `SyncEntry`.
@@ -113,16 +123,23 @@ identical to the committed mirror.
 | songs | `build_songs.py` | stage-3 mirror: `songs/` | `public/index/songs/` |
 | graph | `build_graph.py --index` | `public/index` (xref, lectures, letters, people, places) | `public/index/related/`, `network/` |
 | coverage | `build_coverage.py --stage3 --stage4 --out --commit` | both mirrors | `public/index/stage4/` |
-| kg | `build_kg.py --src data/stage4 --out --index --corpus` | stage-4 mirror (+ index for labels) | `public/kg/` |
+| kg | `build_kg.py --src data/stage4 --out --index --corpus` | stage-4 mirror, stage-3 mirror (the talk transcripts, for `asked/`), `public/index` (every label, date and place) | `public/kg/` |
 | search | `node build_search.mjs` | stage-3 mirror | `public/pagefind/` |
+| sem | `sem/build_sem.py --out public/index/sem` | stage-3 mirror, `public/index` (lists, contents, xref), the question lists of `public/kg` (evaluation only) | `public/index/sem/` |
 
 A builder runs when its **key** changed: the SHA-256 of its script and of the checksum list(s) of the mirror(s) it reads
-(for `songs` only the `songs/` lines; `graph` also the index builder's script; `index` also the recorded source commit,
-so that `manifest.json` always names it). The key of the last successful run is stored in
+(for `songs` only the `songs/` lines; `kg` both mirrors; `index` also the recorded source commit, so that
+`manifest.json` always names it; `coverage` also the stage 4 commit), plus the script of each builder it runs after
+(`graph`, `kg` and `sem` run after `index`). The key of the last successful run is stored in
 `public/index/build_state.json`, which is committed together with the generated files — a fresh checkout knows what is
 up to date. A builder also runs when its output folder is missing, and is skipped when its script does not exist.
-So: a letter changes → index, graph, coverage, search; a stage-4 file changes → coverage, kg; a song changes →
-everything that reads stage 3; nothing changes → nothing runs.
+So: a letter changes → index, graph, coverage, kg, search, sem; a stage-4 file changes → coverage, kg; a song changes →
+all seven (each reads stage 3; `songs` only its `songs/` lines); nothing changes → nothing runs. A new `public/kg` alone does not re-run
+`sem` (its key does not include the digest).
+
+`sem` needs `numpy scipy gensim scikit-learn umap-learn snowballstemmer`; without them it prints "missing …", leaves
+its files alone and exits 0 (so the scheduled workflow, which does not install them, is not blocked — `docs/SEM_NOTES.md`
+§3.5). `SEM_WORK=<folder>` keeps its intermediate files between runs.
 
 `--only a,b`, `--skip a,b`, `--force`, `--check` (exit 10 when something is stale), `--list`,
 `--mark kg,search` (record a builder as up to date without running it, e.g. after running it by hand).
@@ -141,7 +158,10 @@ writes (the list is kept in `build_report.json → ownFiles`). Folders of other 
   mirror files are committed in batches of at most 300 MB that are pushed one by one (a first mirror of a new stage-4
   folder is several GB; one push must stay far below GitHub's 2 GB limit), generated files and the record files go in
   a last commit. An interrupted run is completed by the next one, because the recorded commit only changes at the end.
-  Commits are made as `github-actions[bot]`; pushes are retried after a rebase. Timeout 150 minutes.
+  Commits are made as `github-actions[bot]`; pushes are retried after a rebase. Timeout 150 minutes. Unlike
+  `scripts/ops/sync_source.sh`, the job does not validate the knowledge digest (`validate_kg.py --full`) and does not
+  install the Python packages of `sem`, so a stage 3 change leaves `public/index/sem/` as it was there
+  (`docs/SEM_NOTES.md` §3.5).
 * **Branches**: nothing is hard-coded. Scheduled and `repository_dispatch` runs always use the workflow file and the
   code of the repository's **default branch** (whatever it is called) and commit there. GitHub only schedules
   workflows that exist on the default branch — while this pipeline lives on another branch, the schedule does not
@@ -202,5 +222,9 @@ Shapes are defined in `src/lib/types.ts`. Verse ids are the real file stems: `BG
 | `changelog.json`, `changelog_stage4.json` | what each sync added / changed / removed, per stage |
 | `build_report.json` | measured numbers of the last build (unresolved refs, duplicates, sizes) and `ownFiles` |
 | `build_state.json` | written by `build_all.py`: which builder ran from which inputs |
+
+The other builders' folders inside `public/index/`: `songs/` (`build_songs.py`), `related/` and `network/`
+(`build_graph.py`), `stage4/` (`build_coverage.py`; `docs/STAGE4_LINKS.md`) and `sem/` (`sem/build_sem.py`;
+`docs/SEM_NOTES.md`).
 
 Details and measured numbers: `docs/INDEX_NOTES.md`.

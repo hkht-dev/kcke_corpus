@@ -193,18 +193,21 @@ export default [
     },
   },
   {
-    id: "5.1-word-figures", rows: ["5.1"], title: "Word page: the figures say what they count — verses, a meaning's share of all verses of the word, the meanings that are not listed, and what the books are counted from",
+    id: "5.1-word-figures", rows: ["5.1"], title: "Word page: the figures say what they count — verses, a meaning's share of all uses (verses) of the word, the meanings that are not listed, and what the books are counted from",
     async run(t) {
       const { page } = t; const w0 = t.need("word");
       const shard = t.index(`public/index/dict/${shardOf(w0.word)}.json`) ?? {};
       const sum = (e) => e.m.reduce((s, m) => s + m[1], 0);
-      // the word of the suite when its listed meanings do not cover all its verses; else the most frequent word of that letter of which this is true
-      const pick = own(shard, w0.word) && sum(shard[w0.word]) < shard[w0.word].n ? w0.word
-        : Object.keys(shard).filter((k) => shard[k].m.length && sum(shard[k]) < shard[k].n).sort((a, b) => shard[b].n - shard[a].n)[0] ?? (own(shard, w0.word) ? w0.word : null);
+      // what the meanings are counted in: uses where a verse gives the word more than once (u, newer builds), else verses
+      const usesOf = (e) => e.u ?? e.n;
+      // the word of the suite when its listed meanings do not cover all its uses; else the most frequent word of that letter of which this is true
+      const pick = own(shard, w0.word) && sum(shard[w0.word]) < usesOf(shard[w0.word]) ? w0.word
+        : Object.keys(shard).filter((k) => shard[k].m.length && sum(shard[k]) < usesOf(shard[k])).sort((a, b) => shard[b].n - shard[a].n)[0] ?? (own(shard, w0.word) ? w0.word : null);
       if (!pick || !shard[pick].m.length) throw new SkipFlow("the dictionary index has no suitable word");
-      const e = shard[pick]; const rest = e.n - sum(e); const [m0, n0] = e.m[0];
-      const pct = (part) => { const x = (part / Math.max(1, e.n)) * 100; return x > 0 && x < 0.5 ? "<1%" : `${Math.round(x)}%`; };
+      const e = shard[pick]; const uses = usesOf(e); const rest = uses - sum(e); const [m0, n0] = e.m[0];
+      const pct = (part) => { const x = (part / Math.max(1, uses)) * 100; return x > 0 && x < 0.5 ? "<1%" : `${Math.round(x)}%`; };
       const vs = e.n === 1 ? "verse" : "verses";
+      const of = (n) => (e.u ? `${nf(n)} of ${nf(uses)} uses` : `${nf(n)} of ${nf(e.n)} ${vs}`);
 
       await t.go(`/dictionary/${encodeURIComponent(pick)}`, { wait: 'main section[aria-labelledby="meanings"] ol > li' });
       const verses = await tile(page, "Verses");
@@ -214,16 +217,19 @@ export default [
 
       const firstRow = page.locator('main section[aria-labelledby="meanings"] ol > li').first();
       const rowText = (await firstRow.innerText()).replace(/\s+/g, " ");
-      t.expect(rowText.includes(m0.replace(/\*/g, "")) && rowText.includes(nf(n0)) && rowText.includes(pct(n0)), `“${m0.replace(/\*/g, "")}” ${nf(n0)} — ${pct(n0)} of the ${nf(e.n)} ${vs}`, rowText, WORD);
+      t.expect(rowText.includes(m0.replace(/\*/g, "")) && rowText.includes(nf(n0)) && rowText.includes(pct(n0)), `“${m0.replace(/\*/g, "")}” ${nf(n0)} — ${pct(n0)} of the ${e.u ? `${nf(uses)} uses` : `${nf(e.n)} ${vs}`}`, rowText, WORD);
       const bar = firstRow.locator('[role="img"]');
-      t.expect((await bar.getAttribute("aria-label")) === `${nf(n0)} of ${nf(e.n)} ${vs}`, `the bar named “${nf(n0)} of ${nf(e.n)} ${vs}”`, await bar.getAttribute("aria-label"), WORD);
+      t.expect((await bar.getAttribute("aria-label")) === of(n0), `the bar named “${of(n0)}”`, await bar.getAttribute("aria-label"), WORD);
       const share = await bar.evaluate((el) => (el.firstElementChild?.getBoundingClientRect().width ?? 0) / Math.max(1, el.getBoundingClientRect().width));
-      t.expect(Math.abs(share - n0 / e.n) < 0.02, `the bar as long as its share (${Math.round((n0 / e.n) * 100)}% of the track)`, `${Math.round(share * 100)}%`, WORD);
+      t.expect(Math.abs(share - n0 / uses) < 0.02, `the bar as long as its share (${Math.round((n0 / uses) * 100)}% of the track)`, `${Math.round(share * 100)}%`, WORD);
       const restRow = page.locator('main section[aria-labelledby="meanings"] ol > li[data-rest]');
       if (rest > 0) {
         const r = ((await restRow.innerText().catch(() => "")) ?? "").replace(/\s+/g, " ");
-        t.expect(r.includes(nf(rest)) && r.includes(pct(rest)), `a last row for the ${nf(rest)} ${rest === 1 ? "verse" : "verses"} (${pct(rest)}) whose meaning is not listed`, r || "no such row", WORD);
+        const others = e.mn ? `Other meanings (${nf(e.mn - e.m.length)})` : "";
+        t.expect(r.includes(nf(rest)) && r.includes(pct(rest)) && r.includes(others), `a last row ${others ? `“${others}, not listed here” ` : ""}for the ${nf(rest)} ${e.u ? "uses" : rest === 1 ? "verse" : "verses"} (${pct(rest)}) whose meaning is not listed`, r || "no such row", WORD);
       } else t.expect((await restRow.count()) === 0, "no row of other meanings when the listed ones cover every verse", "there is one", WORD);
+      const meanings = await tile(page, "Meanings");
+      t.expect(new RegExp(`^MEANINGS ${nf(e.mn ?? e.m.length)}\\b`, "i").test(meanings), `a tile “Meanings ${nf(e.mn ?? e.m.length)}”${e.mn ? " (all there are, not only those listed)" : ""}`, meanings || "no such tile", WORD);
 
       // the books: from the index when it states them per word (b), else counted in the verses listed — and then said so
       const seen = e.b ? Object.values(e.b).filter((n) => n > 0).length : new Set(e.v.map((id) => id.split("_")[0])).size;
@@ -235,7 +241,60 @@ export default [
         t.expect(where.includes(`Counted in the ${nf(e.v.length)} verses listed below only`), "the chart of books to say that it is counted in the verses listed only", where.slice(0, 160), WORD);
       }
       const listed = await tile(page, "Verses listed");
-      t.expect(new RegExp(`^VERSES LISTED ${nf(e.v.length)}\\b`, "i").test(listed) && (e.v.length >= e.n ? /all of them/.test(listed) : listed.includes(`of ${nf(e.n)}`)), `a tile “Verses listed ${nf(e.v.length)}” ${e.v.length >= e.n ? "— all of them" : `of ${nf(e.n)}`}`, listed || "no such tile", WORD);
+      const how = e.b ? `of ${nf(e.n)}, chosen across the books` : `of ${nf(e.n)}: the first in the order of the books`;
+      t.expect(new RegExp(`^VERSES LISTED ${nf(e.v.length)}\\b`, "i").test(listed) && (e.v.length >= e.n ? /all of them/.test(listed) : listed.includes(how)), `a tile “Verses listed ${nf(e.v.length)}” ${e.v.length >= e.n ? "— all of them" : how}`, listed || "no such tile", WORD);
+    },
+  },
+  {
+    id: "5.1-word-all", rows: ["5.1"], title: "Word page: a word with more verses than are listed opens all of them on request (index/dict/w/…), book by book, a book with many in parts; the keyboard focus stays where the button was",
+    async run(t) {
+      const { page } = t; const w0 = t.need("word");
+      const shard = t.index(`public/index/dict/${shardOf(w0.word)}.json`) ?? {};
+      const withFile = Object.keys(shard).filter((k) => shard[k].f);
+      if (!withFile.length) throw new SkipFlow("no word of this letter has a file with all its verses (index/dict/w/…, written by builds of the index that write `f`)");
+      const PAGE = 120;                                                    // verses of one book shown at first (WordPage.tsx BOOK_PAGE)
+      const big = (k) => Math.max(0, ...Object.values(shard[k].b ?? {}));
+      // the word of the suite if it has a file; and the smallest word with a book of more than PAGE verses, for the second part
+      const words = [own(shard, w0.word) && shard[w0.word].f ? w0.word : withFile.sort((a, b) => shard[a].n - shard[b].n)[0]];
+      const second = withFile.filter((k) => big(k) > PAGE).sort((a, b) => shard[a].n - shard[b].n)[0];
+      if (second && second !== words[0]) words.push(second);
+      const chips = () => page.locator('main section[aria-labelledby="verses"] a[aria-label^="Open "]').count();
+      for (const word of words) {
+        const e = shard[word]; const file = t.index(`public/index/dict/w/${e.f}.json`);
+        if (!file) { t.warn(`index/dict/w/${e.f}.json (${word}) is not in public/index — not run`); continue; }
+        const per = {}; for (const id of file.v) { const b = id.split("_")[0]; per[b] = (per[b] ?? 0) + 1; }
+        await t.go(`/dictionary/${encodeURIComponent(word)}`, { wait: 'main section[aria-labelledby="verses"] a[aria-label^="Open "]' });
+        t.expect((await chips()) === e.v.length, `${word}: ${nf(e.v.length)} verses listed before the button is pressed`, await chips(), WORD);
+        const button = page.getByRole("button", { name: `Show all ${nf(e.n)} verses` });
+        t.expect((await button.count()) === 1, `${word}: a button “Show all ${nf(e.n)} verses”`, "no such button", WORD);
+        t.step(`${word}: ${t.mobile ? "tap" : "Enter on"} “Show all ${nf(e.n)} verses”`);
+        if (t.mobile) await button.tap(); else { await button.focus(); await page.keyboard.press("Enter"); }
+        await page.locator('main section[aria-labelledby="verses"] h3').first().waitFor({ timeout: 15_000 });
+        const caption = ((await page.locator('main section[aria-labelledby="verses"] > p').first().innerText()) ?? "").replace(/\s+/g, " ");
+        t.expect(caption.startsWith(`All ${nf(file.v.length)} verses, book by book.`), `${word}: the line “All ${nf(file.v.length)} verses, book by book.”`, caption, WORD);
+        if (!t.mobile) {
+          const focus = await page.evaluate(() => document.activeElement?.textContent?.replace(/\s+/g, " ").trim().slice(0, 60) ?? "");
+          t.expect(focus.startsWith("All "), `${word}: the keyboard focus on that line (the button is gone)`, focus || "nothing", WORD);
+        }
+        const heads = (await page.locator('main section[aria-labelledby="verses"] h3').allInnerTexts()).map((h) => h.replace(/\s+/g, " "));
+        t.expect(heads.length === Object.keys(per).length && Object.values(per).every((n) => heads.some((h) => h.includes(`· ${nf(n)} verse`))), `${word}: one heading per book with its count (${Object.entries(per).map(([b, n]) => `${b} ${nf(n)}`).join(", ")})`, heads.join(" | "), WORD);
+        const first = Object.values(per).reduce((s, n) => s + Math.min(n, PAGE), 0);
+        t.expect((await chips()) === first, `${word}: ${nf(first)} verses shown (at most ${PAGE} of a book)`, await chips(), WORD);
+        const listed = await tile(page, "Verses listed");
+        t.expect(new RegExp(`^VERSES LISTED ${nf(file.v.length)} all of them`, "i").test(listed), `${word}: the tile “Verses listed ${nf(file.v.length)} — all of them”`, listed, WORD);
+        const [bk, n] = Object.entries(per).find(([, x]) => x > PAGE) ?? [];
+        if (!bk) continue;
+        const more = page.getByRole("button", { name: new RegExp(`^Show the other ${nf(n - PAGE)} verses? of `) });
+        t.step(`${word}: show the other ${nf(n - PAGE)} verses of ${bk}`);
+        if (t.mobile) await more.tap(); else { await more.focus(); await page.keyboard.press("Enter"); }
+        await until(async () => (await chips()) === first + n - PAGE, `all ${nf(n)} verses of ${bk} to be shown`, { timeout: 8000 })
+          .catch(async (err) => { err.detail = { expected: first + n - PAGE, actual: await chips(), file: WORD }; throw err; });
+        if (!t.mobile) {
+          const want = file.v.filter((id) => id.startsWith(`${bk}_`))[PAGE];
+          const got = await page.evaluate(() => { const a = document.activeElement; return a?.getAttribute("role") === "button" ? a.nextElementSibling?.getAttribute("href") ?? "" : ""; });
+          t.expect(got === `/verse/${want}`, `${word}: the keyboard focus on the first verse added (${want})`, got || "elsewhere", WORD);
+        }
+      }
     },
   },
   {

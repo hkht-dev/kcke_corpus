@@ -15,6 +15,9 @@
 #                (logs in WORK_DIR/logs, screenshots in WORK_DIR/shots — never in a repository)
 #   PORT_BASE    default 4850; this script uses +1 (data server), +2 (mock login backend), +3 (harness),
 #                +4 (harness that drops the pass cookie)
+#   PORT_DATA, PORT_MOCK, PORT_HARNESS, PORT_NOCOOKIE   optional: one port each instead of PORT_BASE + n. The two
+#                harnesses run one after the other (the first is stopped before the second starts), so PORT_NOCOOKIE
+#                may be the same as PORT_HARNESS: with DATA_ORIGIN given, two ports are enough
 #   DATA_ORIGIN  an address that serves /index, /corpus, /kg and /pagefind; default: the data server started here
 #
 # Prints a line per suite and, as its last line, "RESULT: <n> passed, 0 failed — …" or "RESULT: FAILED — …".
@@ -30,7 +33,18 @@ case "${1:-}" in -h|--help) print_help "${BASH_SOURCE[0]}"; exit 0 ;; esac
 arm
 STAGE="preparing"
 need node bunx git curl tar
+# ports given one by one win over PORT_BASE + n (setup_work sets all of them from PORT_BASE)
+GIVEN_PORTS="${PORT_DATA:-}:${PORT_MOCK:-}:${PORT_HARNESS:-}:${PORT_NOCOOKIE:-}"
 setup_work
+IFS=: read -r p_data p_mock p_harness p_nocookie <<EOF
+$GIVEN_PORTS
+EOF
+for p in "$p_data" "$p_mock" "$p_harness" "$p_nocookie"; do
+  case "$p" in ''|*[!0-9]*) [ -z "$p" ] || usage_error "a port must be a number, got '$p'" ;; esac
+done
+PORT_DATA="${p_data:-$PORT_DATA}"; PORT_MOCK="${p_mock:-$PORT_MOCK}"
+PORT_HARNESS="${p_harness:-$PORT_HARNESS}"; PORT_NOCOOKIE="${p_nocookie:-$PORT_NOCOOKIE}"
+unset p p_data p_mock p_harness p_nocookie GIVEN_PORTS
 setup_lovable
 take_lock
 if [ "${VANI_RELEASE_PARENT:-}" != 1 ]; then need_browser; fi     # release.sh has already checked
@@ -65,11 +79,11 @@ if [ -n "$REAL_URL" ] && [ "$REAL_URL" != "$MOCK_URL" ] && grep -rqF "$REAL_URL"
 fi
 unset REAL_URL
 
-stage "servers" "mock login backend :$PORT_MOCK, harness :$PORT_HARNESS, harness without the pass cookie :$PORT_NOCOOKIE"
+stage "servers" "mock login backend :$PORT_MOCK, harness :$PORT_HARNESS (later the harness without the pass cookie :$PORT_NOCOOKIE)"
 ensure_data_origin
 start_mock
 start_harness "$LOGS/harness.log" "$COPY/.output" "$PORT_HARNESS"
-start_harness "$LOGS/harness-nocookie.log" "$COPY/.output" "$PORT_NOCOOKIE" 1
+HARNESS_PID=$LAST_PID
 
 # suite <label> <log> <script> <base>: runs one browser suite; sets SUITE_LINE and SUITE_OK
 suite() {
@@ -97,6 +111,9 @@ A_OK=$SUITE_OK; A_LINE=$SUITE_LINE
 # the waiting reader), and what it leaves behind must never decide the second one.
 stop_pid "$MOCK_PID"
 start_mock
+# the first harness is done: stopping it first lets the second one use the same port
+stop_pid "$HARNESS_PID"
+start_harness "$LOGS/harness-nocookie.log" "$COPY/.output" "$PORT_NOCOOKIE" 1
 stage "browser suite without the pass cookie" "only the X-Vani-Pass header opens the data (e2e_lock_nocookie.cjs)"
 suite "browser suite without the pass cookie" "$LOGS/e2e_lock_nocookie.log" "$HERE/e2e_lock_nocookie.cjs" "http://127.0.0.1:$PORT_NOCOOKIE"
 B_OK=$SUITE_OK; B_LINE=$SUITE_LINE

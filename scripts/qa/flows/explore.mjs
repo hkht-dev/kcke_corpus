@@ -1,5 +1,5 @@
 /* Section 7 of the feature tracker — the corpus in pictures: the atlas, the verse heat grid, the Sanskrit words. */
-import { fold, heading, nf, num, until } from "./lib.mjs";
+import { SkipFlow, fold, heading, nf, num, until } from "./lib.mjs";
 
 export default [
   {
@@ -68,7 +68,7 @@ export default [
     async run(t) {
       const { page } = t;
       const top = t.index("public/index/dict/index.json")?.top ?? [];
-      if (top.length < 3) { t.warn("the dictionary index has no list of frequent words"); return; }
+      if (top.length < 3) throw new SkipFlow("the dictionary index has no list of frequent words (public/index/dict/index.json top)");
       await t.go("/explore/words", { wait: "main h1" });
       const list = page.locator("main ol li a");
       await list.first().waitFor({ timeout: 15_000 });

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { NavLink, useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { Activity, Check, Compass, Grid3x3, LayoutGrid, Link2, Orbit, Type, Waypoints, type LucideIcon } from "lucide-react";
+import { Activity, ChartScatter, Check, Compass, Grid3x3, LayoutGrid, Link2, Orbit, Type, Waypoints, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { catLabel, to } from "@/lib/refs";
 import { useLetters } from "@/lib/data";
@@ -305,6 +305,8 @@ export const EXPLORE: ExploreEntry[] = [
   { path: "/explore/flows", title: "Citation flows", blurb: "Which kinds of talks, letters and books draw on which scriptures.", icon: Waypoints },
   { path: "/constellation", title: "Constellation", blurb: "Everything the record connects to one verse, talk, letter, person or place.", icon: Orbit },
   { path: "/explore/words", title: "Sanskrit words", blurb: "The most frequent words of the word-for-word synonyms, sized by use.", icon: Type },
+  // the page is the meaning search's own (src/features/sem/MapPage.tsx); Explore lists it beside the other pictures
+  { path: "/meaning/map", title: "Map by meaning", blurb: "Every passage placed by the words it shares with the others, in regions named by their frequent words.", icon: ChartScatter },
 ];
 
 /** The row of sections under the introduction of every Explore page. Where it is wider than the screen (a phone) it

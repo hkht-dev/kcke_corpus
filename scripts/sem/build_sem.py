@@ -341,6 +341,16 @@ def thin_units(U):
     return [k == 1 and (c < NB_MIN_SPOKEN or per_talk[row] < NB_MIN_TALK) for k, (row, _), c in zip(U["kind"], U["ref"], n)]
 
 
+def heading_units(U):
+    """Per unit: True for every passage of a prose section that holds fewer than NB_MIN_BOOK tokens (T1–T3) in all — a
+       title page or a bare heading (the reading page says of it: "holds the title of the book and nothing more")."""
+    per = {}
+    for k, (row, _), t in zip(U["kind"], U["ref"], U["text"]):
+        if k == 3:
+            per[row] = per.get(row, 0) + len(words(t))
+    return [k == 3 and per[row] < NB_MIN_BOOK for k, (row, _) in zip(U["kind"], U["ref"])]
+
+
 def cached(path, make):
     if path and os.path.isfile(path):
         with open(path, "rb") as f:
@@ -407,6 +417,9 @@ NB_MIN_TALK = 20           # … every segment of a talk with fewer in all: no n
                            # (counted 6 Dec 2026: 74 segments have none at all, 9 have 3–15, the next has 30; 36 talks
                            # have fewer than 20 in all — announcements of a recording, "[Hindi]", transcripts in Devanagari)
 NB_NOT_TARGET = ("letter_digest",)   # letter files of these subtypes are compilations, not one letter: never a neighbour
+NB_MIN_BOOK = 20           # a prose section with fewer tokens in all holds only a heading: no neighbours, nobody's
+                           # neighbour (counted 6 Dec 2026: 17 title pages of 4–6 tokens and KRSNA_INTRODUCTION of 1; the
+                           # next section has 59 — before, the title pages stood 768 times in the rails, KRSNA_TITLE 331)
 RAIL_LIMIT = 8             # passages in the rail of a text (rail/**), chosen as the browser chooses them (engine.ts)
 RAIL_SHARE = 0.6           # another collection is brought in when its best passage reaches this share of the nearest
 RAIL_VERSE_BLOCK = 50      # rail files of verses: one per chapter and block of this many verse numbers
@@ -1267,16 +1280,18 @@ def build(a):
     # ---- neighbours
     Xt, nonempty = tfidf(CS, df, dropped)
     thin = np.array(thin_units(U), bool)
+    head = np.array(heading_units(U), bool)
     apart = {row for row, l in enumerate(U["letter"]) if l[5] in NB_NOT_TARGET}
     digest = np.array([k == 2 and row in apart for k, (row, _) in zip(U["kind"], U["ref"])], bool)
-    ok = valid & ~dup & nonempty & ~thin & ~digest
-    log("talk segments that hold no transcript (no neighbours, nobody's neighbour): %d in %d talks; letter files that "
-        "are compilations (never a neighbour): %d" % (thin.sum(), len({U["ref"][i][0] for i in np.flatnonzero(thin)}), digest.sum()))
+    ok = valid & ~dup & nonempty & ~thin & ~digest & ~head
+    log("talk segments that hold no transcript (no neighbours, nobody's neighbour): %d in %d talks; prose sections that "
+        "hold only a heading (likewise): %d; letter files that are compilations (never a neighbour): %d" % (
+            thin.sum(), len({U["ref"][i][0] for i in np.flatnonzero(thin)}), head.sum(), digest.sum()))
     group = unit_groups(U)
     t = time.time()
     nb, sc, knn_i, knn_d, twins = neighbours(Xt, ok, group, U["kind"])
-    nb[thin] = 65535
-    sc[thin] = 0
+    nb[thin | head] = 65535
+    sc[thin | head] = 0
     log("neighbours: %.0fs; %d candidates skipped as the same text elsewhere; units with fewer than %d: %d" % (
         time.time() - t, twins, NB_K, int((nb[ok][:, :NB_K] == 65535).any(1).sum())))
     shards = nb_shards(group, N)
@@ -1335,7 +1350,8 @@ def build(a):
     # ---- manifest (without eval and files), evaluation, then the final manifest
     counts = dict(units=N, **{k: int((kinds == i).sum()) for i, k in enumerate(KINDS)},
                   with_vector=int(valid.sum()), duplicate_talk_units=int(dup.sum()), neighbour_sources=int(ok.sum()),
-                  thin_units=int(thin.sum()), not_target_units=int(digest.sum()), rail_works=rail_works, rail_files=len(R),
+                  thin_units=int(thin.sum()), heading_units=int(head.sum()), not_target_units=int(digest.sum()),
+                  rail_works=rail_works, rail_files=len(R),
                   on_map=int(len(idx)), words=len(vocab), stems=len(stems), dropped_stems=int(dropped.sum()),
                   dense_words=len(dense_rows), postings=int(sum(Q.indptr[j + 1] - Q.indptr[j] for j in range(Q.shape[1]) if not dropped[j])),
                   tokens=int(len(T["ids"])))
@@ -1370,10 +1386,12 @@ def build(a):
                                  "for a verse its chapter",
                             candidates=NB_CAND, twin=NB_TWIN, same_work=NB_SAME_WORK, score="uint8 = cosine × 255",
                             min_spoken=NB_MIN_SPOKEN, min_talk=NB_MIN_TALK, not_target=list(NB_NOT_TARGET),
+                            min_book=NB_MIN_BOOK,
                             apart="a talk segment with fewer than min_spoken transcribed tokens (outside [notes], "
                                   "(notes) and speaker marks), and every segment of a talk with fewer than min_talk in "
-                                  "all, has no neighbours and is nobody's neighbour; letter files whose source_subtype "
-                                  "is in not_target are nobody's neighbour",
+                                  "all, has no neighbours and is nobody's neighbour; so has every passage of a prose "
+                                  "section with fewer than min_book tokens in all (a title page); letter files whose "
+                                  "source_subtype is in not_target are nobody's neighbour",
                             shards=[[lo, hi] for lo, hi in shards]),
             map=dict(kind="UMAP (umap-learn %s) on the 15-nearest tf-idf graph" % _version("umap"), **MAP,
                      scale="both axes × the same factor, 0…65534; 65535 = not on the map"),

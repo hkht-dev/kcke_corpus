@@ -1,27 +1,45 @@
 #!/usr/bin/env bash
-# The server lock, checked with curl against a built Lovable server bundle (56 checks).
+# The server lock, checked with curl against a built Lovable server bundle (about 130 checks, 20–40 seconds).
 #
 #   LOVABLE_DIR=<Lovable clone> scripts/release/test_server_lock.sh     tests <Lovable clone>/.output
 #   scripts/release/test_server_lock.sh <path to .output>               tests that bundle
 #   BASE=http://127.0.0.1:4853 DATA_ORIGIN=<address> scripts/release/test_server_lock.sh
 #                                    tests a harness you started yourself: nothing is started or stopped
-#                                    (for writing checks; its mock login backend must be freshly started)
+#                                    (for writing checks; its mock login backend must be freshly started). The
+#                                    groups that start the bundle again with other settings need the .output folder:
+#                                    they are skipped and counted as skipped.
 #
 # Without BASE the script starts what it needs — a mock login backend of its own (never a shared one: other tests
 # change the people in a mock), the bundle under harness.mjs and, unless DATA_ORIGIN is given, a data server
 # (scripts/qa/serve.mjs) over this repository's public/ and data/stage4 — and stops exactly those processes when
 # it ends. It does not build anything: build the clone first (bunx vite build).
 #
+# The groups: pages stay reachable · data is refused without a pass (also to a person who opens the address: a
+# page, not JSON) · opening a session (also: refused attempts from one address are slowed down) · data with a pass
+# (the header or the cookie, either is enough) · forged and broken passes · sign-out and other methods — then the
+# same bundle started again, one start per state, on the same port:
+#   · a missing or blank setting: the lock stays on and refuses (fail closed) — every combination of the three
+#     database settings, a blank value, the switch, the off switch with and without a data token;
+#   · the data source: what a visitor without a pass can make the server fetch (only the two Pagefind library
+#     files), and when the server stops asking a source that refuses (three refusals in a row, per source);
+#   · a private data repository read with GITHUB_DATA_TOKEN: GitHub's raw file host imitated by the mock
+#     (harness.mjs GITHUB_RAW_STANDIN) — the token goes there and nowhere else; a wrong token shows as missing files
+#     and the server log says why.
+#
 #   WORK_DIR     logs and scratch files, default ${TMPDIR:-/tmp}/vani-release (logs in WORK_DIR/logs)
 #   PORT_BASE    default 4850; this script uses +1 (data server), +2 (mock login backend), +3 (harness)
 #   DATA_ORIGIN  an address that serves /index, /corpus, /kg and /pagefind; default: the data server started here
 #
-# Prints one "ok" or "FAIL" line per check and, as its last line, "RESULT: <n> passed, <m> failed".
-# Exit code 0 only when every check passed. What the checks cover and how to add one: docs/RELEASING.md.
+# Prints one "ok", "FAIL" or "skip" line per check and, as its last line, "RESULT: <n> passed, <m> failed"
+# (", <k> skipped" with BASE). Exit code 0 only when every check that ran passed. What the checks cover and how to add
+# one: docs/RELEASING.md.
 set -euo pipefail
 TOOL=server-lock
 # shellcheck source=scripts/release/lib.sh
 . "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
+
+# TEST VALUE ONLY — made up; mock_login_backend.mjs (/__github) accepts exactly this one as the data repository's token.
+TEST_DATA_TOKEN="test-data-token-0123456789abcdef"
 
 case "${1:-}" in -h|--help) print_help "${BASH_SOURCE[0]}"; exit 0 ;; esac
 [ $# -le 1 ] || usage_error "too many arguments"
@@ -33,6 +51,7 @@ TMP="$WORK_DIR/tmp/server-lock.$$"
 mkdir -p "$TMP"
 cleanup_extra() { rm -rf "$TMP"; rmdir "$WORK_DIR/tmp" 2>/dev/null || true; }
 
+OUT=""; HARNESS_PID=""
 if [ -n "${BASE:-}" ]; then
   # a harness somebody else started: use it, start nothing, stop nothing
   B="${BASE%/}"
@@ -53,15 +72,18 @@ else
   ensure_data_origin
   start_mock
   start_harness "$LOGS/harness-server-lock.log" "$OUT" "$PORT_HARNESS"
+  HARNESS_PID=$LAST_PID
   B="http://127.0.0.1:$PORT_HARNESS"
   echo "server-lock: bundle $OUT on $B, data from $DATA_ORIGIN, mock login backend on :$PORT_MOCK"
 fi
+MOCK="http://127.0.0.1:$PORT_MOCK"
 STAGE="checks"
 
-pass=0; fail=0
+pass=0; fail=0; skipped=0
 t() { # name expected actual
   if [ "$2" = "$3" ]; then pass=$((pass+1)); echo "ok   $1 → $3"; else fail=$((fail+1)); echo "FAIL $1 → expected [$2] got [$3]"; fi
 }
+skip() { skipped=$((skipped+$2)); echo "skip $1 ($2 checks)"; }
 code() { lcurl -o /dev/null -w "%{http_code}" "$@"; }
 body() { lcurl "$@"; }
 hdr()  { lcurl -D - -o /dev/null "$@" | tr -d '\r'; }
@@ -69,6 +91,7 @@ code_body() { local c; c=$(lcurl -o "$TMP/o.txt" -w '%{http_code}' "$@") || true
 # json '<expression in d>' — reads JSON on stdin, prints the value of the expression (nothing when it cannot)
 json() { node -e 'let s="";process.stdin.on("data",(c)=>(s+=c)).on("end",()=>{try{const v=new Function("d","return ("+process.argv[1]+")")(JSON.parse(s));console.log(v===undefined||v===null?"":String(v));}catch{console.log("");}});' "$1"; }
 sha16() { node -e 'const h=require("crypto").createHash("sha256");process.stdin.on("data",(c)=>h.update(c)).on("end",()=>console.log(h.digest("hex").slice(0,16)));'; }
+open_pass() { body -X POST -H 'Authorization: Bearer aaa.approved.zzz' "$B/api/access/session" | json 'd.pass'; }
 
 echo "--- pages stay reachable (the shell holds no corpus text)"
 t "GET /" 200 "$(code $B/)"
@@ -83,8 +106,19 @@ done
 t "401 body" '{"error":"access_required"}' "$(body $B/index/manifest.json)"
 t "401 is not cacheable" "cache-control: no-store" "$(hdr $B/index/manifest.json | grep -i '^cache-control')"
 t "pagefind library exempt" 200 "$(code $B/pagefind/pagefind.js)"
+t "pagefind worker exempt (new Worker cannot carry a header)" 200 "$(code $B/pagefind/pagefind-worker.js)"
 t "pagefind nested js NOT exempt" 401 "$(code $B/pagefind/fragment/x.js)"
+for n in pagefind-ui.js pagefind-ui.css pagefind-highlight.js pagefind-modular-ui.js zz-not-there.js zz.mjs PAGEFIND.JS; do
+  t "pagefind: any other name needs a pass ($n)" 401 "$(code $B/pagefind/$n)"
+done
 t "HEAD without pass" 401 "$(code -I $B/index/manifest.json)"
+NAV=(-H 'Sec-Fetch-Mode: navigate' -H 'Sec-Fetch-Dest: document' -H 'Accept: text/html,application/xhtml+xml,*/*;q=0.8')
+t "a person who opens a data address gets a page (401, HTML)" "401 text/html" "$(lcurl -o /dev/null -w '%{http_code} %{content_type}' "${NAV[@]}" $B/corpus/stage3/verses/BG/BG_2_13.json | cut -d';' -f1)"
+body "${NAV[@]}" $B/corpus/stage3/verses/BG/BG_2_13.json > "$TMP/refusal.html" || true
+t "the page says what to do" yes "$(grep -q 'This file belongs to a private library' "$TMP/refusal.html" && grep -q 'sign in, and follow the link again' "$TMP/refusal.html" && grep -q 'href="/"' "$TMP/refusal.html" && echo yes || echo no)"
+t "the page holds no text of the library and loads nothing" yes "$(! grep -q 'dehino' "$TMP/refusal.html" && ! grep -qi '<script\|src=' "$TMP/refusal.html" && echo yes || echo no)"
+t "the page is not cacheable" "cache-control: no-store" "$(hdr "${NAV[@]}" $B/index/manifest.json | grep -i '^cache-control')"
+t "the page's own fetches still get JSON" '{"error":"access_required"}' "$(body -H 'Sec-Fetch-Mode: cors' -H 'Accept: text/html' $B/index/manifest.json)"
 
 echo "--- opening a session"
 t "POST no token" 401 "$(code -X POST $B/api/access/session)"
@@ -109,18 +143,32 @@ echo "     $SC" | cut -c1-80
 t "cookie attributes" yes "$(echo "$SC" | grep -q 'HttpOnly' && echo "$SC" | grep -q 'Secure' && echo "$SC" | grep -q 'SameSite=None' && echo "$SC" | grep -q 'Partitioned' && echo "$SC" | grep -q 'Max-Age=900' && echo "$SC" | grep -q 'Path=/' && echo yes || echo no)"
 t "session answer not cacheable" "cache-control: no-store" "$(hdr -X POST -H 'Authorization: Bearer aaa.approved.zzz' $B/api/access/session | grep -i '^cache-control')"
 t "pending clears cookie" yes "$(hdr -X POST -H 'Authorization: Bearer aaa.pending.zzz' $B/api/access/session | grep -i '^set-cookie' | grep -q 'Max-Age=0' && echo yes || echo no)"
+# Refused attempts from one address (the host names it in cf-connecting-ip): 30 a minute, then the database is not asked.
+CALLS0=$(body $MOCK/__calls | json 'd.calls')
+for i in $(seq 1 30); do code -X POST -H 'cf-connecting-ip: 203.0.113.7' -H "Authorization: Bearer aaa.nobody$i.zzz" $B/api/access/session > /dev/null; done
+CALLS1=$(body $MOCK/__calls | json 'd.calls')
+t "30 refused attempts from one address all reach the database" 30 "$((CALLS1-CALLS0))"
+t "the 31st is refused without asking the database" '503 {"ok":false,"reason":"unavailable","detail":"too_many_attempts"}' "$(code_body -X POST -H 'cf-connecting-ip: 203.0.113.7' -H 'Authorization: Bearer aaa.nobody31.zzz' $B/api/access/session)"
+t "…the database was not asked" "$CALLS1" "$(body $MOCK/__calls | json 'd.calls')"
+t "another address is not slowed down" 401 "$(code -X POST -H 'cf-connecting-ip: 203.0.113.8' -H 'Authorization: Bearer aaa.nobody32.zzz' $B/api/access/session)"
 
 echo "--- data with a pass"
 for p in /index/manifest.json /corpus/stage3/verses/BG/BG_2_13.json /kg/manifest.json /pagefind/pagefind-entry.json /corpus/stage4/kg_extracted_v8/BG_2_13_kg_v8_claude.json; do
   t "header pass $p" 200 "$(code -H "X-Vani-Pass: $PASS" $B$p)"
 done
 t "cookie pass" 200 "$(code -H "Cookie: other=1; vani_pass=$PASS; x=y" $B/index/manifest.json)"
+t "a good cookie with an empty header" 200 "$(code -H 'X-Vani-Pass;' -H "Cookie: vani_pass=$PASS" $B/index/manifest.json)"
+t "a good cookie with a broken header" 200 "$(code -H 'X-Vani-Pass: x' -H "Cookie: vani_pass=$PASS" $B/index/manifest.json)"
+t "a good header with a broken cookie" 200 "$(code -H "X-Vani-Pass: $PASS" -H 'Cookie: vani_pass=x' $B/index/manifest.json)"
+t "a broken header and a broken cookie" 401 "$(code -H 'X-Vani-Pass: x' -H 'Cookie: vani_pass=y' $B/index/manifest.json)"
+t "a person who opens a data address with a pass gets the file" 200 "$(code "${NAV[@]}" -H "Cookie: vani_pass=$PASS" $B/corpus/stage3/verses/BG/BG_2_13.json)"
 t "guarded answers are private" "cache-control: private, max-age=300" "$(hdr -H "X-Vani-Pass: $PASS" $B/index/manifest.json | grep -i '^cache-control')"
 t "vary set" yes "$(hdr -H "X-Vani-Pass: $PASS" $B/index/manifest.json | grep -i '^vary' | grep -qi 'cookie' && echo yes || echo no)"
 t "content intact (bytes)" "$(lcurl -f "$DATA_ORIGIN/index/manifest.json" | sha16 || echo "the data origin did not answer")" "$(body -H "X-Vani-Pass: $PASS" $B/index/manifest.json | sha16)"
 t "missing file with pass" 404 "$(code -H "X-Vani-Pass: $PASS" $B/index/nope.json)"
 t "traversal with pass" 404 "$(code --path-as-is -H "X-Vani-Pass: $PASS" "$B/index/..%2f..%2fpackage.json")"
 t "GET session valid" '{"ok":true,"enforced":true,"ready":true,"valid":true' "$(body -H "X-Vani-Pass: $PASS" $B/api/access/session | cut -c1-52)"
+t "GET session valid (cookie, broken header)" '{"ok":true,"enforced":true,"ready":true,"valid":true' "$(body -H 'X-Vani-Pass: x' -H "Cookie: vani_pass=$PASS" $B/api/access/session | cut -c1-52)"
 t "GET session without pass" '{"ok":true,"enforced":true,"ready":true,"valid":false}' "$(body $B/api/access/session)"
 
 echo "--- forged / broken passes"
@@ -130,7 +178,7 @@ t "longer expiry" 401 "$(code -H "X-Vani-Pass: v1.$UID_.$((EXP+86400)).$SIG" $B/
 if [ "${SIG:0:1}" != A ]; then FLIP="A${SIG:1}"; else FLIP="B${SIG:1}"; fi
 t "flipped signature" 401 "$(code -H "X-Vani-Pass: v1.$UID_.$EXP.$FLIP" $B/index/manifest.json)"
 t "truncated" 401 "$(code -H "X-Vani-Pass: v1.$UID_.$EXP" $B/index/manifest.json)"
-t "empty" 401 "$(code -H "X-Vani-Pass: " $B/index/manifest.json)"
+t "empty" 401 "$(code -H 'X-Vani-Pass;' $B/index/manifest.json)"
 t "garbage" 401 "$(code -H "X-Vani-Pass: $(node -e 'process.stdout.write(require("crypto").randomBytes(225).toString("base64url"))')" $B/index/manifest.json)"
 t "wrong version" 401 "$(code -H "X-Vani-Pass: v2.$UID_.$EXP.$SIG" $B/index/manifest.json)"
 t "supabase token is not a pass" 401 "$(code -H "X-Vani-Pass: aaa.approved.zzz" $B/index/manifest.json)"
@@ -154,7 +202,105 @@ t "DELETE clears cookie" yes "$(hdr -X DELETE $B/api/access/session | grep -i '^
 t "PUT refused" 405 "$(code -X PUT $B/api/access/session)"
 t "POST to data refused" 405 "$(code -X POST -H "X-Vani-Pass: $PASS" $B/index/manifest.json)"
 
+# ---------------------------------------------------------------------------------------------------------------
+# The same bundle, started again with other settings: one start per state, each replacing the one before on the
+# same port. Only test values; every setting of the shell is taken away first (as start_harness does).
+U="SUPABASE_URL=$MOCK"; K="SUPABASE_PUBLISHABLE_KEY=$TEST_PUBLISHABLE_KEY"; S="SUPABASE_SERVICE_ROLE_KEY=$TEST_SERVICE_KEY"
+VARIANT=0; VLOG=""
+variant() { # variant <label> [NAME=value …] — DATA_ORIGIN as above unless one of the settings names it
+  local label="$1"; shift
+  VARIANT=$((VARIANT+1)); VLOG="$LOGS/harness-server-lock-$VARIANT.log"
+  if [ -n "$HARNESS_PID" ]; then stop_pid "$HARNESS_PID"; HARNESS_PID=""; fi
+  start_bg "$VLOG" env -u VANI_REQUIRE_ACCESS -u VANI_ACCESS_SECRET -u GITHUB_DATA_TOKEN -u GITHUB_RAW_STANDIN -u DATA_REPO -u DATA_REF \
+    -u DATA_ORIGIN -u DATA_ORIGIN_STAGE4 -u STRIP_COOKIES -u SUPABASE_URL -u SUPABASE_PUBLISHABLE_KEY -u SUPABASE_SERVICE_ROLE_KEY \
+    DATA_ORIGIN="$DATA_ORIGIN" "$@" node "$HERE/harness.mjs" "$OUT" "$PORT_HARNESS"
+  HARNESS_PID=$LAST_PID
+  wait_http "the bundle ($label)" "$HARNESS_PID" "$B/api/access/session" "$VLOG"
+  echo "  [$label]"
+}
+closed() { # closed <label> <status of a data file without a pass> [settings…] — three checks
+  local label="$1" want="$2"; shift 2
+  variant "$label" "$@"
+  t "$label: the health check says on, not ready" '{"ok":true,"enforced":true,"ready":false,"valid":false}' "$(body $B/api/access/session)"
+  t "$label: data refused" "$want" "$(code $B/corpus/stage3/verses/BG/BG_2_13.json)"
+  t "$label: nobody gets a pass" '503 {"ok":false,"reason":"unavailable","detail":"not_configured"}' "$(code_body -X POST -H 'Authorization: Bearer aaa.approved.zzz' $B/api/access/session)"
+}
+
+echo "--- a missing or blank setting: the lock stays on and refuses (fail closed)"
+if [ -z "$OUT" ]; then skip "with BASE: needs the .output folder to start the bundle again" 39; else
+  # without a signing secret nothing can be checked: 503; with one, passes are still checked: 401
+  closed "no database settings at all" 503
+  closed "no service-role key" 503 "$U" "$K"
+  closed "only the service-role key" 401 "$S"
+  closed "no publishable key" 401 "$U" "$S"
+  closed "no database address" 401 "$K" "$S"
+  closed "only the database address" 503 "$U"
+  closed "only the publishable key" 503 "$K"
+  closed "a blank service-role key" 503 "$U" "$K" "SUPABASE_SERVICE_ROLE_KEY=   "
+  closed "an empty database address" 401 "SUPABASE_URL=" "$K" "$S"
+  closed "a blank publishable key" 401 "$U" "SUPABASE_PUBLISHABLE_KEY= " "$S"
+  closed "VANI_REQUIRE_ACCESS=1 and nothing else" 503 "VANI_REQUIRE_ACCESS=1"
+  closed "an unknown VANI_REQUIRE_ACCESS value" 503 "VANI_REQUIRE_ACCESS=maybe"
+  closed "a data token and nothing else" 503 "GITHUB_DATA_TOKEN=$TEST_DATA_TOKEN"
+  variant "the off switch on a host with a data token" "$U" "$K" "$S" "VANI_REQUIRE_ACCESS=0" "GITHUB_DATA_TOKEN=$TEST_DATA_TOKEN"
+  t "off switch + data token: the lock stays on" '{"ok":true,"enforced":true,"ready":true,"valid":false}' "$(body $B/api/access/session)"
+  t "off switch + data token: data refused" 401 "$(code $B/corpus/stage3/verses/BG/BG_2_13.json)"
+  variant "the off switch (VANI_REQUIRE_ACCESS=0)" "$U" "$K" "$S" "VANI_REQUIRE_ACCESS=0"
+  t "off switch: the health check says so (verify_live.sh and /admin/access show it)" '{"ok":true,"enforced":false,"ready":true,"valid":false}' "$(body $B/api/access/session)"
+  variant "all three settings (the normal case)" "$U" "$K" "$S"
+  t "all three settings: on and ready" '{"ok":true,"enforced":true,"ready":true,"valid":false}' "$(body $B/api/access/session)"
+fi
+
+echo "--- the data source: what a visitor without a pass can make the server fetch, and a source that refuses"
+if [ -z "$OUT" ]; then skip "with BASE: needs the .output folder to start the bundle again" 15; else
+  variant "data from the mock's data stand-in" "$U" "$K" "$S" "DATA_ORIGIN=$MOCK/__origin"
+  P2=$(open_pass)
+  lcurl -o /dev/null -X POST -d '{"reset":true}' $MOCK/__data
+  for n in pagefind-ui.js pagefind-ui.css pagefind-highlight.js zz-not-there-1.js zz-not-there-2.css zz.mjs; do code $B/pagefind/$n > /dev/null; done
+  for p in /index/manifest.json /corpus/stage3/verses/BG/BG_2_13.json /pagefind/fragment/x.pf_fragment /corpus/stage4/x.json; do code $B$p > /dev/null; done
+  t "ten requests without a pass: none reached the data source" 0 "$(body $MOCK/__data | json 'd.requests')"
+  t "pagefind.js is fetched for anyone" 200 "$(code $B/pagefind/pagefind.js)"
+  t "pagefind-worker.js is fetched for anyone" 200 "$(code $B/pagefind/pagefind-worker.js)"
+  t "…and these two are all that reached it" "/pagefind/pagefind.js /pagefind/pagefind-worker.js" "$(body $MOCK/__data | json 'd.log.map((r) => r.path).join(" ")')"
+  t "with a pass the data comes from the source" 200 "$(code -H "X-Vani-Pass: $P2" $B/kg/manifest.json)"
+  t "stage 4 is read from data/stage4" 200 "$(code -H "X-Vani-Pass: $P2" $B/corpus/stage4/kg_extracted_v8/BG_2_13_kg_v8_claude.json)"
+  lcurl -o /dev/null -X POST -d '{"status":429,"times":1}' $MOCK/__data
+  t "one refusal from the source: that file answers 503" 503 "$(code -H "X-Vani-Pass: $P2" $B/index/books.json)"
+  t "…and the next file is asked for again and served" 200 "$(code -H "X-Vani-Pass: $P2" $B/index/stats.json)"
+  t "…also the library file" 200 "$(code $B/pagefind/pagefind.js)"
+  lcurl -o /dev/null -X POST -d '{"status":403,"times":3}' $MOCK/__data
+  for p in /index/books.json /index/lectures.json /index/letters.json; do code -H "X-Vani-Pass: $P2" $B$p > /dev/null; done
+  N=$(body $MOCK/__data | json 'd.requests')
+  t "after three refusals in a row the source is not asked for half a minute" "503 Data source temporarily unavailable" "$(code_body -H "X-Vani-Pass: $P2" $B/index/manifest.json)"
+  t "…nothing more reached it" "$N" "$(body $MOCK/__data | json 'd.requests')"
+  t "…the answer says when to try again" "retry-after: 30" "$(hdr -H "X-Vani-Pass: $P2" $B/index/manifest.json | grep -i '^retry-after')"
+  t "…and the server log says why" yes "$(grep -q 'not asked again for 30 s' "$VLOG" && echo yes || echo no)"
+  t "…the session is not affected" '{"ok":true,"enforced":true,"ready":true,"valid":true' "$(body -H "X-Vani-Pass: $P2" $B/api/access/session | cut -c1-52)"
+fi
+
+echo "--- a private data repository read with GITHUB_DATA_TOKEN (GitHub's raw file host imitated by the mock)"
+if [ -z "$OUT" ]; then skip "with BASE: needs the .output folder to start the bundle again" 12; else
+  variant "GitHub with the right token" "$U" "$K" "$S" "DATA_ORIGIN=" "GITHUB_DATA_TOKEN=$TEST_DATA_TOKEN" "GITHUB_RAW_STANDIN=$MOCK/__github"
+  P3=$(open_pass)
+  lcurl -o /dev/null -X POST -d '{"reset":true}' $MOCK/__data
+  t "no pass: refused, GitHub not asked" "401 0" "$(code $B/index/manifest.json) $(body $MOCK/__data | json 'd.requests')"
+  t "with a pass: served from the repository" 200 "$(code -H "X-Vani-Pass: $P3" $B/index/manifest.json)"
+  t "the bytes are those of the repository file" "$(sha16 < "$REPO/public/index/manifest.json")" "$(body -H "X-Vani-Pass: $P3" $B/index/manifest.json | sha16)"
+  t "stage 4 comes from data/stage4" 200 "$(code -H "X-Vani-Pass: $P3" $B/corpus/stage4/kg_extracted_v8/BG_2_13_kg_v8_claude.json)"
+  t "the answer names the snapshot (x-data-ref)" yes "$(hdr -H "X-Vani-Pass: $P3" $B/kg/manifest.json | grep -qiE '^x-data-ref: [0-9a-z._/-]{1,12}$' && echo yes || echo no)"
+  t "every request to GitHub carried the token (Authorization: Bearer …)" yes "$(body $MOCK/__data | json 'd.log.length >= 4 && d.log.every((r) => r.auth === "expected") ? "yes" : JSON.stringify(d.log)')"
+  t "…for <repo>/<ref>/public/… and <repo>/<ref>/data/stage4/…" yes "$(body $MOCK/__data | json 'd.log.some((r) => /^\/hkht-dev\/kcke_corpus\/[^/]+\/public\/index\/manifest\.json$/.test(r.path)) && d.log.some((r) => /^\/hkht-dev\/kcke_corpus\/[^/]+\/data\/stage4\/kg_extracted_v8\//.test(r.path)) ? "yes" : JSON.stringify(d.log.map((r) => r.path))')"
+  hdr -H "X-Vani-Pass: $P3" $B/index/manifest.json > "$TMP/gh.hdr"; body -H "X-Vani-Pass: $P3" $B/index/manifest.json > "$TMP/gh.body"
+  t "the token never reaches the browser" 0 "$(cat "$TMP/gh.hdr" "$TMP/gh.body" | grep -c "$TEST_DATA_TOKEN" || true)"
+  t "the pagefind library still loads for anyone" 200 "$(code $B/pagefind/pagefind.js)"
+  variant "GitHub with a token that cannot read the repository" "$U" "$K" "$S" "DATA_ORIGIN=" "GITHUB_DATA_TOKEN=not-the-right-token" "GITHUB_RAW_STANDIN=$MOCK/__github"
+  P4=$(open_pass)
+  t "a token that cannot read it: files are missing (GitHub answers 404)" 404 "$(code -H "X-Vani-Pass: $P4" $B/index/manifest.json)"
+  t "…and the server log says why" yes "$(grep -q 'the data repository answered 404' "$VLOG" && echo yes || echo no)"
+  t "…the lock is still on" '{"ok":true,"enforced":true,"ready":true,"valid":false}' "$(body $B/api/access/session)"
+fi
+
 echo
 STAGE="result"
-result "$pass passed, $fail failed"
+if [ "$skipped" -gt 0 ]; then result "$pass passed, $fail failed, $skipped skipped"; else result "$pass passed, $fail failed"; fi
 [ "$fail" = 0 ] && [ "$pass" -gt 0 ]

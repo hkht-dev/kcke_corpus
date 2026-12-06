@@ -1,0 +1,276 @@
+/* The audit build, package letters-people — letters, recipients and people pages (tracker rows 11.6, 4.1, 2.4, 11.5).
+ * Each flow keeps one finding of the review of 6 December 2026 from coming back; the finding is named in its title.
+ * Every letter, person and number is taken from public/index and public/corpus/stage3, never written here. */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { SkipFlow, fold, nf, num, until } from "./lib.mjs";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
+const LETTER_DIR = path.join(ROOT, "public/corpus/stage3/letters");
+const TEXT = "src/features/letters/letterText.ts", LETTER = "src/features/letters/LetterPage.tsx", LIST = "src/features/letters/LettersExplorer.tsx",
+  PERSON = "src/features/letters/PersonPage.tsx", PEOPLE = "src/features/letters/PeoplePage.tsx", CAL = "src/features/letters/CalendarHeatmap.tsx",
+  PARTS = "src/features/letters/parts.tsx", LIB = "src/features/letters/lib.ts";
+const CALENDAR = 'main section[aria-label="Calendar of letters"]';
+
+/** A letter's text as a comparison sees it: no white space, no markup asterisks (the page turns *…* into italics). */
+const bare = (s) => String(s ?? "").replace(/[\s*]+/g, "");
+const raw = (id) => JSON.parse(fs.readFileSync(path.join(LETTER_DIR, `${id}.json`), "utf8"));
+/** The letter's own text on its page: [data-letter-text] without what the page adds to it ([data-added]) and without
+ *  words for screen readers only. */
+async function letterOnPage(page) {
+  await page.locator("main [data-letter-text]").first().waitFor({ timeout: 20_000 });
+  return page.evaluate(() => {
+    const el = document.querySelector("main [data-letter-text]").cloneNode(true);
+    for (const x of el.querySelectorAll("[data-added], .sr-only")) x.remove();
+    return el.textContent;
+  });
+}
+/** Same name once diacritics, capitals, spaces and punctuation are set aside ("Brahmananda" · "Brahmānanda"). */
+const sameName = (a, b) => { const k = (s) => fold(s).replace(/[^a-z0-9]+/g, ""); return !!k(a) && k(a) === k(b); };
+/** Titles in front of a name (src/features/letters/lib.ts, nameKey) — "Smt. & Sri …" is two of them. */
+const TITLES = "mr|mrs|ms|miss|messrs|dr|prof|professor|sri|sriman|srimati|shri|shriman|smt|sir|rev|pandit|the|his|her|hon'?ble";
+const JOINED_TITLES = new RegExp(`^(?:${TITLES})\\b\\.?\\s+(?:&|and|/)\\s+(?:${TITLES})\\b\\.?\\s+`, "i");
+const ALL_TITLES = new RegExp(`^(?:(?:${TITLES})\\b\\.?\\s+(?:(?:&|and|/)\\s+)?)+`, "i");
+
+export default [
+  {
+    id: "audit-letters-text", rows: ["11.6"],
+    title: "A12-04 — every character of a letter's file is on its page: the parser over all 6,582 letters, and three pages read back",
+    async run(t) {
+      const { page } = t;
+      let lib;
+      try { lib = await import(pathToFileURL(path.join(ROOT, TEXT)).href); }
+      catch (e) { throw new SkipFlow(`this Node cannot load ${TEXT} (it needs type stripping, Node 22.18 or later): ${String(e.message).split("\n")[0]}`); }
+      const { parseLetter, reflow } = lib;
+      t.step(`parse every file of public/corpus/stage3/letters with ${TEXT}`);
+      const files = fs.readdirSync(LETTER_DIR).filter((f) => f.endsWith(".json")).sort();
+      const differ = []; let chars = 0; let afterLabel = null, colonLabel = null;
+      for (const f of files) {
+        const r = JSON.parse(fs.readFileSync(path.join(LETTER_DIR, f), "utf8"));
+        const p = parseLetter(r);
+        const shown = [...p.address, p.salutation ?? "", ...reflow(p.body).flatMap((b) => b.lines), p.closing ?? "", ...p.signature, p.typist ?? "", p.after ?? "",
+          p.postscript ? `${p.psLabel ?? ""}${reflow(p.postscript).flatMap((b) => b.lines).join("")}` : ""].join("");
+        const file = bare(`${r.body_text ?? ""}${r.postscript ?? ""}`);
+        chars += file.length;
+        if (bare(shown) !== file) differ.push(f.replace(/\.json$/, ""));
+        // the pages read back below: a note after the typist's reference with no postscript behind it ("p.t.o.", "Encs."),
+        // and a postscript label with its colon ("NB:")
+        const id = f.replace(/\.json$/, "");
+        if (!afterLabel && p.after && p.typist && !p.postscript && /^[A-Za-z.]{2,8}$/.test(p.after)) afterLabel = id;
+        if (!colonLabel && p.psLabel && p.psLabel.endsWith(":")) colonLabel = id;
+      }
+      t.metric("letters", files.length); t.metric("characters", chars);
+      t.expect(differ.length === 0, `all ${nf(files.length)} letters whole (${nf(chars)} characters of body_text and postscript, white space aside)`,
+        `${nf(differ.length)} differ: ${differ.slice(0, 5).join(", ")}`, TEXT);
+      const ids = [...new Set([afterLabel, colonLabel, t.need("letter").id].filter(Boolean))];
+      for (const id of ids) {
+        await t.go(`/letters/${id}`, { wait: "main [data-letter-text]" });
+        const r = raw(id);
+        const on = bare(await letterOnPage(page)), want = bare(`${r.body_text ?? ""}${r.postscript ?? ""}`);
+        let i = 0; while (i < on.length && i < want.length && on[i] === want[i]) i++;
+        t.expect(on === want, `the page of ${id} to hold its file's text, character for character`, `first difference after “…${want.slice(Math.max(0, i - 30), i)}”: file “${want.slice(i, i + 20)}”, page “${on.slice(i, i + 20)}”`, LETTER);
+      }
+    },
+  },
+  {
+    id: "audit-letters-heading", rows: ["11.6"],
+    title: "A2b-11 — a long addressee: the heading keeps to two lines, the breadcrumb to one, and the whole line stands at the head of the letter",
+    async run(t) {
+      const { page } = t;
+      const letters = t.index("public/index/letters.json") ?? [];
+      const l = [...letters].sort((a, b) => b.to.length - a.to.length || a.id.localeCompare(b.id))[0];
+      if (!l || l.to.length <= 60) throw new SkipFlow("no letter with an addressee of more than 60 characters");
+      const written = raw(l.id).metadata?.recipient_name ?? l.to;
+      await t.go(`/letters/${l.id}`, { wait: "main [data-letter-text]" });
+      const m = await page.evaluate(() => {
+        const h1 = document.querySelector("main h1"); const span = h1.querySelector("span") ?? h1;
+        const cs = getComputedStyle(span); const pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+        // the items of the breadcrumb (each with its separator) are the children of the nav; one line = one top
+        const items = [...(document.querySelector('main nav[aria-label="Breadcrumb"]')?.children ?? [])].filter((e) => e.getBoundingClientRect().height > 0);
+        const tops = items.map((e) => Math.round(e.getBoundingClientRect().top));
+        return { lines: (span.getBoundingClientRect().height - pad) / parseFloat(cs.lineHeight), crumbRows: tops.length ? Math.max(...tops) - Math.min(...tops) : 0, sw: document.documentElement.scrollWidth, vw: innerWidth };
+      });
+      t.expect(m.lines <= 2.1, "the heading in at most two lines (R9)", `${m.lines.toFixed(1)} lines`, LETTER);
+      t.expect(m.crumbRows <= 4, "the breadcrumb on one line", `its items ${m.crumbRows} px apart in height`, LETTER);
+      t.expect(m.sw <= m.vw, "no sideways scroll", `${m.sw} px wide at ${m.vw}`, LETTER);
+      const head = (await page.locator("main [data-letter-text] address").first().innerText()).replace(/\s+/g, " ");
+      t.expect(head.includes(written.replace(/\s+/g, " ").trim()), `the addressee in full at the head of the letter: “${written.slice(0, 60)}…”`, head.slice(0, 120), LETTER);
+    },
+  },
+  {
+    id: "audit-letters-spelling", rows: ["11.6", "4.1"],
+    title: "A10b-14 — one spelling for one person on a screen: list cards and the letter's heading spell the name as the person's page does",
+    async run(t) {
+      const { page } = t;
+      const letters = t.index("public/index/letters.json") ?? [], people = t.index("public/index/people.json") ?? [];
+      const byName = new Map(people.map((p) => [p.slug, p.name]));
+      // the person with most letters whose line differs from the person's name in diacritics or capitals only
+      const n = new Map();
+      for (const l of letters) { const name = byName.get(l.toSlug); if (name && l.to !== name && sameName(l.to, name)) n.set(l.toSlug, [...(n.get(l.toSlug) ?? []), l]); }
+      const best = [...n].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))[0];
+      if (!best) throw new SkipFlow("no letter whose addressee differs from the person's name in diacritics only");
+      const [slug, ls] = best; const name = byName.get(slug); const l = ls[0];
+      await t.go(`/letters/${l.id}`, { wait: "main [data-letter-text]" });
+      const h1 = (await page.locator("main h1").first().innerText()).trim();
+      t.expect(h1 === `To ${name}`, `the heading “To ${name}” (the person's page spells it so)`, h1, LETTER);
+      const written = raw(l.id).metadata?.recipient_name ?? l.to;
+      const head = (await page.locator("main [data-letter-text] address").first().innerText()).replace(/\s+/g, " ");
+      t.expect(head.includes(written), `the letter's own spelling “${written}” at its head`, head.slice(0, 120), LETTER);
+      await t.go(`/letters?to=${slug}`, { wait: 'main [role="list"][aria-label="Letters"] article' });
+      const heads = await page.locator('main [role="list"][aria-label="Letters"] article h3').allInnerTexts();
+      const other = heads.map((s) => s.trim().replace(/^To /, "")).filter((s) => s !== name && sameName(s, name));
+      t.expect(other.length === 0, `every card for ${name} spelled “${name}”`, `also “${other[0]}”`, "src/features/letters/LetterCard.tsx");
+    },
+  },
+  {
+    id: "audit-letters-picker", rows: ["11.6"],
+    title: "A2b-04 — the Recipient picker offers every recipient, with as many letters as the person's page lists",
+    async run(t) {
+      const { page } = t;
+      const letters = t.index("public/index/letters.json") ?? [], people = t.index("public/index/people.json") ?? [];
+      const first = new Map(); for (const l of letters) first.set(l.toSlug, (first.get(l.toSlug) ?? 0) + 1);
+      // a recipient never named first (the picker once had no entry for them), and the one most under-counted by the first name
+      const never = people.filter((p) => p.letters > 0 && !first.has(p.slug)).sort((a, b) => b.letters - a.letters || a.slug.localeCompare(b.slug))[0];
+      const under = people.filter((p) => p.letters > (first.get(p.slug) ?? 0) && first.has(p.slug)).sort((a, b) => (b.letters - (first.get(b.slug) ?? 0)) - (a.letters - (first.get(a.slug) ?? 0)) || a.slug.localeCompare(b.slug))[0];
+      const sample = [never, under].filter(Boolean);
+      if (!sample.length) throw new SkipFlow("every recipient is named first on all their letters");
+      await t.go("/letters", { wait: CALENDAR });
+      const btn = page.locator('main button[aria-haspopup="listbox"]', { hasText: "Recipient" });
+      const box = page.locator('main [role="listbox"][aria-label="Recipient"]');
+      for (const p of sample) {
+        if (!(await box.isVisible())) { t.step("open the Recipient picker"); await btn.click(); await box.waitFor(); }
+        t.step(`type “${p.name}”`);
+        await page.locator('main input[aria-label="Find a recipient"]').fill(p.name);
+        const opt = box.locator('[role="option"]').filter({ has: page.locator("span", { hasText: new RegExp(`^${p.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`) }) }).first();
+        await opt.waitFor({ timeout: 5000 }).catch(() => {});
+        t.expect(await opt.count() > 0, `${p.name} offered in the picker (${nf(p.letters)} letters on the person's page)`, "no such option", LIST);
+        const said = num(await opt.locator("span").last().innerText());
+        t.expect(said === p.letters, `${p.name}: ${nf(p.letters)} letters in the picker, as on the person's page`, nf(said), LIST);
+      }
+      const p = sample[0];
+      t.step(`choose ${p.name}`);
+      await box.locator('[role="option"]').filter({ hasText: p.name }).first().click();
+      await page.waitForURL(new RegExp(`[?&]to=${p.slug}(&|$)`));
+      const shown = await until(async () => { const n = await page.evaluate(() => { for (const el of document.querySelectorAll("main [aria-live]")) { const m = /^\s*([\d,]+)\s+letters?\b/i.exec(el.textContent ?? ""); if (m) return Number(m[1].replace(/,/g, "")); } return null; }); return n === p.letters ? n : null; }, `${nf(p.letters)} letters listed for ${p.name}`, { timeout: 10_000 });
+      t.expect(shown === p.letters, `${nf(p.letters)} letters listed`, shown, LIST);
+    },
+  },
+  {
+    id: "audit-letters-calendar", rows: ["11.6"], desktop: true,
+    title: "A2b-09 — the calendar's years: one Tab stop, the arrows move between them, '1 letter', no empty year offered as a filter",
+    async run(t) {
+      const { page } = t;
+      const letters = t.index("public/index/letters.json") ?? [];
+      await t.go("/letters", { wait: `${CALENDAR} [role="button"]` });
+      // the calendar's span as it states it ("… 1947 to 1977: …"); it counts a letter by its date (d), as here
+      const span = /(\d{4}) to (\d{4})/.exec(await page.locator(`${CALENDAR} svg[role="img"]`).first().getAttribute("aria-label")) ?? [];
+      const per = new Map();
+      for (const l of letters) { const y = /^\d{4}/.exec(l.d ?? "")?.[0]; if (y && y >= span[1] && y <= span[2]) per.set(y, (per.get(y) ?? 0) + 1); }
+      const years = await page.evaluate((c) => [...document.querySelectorAll(`${c} [role="button"]`)].map((b) => ({ label: b.getAttribute("aria-label"), tab: b.tabIndex })), CALENDAR);
+      const yearButtons = years.filter((y) => /^\d{4}:/.test(y.label ?? ""));
+      const want = [...per.keys()];
+      t.expect(yearButtons.length === want.length, `a button for each of the ${want.length} years with letters`, yearButtons.length, CAL);
+      t.expect(yearButtons.filter((b) => b.tab === 0).length === 1, "one year in the Tab order", yearButtons.filter((b) => b.tab === 0).length, CAL);
+      const one = [...per].find(([, n]) => n === 1);
+      if (one) t.expect(yearButtons.some((b) => b.label.startsWith(`${one[0]}: 1 letter.`)), `“${one[0]}: 1 letter.”`, yearButtons.find((b) => b.label.startsWith(`${one[0]}:`))?.label, CAL);
+      t.step("focus the year in the Tab order, press ↓");
+      await page.locator(`${CALENDAR} [role="button"][tabindex="0"]`).first().focus();
+      const at = () => page.evaluate(() => document.activeElement?.getAttribute("aria-label")?.slice(0, 4) ?? "");
+      const y0 = await at();
+      await page.keyboard.press("ArrowDown");
+      const y1 = await at();
+      const next = [...per.keys()].sort().find((y) => y > y0);
+      t.expect(y1 === next, `↓ from ${y0} to ${next}, the next year with letters`, y1 || "the focus left the years", CAL);
+      t.step("Tab");
+      await page.keyboard.press("Tab");
+      const inYears = await page.evaluate((c) => !!document.activeElement?.closest(c) && /^\d{4}:/.test(document.activeElement.getAttribute("aria-label") ?? ""), CALENDAR);
+      t.expect(!inYears, "Tab to leave the years", "Tab moved to another year", CAL);
+    },
+  },
+  {
+    id: "audit-people-links", rows: ["4.1", "2.4"],
+    title: "A10b-06 — a person's page leads to the person's constellation and to the network with the person chosen; /people and a letter lead on too",
+    async run(t) {
+      const { page } = t; const p = t.need("person");
+      await t.go(`/people/${p.slug}`, { wait: `main a[href="/constellation/person/${p.slug}"]` });
+      const net = page.locator(`main a[href="/people/network?p=${encodeURIComponent(p.slug)}"]`);
+      await net.waitFor({ timeout: 15_000 });
+      t.step("See in the network");
+      await net.click();
+      await page.waitForURL(new RegExp(`/people/network\\?p=${p.slug}`));
+      await t.go("/people", { wait: 'main a[href="/people/network"]' });
+      const l = t.need("letter");
+      await t.go(`/letters/${l.id}`, { wait: `main a[href="/constellation/letter/${l.id}"]` });
+    },
+  },
+  {
+    id: "audit-people-asked", rows: ["4.1", "14.10"],
+    title: "A10b-07 / A5b-32 — a speaker's page says how many questions the person asked, and opens them in the Q&A list and in the Question atlas",
+    async run(t) {
+      const { page } = t;
+      const qa = t.index("public/index/qa/index.json"), atlas = t.index("public/kg/asked/index.json");
+      if (!qa?.people && !atlas?.people) throw new SkipFlow("neither qa/index.json nor kg/asked/index.json counts the questions per person yet");
+      const counts = qa?.people ?? atlas.people;
+      const [slug, n] = Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
+      await t.go(`/people/${slug}`, { wait: 'main section[aria-label="Questions asked"]' });
+      const card = page.locator('main section[aria-label="Questions asked"]');
+      const link = qa?.people ? card.locator(`a[href="/qa?who=${encodeURIComponent(slug)}"]`) : card.locator(`a[href="/knowledge/asked?who=${encodeURIComponent(slug)}"]`);
+      t.expect(num(await link.innerText()) === n, `${nf(n)} questions on the person's page`, await link.innerText(), PERSON);
+      if (qa?.people) {
+        t.step("open the questions in the Q&A list");
+        await link.click();
+        await page.waitForURL(new RegExp(`/qa\\?who=${slug}`));
+        await until(async () => { for (const el of await page.locator("main [aria-live]").allInnerTexts()) { const m = /^\s*([\d,]+)\s+questions?\b/i.exec(el); if (m) return num(m[1]) === n; } return false; }, `${nf(n)} questions listed in /qa`, { timeout: 15_000 });
+      }
+    },
+  },
+  {
+    id: "audit-people-toolbar", rows: ["4.1"],
+    title: "A2b-40 — the toolbar of a person's page (Show · Month · Order) takes one row, also on a phone",
+    async run(t) {
+      const { page } = t; const p = t.need("person");
+      await t.go(`/people/${p.slug}`, { wait: 'main [role="group"][aria-label="Order"], main [aria-label="Order"]' });
+      const tops = await page.evaluate(() => {
+        const order = document.querySelector('main [aria-label="Order"]'); const row = order?.parentElement;
+        return row ? [...row.children].filter((e) => e.getBoundingClientRect().height > 0).map((e) => Math.round(e.getBoundingClientRect().top + e.getBoundingClientRect().height / 2)) : [];
+      });
+      t.expect(tops.length >= 2 && Math.max(...tops) - Math.min(...tops) <= 4, "the controls side by side in one row (R12)", `${tops.length} controls, centres ${tops.join(", ")}`, PERSON);
+    },
+  },
+  {
+    id: "audit-people-az", rows: ["4.1"],
+    title: "A2b-22 — A–Z: a name behind two titles joined by '&' stands under its own first letter, not under '#'",
+    async run(t) {
+      const { page } = t;
+      const people = t.index("public/index/people.json") ?? [];
+      const p = people.find((x) => JOINED_TITLES.test(x.name));
+      if (!p) throw new SkipFlow("no name behind two titles joined by '&' or 'and'");
+      const letter = p.name.replace(ALL_TITLES, "").trim()[0].toUpperCase();
+      const word = p.name.replace(ALL_TITLES, "").trim().split(/\s+/)[0];
+      const LIST = 'main [role="list"][aria-label="People"] article';
+      const names = async () => (await page.locator(`${LIST} h3`).allInnerTexts()).map((s) => s.trim());
+      await t.go(`/people?sort=name&az=${letter}&q=${encodeURIComponent(word)}`, { wait: "main h1" });
+      await until(async () => (await names()).includes(p.name), `${p.name} among the people under ${letter}`, { timeout: 15_000 });
+      await t.go(`/people?sort=name&az=%23&q=${encodeURIComponent(word)}`, { wait: "main h1" });
+      await until(async () => (await page.locator(LIST).count()) > 0 || (await page.getByText("No one by that name").count()) > 0, "the list under “#” drawn", { timeout: 15_000 });
+      t.expect(!(await names()).includes(p.name), `${p.name} not under “#” (other characters)`, "it is listed there", LIB);
+    },
+  },
+  {
+    id: "audit-lectures-facet-label", rows: ["11.5"], desktop: true,
+    title: "A2a-12 — the filter rows of /lectures: a gap between the label and the first chip (“Collection”)",
+    async run(t) {
+      const { page } = t;
+      await t.go("/lectures", { wait: 'main [role="group"][aria-label="Collection"]' });
+      const gaps = await page.evaluate(() => [...document.querySelectorAll('main [role="group"][aria-label]')].map((g) => {
+        const label = g.querySelector(":scope > span"); const chip = g.querySelector(":scope > div > *");
+        if (!label || !chip) return null;
+        const r = document.createRange(); r.selectNodeContents(label);
+        return { row: g.getAttribute("aria-label"), gap: Math.round(chip.getBoundingClientRect().left - r.getBoundingClientRect().right) };
+      }).filter(Boolean));
+      const tight = gaps.filter((g) => g.gap < 6);
+      t.expect(gaps.length > 0 && tight.length === 0, "at least 6 px between each row's label and its first chip", tight.map((g) => `${g.row} ${g.gap} px`).join(", ") || "no filter rows", PARTS);
+    },
+  },
+];

@@ -45,9 +45,16 @@ function inkFor(hex: string): string {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.4 ? "#1a1408" : "#fffaf0";
 }
 
-export function EmbedShell({ id, opts, tone, label, children }: { id: string; opts: FrameOpts; tone: string; label: string; children: ReactNode }) {
+/**
+ * `shown`: the card shows the item itself (not its skeleton, not a "could not be found" message). It travels with every
+ * height message, and /embed.js swaps the host page's quote for the frame only once it is true — so a reader of that
+ * page keeps the quote while the card loads, when the item is missing, and when the frame cannot show it at all.
+ */
+export function EmbedShell({ id, opts, tone, label, shown = true, children }: { id: string; opts: FrameOpts; tone: string; label: string; shown?: boolean; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const post = useRef<() => void>(() => {});
+  const shownNow = useRef(shown);
+  shownNow.current = shown;
 
   // Theme, accent and transparency live on <html>/<body> of this document, i.e. inside the iframe only.
   useLayoutEffect(() => {
@@ -83,10 +90,11 @@ export function EmbedShell({ id, opts, tone, label, children }: { id: string; op
   useEffect(() => {
     const el = root.current;
     if (!el || window.parent === window) return;
-    let last = -1;
+    let last = "";
     post.current = () => {
       const h = Math.ceil(el.getBoundingClientRect().height);
-      if (h > 0 && h !== last) { last = h; window.parent.postMessage({ type: HEIGHT_MSG, id: msgId, height: h }, "*"); }
+      const ok = shownNow.current;
+      if (h > 0 && `${h}:${ok}` !== last) { last = `${h}:${ok}`; window.parent.postMessage({ type: HEIGHT_MSG, id: msgId, height: h, shown: ok }, "*"); }
     };
     post.current();
     const ro = new ResizeObserver(() => post.current());

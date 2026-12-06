@@ -4,14 +4,16 @@ import * as d3 from "d3";
 import { sankey as d3Sankey, sankeyLinkHorizontal, type SankeyLink, type SankeyNode } from "d3-sankey";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
 import { useCiteCounts, useDictIndex, useManifest, useStats, useVerseToc } from "@/lib/data";
 import { divisionKey, to, verseLabel } from "@/lib/refs";
 import type { AtlasNode, Stats } from "@/lib/types";
+import type { Regions } from "@/features/sem/engine";
 import { Page, PageHeader, Skeleton, Stat, compact, nf } from "@/components/ui";
 import { CorpusPulse } from "./CorpusPulse";
 import { heatScale } from "@/features/reader/lib";
 import { heatRamp } from "./HeatPage";
-import { EXPLORE, collectionOf, useBox, usePalette, type Palette } from "./viz";
+import { EXPLORE, collectionOf, listed, useBox, usePalette, type Palette } from "./viz";
 
 const PH = 150; // preview height
 /** Colour of a collection in the previews: one per collection, every kind of talk in the talks colour. */
@@ -139,20 +141,50 @@ function WordsPreview() {
   );
 }
 
+/** The map by meaning in small: its regions as dots where the map puts them, sized by their passages and coloured by the
+    collection most of their passages come from (R2). The page and its data are the meaning search's (/meaning/map,
+    src/features/sem): the regions are read with its own loader, imported only when this card is drawn, so the Explore
+    page does not carry the meaning engine. Nothing is drawn while they load, or if the meaning index is absent. */
+const KIND_TINT = { verse: "verses", talk: "lectures", letter: "letters", book: "books" } as const;
+const useRegions = () => useQuery({ queryKey: ["sem", "regions"], queryFn: () => import("@/features/sem/engine").then((m) => m.loadClusters()), staleTime: Infinity, retry: false });
+function MapPreview({ regions, pal }: { regions?: Regions; pal: Palette }) {
+  const [ref, width] = useBox();
+  const dots = useMemo(() => {
+    if (!regions?.clusters?.length || !width || !regions.width || !regions.height) return [];
+    const k = Math.min((width - 16) / regions.width, (PH - 16) / regions.height);
+    const ox = (width - regions.width * k) / 2, oy = (PH - regions.height * k) / 2;
+    const max = Math.max(1, ...regions.clusters.map((c) => c.size));
+    return [...regions.clusters].sort((a, b) => b.size - a.size).map((c) => ({
+      id: c.id, x: ox + c.x * k, y: oy + c.y * k, r: 2 + 8 * Math.sqrt(c.size / max), color: pal[KIND_TINT[c.dominant] ?? "verses"], o: 0.35 + 0.5 * (c.share ?? 0),
+    }));
+  }, [regions, width, pal]);
+  return (
+    <div ref={ref} className="w-full" style={{ height: PH }}>
+      {dots.length > 0 && (
+        <svg width={width} height={PH} aria-hidden>
+          {dots.map((d) => <circle key={d.id} cx={d.x} cy={d.y} r={d.r} fill={d.color} fillOpacity={d.o} stroke={pal.surface} strokeWidth={1} />)}
+        </svg>
+      )}
+    </div>
+  );
+}
+
+/** "Six", "Seven": the number of pictures, said in the lede. */
+const COUNT_WORD = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
+
 /** A figure of a headline tile: the number once its file has arrived, until then a bar of the very same height, so that
-    the tile, and with it the six cards below, stands where it will stay. */
+    the tile, and with it the cards below, stands where it will stay. */
 const figure = (v: string | null | undefined) => v ?? <Skeleton className="h-[1em] w-24 max-w-full" />;
 /** A sub-line that keeps the room of its longest wording from the first paint (`room` is laid out, unseen, in the same
     cell): the line may then turn up, or change, without moving anything. */
 const Held = ({ room, children }: { room: string; children?: ReactNode }) => (
   <span className="grid tabular-nums"><span aria-hidden className="invisible col-start-1 row-start-1">{room}</span><span className="col-start-1 row-start-1">{children}</span></span>
 );
-/** "verses, talks, letters and books" */
-const listed = (names: string[]) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`);
 
 export default function ExploreHub() {
   const stats = useStats();
   const manifest = useManifest();
+  const regions = useRegions();
   const pal = usePalette();
   const c = manifest.data?.counts;
   const waiting = !stats.data && !stats.error;
@@ -168,7 +200,9 @@ export default function ExploreHub() {
     "/explore/flows": <FlowsPreview stats={stats.data} pal={pal} />,
     "/constellation": <ConstellationPreview stats={stats.data} pal={pal} />,
     "/explore/words": <WordsPreview />,
+    "/meaning/map": <MapPreview regions={regions.data} pal={pal} />,
   };
+  const onMap = regions.data?.clusters?.reduce((a, c) => a + c.size, 0) ?? 0;
   const facts: Record<string, string | undefined> = {
     "/explore/atlas": atlas?.words != null && atlas.items != null ? `${compact(atlas.words)} words in ${nf(atlas.items)} files` : undefined,
     "/explore/heat": c ? `${nf(c.verses)} verses` : undefined,
@@ -176,11 +210,12 @@ export default function ExploreHub() {
     "/explore/flows": stats.data ? `${nf(stats.data.flows.reduce((a, f) => a + (f.to.includes("_") ? 0 : f.n), 0) || stats.data.flows.reduce((a, f) => a + f.n, 0))} citations` : undefined,
     "/constellation": stats.data?.topCited?.[0] ? `${verseLabel(stats.data.topCited[0][0])} · cited ${nf(stats.data.topCited[0][1])}×` : undefined,
     "/explore/words": c ? `${nf(c.dictWords)} words` : undefined,
+    "/meaning/map": onMap > 0 ? `${nf(onMap)} passages in ${nf(regions.data!.clusters.length)} regions` : undefined,
   };
   return (
     <Page wide>
       <PageHeader eyebrow="Explore" title="The corpus in pictures"
-        lede="Six ways of seeing the teachings whole: their size, their heat, their rhythm in time, and the threads of citation that bind every talk and letter back to the verses. Every mark opens the text behind it." />
+        lede={`${COUNT_WORD[EXPLORE.length] ?? nf(EXPLORE.length)} ways of seeing the teachings whole: their size, their heat, their rhythm in time, the threads of citation that bind every talk and letter back to the verses, and a map of the passages by the words they share. Every mark opens the text behind it.`} />
       {/* the five tiles stand from the first paint; each figure fills in when its file arrives */}
       <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" aria-busy={!c || waiting || undefined}>
         <Stat label="Verses" tone="verses" value={figure(c && nf(c.verses))} sub="in five scriptures" />

@@ -158,8 +158,8 @@ export default [
       t.step("Delete this highlight");
       await del.click();
       await until(async () => (await del.count()) === 0, "the highlight gone from the list");
-      await until(async () => { const h = await storage(page, "vani-highlights"); const list = h?.state?.items ?? h?.state?.highlights ?? []; return !list.some((x) => !x.deleted && !x.del); }, "the highlight gone from the device", { timeout: 6000 })
-        .catch(() => t.warn(`after Delete, vani-highlights still holds ${stored.length} item(s) (an undo window or a tombstone?)`));
+      // removed from the device at once (Undo puts it back; the deletion itself is kept apart, as a tombstone for the sync)
+      await until(async () => { const h = await storage(page, "vani-highlights"); const list = h?.state?.items ?? h?.state?.highlights ?? []; return !list.some((x) => !x.deleted && !x.del); }, `the highlight gone from the device (vani-highlights held ${stored.length} before; src/features/highlights/store.ts)`, { timeout: 6000 });
     },
   },
 ];

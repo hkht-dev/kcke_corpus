@@ -7,6 +7,11 @@ Checks every file family exists and parses, field presence/types, id conventions
 (catalogue indexes -> shard files, concept ids -> shards, verse ids -> mirror), size limits. The asked family (asked/index.json,
 its shards, asked/all.json) and timeline.json are checked item by item and recounted against the other families and the
 stage-3 index. Exit code 1 on errors.
+
+Checks that keep findings of the review of 6 Dec 2026 from coming back: every concept chip of a unit file says truly
+whether its concept has a record (A5a-05); no catalogue entry whose title is an identifier, none written twice (A5b-02);
+no machine id or cut name in the cast of a story (A5b-15); the asker and kind columns of asked/all.json equal the items
+(A9c-04); every passage index points into its part's passages (U2 step 1).
 """
 import argparse, json, os, re, sys, unicodedata
 from collections import Counter
@@ -14,6 +19,7 @@ from collections import Counter
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 _COMB = re.compile("[̀-ͯ]")
 fold = lambda s: _COMB.sub("", unicodedata.normalize("NFD", s)).lower()
+lkey = lambda s: re.sub(r"[^a-z0-9]+", " ", fold(s)).strip()          # a name with case, diacritics and punctuation set aside
 
 
 def concept_shard(cid):
@@ -23,6 +29,9 @@ def concept_shard(cid):
 
 PART_KEYS = {"seg": (int, type(None)), "tags": list, "summary": list, "concepts": list, "claims": list, "instr": list, "chains": list,
              "analogies": list, "refuted": list, "stories": list, "cites": list, "questions": list, "flags": list, "status": str}
+PART_OPT = {"more": dict, "idp": str, "tier": str, "ps": list}          # what the part holds beyond what it shows; ids, tier, passages (U2 step 1)
+ITEM_OPT = {"id": str, "pr": int, "tier": str, "p": int, "vb": int, "more": int}   # on claims, instr, chains, analogies, refuted, stories
+UNIT_OPT = {"tier": str, "by": str, "byNote": str}                      # whose words a unit is, where not Śrīla Prabhupāda's
 SUB = {"claims": {"t": str, "type": str, "ev": str, "conf": int, "review": bool}, "instr": {"t": str, "type": str, "dom": list},
        "chains": {"title": str, "type": str, "steps": list}, "analogies": {"title": str, "text": str, "illustrates": str},
        "refuted": {"label": str, "text": str, "holder": str, "reply": str}, "stories": {"title": str, "text": str, "who": list, "where": list},
@@ -33,11 +42,13 @@ CATS = ["analogies", "refuted", "chains", "instructions", "stories", "questions"
 ASKED_KEYS = {"id": str, "q": str, "type": str, "who": str, "whoSlug": (str, type(None)), "talk": str, "seg": int, "d": (str, type(None)),
               "y": (int, type(None)), "loc": (str, type(None)), "place": (str, type(None)), "title": str, "cat": str, "a": list, "concepts": list,
               "tags": list, "review": bool}
-ASKED_OPT = {"dp": str, "more": int, "dupOf": str}
+ASKED_OPT = {"dp": str, "more": int, "dupOf": str, "w": int, "note": str, "own": bool}
 ASKED_INDEX = {"total": int, "answered": int, "unanswered": int, "named": int, "withPerson": int, "talks": int, "byYear": dict, "answeredByYear": dict,
                "byCat": dict, "byType": dict, "byTag": list, "shards": list, "caps": dict, "notice": str}
 ASKED_SHARD_MAX = 1500000        # bytes: the contract promises shards under ~1.5 MB
-TOTAL_MB = 260                   # what `du -sh public/kg` may print
+TOTAL_MB = 456                   # what `du -sh public/kg` may print: the sum of the allowances (ALLOW_MB in scripts/build_kg.py)
+IDLIKE = re.compile(r"^[A-Za-z0-9]+(?:_[A-Za-z0-9.-]+)+$")            # an identifier where a wording should be (A5b-02)
+NODEID = re.compile(r"^[A-Z][A-Za-z]+_[A-Za-z0-9_]+$")                 # a node id where a name should be (A5b-15)
 errors, warns = [], []
 
 
@@ -59,17 +70,58 @@ def check_src(s, where, units):
         err("%s: KgSrc points to a missing unit file %r" % (where, s))
 
 
-def check_unit(p, kind, uid, verse_ids):
+def check_passage(at, where):
+    """[where in the text, the words, (speaker other than Śrīla Prabhupāda)]"""
+    if not (isinstance(at, list) and len(at) in (2, 3) and all(isinstance(x, str) for x in at) and at[1].strip()):
+        err("%s: bad passage %r" % (where, at))
+        return False
+    return True
+
+
+def check_unit(p, kind, uid, verse_ids, has_record=None, chips=None):
     u = load(p)
     if u.get("id") != uid or u.get("kind") != kind or not isinstance(u.get("parts"), list) or not u["parts"]:
         err("%s: bad unit header" % p)
         return 0
+    extra = set(u) - {"id", "kind", "parts"} - set(UNIT_OPT)
+    if extra or any(k in u and not (isinstance(u[k], t) and u[k]) for k, t in UNIT_OPT.items()):
+        err("%s: unexpected or empty unit keys %s" % (p, sorted(extra) or [k for k in UNIT_OPT if k in u]))
     for part in u["parts"]:
         for k, t in PART_KEYS.items():
             if k not in part or not isinstance(part[k], t):
                 err("%s: part.%s missing or wrong type" % (p, k))
-        if set(part) - set(PART_KEYS):
-            err("%s: unexpected part keys %s" % (p, set(part) - set(PART_KEYS)))
+        if set(part) - set(PART_KEYS) - set(PART_OPT):
+            err("%s: unexpected part keys %s" % (p, set(part) - set(PART_KEYS) - set(PART_OPT)))
+        for k, t in PART_OPT.items():
+            if k in part and not (isinstance(part[k], t) and part[k]):
+                err("%s: part.%s empty or of the wrong type" % (p, k))
+        if isinstance(part.get("more"), dict) and any(k not in PART_KEYS or not isinstance(v, int) or v < 1 for k, v in part["more"].items()):
+            err("%s: part.more must count left-out items of the part's lists" % p)
+        ps = part.get("ps") if isinstance(part.get("ps"), list) else []
+        for x in ps:
+            check_passage(x, p)
+        used = set()
+        for k in ("claims", "instr", "chains", "analogies", "refuted", "stories"):
+            for it in part.get(k, []):
+                if not isinstance(it, dict):
+                    continue
+                for kk, tt in ITEM_OPT.items():
+                    if kk in it and (not isinstance(it[kk], tt) or isinstance(it[kk], bool)):
+                        err("%s: %s[].%s of the wrong type" % (p, k, kk))
+                if "pr" in it and it["pr"] not in (0, 1, 2, 3):
+                    err("%s: %s[].pr must be 0-3" % (p, k))
+                if "vb" in it and (it["vb"] != 1 or k != "claims"):
+                    err("%s: %s[].vb must be 1 and only on claims" % (p, k))
+                if "p" in it:
+                    if not 0 <= it["p"] < len(ps):
+                        err("%s: %s[].p=%s points outside the part's passages (%d)" % (p, k, it["p"], len(ps)))
+                    used.add(it["p"])
+                if "id" in it and not it["id"]:
+                    err("%s: %s[].id empty" % (p, k))
+                if "id" in it and not it["id"].startswith("=") and not part.get("idp"):
+                    err("%s: %s[].id %r is a suffix but the part has no idp" % (p, k, it["id"]))
+        if ps and len(used) != len(ps):
+            err("%s: %d of %d passages are not used by any item" % (p, len(ps) - len(used), len(ps)))
         if kind in "vt" and part.get("seg") is not None:
             err("%s: seg must be null for verses/letters" % p)
         if kind in "lb" and not isinstance(part.get("seg"), int):
@@ -80,8 +132,17 @@ def check_unit(p, kind, uid, verse_ids):
                     if kk not in it or not isinstance(it[kk], tt):
                         err("%s: %s[].%s missing or wrong type" % (p, k, kk))
         for c in part.get("concepts", []):
-            if not (isinstance(c, list) and len(c) == 3 and all(isinstance(x, str) for x in c) and re.match(r"^[A-Za-z]+_[A-Za-z0-9]+$", c[0])):
-                err("%s: bad concept triple %r" % (p, c))
+            if not (isinstance(c, list) and len(c) in (3, 4) and all(isinstance(x, str) for x in c[:3]) and re.match(r"^[A-Za-z]+_[A-Za-z0-9]+$", c[0])
+                    and (len(c) == 3 or c[3] in (0, 1) and not isinstance(c[3], bool))):
+                err("%s: bad concept chip %r" % (p, c))
+            elif has_record is not None:
+                # A5a-05: the fourth element says whether the concept has a record (a page); it must agree with the shards
+                if len(c) == 3:
+                    err("%s: concept chip %s without its record mark" % (p, c[0]))
+                elif (c[3] == 1) != has_record(c[0]):
+                    err("%s: concept chip %s marked %d but %s" % (p, c[0], c[3], "it has a record" if c[3] == 0 else "it has no record"))
+                if chips is not None:
+                    chips[c[3] if len(c) > 3 else 2] += 1
         for c in part.get("cites", []):
             if c.get("id") is not None and verse_ids and c["id"] not in verse_ids:
                 err("%s: cite id %s is not a mirror verse file" % (p, c["id"]))
@@ -93,6 +154,9 @@ def check_unit(p, kind, uid, verse_ids):
         for c in part.get("claims", []):
             if len(c.get("t", "")) > 265:
                 err("%s: claim longer than 260" % p)
+        for c in part.get("chains", []):
+            if "more" in c and (not isinstance(c["more"], int) or c["more"] < 1):
+                err("%s: chains[].more must be a positive count" % p)
     return len(u["parts"])
 
 
@@ -228,13 +292,38 @@ def check_asked(out, index_dir, man, units, searchable, rep):
     elif len(al["rows"]) != n:
         err("asked/all.json: %d rows, the shards hold %d items" % (len(al["rows"]), n))
     else:
+        cols = isinstance(al.get("types"), list) and isinstance(al.get("people"), list)
+        ppl = al.get("people") or []
+        if cols and (len({p_[0] for p_ in ppl}) != len(ppl) or any(not (isinstance(p_, list) and len(p_) == 2 and all(isinstance(x, str) and x for x in p_)) for p_ in ppl)):
+            err("asked/all.json: people must be distinct [slug, name] pairs")
         for row, (it, sid) in zip(al["rows"], order):
-            ok = (isinstance(row, list) and len(row) == 8 and row[:5] == [it["id"], it["q"], it["y"], it["talk"], sid] and row[5] == (1 if it["a"] else 0)
+            ok = (isinstance(row, list) and len(row) in ((10, 11) if cols else (8,)) and row[:5] == [it["id"], it["q"], it["y"], it["talk"], sid] and row[5] == (1 if it["a"] else 0)
                   and isinstance(row[6], int) and 0 <= row[6] < len(al["cats"]) and al["cats"][row[6]] == it["cat"] and isinstance(row[7], list)
                   and all(isinstance(x, int) and 0 <= x < len(al["tags"]) for x in row[7]) and [al["tags"][x] for x in row[7]] == it["tags"])
+            if ok and cols:
+                # A9c-04: the kind and the asker as columns, equal to what the item says
+                wi = row[9]
+                ok = (isinstance(row[8], int) and 0 <= row[8] < len(al["types"]) and al["types"][row[8]] == it["type"] and isinstance(wi, int)
+                      and (ppl[wi][0] == it["whoSlug"] if 0 <= wi < len(ppl) else
+                           wi == -1 and it["who"] and not it["whoSlug"] or wi == -2 and not it["who"] and not it.get("own") or wi == -3 and it.get("own") and not it["who"]))
+                if ok and len(row) == 11:
+                    ok = row[10] == it.get("w")
             if not ok:
                 err("asked/all.json: row %r does not match its item in shard %s" % (row[:1], sid))
                 break
+        if cols:
+            per = Counter(it["whoSlug"] for it, _ in order if it["whoSlug"])
+            if [p_[0] for p_ in ppl] != list(dict.fromkeys(it["whoSlug"] for it, _ in order if it["whoSlug"])):
+                err("asked/all.json: people are not every asker with a person page, in order of first appearance")
+            if isinstance(idx.get("people"), dict) and idx["people"] != dict(per):
+                err("asked/index.json: people does not count the questions of each person")
+    if isinstance(idx.get("wording"), list) and (len(idx["wording"]) != 3 or sum(idx["wording"]) != n
+                                               or idx["wording"] != [sum(1 for it, _ in order if it.get("w") == w) for w in (0, 1, 2)]):
+        err("asked/index.json: wording does not count the items by w (0, 1, 2)")
+    if "own" in idx and idx["own"] != sum(1 for it, _ in order if it.get("own")):
+        err("asked/index.json: own does not count the items marked own")
+    if any(it.get("own") and it["who"] for it, _ in order):
+        err("asked: an item marked as Śrīla Prabhupāda's own question names another asker")
     for f in ("index", "all"):
         if '"generatedAt"' in open(os.path.join(adir, f + ".json"), encoding="utf-8").read(4000):
             err("asked/%s.json carries a time stamp (the family must be byte-stable)" % f)
@@ -409,6 +498,13 @@ def main():
     if src.get("repo") != "zelarhq/kkce-kg-poc" or "generatedAt" not in src:
         err("SOURCE.json wrong")
 
+    # the concept ids that have a record (the chips of the unit files are checked against them)
+    sdir = os.path.join(out, "concepts", "shard")
+    rec_ids = set()
+    for f in sorted(os.listdir(sdir)):
+        rec_ids.update(load(os.path.join(sdir, f)).keys())
+    chips = Counter()
+
     # units
     units = {}
     nparts = Counter()
@@ -421,16 +517,18 @@ def main():
         for i, uid in enumerate(names):
             if a.full or i % 9 == 0:
                 try:
-                    nparts[kind] += check_unit(os.path.join(d, uid + ".json"), kind, uid, verse_ids)
+                    nparts[kind] += check_unit(os.path.join(d, uid + ".json"), kind, uid, verse_ids, rec_ids.__contains__, chips)
                 except Exception as e:
                     err("unit %s/%s: %s" % (kind, uid, e))
     not_mirror = [u for u in units["v"] if verse_ids and u not in verse_ids]
     if not_mirror:
         err("%d verse unit files are not named by a mirror verse stem, e.g. %s" % (len(not_mirror), not_mirror[:3]))
-    print("units:", {k: len(v) for k, v in units.items()}, "parts checked:", dict(nparts))
+    print("units:", {k: len(v) for k, v in units.items()}, "parts checked:", dict(nparts), " concept chips checked: %d with a record, %d without%s" % (
+        chips[1], chips[0], (", %d without the mark" % chips[2]) if chips[2] else ""))
+    if a.full and isinstance(man.get("chipsWithoutRecord"), int) and man["chipsWithoutRecord"] != chips[0]:
+        err("manifest.chipsWithoutRecord=%d but the unit files hold %d chips marked 0" % (man["chipsWithoutRecord"], chips[0]))
 
     # concepts
-    sdir = os.path.join(out, "concepts", "shard")
     known = {}
     for f in sorted(os.listdir(sdir)):
         sh = load(os.path.join(sdir, f))
@@ -442,6 +540,8 @@ def main():
             for k, t in CONCEPT_KEYS.items():
                 if k not in c or not isinstance(c[k], t):
                     err("concept %s: %s missing or wrong type" % (cid, k))
+            if set(c) - set(CONCEPT_KEYS) - {"same"}:
+                err("concept %s: unexpected keys %s" % (cid, sorted(set(c) - set(CONCEPT_KEYS) - {"same"})))
             if set(c.get("byKind", {})) != set("vltb"):
                 err("concept %s: byKind keys" % cid)
             if len(c.get("related", [])) > 24 or len(c.get("claims", [])) > 12 or len(c.get("sources", [])) > 60:
@@ -458,11 +558,23 @@ def main():
             check_src(s, "concept " + cid, units)
         for cl in c["claims"]:
             check_src(cl.get("src"), "concept claim " + cid, units)
+            if "at" in cl:
+                check_passage(cl["at"], "concept claim " + cid)
+            if any(k in cl and not isinstance(cl[k], t) for k, t in (("id", str), ("tier", str), ("vb", int))):
+                err("concept %s: claim id / tier / vb of the wrong type" % cid)
+        for x in c.get("same", []):
+            if not (isinstance(x, list) and len(x) == 2 and x[0] in known and x[0] != cid and isinstance(x[1], int) and lkey(known[x[0]]["label"]) == lkey(c["label"])):
+                err("concept %s: same-name entry %r is not another record of the same name" % (cid, x))
     search = load(os.path.join(out, "concepts", "search.json"))
     last = 10 ** 9
+    alt = 0
     for row in search:
-        if not (isinstance(row, list) and len(row) == 4 and row[3] >= 3 and row[0] in known):
+        if not (isinstance(row, list) and len(row) in (4, 5) and row[3] >= 3 and row[0] in known):
             err("search row %r invalid / not in shards" % row)
+        elif len(row) == 5:
+            alt += 1
+            if not (isinstance(row[4], str) and row[4] and all(x.strip() for x in row[4].split("|"))):
+                err("search row %s: the other names must be a non-empty string of names joined by |" % row[0])
         if row[3] > last:
             err("search.json not sorted by n desc")
         last = row[3]
@@ -481,7 +593,12 @@ def main():
     for l in links:
         if l.get("s") not in tids or l.get("t") not in tids or not isinstance(l.get("w"), int) or not isinstance(l.get("rel"), str):
             err("link %r invalid" % l)
-    print("search rows:", len(search), " top:", len(top), " links:", len(links), " rel types:", Counter(l["rel"] for l in links).most_common(6))
+    print("search rows:", len(search), "(%d with other names)" % alt, " top:", len(top), " links:", len(links), " rel types:", Counter(l["rel"] for l in links).most_common(6))
+    rp_ = os.path.join(out, "concepts", "redirects.json")
+    if os.path.isfile(rp_):
+        for a_, b_ in load(rp_).items():
+            if a_ in known or b_ not in known:
+                err("concepts/redirects.json: %s -> %s: the old id still has a record, or the new one has none" % (a_, b_))
 
     # catalogues
     for name in CATS:
@@ -490,25 +607,60 @@ def main():
         on_disk = {f[:-5] for f in os.listdir(os.path.join(out, "catalog", name)) if f != "index.json"}
         if on_disk != {s["key"] for s in idx["shards"]}:
             err("catalog %s: index shards and files differ: %s" % (name, on_disk ^ {s["key"] for s in idx["shards"]}))
+        seen_t, seen_id, kinds, years = set(), set(), Counter(), Counter()
         for s in idx["shards"]:
             items = load(os.path.join(out, "catalog", name, s["key"] + ".json"))
             if len(items) != s["n"]:
                 err("catalog %s/%s: n mismatch" % (name, s["key"]))
+            if "sample" in s:
+                pick = list(range(len(items))) if len(items) <= 12 else [i * len(items) // 12 for i in range(12)]
+                if s["sample"] != [items[i] for i in pick]:
+                    err("catalog %s/%s: index sample is not entries floor(i*n/12) of the shard" % (name, s["key"]))
             n += len(items)
             for it in items:
                 if not (isinstance(it.get("title"), str) and it["title"] and isinstance(it.get("text"), str) and isinstance(it.get("concepts"), list) and "d" in it):
                     err("catalog %s/%s: bad item %r" % (name, s["key"], str(it)[:120]))
                     break
-                if len(it["text"]) > 405 or len(it["concepts"]) > 5:
+                if len(it["text"]) > 485 or len(it["concepts"]) > 5:
                     err("catalog %s/%s: caps exceeded" % (name, s["key"]))
                 if "extra" in it and not isinstance(it["extra"], list):
                     err("catalog %s/%s: extra must be a list" % (name, s["key"]))
+                if IDLIKE.match(it["title"].strip()):                                     # A5b-02
+                    err("catalog %s/%s: title is an identifier: %r" % (name, s["key"], it["title"]))
+                tk = (json.dumps(it.get("src")), it["title"])
+                if tk in seen_t:                                                          # A5b-02
+                    err("catalog %s/%s: entry written twice: %r" % (name, s["key"], tk))
+                seen_t.add(tk)
+                if "id" in it:
+                    if not isinstance(it["id"], str) or not it["id"] or it["id"] in seen_id:
+                        err("catalog %s/%s: id empty or used twice: %r" % (name, s["key"], it["id"]))
+                    seen_id.add(it.get("id"))
+                if "at" in it:
+                    check_passage(it["at"], "catalog %s/%s" % (name, s["key"]))
+                if "pr" in it and it["pr"] not in (0, 1, 2, 3):
+                    err("catalog %s/%s: pr must be 0-3" % (name, s["key"]))
+                if name == "stories":                                                      # A5b-15
+                    for w in it.get("extra") or []:
+                        if not isinstance(w, str) or NODEID.match(w) or w.endswith("…"):
+                            err("catalog stories/%s: cast member is a machine id or cut short: %r" % (s["key"], w))
+                    if "extraIds" in it and not (isinstance(it["extraIds"], list) and len(it["extraIds"]) == len(it.get("extra") or [])
+                                                 and all(x is None or x in known for x in it["extraIds"])):
+                        err("catalog stories/%s: extraIds must run beside extra, each null or a concept with a record" % s["key"])
+                if isinstance(it.get("src"), list) and it["src"]:
+                    kinds[it["src"][0]] += 1
+                y = it.get("d")[:4] if isinstance(it.get("d"), str) else ""
+                if len(y) == 4 and y.isdigit() and y != "0000":
+                    years[y] += 1
                 check_src(it.get("src"), "catalog %s/%s" % (name, s["key"]), units)
                 for c in it["concepts"]:
                     if c not in known:
                         err("catalog %s/%s: concept %s not in shards" % (name, s["key"], c))
         if n != idx["total"]:
             err("catalog %s: total mismatch %d vs %d" % (name, n, idx["total"]))
+        if "kinds" in idx and idx["kinds"] != {k: kinds.get(k, 0) for k in "vltb"}:
+            err("catalog %s: index kinds %r do not count the entries %r" % (name, idx["kinds"], dict(kinds)))
+        if "years" in idx and idx["years"] != dict(years):
+            err("catalog %s: index years do not count the entries" % name)
         print("catalog %-12s total=%-7d shards=%d" % (name, idx["total"], len(idx["shards"])))
 
     # domains / review
@@ -526,6 +678,20 @@ def main():
     for k in ("status", "confidence", "flagsByTopic", "byCollection", "warnings"):
         if k not in rv:
             err("review.%s missing" % k)
+    cp = os.path.join(out, "review_critical.json")
+    if os.path.isfile(cp):
+        cr = load(cp)
+        cl = cr.get("claims") if isinstance(cr, dict) else None
+        if not isinstance(cl, list) or cr.get("total") != len(cl) or (isinstance(rv.get("critical"), dict) and rv["critical"].get("claims") != len(cl)):
+            err("review_critical.json: claims / total do not agree (with review.json)")
+        else:
+            for c in cl:
+                if not (isinstance(c, dict) and isinstance(c.get("t"), str) and c["t"] and isinstance(c.get("id"), str) and isinstance(c.get("conf"), int)):
+                    err("review_critical.json: bad entry %r" % str(c)[:120])
+                    break
+                check_src(c.get("src"), "review_critical.json", units)
+                if "at" in c:
+                    check_passage(c["at"], "review_critical.json")
 
     # the audience's questions, knowledge over time
     rp = os.path.join(out, "build_report.json")
