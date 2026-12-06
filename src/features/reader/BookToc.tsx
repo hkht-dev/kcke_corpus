@@ -114,9 +114,12 @@ function Contents({ book }: { book: string }) {
   const max = useMemo(() => Math.max(0, ...all.map((d) => d.cites)), [all]);
   const scale = useMemo(() => heatScale(max), [max]);
   const phone = usePhone();
+  /* a book with texts before its chapters (the Gītā) waits for the index of the prose books too, which names them:
+     "Before the chapters" drawn later pushed the list of chapters 120 px down (0.04 at 768 px, A1a-03) */
+  const front = useBooks(!!FRONT_MATTER[book]);
   const totals = useMemo(() => all.reduce((s, d) => ({ v: s.v + d.count, w: s.w + d.words, c: s.c + d.cites }), { v: 0, w: 0, c: 0 }), [all]);
 
-  if (q.isLoading) return <PageSkeleton label="Opening the contents…" />;
+  if (q.isLoading || front.isLoading) return <PageSkeleton label="Opening the contents…" />;
   if (q.error || !toc) {
     return <Page className={PAGE_FILL}><PageHeader crumbs={[{ label: "Scriptures", to: to.library() }, { label: title }]} title={title} /><ErrorState error={q.error ?? "No table of contents"} /></Page>;
   }
