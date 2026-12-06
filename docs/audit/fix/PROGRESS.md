@@ -1,6 +1,6 @@
 # Audit build — progress
 
-Written by `scripts/audit/progress.py` at 2026-12-06 09:37 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
+Written by `scripts/audit/progress.py` at 2026-12-06 09:47 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
 
 **730 findings: 574 fixed, 72 partly, 27 need the owner, 14 upstream, 43 deferred, 0 left as they are, 0 not reproduced, 0 open (658 closed, 90 %).**
 
@@ -21,7 +21,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | Package | All | fixed | partly | not-reproduced | wontfix | needs-owner | upstream | deferred | open | Builder |
 |---|---|---|---|---|---|---|---|---|---|---|
 | talks-text | 6 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:45 |
-| talks-ui | 19 | 18 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | at work since 06 Dec 08:57 |
+| talks-ui | 19 | 18 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 09:39 |
 | letters-people | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:29 |
 | reader-verse | 25 | 23 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 08:28 |
 | reader-books | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:26 |
@@ -29,7 +29,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | timeplace-days | 25 | 21 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:15 |
 | timeplace-places | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 08:52 |
 | home-journeys-network | 20 | 17 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 09:25 |
-| search | 28 | 24 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 08:57 |
+| search | 28 | 24 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:39 |
 | palette | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:32 |
 | sem | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:59 |
 | explore | 22 | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 08:11 |
@@ -42,7 +42,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | songs | 31 | 28 | 1 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 07:53 |
 | me-page | 17 | 15 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | handed back 06 Dec 09:03 |
 | me-data | 18 | 16 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 07:53 |
-| gate-client | 31 | 27 | 1 | 0 | 0 | 3 | 0 | 0 | 0 | at work since 06 Dec 09:19 |
+| gate-client | 31 | 27 | 1 | 0 | 0 | 3 | 0 | 0 | 0 | handed back 06 Dec 09:38 |
 | lock-server | 26 | 4 | 6 | 0 | 0 | 10 | 0 | 6 | 0 | handed back 06 Dec 09:13 |
 | highlights | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:06 |
 | pipeline | 24 | 16 | 5 | 0 | 0 | 0 | 2 | 1 | 0 | handed back 06 Dec 07:26 |
@@ -67,7 +67,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 ## What the builders left for the coordinator
 
 - **talks-text** — 5 fixed (A12-01, A12-05, A12-08, A2a-20, A12-17), 1 partly (A9b-19: lang on song lyrics and Devanagari in search excerpts); scripts/qa/fidelity/talks.mjs passes on all 3,854 talks; 45,482 references link
-- **talks-ui** — 18 fixed, 1 deferred (A9c-13: talks-text + talks-ui together); /qa?place=, question switch carries talk; kg-catalogs' AskedPage small edit; A10b-02 menu label: coordinator's decision 'Talks & Letters' (HANDOFF §6 list item 7)
+- **talks-ui** — follow-up: talk-page CLS <0.001 at 1440/375 (side cards together, faces before text, index wait 4 s, song table, letter summary held); flow audit-talk-shift; A10b-02 wording checked; A9c-13 still deferred
 - **letters-people** — Follow-up: A5b-32 fixed (flow audit-people-asked passes desktop+phone on release 15 data); letter passage links #b<n>/#ps marked and gone to (passagePlaces; one-line branches in kg-panel kgview.ts and kg-atlas shared.tsx; flow audit-letters-passage); rail layout shift on letter pages 0.057 -> 0.0001; index-b A2b-14 page side built (waits for kind in the index).
 - **reader-verse** — handed back 08:28 UTC: 21 fixed, 4 partly (A1a-03 /read shift from Library.tsx tiles → reader-books/design-ui; A1b-08 breadcrumb tap rows on phones → owner/design-ui; A1a-25, A9b-34); every request answered; flows 6/6 desktop 4/4 phone; fidelity 20,301 verses
 - **reader-books** — follow-up: A1a-03 whole finding fixed (marked under reader-verse): /read tiles laid out by card width (@container grid), lede total in a fixed slot; title pages and /read/BG wait for books.json; CLS <= 0.0005 at 1440/768/375. A1a-22, A10c-03 closed. Phone heat map links no longer in the DOM (11.7-library passes on phone). New flow audit-library-shift. tsc 0, flows 13/13 desktop, 10/10 phone.
@@ -75,7 +75,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 - **timeplace-days** — Second run: A12-05 day card (talks-text's, answered), A3a-24 period page fixed, A9c-08 partly (all five time pages incl. /timeline read the small files with a fallback; generator port left), design-ui A9d-11/06/18 and design-css A9b-18 requests done and answered. 21 fixed, 4 partly.
 - **timeplace-places** — 12 fixed (A3b-30 closed in the second run: journey pages open at ?at=<day>, the place page's stay links 'Read this stay in the guided journey'); GlobePage read-out small caps -> .label text-accent (design-ui's A9d-06; answered in explore--design-ui--A9d-11.md); foreign: src/features/journeys/JourneyPage.tsx (?at=, noted to home-journeys-network); flows audit-timeplace-places 15/15 desktop, ?at= flows pass on phone
 - **home-journeys-network** — Follow-up: framer-motion out of Home/FrontDoor/journeys (+3-line Edit in OnThisDay) — / loads no framer chunk; ?at= (timeplace-places) reviewed and kept, hand-back corrected; index-b A2b-33 built ('written to together' ties, ?by=letters); A9a-33 adds Today's reading + Also continue (still partly: new-since-last-visit needs me-data key); 2 new flows; all my flows pass desktop+phone
-- **search** — 24 fixed, 5 partly (A9c-05, A10b-39, A10c-07, A4a-36, U4); A11-10 fixed: src/features/search/stem.ts (Pagefind 1.6 stemmer, 93,369 words) + pagefind.ts preloads the stem's chunks — same count after reload; left: queries needing more than 8 chunks; for the coordinator: remove phoneKnown 'search' from scripts/qa/design_routes.cjs; foreign edit docs/SEARCH_NOTES.md
+- **search** — Follow-up: A11-10 re-checked (no race; 6.1 passes 2x desktop, cpu 6, 2x phone) and two-letter words now preloaded too (us 5,585 -> 8,086 fresh, flow audit-search-same-address); lang on excerpts re-checked (done 07:53); phoneKnown already gone; A10b-39 dictionary entry for a word typed as Sanskrit (flow audit-search-dict-word); requests answered: badges /10 (axe 0), chosen tab count text-muted, song excerpt author as Srila Prabhupada (siteExcerpt). 24 fixed, 5 partly.
 - **palette** — third run: the three axe-core faults of the open palette (A11-24 request) fixed — live region out of the listbox, faint text on the chosen row and the hit badge, Close named 'Close, Esc'; AXE_KNOWN in shell.mjs emptied; 10.3-axe 4/4 pass desktop+phone with axe-core 4.14.1 from scratch; request to search for the light-theme verse badge
 - **sem** — 14 fixed (A4b-20…A4b-38, A10b-01/-11, A9d-09, A2a-27, A2b-39, A4b-35); also A2a-05, A13-13, A9d-01, A13-25 for others; the map /meaning/map, rail files (one request per page), ?hl= arrival on the passage, 'No close passage'; U4 meaning part deferred (sem--search--U4.md); data: run sem after index, then validate_sem.py --current, flows audit-sem-* and 6.4-meaning
 - **explore** — all 22 fixed (0 partly); flows audit-explore 12/12 desktop, 11/11 phone; page test /explore 32/32; design-ui A9d-11/06 and design-css A9b-16 done in explore's files (A9b-16's status line still lists /explore/trends as left: now 0); GlobePage small caps left to timeplace-places (its second run)
@@ -88,7 +88,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 - **songs** — 28 fixed, 1 partly (A9a-06, kg-atlas request), 1 needs-owner (A7a-17), 1 deferred (A7a-30); fidelity songs pass; audit-songs flows 8/8 desktop 7/7 phone; foreign: VersePage.tsx, LecturePage.tsx
 - **me-page** — Follow-up: Songs row in How far you have read; Clear for kept offline texts; Delete my account on /me (lock-server A8b-13). Requests answered; new request gate-client--me-page--A8b-13. tsc clean; audit-me flows 23/23 (+3 new).
 - **me-data** — 14 fixed, 2 partly (A7b-08, A13-24), 1 needs-owner (A7b-03), 1 deferred (A7b-09); My Atlas flows 27/27
-- **gate-client** — 27 fixed, 1 partly (A14-18 shared-computer choice waits a decision), 3 needs-owner (A8b-07, A8b-27 who runs the site + one contact address; A14-22 optional SQL docs/audit/fix/owner/gate-client--A14-22.sql); browser lock suite 35 → 67 checks (67/67 on the tree); locktest.sh gains 'smoke behind the lock'; BEFORE the release: flow 14.5-catalogues must count every part of a domain (request qa-flows--gate-client--A11-12.md, 08:25)
+- **gate-client** — follow-up: vani-lock to the service worker in lockDevice; last-administrator refusal in words in deleteMyAccount; AdminAccessPage crumb to.me() and to.home(); sign-in watermark as the VaniWatermark drawing (A9c-03); e2e_lock 67->69 checks, both new seen to fail on the old build; server lock 188/0, browser lock 76/0 (69+7), flows 11/11, smoke 132/132
 - **lock-server** — second run: security-review items done and checked (neutral preview picture on every address, order rule in every database file and tested, EDGE_CACHE_VERSION in the edge-cache key, short VANI_ACCESS_SECRET warned and unused, loud headers on test SQL and tested); server suite 188/188, db rules 119/119, browser lock 67/0 + 7/0, flows 11/11, smoke behind lock 130/131 (/ask registered after the copy) then 11/11 with /ask; no new migration
 - **highlights** — follow-up: framer-motion removed from all highlights files (CSS starting: + presence.ts way out); QuoteCard on useModal; A9b-33 fixed; requests A9c-09 and A9b-31 answered; new flow audit-hl-A9b-31-quote-card; 17/17 fixed
 - **pipeline** — 16 fixed, 5 partly, 2 upstream (A8b-02, A10e-07), 1 deferred (A6b-17); coverage re-run via build_all: 0 changed; tracker 15.2 correction; owner A8b-02/A8b-01
