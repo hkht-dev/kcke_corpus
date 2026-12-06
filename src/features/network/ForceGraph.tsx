@@ -19,7 +19,9 @@ export interface FGNode {
   more?: boolean;
 }
 export interface FGLink { s: string; t: string; w: number }
-export interface FGNote { x: number; y: number; text: string }
+/** A group's heading on the picture. `align` "start": the text begins at (x, y) and runs outwards to the right; "end":
+    it ends there (a heading beside its group, so that it does not lie back over the group's outer marks); none: centred. */
+export interface FGNote { x: number; y: number; text: string; align?: "start" | "end" }
 export interface FGHandle { focus: (id: string, scale?: number) => void; fit: () => void; zoomBy: (f: number) => void }
 
 interface Props {
@@ -198,7 +200,10 @@ function createEngine(canvas: HTMLCanvasElement, wrap: HTMLDivElement, ctx: Canv
       const x = mode === "target" ? n.d.tx ?? 0 : n.x ?? 0, y = mode === "target" ? n.d.ty ?? 0 : n.y ?? 0, r = n.d.r + 6;
       x0 = Math.min(x0, x - r); x1 = Math.max(x1, x + r); y0 = Math.min(y0, y - r); y1 = Math.max(y1, y + r);
     }
-    for (const a of getProps().notes ?? []) { x0 = Math.min(x0, a.x - 40); x1 = Math.max(x1, a.x + 40); y0 = Math.min(y0, a.y - 10); y1 = Math.max(y1, a.y + 10); }
+    for (const a of getProps().notes ?? []) {
+      const l = a.align === "start" ? 8 : a.align === "end" ? 90 : 40, r = a.align === "start" ? 90 : a.align === "end" ? 8 : 40;
+      x0 = Math.min(x0, a.x - l); x1 = Math.max(x1, a.x + r); y0 = Math.min(y0, a.y - 10); y1 = Math.max(y1, a.y + 10);
+    }
     const pad = Math.min(48, w * 0.06);
     const k = Math.max(0.12, Math.min((w - pad * 2) / Math.max(1, x1 - x0), (h - pad * 2) / Math.max(1, y1 - y0), mode === "target" ? 1.5 : 2.4));
     moveTo(zoomIdentity.translate(w / 2, h / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2), animate);
@@ -323,7 +328,8 @@ function createEngine(canvas: HTMLCanvasElement, wrap: HTMLDivElement, ctx: Canv
     if (p.notes?.length) {
       const font = `600 11px ${sans}`; ctx.font = font;
       for (const a of p.notes) {
-        const [ax, sy] = t.apply([a.x, a.y]); const text = a.text.toUpperCase(); const tw = measure(font, text) + 8;
+        const [px, sy] = t.apply([a.x, a.y]); const text = a.text.toUpperCase(); const tw = measure(font, text) + 8;
+        const ax = a.align === "start" ? px + tw / 2 : a.align === "end" ? px - tw / 2 : px;     // the centre of the text
         // keep a group's note whole inside the canvas (on a phone the graph is narrower than its notes)
         if (ax < -tw / 2 || ax > w + tw / 2 || sy < -10 || sy > h + 10) continue;
         const sx = tw >= w ? w / 2 : Math.min(Math.max(ax, tw / 2), w - tw / 2);

@@ -28,6 +28,9 @@ export interface GalaxyProps {
   fly?: { id: string; tick: number } | null;
   /** px on the right that a detail drawer covers (kept clear when flying) */
   padRight?: number;
+  /** share of the height (0…1) that a details sheet covers at the bottom on a phone: the selected concept is brought to the
+      middle of the part above it (review finding A5a-17: it was centred 16 px under the sheet's top edge) */
+  padBottomShare?: number;
   /** static preview: no zoom, hover or selection */
   teaser?: boolean;
   className?: string;
@@ -35,7 +38,9 @@ export interface GalaxyProps {
 
 const TAU = Math.PI * 2;
 const K_MIN = 0.7, K_MAX = 60;
-const FONT = (bold: boolean) => `${bold ? 600 : 500} ${bold ? 13 : 11.5}px "Inter Variable", ui-sans-serif, system-ui, sans-serif`;
+/** Label size: 13 px for the selected and the largest concepts; the others 11.5 px, and 12 px on a phone (R12). */
+const labelPx = (bold: boolean, small: boolean) => (bold ? 13 : small ? 12 : 11.5);
+const FONT = (bold: boolean, small: boolean) => `${bold ? 600 : 500} ${labelPx(bold, small)}px "Inter Variable", ui-sans-serif, system-ui, sans-serif`;
 const sizeAt = (k: number) => Math.pow(k, 0.42); // points grow slower than the map, so zooming opens up space
 /** Radius in px at zoom 1 of a concept whose mentions sit at `t` (0…1) on the log scale between the least and the most mentioned. */
 export const starRadius = (t: number) => 1.5 + 9.5 * t * t;
@@ -53,12 +58,13 @@ function trace(ctx: CanvasRenderingContext2D, shape: number, x: number, y: numbe
   else { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, TAU); }
 }
 
-export const GalaxyCanvas = memo(function GalaxyCanvas({ stubs, links, pal, colors, shapes, pass, selected = null, onSelect, fly = null, padRight = 0, teaser = false, className }: GalaxyProps) {
+export const GalaxyCanvas = memo(function GalaxyCanvas({ stubs, links, pal, colors, shapes, pass, selected = null, onSelect, fly = null, padRight = 0, padBottomShare = 0, teaser = false, className }: GalaxyProps) {
   const [wrapRef, size] = useSize<HTMLDivElement>();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const tipRef = useRef<HTMLDivElement>(null);
   const zoomRef = useRef<ZoomBehavior<HTMLCanvasElement, unknown> | null>(null);
-  const view = useRef({ t: zoomIdentity as ZoomTransform, hover: -1, raf: 0, anim: 0 });
+  /** `small`: the labels were last measured at the phone size (their widths are measured again when it changes) */
+  const view = useRef({ t: zoomIdentity as ZoomTransform, hover: -1, raf: 0, anim: 0, small: false });
   const reduce = useReducedMotion();
 
   /* ---- per-dataset model: draw order, radii (log scale of mentions), id lookup ---- */
@@ -218,12 +224,14 @@ export const GalaxyCanvas = memo(function GalaxyCanvas({ stubs, links, pal, colo
     // labels: greedy placement, most-mentioned first; more become eligible as the zoom grows
     const placed: number[] = []; const queue: { i: number; x: number; y: number; bold: boolean; color: string; a: number }[] = [];
     const said = new Set<string>();
-    ctx.font = FONT(false); ctx.textBaseline = "middle"; ctx.textAlign = "left";
+    const small = w < 640;
+    if (view.current.small !== small) { view.current.small = small; widths.fill(0); }
+    ctx.font = FONT(false, small); ctx.textBaseline = "middle"; ctx.textAlign = "left";
     const width = (i: number) => widths[i] || (widths[i] = ctx.measureText(text[i]).width);
     const place = (i: number, bold: boolean, color: string, a: number, force: boolean) => {
       const x = X(i), y = Y(i); if (out(x, y, 30)) return false;
       if (!force && said.has(name[i])) return false;
-      const r = rad[i] * grow * (shp(i) ? 1.25 : 1); const fs = bold ? 13 : 11.5; const tw = width(i) * (bold ? 1.17 : 1);
+      const r = rad[i] * grow * (shp(i) ? 1.25 : 1); const fs = labelPx(bold, small); const tw = width(i) * (bold ? 13 / labelPx(false, small) * 1.04 : 1);
       const opts = [x + r + 5, y, x - r - 5 - tw, y, x - tw / 2, y - r - 10, x - tw / 2, y + r + 11];
       for (let o = 0; o < 8; o += 2) {
         const lx = opts[o], ly = opts[o + 1]; const a0 = lx - 3, b0 = ly - fs * 0.66, a1 = lx + tw + 3, b1 = ly + fs * 0.66;
@@ -251,7 +259,7 @@ export const GalaxyCanvas = memo(function GalaxyCanvas({ stubs, links, pal, colo
     }
     ctx.lineJoin = "round"; ctx.lineWidth = 3; ctx.strokeStyle = P.bg;
     for (const bold of [false, true]) {
-      ctx.font = FONT(bold);
+      ctx.font = FONT(bold, small);
       for (const l of queue) { if (l.bold !== bold) continue; ctx.globalAlpha = l.a * 0.85; ctx.strokeText(text[l.i], l.x, l.y); ctx.globalAlpha = l.a; ctx.fillStyle = l.color; ctx.fillText(text[l.i], l.x, l.y); }
     }
     ctx.globalAlpha = 1;
@@ -289,10 +297,14 @@ export const GalaxyCanvas = memo(function GalaxyCanvas({ stubs, links, pal, colo
     return () => { live = false; };
   }, [model, schedule]);
 
-  /* ---- zoom & pan (d3-zoom: wheel, drag, pinch, double-tap) ---- */
+  /* ---- zoom & pan (d3-zoom: wheel, drag, pinch). On a touch screen ONE finger is left to the page, so that it scrolls past
+          the map (review finding A5a-18: a swipe that started on the map never moved the page); two fingers move and zoom
+          the map, a tap still chooses a point (the click below). The canvas allows the browser to pan, not to pinch. ---- */
   useEffect(() => {
     const c = canvasRef.current; if (!c || teaser) return;
-    const z = zoom<HTMLCanvasElement, unknown>().scaleExtent([K_MIN, K_MAX]).on("zoom", (e) => { view.current.t = e.transform; schedule(); });
+    const z = zoom<HTMLCanvasElement, unknown>().scaleExtent([K_MIN, K_MAX])
+      .filter((e: Event) => (e.type.startsWith("touch") ? (e as TouchEvent).touches.length >= 2 : (!(e as MouseEvent).ctrlKey || e.type === "wheel") && !(e as MouseEvent).button))
+      .on("zoom", (e) => { view.current.t = e.transform; schedule(); });
     zoomRef.current = z;
     const s = select(c); s.call(z);
     return () => { s.on(".zoom", null); zoomRef.current = null; };
@@ -322,15 +334,27 @@ export const GalaxyCanvas = memo(function GalaxyCanvas({ stubs, links, pal, colo
     animateTo(zoomIdentity.translate(cx - ((cx - t.x) * k) / t.k, cy - ((cy - t.y) * k) / t.k).scale(k), true);
   }, [animateTo]);
 
-  // fly to a concept on request (search, list, related links, deep link)
+  // the part of the map that a details panel leaves free: on the right (beside it) and above it (a phone's sheet)
   const ready = size.w > 0 && size.h > 0;
+  const freeW = size.w - padRight, freeH = size.h - (padBottomShare > 0 ? Math.round(size.h * padBottomShare) + 8 : 0);
+  // the selected concept stays in the free part: a point chosen by a tap under the panel is brought to its middle at the
+  // same zoom (declared before the flight below, which replaces this move when both start together)
+  useEffect(() => {
+    if (teaser || !ready || selectedIdx < 0) return;
+    const { bx, by } = data.current.geo; const t = view.current.t; const m = 28;
+    const x = bx[selectedIdx] * t.k + t.x, y = by[selectedIdx] * t.k + t.y;
+    if (x >= m && x <= freeW - m && y >= m && y <= freeH - m) return;
+    animateTo(zoomIdentity.translate(freeW / 2 - bx[selectedIdx] * t.k, freeH / 2 - by[selectedIdx] * t.k).scale(t.k));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedIdx, freeW, freeH, ready]);
+  // fly to a concept on request (search, list, related links, deep link): it lands in the middle of the free part
   const flyTick = fly?.tick ?? 0;
   useEffect(() => {
     if (!fly || teaser || !ready) return;
     const i = data.current.model.index.get(fly.id); if (i == null) return;
-    const { w, h } = data.current.size; const { bx, by } = data.current.geo;
+    const { w } = data.current.size; const { bx, by } = data.current.geo;
     const k = Math.min(K_MAX, Math.max(view.current.t.k, w < 640 ? 5 : 7));
-    animateTo(zoomIdentity.translate((w - padRight) / 2 - bx[i] * k, h / 2 - by[i] * k).scale(k));
+    animateTo(zoomIdentity.translate(freeW / 2 - bx[i] * k, freeH / 2 - by[i] * k).scale(k));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [flyTick, ready]);
 
@@ -371,7 +395,7 @@ export const GalaxyCanvas = memo(function GalaxyCanvas({ stubs, links, pal, colo
           else if (e.key === "0") { e.preventDefault(); animateTo(zoomIdentity); } else if (e.key === "Escape") onSelect?.(null);
         },
       })}>
-      <canvas ref={canvasRef} role="img" aria-label={`Point-cloud map of ${nf(n)} concepts`} className="block h-full w-full" style={{ touchAction: teaser ? "auto" : "none", cursor: teaser ? "inherit" : "grab" }}
+      <canvas ref={canvasRef} role="img" aria-label={`Point-cloud map of ${nf(n)} concepts`} className="block h-full w-full" style={{ touchAction: teaser ? "auto" : "pan-x pan-y", cursor: teaser ? "inherit" : "grab" }}
         onPointerMove={teaser ? undefined : (e) => { if (e.pointerType === "touch" || e.buttons) return; const [x, y] = local(e); setHover(hit(x, y)); }}
         onPointerLeave={teaser ? undefined : () => setHover(-1)}
         onClick={teaser ? undefined : (e) => { const [x, y] = local(e); const i = hit(x, y); onSelect?.(i >= 0 ? stubs[i].id : null); }} />
