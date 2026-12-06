@@ -213,11 +213,12 @@ export function LensBanner({ className }: { className?: string }) {
       </span>
       <span aria-hidden className="text-faint">·</span>
       <button type="button" onClick={clearLens} className={cn("inline-flex items-center px-1 font-medium text-accent underline-offset-4 hover:underline max-sm:min-w-11 max-sm:justify-center", TOUCH_H)}>Clear</button>
-      <span aria-hidden className="text-faint">·</span>
+      <span aria-hidden className="text-faint max-sm:hidden">·</span>
       <button type="button" onClick={() => void copyLink()} data-lens-copy title="Copy the address of this page with the period in it"
         className={cn("inline-flex items-center gap-1 px-1 font-medium text-accent underline-offset-4 hover:underline", TOUCH_H)}>
         <Link2 aria-hidden className="size-3.5" />
-        {copied === true ? "Link copied" : copied === false ? "Could not copy" : "Copy link with this period"}
+        {copied === true ? "Link copied" : copied === false ? "Could not copy"
+          : <>Copy link<span className="max-sm:hidden"> with this period</span></>}
       </button>
     </div>
   );

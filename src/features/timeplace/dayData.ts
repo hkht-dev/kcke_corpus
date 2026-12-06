@@ -14,10 +14,10 @@
    before and after the files arrive, and are only lighter after. The files' types: DayRecords … TimeCounts in
    src/lib/types.ts. */
 import { useMemo } from "react";
-import { useQueries, useQuery, type UseQueryResult } from "@tanstack/react-query";
+import { useQueries, useQuery, type QueryClient, type UseQueryResult } from "@tanstack/react-query";
 import { getJSON, indexUrl, useManifest } from "@/lib/data";
-import type { DayRecords, Days, LectureStub, LetterStub, OnThisDayFile, TimeCounts, YearDays } from "@/lib/types";
-import { isIso, partialDate } from "./shared";
+import type { DayRecords, Days, LectureStub, LetterStub, OnThisDayFile, TimeCounts, TimelineRow, YearDays } from "@/lib/types";
+import { isIso, laneOfCat, partialDate, splitRecordings } from "./shared";
 
 /** The records under one key (a date; a month or a year for records dated only so far). */
 export interface Recs { L: LectureStub[]; T: LetterStub[]; place: string | null }
@@ -150,4 +150,111 @@ export function useMonthDayRecords(md: string): MonthDayRecs {
     return Object.keys(lists.days!).filter((d) => isIso(d) && d.slice(5) === md).sort().map((d) => [d, fromLists(lists.days![d], lists.lm!, lists.tm!)]);
   }, [ok, failed, small.data, md, lists.ready, lists.days, lists.lm, lists.tm]);
   return { days, error: failed ? lists.error : null, from: days ? (failed ? "lists" : "files") : null };
+}
+
+/* ------------------------------------------------------------------ the timeline */
+/* The timeline draws every dated record of thirty-one years, but shows a record's full row (its kind, words, snippet)
+   only in a list row, a tooltip or a download. From the small files it therefore reads index/timeline.json — one short
+   row per letter and recording: [id, date, lane, title or recipient, place name, the note of a file without a
+   transcript] — and turns each row into a stand-in record ("thin"), and fetches the year file (days/<yyyy>.json) of a
+   record only when its full row is shown. A stand-in never reaches a list row: the page waits for the full row, and
+   until then names no kind (as it does for a short talk file not yet read), never a guessed one. */
+interface Thin { year: string; lane: number; note?: string }
+const THIN = new WeakMap<LectureStub | LetterStub, Thin>();
+/** The stand-in's facts when the record was read from timeline.json; undefined for a full row. */
+export const thinOf = (l: LectureStub | LetterStub): Thin | undefined => THIN.get(l);
+/** Lanes 1 and 2 each hold one category; lanes 3 and 4 hold several, so their stand-ins carry none (it is never shown). */
+const LANE_CAT = ["", "regular_class", "morning_walk", "", ""];
+/** The category of a stand-in when its lane says it exactly ("regular_class", "morning_walk"), else "". */
+export const thinCat = (t: Thin) => LANE_CAT[t.lane] ?? "";
+/** The lane of any record (0 letters … 4 other talks): a stand-in's from its row, a full row's from its category. */
+export const laneOfRecord = (l: LectureStub | LetterStub) => THIN.get(l)?.lane ?? ("col" in l ? laneOfCat(l.cat) : 0);
+
+const thinCache = new WeakMap<TimelineRow[], { talks: LectureStub[]; letters: LetterStub[] }>();
+function thinRecords(rows: TimelineRow[]) {
+  let got = thinCache.get(rows); if (got) return got;
+  const talks: LectureStub[] = [], letters: LetterStub[] = [];
+  for (const r of rows) {
+    if (!Array.isArray(r)) continue;
+    const [id, date, lane, title, place, note] = r;
+    if (typeof id !== "string" || typeof date !== "string" || !/^\d{4}(-\d{2}){0,2}$/.test(date) || ![0, 1, 2, 3, 4].includes(lane)) continue;
+    const full = isIso(date); const when = full ? { d: date } : { d: null, dp: date };
+    const t: Thin = { year: date.slice(0, 4), lane, ...(typeof note === "string" ? { note } : {}) };
+    if (lane === 0) {
+      const l: LetterStub = { id, ...when, loc: place ?? null, place: null, to: title ?? "", toSlug: "", wc: 0, sn: "", refs: [] };
+      THIN.set(l, t); letters.push(l);
+    } else {
+      const l: LectureStub = { id, col: "CONV", t: title ?? "", ...when, loc: place ?? null, place: null, cat: thinCat(t), wc: 0, ns: 0, refs: [], qa: false, sp: [], ...(t.note != null ? { nt: t.note } : {}) };
+      THIN.set(l, t); talks.push(l);
+    }
+  }
+  thinCache.set(rows, (got = { talks, letters }));
+  return got;
+}
+
+/** A full row found in a year file, with the number of other files of the same recording ("filed in N files"). */
+export interface FullRecord { l: LectureStub | LetterStub; also: number }
+const yearIndex = new WeakMap<YearDays, Map<string, FullRecord>>();
+function indexYear(f: YearDays) {
+  let m = yearIndex.get(f); if (m) return m;
+  m = new Map();
+  for (const r of Object.values(f)) {
+    for (const l of r.L ?? []) if (!l.dupOf) m.set(l.id, { l, also: 0 });
+    for (const l of r.T ?? []) m.set(l.id, { l, also: 0 });
+  }
+  for (const r of Object.values(f)) for (const l of r.L ?? []) { const first = l.dupOf ? m.get(l.dupOf) : undefined; if (first) first.also++; }
+  yearIndex.set(f, m);
+  return m;
+}
+const yearFile = (y: string, on: boolean) => smallFile<YearDays>(`days/${y}.json`, on);
+/** The full rows of the given stand-ins (fetched by year, each year file once); full rows passed in are returned as they are. */
+export async function loadFullRecords(qc: QueryClient, ls: (LectureStub | LetterStub)[]): Promise<Map<string, FullRecord>> {
+  const out = new Map<string, FullRecord>(); const years = new Map<string, (LectureStub | LetterStub)[]>();
+  for (const l of ls) { const t = THIN.get(l); if (!t) out.set(l.id, { l, also: 0 }); else { const a = years.get(t.year); if (a) a.push(l); else years.set(t.year, [l]); } }
+  await Promise.all([...years].map(async ([y, want]) => {
+    try {
+      const m = indexYear(await qc.fetchQuery(yearFile(y, true)));
+      for (const l of want) { const f = m.get(l.id); if (f) out.set(l.id, f); }
+    } catch { /* the year file failed: these records keep their stand-in, and their kind stays unnamed */ }
+  }));
+  return out;
+}
+/** The full row of one record: at once for a full row, after its year file has arrived for a stand-in (undefined until then, or when it fails). */
+export function useFullRecord(l: LectureStub | LetterStub): FullRecord | undefined {
+  const t = THIN.get(l);
+  const q = useQuery(yearFile(t?.year ?? "", !!t));
+  return useMemo(() => (!t ? { l, also: 0 } : q.data ? indexYear(q.data).get(l.id) : undefined), [t, l, q.data]);
+}
+
+export interface TimelineRecs {
+  /** talks as recordings (a second file of a recording is left out), letters — full rows or stand-ins; undefined while loading */
+  talks?: LectureStub[]; letters?: LetterStub[];
+  /** the second files keyed by the recording they repeat (complete lists only; from the files, each row counts its own) */
+  second?: Map<string, LectureStub[]>;
+  /** [talks, letters] without any date — from counts.json; null when the page counts them from the lists itself, or cannot */
+  undated: readonly [number, number] | null;
+  isLoading: boolean; error: Error | null; from: Source | null;
+}
+const splitOnce = new WeakMap<LectureStub[], ReturnType<typeof splitRecordings>>();
+/** Every dated record for the timeline: timeline.json (+ counts.json for the undated) once the manifest names the small
+    files, the complete lists until then or whenever timeline.json fails. */
+export function useTimelineRecords(): TimelineRecs {
+  const has = useHasFiles();
+  const tl = useQuery(smallFile<TimelineRow[]>("timeline.json", has === true));
+  const cnt = useQuery(smallFile<Partial<TimeCounts>>("counts.json", has === true));
+  const failed = has === false || tl.isError || (!!tl.data && !Array.isArray(tl.data));
+  const lec = useQuery(listFile<LectureStub[]>("lectures.json", failed));
+  const let_ = useQuery(listFile<LetterStub[]>("letters.json", failed));
+  const thin = useMemo(() => (!failed && Array.isArray(tl.data) ? thinRecords(tl.data) : null), [failed, tl.data]);
+  const split = useMemo(() => {
+    if (!failed || !lec.data) return null;
+    let s = splitOnce.get(lec.data); if (!s) splitOnce.set(lec.data, (s = splitRecordings(lec.data)));
+    return s;
+  }, [failed, lec.data]);
+  const u = cnt.data?.undated;
+  const undated = !failed && Array.isArray(u) && u.length === 2 ? [Number(u[0]) || 0, Number(u[1]) || 0] as const : null;
+  if (!failed) return { talks: thin?.talks, letters: thin?.letters, undated, isLoading: !thin, error: null, from: thin ? "files" : null };
+  const error = (lec.error ?? let_.error ?? null) as Error | null;
+  const ready = !!(split && let_.data);
+  return { talks: split?.talks, second: split?.second, letters: let_.data, undated: null, isLoading: !ready && !error, error, from: ready ? "lists" : null };
 }

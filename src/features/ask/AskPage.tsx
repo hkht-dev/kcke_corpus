@@ -45,7 +45,7 @@ type State =
   | { s: "empty"; question: string; why: Empty }
   | { s: "done"; question: string; a: Answer }
   | { s: "error"; question: string; error: unknown };
-type Sim = { s: "idle" | "busy" } | { s: "done"; items: Similar[] } | { s: "error" };
+type Sim = { s: "idle" } | { s: "busy" } | { s: "done"; items: Similar[] } | { s: "error" };
 
 /* ------------------------------------------------------------------------------------------------ the files */
 const DAY = { staleTime: Infinity, gcTime: 30 * 60_000 } as const;

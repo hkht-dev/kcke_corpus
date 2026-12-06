@@ -58,6 +58,26 @@ already received and hashed — no second request), `--pipeline--A6a-14` (decima
 - Last run, on a scratch build of 07:38 UTC with every change above: the eight flows plus rows 9.1, 9.2, 9.4, 11.8 —
   15/15 pass on desktop, 13/13 on the phone (2 desktop-only skipped); whole-tree type check 0 errors (07:39).
 
+## Second session — 08:47–08:52 UTC, 6 Dec 2026 (another account; scratch `/tmp/claude-0/s/494554464780/scratchpad/b/provenance`, port 5508, stopped)
+
+Took over from the record above ("nothing in progress"; the package was still "running" in the register). Checked the
+present tree after release 15's data: whole-tree type check 0 errors, `changelog.py check` exit 0, all nine requests
+received still answered, no new request. The eight flows found two faults that release 15's data had brought out:
+
+- `audit-prov-open-data` (A6a-07): four new families on disk had no card — `index/changes/` (the full record of each
+  sync, written by the sync since 08:03 UTC; the change-log entry names it in `detail`), `index/privacy.json` (the
+  sync's privacy report — file, key, kind, never a value), `kg/gone.json` and `kg/concepts/redirects.json`. Cards added
+  in `OpenData.tsx`; the `changes/` card is shown only when a change-log entry names a detail file (its example is the
+  newest one), so it never asks for a file that may answer 404. `detail?: string` added to `GuardedEntry`
+  (`syncGuard.tsx`). The flow now also holds the `changes/` card to that rule.
+- `audit-prov-whatsnew-figures`: the first entry with `byFolder` ({folder: {added, changed, removed}}) arrived; the
+  flow's rule gave the whole folder record where the page (rightly) shows its count for one kind. Fixed in the flow only.
+
+Checked on a scratch build of 08:50 UTC: the eight flows 8/8 desktop, 7/7 phone (1 desktop-only skipped); "Try it" on
+the four new cards answers 200, no console error; smoke `/about,/whats-new,/open-data,/source` 18/18 in three themes,
+12/12 on the phone; type check 0 errors. A6a-07 marked `fixed` again with this note. Counts unchanged: 18 fixed, 1
+deferred, 2 needs-owner.
+
 ## Left / for the coordinator
 
 - Nothing in progress. Two findings wait on the owner (A10e-16, A12-18), one is deferred (A6a-32), as above.
