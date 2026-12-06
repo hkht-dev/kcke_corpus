@@ -20,7 +20,33 @@ Builder 4 rebuilds the port **directly in the real `scripts/build_index.py`** (c
 and in `scripts/overrides/`, so that the coordinator's saves keep it. Scratch (checks and outputs only):
 `/tmp/claude-0/s/341990495187/scratchpad/index-b/`.
 
-### State — 15:10 UTC: started; phase 1 (edits and light checks only, release 15 testing)
+### State — 15:18 UTC: all 8 changes in the real file (compiles); waiting for RELEASE15_CUT for the scratch run
+
+Done in `scripts/build_index.py` (complete Edits, `py_compile` after each) and `scripts/overrides/`:
+1. `_MARK_REPAIR` = talks-text's `clean()` of now (`src/features/lectures/lib.ts` line 394), all 9 rules in its order;
+   JavaScript's `\s`/`\S` as `_JS_WS`, `\b` as `(?![A-Za-z0-9_])`, `\p{Lu}`/`\p{Ll}` as classes built from
+   `unicodedata` (`_category_class`). Checked on the examples of the comment (the same output as the page's rules).
+2. A2a-09 `talk_title()`: 52 titles of today's `lectures.json` take the restored form (15 file-name forms, 37
+   proofreading placeholders); the source's title is `ts` on the row; `build_report.json → lectures.titlesRestored`.
+3. A2a-08: title rules after the file code (`KIND_BY_TITLE_ANY`, `KIND_BY_TITLE_LATE`; 45 of today's 411 "Class" files of
+   the conversation collection) + the reviewed list `scripts/overrides/talk_kinds.json` (13: the 6 of builder 3 —
+   Sai Baba article now `discussion` — and the 7 song/kīrtana files with shared-text's new kinds `song`, `kirtana`,
+   answered 09:24); `TALK_KINDS` = the keys of `CAT_LABEL`; problems → `lectures.kindsReviewedList`. Expected 58 kind
+   changes (45 + 13; builder 3 had 52 before the seven).
+4. A10b-34 / A2b-25: `person_parts` drops the cut last name of a list cut by "..."; `_name_like` takes "Title Name"
+   (a title alone or letters after a name — "Mr.", "M.A.", "MBBS. DTM" — is no name); `cut_list_more()` completes the
+   cut name from the address, reads on after "TO:" where the address repeats the list, takes "Name (legal name)" names,
+   else (as before) the address names known elsewhere. On the four letters: MUKUNDA 28, JANAKI 21, RAMESVARA 12,
+   NALINIKANTA 13; on `letters.json → to` 8 strings split otherwise than before (Kimmel, "Dr. Singhal, Mr. Saraf, …").
+5. One `who` per `whoSlug` (the spelling the transcripts use most; with diacritics first) — `qa.askerSpellingUnified`.
+6. A2b-14: `kind` on people pages from `scripts/overrides/recipient_kinds.json` (reviewed again: 141 pages of today's
+   index — office 79, group 54, document 4, unknown 4 incl. "Sir"; to be checked against the new pages in phase 2);
+   `figures.persons`; `build_report.json → people.notPersons`.
+7. A9c-08 `time_files()`: days/, onthisday/, counts.json, timeline.json in the agreed shapes; `nt` (=`transcript_note()`,
+   16 files of today's mirror) on the talk rows; `manifest.timeFiles`.
+8. A9c-02 `reading_files()`: xrefstubs/ beside every xref shard, lectures/y/ and letters/y/ (1947–1977 + undated);
+   `manifest.xrefStubs` / `.yearFiles`; `build_report.json → readingFiles`.
+A run over a 172-file sample of the mirror (`…/index-b/mini/`, 1.2 s) writes every new file and field as intended.
 
 ## Second run — builder 3 (this account), from 08:47 UTC
 
