@@ -1,5 +1,5 @@
 /* /read/:book — table of contents with a citation heat map. */
-import { useMemo } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import { Link, Navigate, useLocation, useParams, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { BookOpen, Clock, Flame, Footprints, Search } from "lucide-react";
@@ -69,6 +69,13 @@ function BeforeTheChapters({ book }: { book: string }) {
     </section>
   );
 }
+
+/** Whether the window is phone-sized (below Tailwind's `sm`, 40rem): the heat map is then drawn as a picture only, so
+ *  that no hidden copy of its chapter links stays in the page before the list of chapters. */
+const PHONE = "(max-width: 39.98rem)";
+const usePhone = () => useSyncExternalStore(
+  (changed) => { const m = window.matchMedia(PHONE); m.addEventListener("change", changed); return () => m.removeEventListener("change", changed); },
+  () => window.matchMedia(PHONE).matches, () => false);
 
 /** The citation heat map's cells: links from `sm` up; on a phone a picture — 16 px cells set edge to edge are no
  *  targets for a thumb (R12), and the list of chapters below has a full-size row for each (review finding A1a-22). */
@@ -180,8 +187,8 @@ function Contents({ book }: { book: string }) {
               ))}
             </ul>
           </div>
-          <HeatCells groups={groups} tabbed={tabbed} current={group?.key} scale={scale} onGroup={(g) => setSp({ g }, { replace: true })} />
-          <HeatCells groups={groups} tabbed={tabbed} current={group?.key} scale={scale} onGroup={(g) => setSp({ g }, { replace: true })} picture />
+          {/* links, or on a phone the picture (usePhone) */}
+          <HeatCells groups={groups} tabbed={tabbed} current={group?.key} scale={scale} onGroup={(g) => setSp({ g }, { replace: true })} picture={phone} />
           <p className="mt-3 text-xs text-muted sm:hidden">Each cell is a chapter; the chapters are listed below.</p>
         </section>
       )}
