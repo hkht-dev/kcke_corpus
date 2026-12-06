@@ -15,31 +15,33 @@ What answers it:
 | summary statistics | `/pipeline` (all collections) and `/pipeline/:collection`; `<PipelineTeaser>` on the home page |
 
 Stage 3 is the source corpus (`public/corpus/stage3/**`, 32,705 JSON files). Stage 4 is the set of knowledge-graph
-files extracted from it by AI (`data/stage4/**`, 50,933 JSON files, 5,964,768,577 bytes at `4dae31fe7d87`). **Every stage 4 file is
+files extracted from it by AI (`data/stage4/**`, 50,977 JSON files, 5,969,366,183 bytes at `3026e50e40f0`). **Every stage 4 file is
 AI-extracted and pending review**; the pages say so wherever stage 4 is shown, and nothing from stage 4 is presented
 as a quotation of Śrīla Prabhupāda. Nothing described here writes into `public/corpus/stage3/` or `data/stage4/`.
 
-## Numbers (stage 4 at `zelarhq/kkce-kg-poc@4dae31fe7d87`, tables built 2026-12-05 21:10 UTC through `scripts/build_all.py`)
+## Numbers (stage 4 at `zelarhq/kkce-kg-poc@3026e50e40f0`, tables built 2026-12-06 08:07 UTC through `scripts/build_all.py`)
 
-> The figures in this document were copied by hand from `public/index/stage4/summary.json` (`generatedAt`
-> 2026-12-05T21:10:23Z, `source.commit` 4dae31fe7d87) and no script refreshes them. The pages read that file, so they
+> The figures in this document were copied by program from `public/index/stage4/summary.json` (`generatedAt`
+> 2026-12-06T08:07:15Z, `source.commit` 3026e50e40f0) and no script refreshes them. The pages read that file, so they
 > are always current; before quoting a figure from here, compare `generatedAt` and `source.commit` with the file.
 
 | Collection | Stage 3 files | With all their stage 4 | Without | Parts found / expected | Stage 4 files | Bytes |
 | --- | ---: | ---: | ---: | --- | ---: | ---: |
 | Verses & purports | 20,301 | 20,301 (100%) | 0 | 20,301 / 20,301 verses | 20,301 | 2,014,028,974 |
 | Lectures & conversations | 3,854 | 3,854 (100%) | 0 | 23,773 / 23,773 segments | 22,949 | 2,987,848,941 |
-| Letters | 6,582 | 6,538 (99.3%) | 44 | 6,538 / 6,582 letters | 6,538 | 752,928,870 |
+| Letters | 6,582 | 6,582 (100%) | 0 | 6,582 / 6,582 letters | 6,582 | 757,526,476 |
 | Prose books | 402 | 402 (100%) | 0 | 1,145 / 1,145 chunks | 1,145 | 209,961,792 |
 | Vaiṣṇava songs | 1,566 | 0 (not extracted yet) | 1,566 | 0 / 1,731 chunks | 0 | 0 |
-| **All** | **32,705** | **31,095 (95.1%)** | **1,610** | **51,757 / 53,532** | **50,933** | **5,964,768,577** |
+| **All** | **32,705** | **31,139 (95.2%)** | **1,566** | **51,801 / 53,532** | **50,977** | **5,969,366,183** |
 
 How it got here: stage 4 at `1bca1210a` had 50,868 files (31,032 stage 3 files with their stage 4; 2 lectures and 105
 letters without). Commit `4e46cc2a89e2` added 21 files — 17 letters and the 4 segments of the Toronto initiation address
-of 18 June 1976 (`760618_CONV_TORONTO_B`) — 50,889 files, 88 letters without. Commit `4dae31fe7d87` (synced 21:09 UTC)
-added 44 letter files (1 of October, 16 of November 1974; 7 of March, 11 of April 1975; 7 of November, 2 of December
-1976) and changed or removed none. No stage 3 or stage 4 file has changed upstream since (checked on 6 December against
-the source at `e08b4597e`).
+of 18 June 1976 (`760618_CONV_TORONTO_B`) — 50,889 files, 88 letters without. Commit `4dae31fe7d87` (synced 21:09 UTC
+on 5 Dec) added 44 letter files (1 of October, 16 of November 1974; 7 of March, 11 of April 1975; 7 of November, 2 of
+December 1976). Commit `3026e50e40f0` (04:43 UTC on 6 Dec, synced 08:03) added the last 44 (3 of November and 30 of
+December 1974, 1 of January and 10 of May 1975): since then every letter has its stage 4 file. Neither commit changed
+or removed a file (`public/index/changelog_stage4.json`). Stage 3 has not changed upstream since commit `b25a86038f61`
+(5 Dec, 17:15 UTC; the sync of 6 Dec 07:52 found the branch at `3026e50e40f0`).
 
 * No stage 3 file has only part of its stage 4 files (partial: 0).
 * Lectures: segments are counted once per stage 3 file. The 138 alias twins share their 825 segments with the file
@@ -53,14 +55,15 @@ the source at `e08b4597e`).
   15 marked `orphan` ("id no longer declared by any manifest — duplicate content, kept under the twin id":
   `691224_CONV_BOSTON_S02`…`S12` and `760618_CONV_TORONTO_B_S05`…`S08`) and 4 marked `wrong` ("id held another
   recording's text after a segment_id collision": `760618_CONV_TORONTO_B_S01`…`S04`; the mirror now holds new
-  extractions under these four names). **The mirror leaves `_quarantine/` out, so this list is read from a separate copy
-  of the source repository** (`orphans.json → quarantined.source` is `fallback`; the page says where the list comes
-  from). Checked on 6 December with `git ls-tree` in a clone of the source: at `4dae31fe7d87` (and at the newer
-  `e08b4597e`) `data/stage4/_quarantine/` holds exactly these 19 files and its README.
+  extractions under these four names). **The mirror leaves `_quarantine/` out; the sync records its names, sizes and
+  reasons in `data/stage4_quarantine.json`, and the list is read from that record** (`orphans.json →
+  quarantined.source` is `record`, with the record's `commit`, `3026e50e40f0` today; the page says where the list comes
+  from). Until a sync has written the record, the previous run's list is carried over unchanged (`source` `folder`,
+  `carried: true`). The record of 08:03 on 6 Dec holds exactly these 19 files and the README.
 * Songs: there is no stage 4 folder for songs. 1,547 songs (1,731 chunks) wait for extraction; 19 are marked upstream as
   not to be extracted (15 link only, 2 content duplicates, 2 not extracted) and have no chunks.
-* Sizes on the pages use 1024-based units like the source browser (`s4Bytes` in `src/lib/stage4.ts`), so 5,964,768,577
-  bytes reads "5.56 GB".
+* Sizes on the pages use decimal units (kB, MB, GB = 1,000ⁿ bytes; `s4Bytes` in `src/lib/stage4.ts`), so 5,969,366,183
+  bytes reads "5.97 GB".
 
 The numbers are never typed into the pages: they are read from `public/index/stage4/summary.json`.
 
@@ -100,7 +103,8 @@ Every stage 4 file is also opened and the source it states in its own JSON is co
 * The id field that decides the link agrees with the file name in all files except **2 lecture files**, which state
   their segment id without diacritics: `740212_BG_4_4_VṚNDĀVANA_S08` (states `740212_BG_4_4_VRNDAVANA_S08`) and
   `740810_SB_1_5_29_VṚNDĀVANA_S01`. No stage 3 file has the stated id, so the file name was followed.
-* Secondary id fields differ more often, without consequence for the links (per-field counts at `4dae31fe7d87`:
+* Secondary id fields differ more often, without consequence for the links (per-field counts at `3026e50e40f0`, the
+  same as at `4dae31fe7d87`:
   `summary.json → report.statedIds`): 201 verse files give a verse *range* as `source_hierarchy.verse_id`
   (`BG_10_04` → `BG_10_04_05`; 2 of them, `BG_1_16` and `BG_1_32`, also as `source_id`); `source_record.source_id`
   differs in 862 lecture files — it names the lecture instead of the segment in 797, the id of another recording of
@@ -116,61 +120,70 @@ Status of one stage 3 file (`S4Status`):
 | --- | --- |
 | `complete` | every part has a stage 4 file |
 | `partial` | some parts have one (none today) |
-| `missing` | none has one, although the collection has a stage 4 folder (44 letters at `4dae31fe7d87`) |
+| `missing` | none has one, although the collection has a stage 4 folder (none at `3026e50e40f0`; 44 letters at `4dae31fe7d87`) |
 | `pending` | "not extracted yet": the collection has no stage 4 folder (songs) |
 | `excluded` | "not to be extracted": the stage 3 file has no chunks by upstream decision (19 songs) |
 
-A stage 4 file that exists but holds no concept node and no claim node counts as existing and is flagged `empty`
-(81 files: 63 lecture segments and the one stray `_rejected_empty` lecture file described above, 14 prose chunks, 3
-letters; `summary.json` gives lectures 64 because it counts the stray file too). The reasons such files give for themselves include a
-chunk that is only a book or chapter title, a segment without transcript, and audio-only Bengali or Hindi.
+A stage 4 file that exists but holds no concept node and no claim node counts as existing and is flagged `empty`.
+`summary.json` gives both bases: `empty` counts stage 4 files — 81: 64 in the talks (63 talk segments and the one stray
+`_rejected_empty` file described above), 14 prose chunks, 3 letters — and `emptyParts` counts parts — 80 (talks 63
+segments). `flagged` gives, per collection and flag, how many texts carry it: talks with an empty segment 63, talks
+whose files lack a standard section 79 (for 75 files: alias twins share their files), prose chapters 20 (for 21
+files), letters 35. The reasons empty files give for themselves include a chunk that is only a book or chapter title,
+a segment without transcript, and audio-only Bengali or Hindi.
 
 ## `scripts/build_coverage.py`
 
 ```
-python3 scripts/build_coverage.py [--stage3 DIR] [--stage4 DIR] [--out DIR] [--jobs 3] [--cache FILE] [--commit SHA] [--limit N] [--quiet]
+python3 scripts/build_coverage.py [--stage3 DIR] [--stage4 DIR] [--out DIR] [--jobs 3] [--cache FILE] [--commit SHA]
+                                  [--quarantine FILE] [--limit N] [--quiet]
 ```
 
 | Option | Default | |
 | --- | --- | --- |
 | `--stage3` | `public/corpus/stage3` | read only |
-| `--stage4` | `data/stage4`; the copy named by `KCKE_STAGE4_FALLBACK` when `data/stage4` is absent or holds fewer files | read only |
+| `--stage4` | `data/stage4` (a clone named by `KCKE_STAGE4_FALLBACK` only when that variable is set and `data/stage4` is missing or holds fewer files; it has no default) | read only |
 | `--out` | `public/index/stage4` | the only place written |
 | `--jobs` | 3 | worker processes |
 | `--cache` | none | a JSON file with per-file results (keyed by name, size, mtime): a re-run reads only new or changed files |
 | `--commit` | recorded in `data/SOURCE_stage4.json`, else `public/corpus/SOURCE.json` | written into `summary.json` |
+| `--quarantine` | `data/stage4_quarantine.json` | the sync's record of upstream's `_quarantine/` (read only) |
 | `--limit N` | – | debugging: first N files of each folder; writes nothing unless `--out` is given |
 
 * Pure standard library. `scripts/build_all.py` runs it as the `coverage` builder with `--stage3 --stage4 --out --commit`
-  and records the run in `public/index/build_state.json`; `python3 scripts/build_all.py --only coverage` is the way to
-  rebuild so that the index counts as current. The builder's key includes the hash of this script and of the stage 3
-  and stage 4 checksum lists, so an edit to the script or a sync that changes files makes `coverage` stale again
-  (`python3 scripts/build_all.py --list` shows it).
+  and records the run in `public/index/build_state.json` only when `scripts/validate_coverage.py` (read only: checks
+  the index against itself and against both mirrors, every figure derived a second way; exit 1 on any difference)
+  passes; `python3 scripts/build_all.py --only
+  coverage` is the way to rebuild so that the index counts as current. The builder's key includes the hash of this
+  script, of the stage 3 and stage 4 checksum lists, the stage 4 commit and the quarantine record, so an edit to the
+  script or a sync that changes files makes `coverage` stale again (`python3 scripts/build_all.py --list` shows it).
 * Idempotent: a file is rewritten only when its bytes change, files that no longer belong are removed, and
   `generatedAt` is kept when nothing else changed (`summary.fingerprint`). An unchanged tree gives
   "0 written, 503 unchanged".
 * Defensive: an unreadable or malformed file is counted and listed, never fatal.
-* Time: 31 s for a cold run that parses all 5.96 GB of stage 4 JSON (measured through `build_all.py`,
-  3 workers on 4 cores, files in the operating system's cache); 8–14 s with a warm `--cache`. The first cold run on a
-  machine under heavy load took several minutes.
-* `_quarantine/` is read from `data/stage4/_quarantine` when present, else from the fallback copy; when neither is
-  readable the list of the previous run is carried over and marked as such in `orphans.json` (`quarantined.source`).
+* Time: 31 s for a cold run that parses all of stage 4 (5.96 GB then; measured through `build_all.py`, 3 workers on 4
+  cores, files in the operating system's cache); 8–14 s with a warm `--cache`. On a machine under heavy load a cold run
+  takes minutes: the data run of 6 Dec 08:07 took 94 s (`summary.json → report.seconds`).
+* `_quarantine/` is read, in this order, from the folder itself when the stage 4 tree given holds it (a clone), from
+  the sync's record `data/stage4_quarantine.json` (`--quarantine`), from the clone `KCKE_STAGE4_FALLBACK` names (if
+  set); else the list of the previous run is carried over unchanged and marked `carried` in `orphans.json`
+  (`quarantined.source` says `folder` or `record`).
 
-### Output: `public/index/stage4/` (503 files, 11,540,093 bytes at `4dae31fe7d87`)
+### Output: `public/index/stage4/` (503 files, 11,546,627 bytes at `3026e50e40f0`)
 
 | File | Bytes | Content |
 | --- | ---: | --- |
-| `summary.json` | 120,594 | totals, per-collection numbers and breakdowns, group sets for the coverage maps, the machine-readable report |
+| `summary.json` | 120,892 | totals, per-collection numbers and breakdowns, group sets for the coverage maps, the machine-readable report |
 | `verses.json` | 1,308,787 | one column-oriented row per stage 3 file ("rows file") |
 | `lectures.json` | 547,704 | same |
-| `letters.json` | 717,011 | same |
-| `prose.json` | 45,714 | same |
+| `letters.json` | 717,235 | same |
+| `prose.json` | 45,741 | same |
 | `songs.json` | 177,864 | same |
-| `detail/{kind}/{shard}.json` | 495 files, 8,542,341 in all; median 7,890, largest 184,912 | every stage 3 file of the shard with each of its parts and all 22 counts |
-| `missing.json` | 60,032 | ids without (or with partial) stage 4, per collection |
-| `orphans.json` | 20,046 | orphans, unexpected file names, unreadable files, quarantined files, alias twins, id disagreements |
+| `detail/{kind}/{shard}.json` | 495 files, 8,549,680 in all; median 7,910, largest 185,622 | every stage 3 file of the shard with each of its parts and all 22 counts |
+| `missing.json` | 58,628 | ids without (or with partial) stage 4, per collection |
+| `orphans.json` | 20,096 | orphans, unexpected file names, unreadable files, quarantined files, alias twins, id disagreements |
 
-(`report.outputFiles` in `summary.json` counts all 503 files; `report.outputBytes`, 11,419,499, leaves out
+(`report.outputFiles` in `summary.json` counts all 503 files; `report.outputBytes`, 11,425,735, leaves out
 `summary.json` itself.)
 
 The TypeScript types in `src/lib/stage4.ts` are the contract (`S4Summary`, `S4Rows`, `S4DetailShard`, `S4Missing`,
@@ -218,7 +231,8 @@ script): verse chapter (`BG_2`, `SB_1_02`, `CC_ADI_01`, `ISO`, `NOI`), lecture m
 | --- | --- |
 | `p` | one tuple per part, columns named by `partCols`: part, state (index into `summary.states`: missing, present, empty, unreadable), bytes, words, verdict, version, model, date (the last four are indexes into the shard's lists, −1 = none), file (only when the name is not `part + suffix`), lack (number of standard sections the file lacks), then the 22 counts. A missing part is the short tuple `[part, 0, 0, words]`, with a trailing `1` when its file sits in the upstream quarantine. |
 | `rel` | path of the stage 3 file below `public/corpus/stage3/` |
-| `t`, `d` | title; ISO date (lectures, letters) |
+| `t`, `d` | title — a prose chapter without a chapter title is labelled by its section ("Foreword": `BG_FOREWORD_DIMOCK`, `LCFL_FOREWORD`, `SSR_FOREWORD`); ISO date (lectures, letters) |
+| `e` | verses: the last verse of a file that holds several (628 files; the title reads "SB 5.16.13–14") |
 | `same` | owner id of an alias twin |
 | `x` | other stage 4 files of the item that are not counted (`{file, bytes, part, note}`) |
 | `folder` / `book` | lecture collection folder / prose book |
@@ -302,42 +316,42 @@ chapter and song pages; `Stage4Pair` in the source browser (`/source/…`); `Pip
 
 ## What the data shows
 
-Figures of the tables at `4dae31fe7d87` (built 2026-12-05 21:10 UTC; see the note under "Numbers").
+Figures of the tables at `3026e50e40f0` (built 2026-12-06 08:07 UTC; see the note under "Numbers").
 
-* **Missing stage 4 — 44 stage 3 files, all of them letters**, from November 1974 to May 1975: 3 in November and 30 in
-  December 1974, 1 in January and 10 in May 1975. The full list is in `missing.json` and on
-  `/pipeline/letters?st=missing`. The 44 letter files that came with `4dae31fe7d87` closed the rest (October 1974,
-  March and April 1975, November and December 1976).
-  No lecture is missing any more: `760618_CONV_TORONTO_B` and its alias twin `760618_IN_TORONTO` were the two missing
+* **Missing stage 4 — none.** Every verse, talk, letter and prose chapter has all its stage 4 files; only the songs wait
+  (no stage 4 folder yet). The last 44 letters without (3 of November and 30 of December 1974, 1 of January and 10 of
+  May 1975) came with `3026e50e40f0`; the 44 of `4dae31fe7d87` had closed October 1974, March and April 1975,
+  November and December 1976. `missing.json` and `/pipeline/letters?st=missing` list nothing now.
+  No lecture is missing either: `760618_CONV_TORONTO_B` and its alias twin `760618_IN_TORONTO` were the two missing
   ones until their four segment files arrived with `4e46cc2a89e2` (the earlier files under these names had been
   withdrawn upstream as `wrong`, see the quarantine above).
-* **Extraction of letters was still going on upstream** at the last sync: the letter files carry extraction dates
-  from 2026-10-15 to 2026-12-06 (the extractor's own stamps), and each of the last two syncs brought new letter files.
-* **Review state.** 50,932 of 50,933 files are flagged `requires_review` (the one without the flag is the
+* **Extraction of letters** went on upstream until the last sync: the letter files carry extraction dates from
+  2026-10-15 to 2026-12-06 (the extractor's own stamps), and each of the last three syncs brought new letter files.
+* **Review state.** 50,976 of 50,977 files are flagged `requires_review` (the one without the flag is the
   stub of segment `741007_SB_UNKNOWN_MĀYĀPUR_S01`, made by `not_extracted_no_content`; the stray `_rejected_empty`
-  file beside it carries the flag); none is marked ready for the canonical graph; 40,650 are marked ready for staging; 35,923
-  ask for senior review. Verdicts — verses (independent validator, 2026-09-14): PASS 6,573 · PASS_WITH_WARNINGS
+  file beside it carries the flag); none is marked ready for the canonical graph; 40,694 are marked ready for staging;
+  35,967 ask for senior review. Verdicts — verses (independent validator, 2026-09-14): PASS 6,573 · PASS_WITH_WARNINGS
   13,081 · FAIL 647; the other collections report on themselves: lectures 36 · 22,849 · NEEDS_REVIEW 15 ·
-  NON_EXTRACTABLE_SOURCE 15 · UNKNOWN 34; letters 3 · 6,485 · 33 · 1 · 16; prose 15 · 1,087 · 23 · 5 · 15.
-* **Contents.** 292,499 semantic chunks, 539,853 concept nodes, 342,913 claim nodes, 747,289 relationship records,
-  84,226 scripture citations, 16,993 question nodes, 33,968 analogies, 34,115 refuted views, 106,664 instructions,
-  54,614 stories and events, 39,831 process chains, 375,775 Sanskrit terms.
+  NON_EXTRACTABLE_SOURCE 15 · UNKNOWN 34; letters 3 · 6,528 · 34 · 1 · 16; prose 15 · 1,087 · 23 · 5 · 15.
+* **Contents.** 292,750 semantic chunks, 540,324 concept nodes, 343,101 claim nodes, 747,886 relationship records,
+  84,242 scripture citations, 16,993 question nodes, 33,973 analogies, 34,127 refuted views, 106,833 instructions,
+  54,649 stories and events, 39,855 process chains, 375,890 Sanskrit terms.
 * **Irregular files.** 81 empty extractions (above); 131 files lack one or more standard sections (lectures 75,
   letters 35, prose 21).
-* **Model.** `claude-opus-4-8` in every file (one stub says `not_extracted_no_content`); in 3,307 files the model had
+* **Model.** `claude-opus-4-8` in every file (one stub says `not_extracted_no_content`); in 3,318 files the model had
   named itself differently and the pipeline's own stamp differs from it.
 * **Dates.** Verse files carry no extraction time, only the validation date; lecture files record none.
-* **Knowledge digest.** `public/kg/` was built from the same commit, `4dae31fe7d87`, at 21:11:50 UTC — one minute after
-  these tables (`public/kg/manifest.json → generatedAt, source`), so the two agree. A unit
+* **Knowledge digest.** `public/kg/` was built from the same commit, `3026e50e40f0`, at 08:11:53 UTC — under five
+  minutes after these tables (`public/kg/manifest.json → generatedAt, source`), so the two agree. A unit
   `public/kg/unit/{kind}/{id}.json` exists for every item with stage 4 and for no other, alias twins apart (files on
-  disk: verses 20,301, lectures 3,716, letters 6,538, prose 402). The 138 lectures without a unit are exactly the 138
+  disk: verses 20,301, lectures 3,716, letters 6,582, prose 402). The 138 lectures without a unit are exactly the 138
   alias twins: a twin has no unit of its own, and its "Knowledge view" link opens the unit of the id it shares its
   files with (`760618_IN_TORONTO` → `760618_CONV_TORONTO_B`). `docs/KG_PIPELINE.md` is generated from
-  `public/kg/build_report.json` by `python3 scripts/kg/pipeline_doc.py`; when the commit in its header differs from
-  `public/kg/manifest.json`, it is behind and has to be generated again (on 6 December it still named `4e46cc2a89e2`).
-  Whenever these tables are newer than the digest, an item that has just got its stage 4 has a status here but no
-  knowledge unit until `python3 scripts/build_all.py --only kg` has run: its "Knowledge view" link then leads to a page
-  that says "No knowledge layer for this item yet".
+  `public/kg/build_report.json` by `scripts/kg/pipeline_doc.py`, the `kgdoc` step that `build_all.py` runs after every
+  digest build in a session (not on GitHub); it was last written at 08:12 for `3026e50e40f0`. Whenever these tables
+  are newer than the digest, an item that has just got its stage 4 has a status here but no knowledge unit until
+  `python3 scripts/build_all.py --only kg` has run: its "Knowledge view" link then leads to a page that says "No
+  knowledge layer for this item yet".
 * **Development server.** A Vite dev server that was already running when a build created new files under `public/`
   did not serve them: it answered with the app's HTML page until it was restarted (seen with the unit files created at
   19:54). Files that already existed are served with their new content. Restart a running dev server after a build
@@ -345,11 +359,15 @@ Figures of the tables at `4dae31fe7d87` (built 2026-12-05 21:10 UTC; see the not
 
 ## When upstream changes
 
-* New or changed stage 4 files: run `python3 scripts/build_all.py --only coverage` (or the script itself), then
-  `--only kg` so that the knowledge digest and its links follow; nothing else.
-* A stage 4 folder for songs (`kg_extracted_v…_songs`): the script recognises it by name and the pages follow the data
-  ("not extracted yet" becomes "missing" for songs without files). Add the folder and suffix to `FOLDER` / `SUFFIX` in
-  `src/lib/stage4.ts`, and a `"s"` kind to the knowledge links once the knowledge digest covers songs (`kgKind` in
-  `src/features/pipeline/parts.tsx`).
-* A new folder for an existing collection (say `kg_extracted_v11_letters`): the script reads every `kg_extracted_*`
-  folder and maps it by name; check `folder_collection()` and the per-collection `folder` / `suffix` it reports.
+* New or changed stage 4 files come in through `scripts/ops/sync_source.sh` (`docs/DATA_PIPELINE.md`), whose
+  `build_all.py` run re-makes `coverage`, then `kg`, `kgcensus` and `kgdoc` — nothing else is needed. By hand, after
+  a sync made with `SKIP_BUILD=1`: `python3 scripts/build_all.py --only coverage,kg`.
+* **A new top-level folder in stage 4 stops the sync** (exit 2, nothing copied) until it is listed in `KNOWN_FOLDERS`
+  in `scripts/mirror_tool.py` — the owner's decision. That holds for both cases below.
+* A stage 4 folder for songs (`kg_extracted_v…_songs`): once mirrored, the script recognises it by name and the pages
+  follow the data ("not extracted yet" becomes "missing" for songs without files). Add the folder and suffix to
+  `FOLDER` / `SUFFIX` in `src/lib/stage4.ts`, and a `"s"` kind to the knowledge links once the knowledge digest covers
+  songs (`kgKind` in `src/features/pipeline/parts.tsx`).
+* A new folder for an existing collection (say `kg_extracted_v11_letters`): once mirrored, the script reads every
+  `kg_extracted_*` folder and maps it by name; check `folder_collection()` and the per-collection `folder` / `suffix`
+  it reports.

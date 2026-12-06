@@ -184,7 +184,9 @@ insert into auth.users (email, email_confirmed_at) select 'waiting-h@test.invali
   where not exists (select 1 from auth.users where email = 'waiting-h@test.invalid');
 select t.act_as('waiting-h');
 set role authenticated;
-select t.ok(public.has_role(t.id('admin-b'), 'admin') = false, 'after 0003, 0004 and 0005 again: has_role tells a waiting person nothing about an administrator (A8a-12)');
+select t.ok(t.count_sql(format('select count(*) from public.user_roles where user_id = %L and role = %L', t.id('admin-b'), 'admin')) = 1
+            and public.has_role(t.id('admin-b'), 'admin') = false,
+            'after 0003, 0004 and 0005 again: has_role tells a waiting person nothing about an administrator (A8a-12)');
 reset role;
 select set_config('request.jwt.claim.sub', '', false);
 SQL

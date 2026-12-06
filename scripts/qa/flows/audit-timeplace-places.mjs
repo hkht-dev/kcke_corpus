@@ -1,12 +1,14 @@
 /* The audit build, package timeplace-places — globe, places, place pages and the small map (tracker rows 3.3, 3.4).
  * Each flow keeps one finding of the review of 6 December 2026 from coming back; the finding is named in its title.
  * Every place, number and date is taken from public/index, never written here. */
-import { FlowError, SkipFlow, fold, heading, here, mainText, nf, num, sleep, until } from "./lib.mjs";
+import { FlowError, SkipFlow, fold, heading, here, mainText, nf, num, sleep, storage, until } from "./lib.mjs";
 
 const PLACES = "src/features/timeplace/PlacesPage.tsx", PLACE = "src/features/timeplace/PlacePage.tsx", GLOBE = "src/features/timeplace/GlobePage.tsx",
   GLOBE3D = "src/features/timeplace/Globe3D.tsx", MAP = "src/features/timeplace/MiniMap.tsx";
 /** The day the stays end on (src/features/timeplace/shared.tsx, LAST_DAY). */
 const LAST_DAY = "1977-11-14";
+/** The journey page (home-journeys-network's file): ?at=<day> opens it at the stop of that day (A3b-30). */
+const JOURNEY = "src/features/journeys/JourneyPage.tsx";
 
 /** The places of the index with what the pages count for them: recordings (a second file of a recording is not counted), letters, stays. */
 function world(t) {
@@ -455,6 +457,85 @@ export default [
         const want = 2.4 + (R - 2.4) * Math.sqrt(v / max);
         t.expect(Math.abs(r - want) < 0.75, `the key's circle for ${nf(v)} as large as a place with ${nf(v)} on the map (${want.toFixed(1)} px, from ${top.name}'s ${R.toFixed(1)} px for ${nf(max)})`, `${r.toFixed(1)} px`, MAP);
       }
+    },
+  },
+  {
+    id: "audit-journey-at", rows: ["3.4", "6.3"], title: "A3b-30 — “Read this stay in the guided journey”: the place's journey opens at the stay's first day, that stop marked and in view; progress untouched; Back keeps the reader's place",
+    timeout: 120,
+    async run(t) {
+      const { page } = t; const { rows, journey } = world(t);
+      const L = t.index("public/index/lectures.json"), T = t.index("public/index/letters.json");
+      // the place with the most talks and letters has a guided journey (audit-place-journey); a stay in the middle of its record
+      const top = rows[0], slug = `in-${top.slug}`;
+      const stays = journey.filter((s) => s.place === top.slug && /^\d{4}-\d{2}-\d{2}$/.test(s.from));
+      if (stays.length < 3) throw new SkipFlow(`fewer than three stays at ${top.name}`);
+      const s = stays[Math.floor(stays.length / 2)];
+      // the dated stops of the journey: the place's talks (a second file left out when its first file is there too) and letters
+      const files = L.filter((l) => l.place === top.slug), ids = new Set(files.map((l) => l.id));
+      const dateOf = new Map([...files.filter((l) => !(l.dupOf && ids.has(l.dupOf))), ...T.filter((l) => l.place === top.slug)].filter((x) => x.d).map((x) => [x.id, x.d]));
+      const want = [...dateOf.values()].filter((d) => d >= s.from).sort()[0];
+      if (!want) throw new SkipFlow(`no dated record at ${top.name} from ${s.from} on`);
+      await t.go(`/places/${top.slug}?stay=${s.from}`, { wait: "#place-stay", timeout: 30_000 });
+      t.step("Read this stay in the guided journey");
+      await page.locator("#place-stay").getByRole("link", { name: /^Read this stay in the guided journey/ }).click();
+      await page.waitForURL((u) => u.pathname === `/journeys/${slug}` && u.searchParams.get("at") === s.from, { timeout: 30_000 });
+      const cur = page.locator('main article h4 a[aria-current="step"]');
+      await cur.waitFor({ timeout: 30_000 }).catch(() => { throw new FlowError("no stop marked as the current step", { expected: `the stop of ${s.from}, or the first one after it, marked (aria-current="step")`, actual: "none", file: JOURNEY }); });
+      const href = await cur.getAttribute("href");
+      const id = decodeURIComponent(href.split(/[?#]/)[0].split("/").pop());
+      t.metric("marked stop", `${new URL(href, t.base).searchParams.get("stop")}: ${id}`);
+      t.expect(dateOf.get(id) === want, `the marked stop to be a record of ${want}, the first day from ${s.from} on with a record at ${top.name}`, `${id} (${dateOf.get(id) ?? "not a dated record of the place"})`, JOURNEY);
+      const card = () => cur.evaluate((a) => { const r = a.closest("article").getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), h: window.innerHeight, y: Math.round(window.scrollY), text: a.closest("article").innerText.replace(/\s+/g, " ") }; });
+      await until(async () => { const c = await card(); return c.top >= 0 && c.bottom <= c.h && c.top < c.h * 0.6; }, "the marked stop in view", { timeout: 10_000 })
+        .catch(async () => { throw new FlowError("the marked stop is not in view", { expected: "the stop of the day brought into view on arrival", actual: JSON.stringify(await card()), file: JOURNEY }); });
+      t.expect(/\bFrom \d{1,2} \w+ \d{4}\b/.test((await card()).text), "the marked stop to say why it is marked (“From <day>”)", (await card()).text.slice(0, 160), JOURNEY);
+      t.expect(!(await storage(page, "vani-journeys"))?.state?.p?.[slug], "no stop marked as visited by opening the journey at a day (progress.ts)", JSON.stringify((await storage(page, "vani-journeys"))?.state?.p?.[slug]), JOURNEY);
+      const start = await page.getByRole("link", { name: "Start the journey" }).getAttribute("href").catch(() => null);
+      t.expect(!!start && /[?&]stop=1(?:&|#|$)/.test(start), "“Start the journey” still leading to the first stop", start, JOURNEY);
+
+      t.step("scroll on, open a later stop, then Back");
+      await page.evaluate(() => window.scrollBy({ top: Math.round(window.innerHeight * 0.6), behavior: "instant" }));
+      await sleep(500);
+      const left = await page.evaluate(() => {
+        const a = [...document.querySelectorAll("main article h4 a")].find((x) => { const r = x.getBoundingClientRect(); return r.top > 140 && r.bottom < window.innerHeight - 140 && !x.hasAttribute("aria-current"); });
+        return a ? { href: a.getAttribute("href"), top: Math.round(a.getBoundingClientRect().top) } : null;
+      });
+      if (!left) { t.warn("no other stop on screen: Back was not tried"); return; }
+      await page.locator(`main article h4 a[href="${left.href}"]`).click();
+      await page.waitForURL(/[?&]journey=/);
+      await page.locator("main h1").first().waitFor({ timeout: 15_000 });
+      await page.goBack();
+      await page.waitForURL((u) => u.pathname === `/journeys/${slug}` && u.searchParams.get("at") === s.from);
+      const topOf = () => page.evaluate((h) => { const a = [...document.querySelectorAll("main article h4 a")].find((x) => x.getAttribute("href") === h); return a ? Math.round(a.getBoundingClientRect().top) : null; }, left.href);
+      await until(async () => (await topOf()) != null, "the stop the reader left from, in the itinerary again", { timeout: 15_000 });
+      await sleep(800);
+      const back = await topOf();
+      t.metric("Back to the itinerary", `the stop left from at ${left.top} px from the top; after Back ${back} px`);
+      t.expect(back != null && Math.abs(back - left.top) <= 8, `Back to return to the reader's own place (that stop ${left.top} px from the top), not to the marked stop`, `${back} px`, JOURNEY);
+      t.step("Back to the place page");
+      await page.goBack();
+      await page.waitForURL((u) => u.pathname === `/places/${top.slug}` && u.searchParams.get("stay") === s.from);
+      await page.locator("#place-stay").waitFor({ timeout: 15_000 });
+    },
+  },
+  {
+    id: "audit-journey-at-start", rows: ["6.3"], title: "A3b-30 — a journey page with a malformed or unknown day in ?at= opens at its start with nothing marked; a real day opens at its stop",
+    timeout: 150,
+    async run(t) {
+      const { page } = t; const { rows, journey } = world(t);
+      const top = rows[0], slug = `in-${top.slug}`;
+      for (const bad of ["1975-02-30", "June 1975", "2100-01-01"]) {
+        await t.go(`/journeys/${slug}?at=${encodeURIComponent(bad)}`, { wait: "main article h4 a", timeout: 30_000 });
+        await sleep(700);
+        const got = await page.evaluate(() => ({ y: Math.round(window.scrollY), marked: document.querySelectorAll('main [aria-current="step"]').length, first: document.querySelector("main article h4 a")?.getAttribute("href") ?? "" }));
+        t.expect(got.y < 40 && got.marked === 0, `the journey opened at its start with no stop marked (?at=${bad})`, `scrolled to ${got.y} px, ${got.marked} marked`, JOURNEY);
+        t.expect(/[?&]stop=1(?:&|#|$)/.test(got.first), "the first stop of the itinerary drawn first", got.first, JOURNEY);
+      }
+      // the same address with a real day: opened from outside the site (a shared link), it is brought into view too
+      const s = journey.filter((x) => x.place === top.slug).at(-1);
+      if (!s) return;
+      await t.go(`/journeys/${slug}?at=${s.from}`, { wait: 'main article h4 a[aria-current="step"]', timeout: 30_000 });
+      await until(() => page.evaluate(() => { const r = document.querySelector('main article h4 a[aria-current="step"]').closest("article").getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight; }), `the stop of ${s.from} in view`, { timeout: 10_000 });
     },
   },
 ];

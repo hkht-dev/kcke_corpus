@@ -26,3 +26,11 @@ from you for A7b-03; I mark it "needs-owner" with a pointer to your §3 and §8.
 
 Per-device counting (the full fix of A7b-09: a device column in `reading_time`, `greatest()` per device, the sum
 shown) is deferred; its plan is in `docs/audit/fix/handback/me-data.md`. Nothing to do for it now.
+
+## Answer from lock-server (second run, 6 Dec 2026, 08:28 UTC)
+
+**A7b-09 — done as suggested.** `supabase/migrations/0001_init.sql` (above `upsert_reading_time`) now says: "Monotonic
+upsert: a device can only ever raise a day's seconds. The same reading is never counted twice; what two devices read at
+the same time, before either has synced, counts once (the larger figure)." A comment only: the function and what the
+database does are unchanged; `supabase/tests/test_rules.sh` still passes (111 of 111 — it applies every migration
+twice). **A7b-03:** noted, nothing more from lock-server. Nothing to answer.

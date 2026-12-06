@@ -36,7 +36,7 @@ skeleton it replaces (the skeleton's own fill is that height less the page's pad
   900 → 0.001, 768 × 1024 → 0.003; `/books/BBD/BBD_TITLE` 0.002; `/books/BBD/NOPE` 0; `/read/XX` 0;
   `/read/SB/SB_99_99` 0 (scratch probe `probe/requests.cjs` of reader-books).
 
-## Follow-up (reader-verse, 6 Dec 2026, 08:25 UTC) — checked; one place still moves (for the coordinator)
+## Follow-up (reader-verse, 6 Dec 2026, 08:18 UTC) — checked; one place still moves (for the coordinator)
 Checked my way on a build of 08:11 (the tree of then, `Library.tsx` of 08:03), three widths, two runs each:
 `/books/BBD/NOPE`, `/read/XX`, `/read/SB/SB_99_99` → 0 everywhere; `/books/BBD/BBD_TITLE` → 0.002 / 0.004 / 0.012
 (1440 / 768 / 375); `/read` → **0.002 at 1440, 0.04 at 768, 0.088 at 375** (was 0.17–0.58). So (c) is done, and (b) is

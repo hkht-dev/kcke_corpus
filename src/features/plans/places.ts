@@ -99,8 +99,8 @@ export function cleanPlaces(v: unknown, device: Place["device"]): Place[] {
   }
   return out;
 }
-export const useAccountPlaces = create<AccountPlacesState>()(persist(() => ({ devices: {}, sentSig: null as string | null }), {
-  name: "vani-places", version: 1, storage: createJSONStorage(() => safeStorage),
+export const useAccountPlaces = create<AccountPlacesState>()(persist((): AccountPlacesState => ({ devices: {}, sentSig: null }), {
+  name: "vani-continue", version: 1, storage: createJSONStorage(() => safeStorage),
   migrate: (p) => p as AccountPlacesState,
   merge: (persisted, current) => {
     const p = isObj(persisted) ? persisted : {};
@@ -117,7 +117,7 @@ export const useAccountPlaces = create<AccountPlacesState>()(persist(() => ({ de
   // stored compactly: the places of each device as rows, the way the account holds them
   partialize: (s) => ({
     sentSig: s.sentSig,
-    devices: Object.fromEntries(Object.entries(s.devices).map(([id, d]) => [id, { name: d.name, chosen: d.chosen, at: d.at, list: d.places.map(toRow) }])),
+    devices: Object.fromEntries(Object.entries(s.devices).map(([id, d]: [string, OtherDevice]) => [id, { name: d.name, chosen: d.chosen, at: d.at, list: d.places.map(toRow) }])),
   }) as unknown as AccountPlacesState,
 }));
 /** A place as the account stores it: [unit, href, title, at]. */

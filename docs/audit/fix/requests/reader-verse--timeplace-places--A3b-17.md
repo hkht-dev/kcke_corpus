@@ -22,6 +22,6 @@ talk. stats.json is asked for only when the verse's own count (citecounts.json) 
 of any other verse asks for nothing more. Checked in the browser: /verse/SB_1_01_001 shows "SB 1.1.1 through the
 years" → /journeys/verse-SB_1_01_001 (the journey opens); a verse outside the eight (e.g. /verse/SB_7_05_023) shows
 no such link. (Today's eight, index of 08:05: BG_18_66, BG_2_13, BG_4_09, SB_1_01_001, BG_7_19, BG_7_14, BG_3_27,
-BG_18_54.) **08:20:** the hook now calls `verseJourneySlug(id, stats)` of `definitions.ts` (home-journeys-network), so
+BG_18_54.) **08:26:** the hook now calls `verseJourneySlug(id, stats)` of `definitions.ts` (home-journeys-network), so
 the page uses the journeys' own rule; checked again: /verse/BG_2_13, BG_3_27, BG_18_54 → their journeys;
 SB_7_05_023 and SB_7_05_031 (the ninth) → none.
