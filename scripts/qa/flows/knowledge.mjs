@@ -41,7 +41,9 @@ async function reachPanel(page, what) {
   const panel = page.locator("section[data-kg-panel]");
   await until(async () => {
     if (await panel.count()) return true;
-    await page.evaluate(() => window.scrollBy(0, Math.round(window.innerHeight * 1.2)));
+    // steps grow with the page: a long chapter on a phone (the Gītā's introduction is 68,000 px tall at 375 px) is
+    // otherwise not reached within the wait — the page was right, the scrolling too slow (release 15, phone flows)
+    await page.evaluate(() => window.scrollBy(0, Math.round(Math.max(window.innerHeight * 1.2, document.documentElement.scrollHeight / 25))));
     return false;
   }, `the knowledge panel of the ${what} (it is fetched when it comes near the screen)`, { timeout: 20_000, every: 300 });
   return panel.first();
@@ -112,7 +114,8 @@ export default [
       if (t.mobile) { t.step("Filters"); await page.locator('main button[aria-haspopup="dialog"]').filter({ hasText: /^\s*Filters/ }).first().tap(); await sheet.waitFor({ timeout: 10_000 }); }
       const facets = (t.mobile ? sheet : page.locator("main")).locator('[role="group"][aria-label="Source type"] button[aria-pressed="false"]:not([disabled])');
       await facets.first().waitFor({ timeout: 10_000 });
-      const texts = await facets.evaluateAll((bs) => bs.map((b) => b.innerText));
+      // read once the chips are drawn: on a loaded machine the sheet can redraw between waitFor and the read (empty list)
+      const texts = await until(async () => { const s = await facets.evaluateAll((bs) => bs.map((b) => b.innerText)); return s.length && s.every((x) => /\d/.test(x)) ? s : false; }, "the source-type chips with their counts");
       const i = texts.reduce((a, s, k) => (num(s.match(/([\d,]+)\s*$/)?.[1]) > num(texts[a].match(/([\d,]+)\s*$/)?.[1]) ? k : a), 0);
       const fn = num(texts[i].match(/([\d,]+)\s*$/)?.[1]);
       t.step(`Source type: ${texts[i].replace(/\s+/g, " ")}`);
