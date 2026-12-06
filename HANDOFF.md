@@ -64,7 +64,7 @@ see §8 decision 1). The owner signed in with Google on 5 Dec at 19:34 and holds
 | What | Where | Notes |
 |---|---|---|
 | Source (read only) | `github.com/zelarhq/kkce-kg-poc`, branch `main` | `data/stage3` (texts), `data/stage4` (AI extractions). Never push there. |
-| This repository | `github.com/hkht-dev/kcke_corpus` (public) | Working branch **`claude/kind-dirac-nvp8a3`**, GitHub's default branch. One other branch exists, `claude/festive-meitner-5ifye5` (the review session's, last commit 03:16 on 6 Dec; at 06:39 it held no commit the working branch lacks) — not worked on. If a new session is told to use another branch, bring it to the tip of this one (§3 step 1, "Branches"), push it, and record it here: releases read the data at a pinned commit, so any pushed branch works; the data proxy's fallback branch is `DEFAULT_BRANCH` in `lovable/overlay/src/vani/server/data-proxy.ts`. |
+| This repository | `github.com/hkht-dev/kcke_corpus` (public) | Working branch **`claude/sleepy-bell-pi9hjz`** since 08:43 on 6 Dec (the second account's session may push only there; it started at the tip of `claude/kind-dirac-nvp8a3`, `d280356`, which stays GitHub's default branch and is no longer written). One other branch exists, `claude/festive-meitner-5ifye5` (the review session's, last commit 03:16 on 6 Dec; at 06:39 it held no commit the working branch lacks) — not worked on. If a new session is told to use another branch, bring it to the tip of this one (§3 step 1, "Branches"), push it, and record it here: releases read the data at a pinned commit, so any pushed branch works; the data proxy's fallback branch is `DEFAULT_BRANCH` in `lovable/overlay/src/vani/server/data-proxy.ts`. |
 | Lovable repository | `github.com/hkht-dev/v-atlas`, branch `main` | What Lovable builds and hosts (TanStack Start template + our overlay). Written only by `scripts/release/release.sh` (normal pushes). Lovable itself also commits there (e.g. its Google sign-in integration) — the release fast-forwards first. |
 | Lovable project | "Vani Atlas", id `831ca51d-f84b-40e2-9c59-b730ca0ef3e9` | Editor <https://lovable.dev/projects/831ca51d-f84b-40e2-9c59-b730ca0ef3e9>; published <https://vani-atlas.lovable.app> (publish slug `vani-atlas`). Free plan (the "Edit with Lovable" badge and agent/database limits come from it). |
 | Sign-in and database | Lovable Cloud (Supabase) of that project | Tables and rules: `supabase/migrations/0001–0004` (applied live). Administrators approve readers at `/admin/access`. Everything about the lock: `docs/LOVABLE_SUPABASE.md`. |
@@ -686,3 +686,11 @@ The tracker's "Open decisions" section has the details; the short list:
   first account's credits ran low:** `docs/handover/` written (README: how to continue in another account, with the
   first prompt; STATE: every package); `scripts/ops/save_code_only.sh` and `save_data_only.sh` added; a chain that
   needs no model saves part 2's data and runs release 15 (`docs/handover/auto_r15.log`).
+- **08:43–08:55** — **Second account's session started** (the first ran out of credits at about 08:25). Its branch is
+  `claude/sleepy-bell-pi9hjz` (the session may push only there): created at the tip of `claude/kind-dirac-nvp8a3`
+  (`d280356`) and pushed; work continues there, merged from the old branch, never forced (§2). The auto chain's log
+  `docs/handover/auto_r15.log` never reached the repository (`*.log` is in `.gitignore`) and v-atlas `main` was still
+  at release 14 (`4c23cd2`): the chain's release run did not finish before the machine ended. Set up per §3 (clones,
+  `npm ci`, `bun install`, sem's Python packages, lock folder, trailer file); the tree type-checks (0 errors); the
+  14.5-catalogues fix is in (qa-flows, 08:28). Release 15 run again from this session; builders restarted for every
+  package STATE.md marks at work.
