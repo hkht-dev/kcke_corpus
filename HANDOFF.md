@@ -169,7 +169,7 @@ flagged changes only.
   move `e08b4597e` at 22:16 (reports and registry only — no stage 3/4 change, no sync).
 - Earlier releases: 1 (19:28), 2–4 (19:40, 19:55, 20:10), 5 (21:05, `53d3f562`), 6 (21:19, `ed184634`), 7 (22:21, `170caf69`), 8 (23:17, `28d0a658`), 9 (23:45, `bb8ce239`).
 
-## 6. Work in progress (at 23:46 UTC, 5 Dec)
+## 6. Work in progress (at 00:05 UTC, 6 Dec)
 
 At 21:43–21:47 every builder of the third wave stopped together on a model usage limit; their edits were committed
 (`df4022b`, one type error fixed by the coordinator). At 22:20 six builders were started again to continue, and at 22:45 a seventh for behaviour tests:
@@ -184,7 +184,7 @@ At 21:43–21:47 every builder of the third wave stopped together on a model usa
 | talks-time-me | `src/features/{lectures,letters,network,timeplace,journeys,explore,me}/**` (not the gate files) | **Finished 23:37**: review §E3, §E4, §E6 done; transcripts link their scripture references; RelatedVerses preview fixed; 44 px phone targets in all seven folders; My Atlas, globe and constellation finished — tracker rows 2.3, 2.4, 2.6, 3.1–3.6, 4.1, 4.2, 6.3, 7.1–7.4, 8.2, 8.3, 11.3, 11.5, 11.6. Suggestions left: a history entry per filter-chip click (Back undoes the last filter, site-wide); shared Tabs/Bookmark/Embed targets (→ perf step b) | — |
 | flows | `scripts/qa/flows.mjs`, `scripts/qa/flows/**`, one `package.json` script, a section of `docs/RELEASING.md` | **Finished 23:31**: 48 flows over 47 tracker rows; desktop 48/48 pass (1 min 16 s), phone 43 pass + 5 skipped (need keyboard or mouse). Since 23:4x a stage of every release (`release.sh`, after smoke). Defects found → perf (time lens jump on phones, search counts lag, lens counts duplicates); arrow keys right after a verse appears (very low) → backlog §7 | — |
 
-**Status at 23:33 (each builder's own report) and the plan:**
+**Status (builders' own reports at 23:33, updated 00:05) and the plan:**
 - talks-time-me — **handed back 23:37** (earlier than estimated); released as release 9.
 - knowledge — **handed back 23:41**; everything was already in the release 9 commit.
 - talks-time-me (resumed 23:43) — two big load-time layout shifts at 375 px (talk 660219: CLS 0.59; letter to Mahatma
@@ -195,12 +195,16 @@ At 21:43–21:47 every builder of the third wave stopped together on a model usa
   breadcrumbs, authority chip) with Lovable build, lock suites and smoke; (b) ≈ 90 min more: home page deferral,
   review §E1 leftovers, and the three behaviour-test defects in its folders (time lens jump on phones, search counts
   lag, lens counts duplicate recordings). If the session ends between (a) and (b), (b) is the next session's task.
+  Step (b) hand-back expected ≈ 02:35 → release.
 - meaning — data side done: `scripts/sem/build_sem.py` builds the set in ≈ 2.5 min (≈ 15 min with a fresh word2vec
   train), `validate_sem.py`, `eval_sem.py`, a 60-query paraphrase test. Shipped files vs plain word search (BM25,
   3,464 questions): R@10 38.6 vs 36.8 (+1.8, 95 % CI [+0.7, +2.9]); paraphrases P@10 21.3 vs 18.5 (+2.8 [+1.0, +4.7]).
   First query downloads ≈ 3 MB gzip. Remaining: the `/meaning` page, the "Close in meaning" rail, routes, QA,
   `public/index/sem/` written once by the generator, `docs/SEM_NOTES.md` (written first, so a new session can
-  continue). Hand-back ≈ 01:35–02:05 → release.
+  continue). Hand-back ≈ 01:35–02:05 → release. **00:05:** `public/index/sem/` written and validated (286 files,
+  23.5 MB; saved in `f35218a`, which the next release pins as its data); the page is reachable by its address since
+  release 10 (its routes are in `src/components/Site.tsx`), not yet in the menu; flows for it in
+  `scripts/qa/flows/discover.mjs` in progress.
 - Owner's instruction (23:30): let the running builders complete; release each result as it lands.
 
 If this session ends before they report: their edits are in the working tree of the machine they ran on and in the
