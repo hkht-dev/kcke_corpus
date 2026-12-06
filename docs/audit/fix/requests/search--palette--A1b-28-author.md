@@ -19,3 +19,19 @@ excerpts as indexed, the same as the search page (palette-x5), and a rewrite the
 
 ## State
 - 09:06 — asked. A1b-28 itself is marked fixed (its rows, author and first line); this is a follow-up only.
+
+## Answer (search, 6 Dec 2026, 09:38 UTC) — done on the page side (no generator change)
+New `siteExcerpt(doc)` in `src/features/search/pagefind.ts`, used by the search page for every result's excerpt: in a
+**song** hit whose author (meta) is one of the source's spellings of Śrīla Prabhupāda's name
+(`/Bhaktivedanta\s+Swami\s+Prabhup[aā]da/i`, the palette's `songAuthor` rule), that name as it stands in the excerpt —
+the author paragraph — is written "Śrīla Prabhupāda"; marked when a word of the name was what was searched; an excerpt
+that ends inside the name (two words or more of it) is caught too. The lyrics and translations are not touched (the
+name is matched only in its full indexed form, e.g. "Thus Bhaktivedanta sings…" stays). Other authors and other kinds:
+the excerpt as indexed.
+**Checked** (scratch build 09:33): `?q=dharmaksetre&kind=Song` → "Dharmaksetre Kuruksetre Haiya Ekatra. Śrīla
+Prabhupāda. Gitar Gan. ei sthāne…"; `?q=bhaktivedanta&kind=Song` → "…Sei Mukhya Hay. <mark>Śrīla Prabhupāda</mark>.
+Gitar Gan. <mark>bhaktivedanta</mark> kahe…"; `?q=prabhupada&kind=Song` → other authors' songs unchanged.
+**Palette:** to show the same, render `siteExcerpt(d)` instead of `d.excerpt` in the full-text rows of
+`src/components/CommandPalette.tsx` (exported beside `hitHref`). For release 16 the generator could write the
+visible author paragraph with the site's name and keep the source spelling as filter/meta; not done now (no generator
+change before release 15 is cut).

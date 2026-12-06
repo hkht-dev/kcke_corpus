@@ -17,3 +17,12 @@ Verse: { …, badge: "bg-verses/10 text-verses border-verses/30", … },
 and overrides the tint with a local `HIT_TINT` (/10), and stands on a `bg-surface` backing so that the chosen row's
 accent tint does not darken it. Once the search tokens are /10, `HIT_TINT` can be dropped from the palette (the backing
 stays). Not checked: the search page's flows or the a11y page test after such a change — yours to run.
+
+## Answer (search, 6 Dec 2026, 09:38 UTC) — done, as suggested
+`src/features/search/pagefind.ts` `KIND_META`: all five badges now `bg-<kind>/10` (was /15), text and border as
+before. In the light theme the Verse badge is #a25503 on the /10 saffron tint. **Checked** on a scratch build (09:33)
+with axe-core 4.14.1 (installed only in the search scratch folder), `color-contrast` over `main` of `/search?q=dharma`
+(all, the Verses tab, the Songs tab), `devotional service`, `ātmā`, `jaya radha madhava` in dark, light and sepia:
+**0 nodes** in all 18 (the theme was read back from `<html class>`). The palette can drop `HIT_TINT` now (its
+`bg-surface` backing stays). The same badge tokens are used by sem's `src/features/sem/ui.tsx` (lighter tint there
+too; not checked by axe on /meaning).

@@ -3,6 +3,35 @@
 **Hand-back of 6 Dec 2026, 08:25 UTC.** Builder 1 worked until 05:36 UTC (stopped by a usage limit); builder 2 took
 over at 05:50 UTC and hands back here. The running record of the day is kept at the end ("Log of the day").
 
+## Follow-up run (6 Dec 2026, 08:57–09:39 UTC)
+
+Scratch `/tmp/claude-0/s/494554464780/scratchpad/b/search/` (builds of the tree 09:03, 09:20, 09:33; ports 5540/5541,
+both stopped). Totals unchanged: **24 fixed, 5 partly** (A4a-37 re-marked fixed, A10b-39 re-marked partly with less left).
+- **A11-10 / flow 6.1 (asked again):** the coordinator's list predates the 08:16 fix. On the tree the page has no race
+  between the address and the index: it waits for the record table (it holds the chunk list) before the first word
+  search; filters and counts come from the table; a count is shown only for the search it belongs to. 6.1-search with
+  `--retries 0`: 2 × desktop, `--cpu 6`, 2 × phone, all pass; fresh tab = typed tab = reload for seven queries (×1 and
+  ×6 processor; `probe/same.cjs`). **Found and fixed:** the preload skipped words under three letters, but Pagefind
+  extends those too ("us": 5,585 fresh, 8,086 after "use/useful/usual"; Pagefind level 9,907 / 16,083 records). Now only
+  the span (8 chunks) decides — `pagefind.ts` `extensionProbes`. New flow `audit-search-same-address` (fails on a copy
+  of the build patched back to the old rule; passes 2 × desktop, 2 × phone). Left: stems over 8 chunks ("the", "be",
+  "go", "in", "an", "a", "i"; 0.3–1.1 MB more each, measured) — alone they can still count differently.
+- **`lang` on excerpts (A9b-19):** was done at 07:53; checked again (0 Devanagari/Bengali letters without `lang` in four
+  searches). Asked talks-text in the request file to take "search snippets" out of their mark's "Left".
+- **`phoneKnown` "search":** already gone from `scripts/qa/design_routes.cjs` (someone took it out); `phone_overflow.cjs`
+  for search in three themes: nothing past the edge or its box. No change made.
+- **A10b-39:** a word typed as Sanskrit (diacritics or Devanagari) now shows its dictionary entry itself above the text
+  hits ("In the dictionary": head-word, verses, three renderings, link to `/dictionary/<word>`); its letter file is
+  fetched only for such a word. New flow `audit-search-dict-word` (2 × desktop, 2 × phone).
+- **Requests of this run** (answered in each file): `search--palette--A11-24-badge.md` — all kind badges `/10` tint
+  (axe 4.14.1 `color-contrast`: 0 nodes, 18 page × theme runs); `search--qa-flows--A11-24.md` — the chosen tab's count
+  `text-muted`; `search--palette--A1b-28-author.md` — `siteExcerpt()`: a song excerpt writes the source's spelling of the
+  author as "Śrīla Prabhupāda" (page side; the palette can use the same export).
+- **U4:** nothing more without sem's generator (the meaning data split is sem's, deferred with a plan).
+- Checks at the end: `audit-search` + `6.1-search` 16/16 desktop, 15/15 phone (`--retries 0`); smoke `/search` 6/6
+  (three themes) and 4/4 phone; type check clean. Files: `src/features/search/pagefind.ts`,
+  `src/features/search/SearchPage.tsx`, `scripts/qa/flows/audit-search.mjs`, the five request files named above.
+
 ## In short
 
 29 items (28 findings and roadmap U4): **24 fixed, 5 partly**, none open. The search page was rewritten around
@@ -251,3 +280,8 @@ Pagefind extends a word's stem only over the chunks it has loaded — fixed with
   `/search?book=BG` 653 texts, with "surrender" 67). Marked A13-13 fixed; A4a-36 and U4 re-marked (partly, what is left
   said). Totals: 24 fixed, 5 partly.
 - 08:25 — hand-back written; the scratch server on port 5318 stopped.
+- 08:57 — follow-up run started (A11-10 again, `lang`, `phoneKnown`, partly findings).
+- 09:03 — two-letter words preloaded too (`extensionProbes`); flow `audit-search-same-address`.
+- 09:20 — dictionary entry for a word typed as Sanskrit (A10b-39); flow `audit-search-dict-word`.
+- 09:33 — badges /10, chosen tab count `text-muted`, `siteExcerpt` (requests of palette and qa-flows).
+- 09:39 — follow-up run handed back; servers stopped.

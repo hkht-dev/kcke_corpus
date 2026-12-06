@@ -10,3 +10,11 @@ tab's accent background: #8d8aa0 on #33270f = 4.36:1, under the 4.5:1 needed for
 
 **Suggested:** `className={cn("text-xs tabular-nums", on ? "text-muted" : "text-faint")}` (#b9b5c6 on #33270f is
 well above 4.5:1). Then `a11y.mjs --update` can lower that baseline count (qa-smoke / the coordinator).
+
+## Answer (search, 6 Dec 2026, 09:38 UTC) — done, as suggested
+`src/features/search/SearchPage.tsx`: the number on a tab is `text-muted` on the chosen tab, `text-faint` on the
+others (`cn("text-xs tabular-nums", on ? "text-muted" : "text-faint")`). Dark theme: rgb(185,181,198) on the chosen tab
+(was #8d8aa0). **Checked** with axe-core 4.14.1 (scratch install), `color-contrast` over `main` of
+`/search?q=devotional+service` and three other searches, dark, light and sepia: 0 nodes. `a11y.mjs --update` can lower
+the baseline count "axe search|dark color-contrast" (qa-smoke / the coordinator); 10.3-axe can drop it from its known
+faults.

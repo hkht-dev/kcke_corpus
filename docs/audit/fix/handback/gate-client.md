@@ -46,7 +46,9 @@ Four items, no finding of this package changed status (31 marked: fixed 27, part
      **74 passed, 0 failed** (67 + 7), flows behind the lock 11/11 (the `14.5-catalogues` failure of the last run is
      gone), smoke behind the lock 132/132.
   2. old build + suite of 69 (`work-old`, smoke shortened to /me): 67 passed, 2 failed — the two new checks, as meant.
-  3. RESULT_RUN3
+  3. 09:32–09:38, the whole current tree with all four items, the suite of 69: server lock **188 passed, 0 failed**;
+     browser lock **76 passed, 0 failed** (69 + 7: the drawing true, no Devanagari text, no font file; the worker in
+     control, `vani-lock` posted, no data cache left), flows behind the lock 11/11, smoke behind the lock 132/132.
 - `npx tsc --noEmit -p .`: 0 errors after every change.
 
 ## What changed
@@ -88,10 +90,10 @@ Four items, no finding of this package changed status (31 marked: fixed 27, part
   `docs/RELEASING.md` (count and table of the browser suite, the flows and smoke stages, the own-settings stop).
 
 ## What the coordinator must do
-- Release as usual: every release runs both lock suites. The browser one is now 67 + 7 checks, the core flows and the
+- Release as usual: every release runs both lock suites. The browser one is now 69 + 7 checks (follow-up run), the core flows and the
   129 smoke addresses behind the lock: about 15 minutes at load ~25, 40 or more at load ~90. No new file in the
   Lovable tree; the gate files changed. On the whole current tree it passes but for one flow (next point).
-- **Before the next release:** the flow `14.5-catalogues` (qa-flows' `scripts/qa/flows/knowledge.mjs`, finished
+- (Settled by 09:20 UTC: the flow passes behind the lock on the current tree, 11/11.) **Was, before the next release:** the flow `14.5-catalogues` (qa-flows' `scripts/qa/flows/knowledge.mjs`, finished
   package) fails on the current data — the stories domain "History / Sacred History" now comes in two files and the
   flow counts only the first. It stops the release twice (the flows stage and the lock suite's flows). The fix is in the
   flow (count every part listed under `shards` in `catalog/<name>/index.json`), not in the app:
