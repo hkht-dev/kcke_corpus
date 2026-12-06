@@ -623,6 +623,16 @@ Each line is a finding of kind "idea" in `findings.jsonl`, with the problem it a
 | A13-24 | 'Continue where you stopped' that really returns to the paragraph - for letters, book chapters and journey stops as it already does for talks and chapters | M |
 | A13-25 | Time lens by two taps, carried in the address, and honoured (or explicitly declined) by Search | M |
 
+### Roles on the locked copy
+
+| Id | Upgrade | Effort |
+|---|---|---|
+| A14-18 | A sign-out that leaves nothing — one list of device keys for sign-out and 'Delete my data', and a 'shared computer' choice when signing in | M |
+| A14-19 | Refusing a request as its own careful action — a dialog with an optional reason, 'Leave waiting', and 'Move back to waiting' for people (the database already accepts it) | S |
+| A14-20 | One honest 'cannot reach the library' state for every failure after the gate — time limit, plain cause, last successful check, and what still works offline | M |
+| A14-21 | An invitation text ready to send after pre-approving — the sign-in page now says nothing, so the invitation has to carry the explanation | S |
+| A14-22 | Let the waiting person add one line ('who invited me') that the administrator sees beside the request | M |
+
 ### Signed-in reader on the locked copy
 
 | Id | Upgrade | Effort |

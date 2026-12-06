@@ -19,7 +19,7 @@ All evidence is in `S/agents/A5b/` (scripts `*.cjs`, `py/*.py`; results `*.json`
 | Question atlas: tiles, five charts as filters, chips, search, order, keyboard, exchange link and Back, deep links, phone chart tabs, lens; wording of all 16,901 questions against the transcripts | 1440 dark, 375 light; Back and lens also on port 4935 | `asked.cjs`, `back2.cjs`, `lens2.cjs`, `py/asked_exact.py` → `asked.*.json`, `back2.json`, `lens2.json`, `asked_exact_stats.json`, `shots/asked-*.png` |
 | Themes over time: three switches, tables, comparison (add, remove, sixth, Clear, Opening set), chart by keyboard, area card and Back, deep links, lens | 1440 dark, 375 sepia, 768 light (load and targets only) | `time.cjs` → `time.*.json`, `shots/time-*.png`, `shots/focus-time-chart.png` |
 | Layout-shift sources, Back position in the catalogues, Knowledge menu, ⌘K palette, the three questions pages | 1440 dark, 375; Back and questions pages also on port 4935 | `extras.cjs` → `extras-cls.log`, `extras.json`, `extras.recheck.json` |
-| Where the links of an atlas card lead; which pages of the newest source link to the atlas | 1440, both builds | `links2.cjs` → `links2.json`; grep of `S/src-new` |
+| Controlled Back position in the catalogues (six runs); links of one atlas card (concept chips and the exchange link; asker and place links read in the source, `AskedList.tsx:65,74`); which pages of the newest source link to the atlas | 1440 and 375, both builds | `back3.cjs`, `links2.cjs` → `back3.json`, `links2.json`; grep of `S/src-new` |
 
 Pictures looked at by eye: 24 (browse, catalogues and unit pages in the three themes and widths; atlas filtered, atlas on a phone,
 atlas with the lens, the comparison chart, its keyboard focus, the letters list).
@@ -77,7 +77,7 @@ A fourth near-miss: small boxes of links whose hit area is widened on phones (se
 - Layout shift on load (sum of all shifts): at 1440 px browse 0.40, atlas 0.30, Themes 0.40 — the shared footer (A5b-17, A5a-15);
   page-own: unit page up to 0.75 (A5b-18), catalogues 0.003–0.08, atlas 0.006, Themes 0.003; on a phone atlas and Themes 0.
   Panel arrival at 375 px: 0.000 in 16 runs (largest 0.002).
-- Back position: catalogues 3,200 → 5,630 (views answered, 1440) and 3,200 → 5,386 (stories, 375), analogies exact; atlas 1,904 → 6,396
+- Back position: catalogues 3,200 → 5,630 (views answered, 1440, talk opened at #S05) and 3,200 → 5,386 (stories, 375, #S02), analogies exact (#S01); atlas 1,904 → 6,396
   (1440) and 3,208 → 7,931 (375); the same on port 4935. Panel → full view → Back: exact.
 - Badge on `/letters`: 27 unit files for 27 badges on two further screens, 34 KB in all (about 1.3 KB a letter).
 - Timings were taken on a busy machine and are not used; see `S/shared/perf/quiet_new.json`.

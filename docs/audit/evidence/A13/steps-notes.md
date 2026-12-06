@@ -44,3 +44,6 @@ Back runs (catalogue left at y -> source -> Back):
   left 3000 -> /verse/SB_4_12_030 (y 0) -> Back: 52 0 | 188 233 | 327 1659 | 538 2648 | 806 2963 | 959 3000 -> final 3000, tapped link top 138 (correct, but a 0.9 s glide)   shot w2p-28-…
   left 5200 -> /lectures/731113_SB_1_2_7_DELHI#S03 (y 7336) -> Back: 59 7336 | 96 7338 | 143 7344 | 159 7347 -> final 7347, tapped card not rendered   shot w2p-29-…
 Back from the concept page (y 3000) to the talk (left at 31,682): restored to 31,682 with the Knowledge layer panel open on "Concepts", but as a 1.5 s glide through 28,000 px of transcript (142 ms y=3000 … 474 ms 11307 … 975 ms 28787 … 1638 ms 31682).
+
+## P11 — arrival position on list pages from the footer of /verse/BG_2_13 (phone, c2ee82182, two passes, identical)
+/lectures: tapped at 8,770 -> final 8,812 (h1 top -8,675) | /letters: 0 | /people: 1,016 (h1 -871) | /dictionary: 505 (h1 -392) | /slokas: 387 (h1 -266) | /timeline: 0     (breadth-result.json)
