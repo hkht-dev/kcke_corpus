@@ -1,14 +1,15 @@
 -- ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════
 -- TEST FILE — NEVER RUN IT ON SUPABASE, ON LOVABLE CLOUD OR IN LOVABLE'S SQL EDITOR. Only supabase/tests/test_rules.sh
--- runs it, on a throwaway PostgreSQL 16 that it starts for the purpose. This file makes a stand-in for what Supabase
--- provides (roles, the auth schema, auth.users, auth.uid()); seed.sql and checks.sql, which follow it, make functions
--- that act for any user and run any SQL with full rights. All three refuse to run on a server that was not started
--- with  -c vani.rules_test=throwaway  (the first statements below; in psql they also stop at the first error).
+-- runs it, on a throwaway PostgreSQL 16 that it starts for the purpose. This file imitates what Supabase provides
+-- (roles, the auth schema, auth.users, auth.uid()); seed.sql and checks.sql, which follow it, add made-up accounts and
+-- functions that anyone may call: they act for any user and run any SQL with full rights. All three stop at their
+-- first statements unless the session has  vani.rules_test = 'throwaway', which only test_rules.sh sets — never set
+-- it on a real database.
 -- ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════
 \set ON_ERROR_STOP on
 do $$ begin
   if coalesce(current_setting('vani.rules_test', true), '') <> 'throwaway' then
-    raise exception 'supabase/tests/supabase_shim.sql is a test file for supabase/tests/test_rules.sh only: never run it on Supabase or Lovable Cloud. Nothing was changed.';
+    raise exception 'supabase/tests/supabase_shim.sql is a test file for supabase/tests/test_rules.sh only: never run it on Supabase or Lovable Cloud.';
   end if;
 end $$;
 -- A small stand-in for what Supabase provides — roles, the auth schema, auth.users, auth.uid().

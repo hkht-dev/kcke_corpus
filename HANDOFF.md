@@ -503,6 +503,10 @@ The tracker's "Open decisions" section has the details; the short list:
     the device" are in shared-text's status line (`docs/audit/fix/status/shared-text.jsonl`).
 23. **"Listen & Letters" → "Talks & Letters"** (finding A10b-02, talks-ui): decided by the coordinator, since
     nothing on the site plays a recording (§6, list item 8). Say if you prefer to keep "Listen".
+24. **From gate-client and highlights** (hand-backs 08:25): who runs the site, and one contact address to publish
+    for readers (A8b-07, A8b-27); optionally apply `docs/audit/fix/owner/gate-client--A14-22.sql` (A14-22); applying
+    `docs/owner/0005_lock_rules.sql` switches on withdraw / delete / remove with no further release; the credit
+    wording on song share cards (highlights).
 
 ## 9. Known faults and traps
 

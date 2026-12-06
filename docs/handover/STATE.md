@@ -30,9 +30,9 @@ that file says what is done, what was in progress and what is left. Refresh this
 | songs | handed back | 28 / 1 / 1 / 0 / 1 / 0 | A9a-06 (partly), A7a-17 (needs-owner), A7a-30 (deferred) | `docs/audit/fix/handback/songs.md` |
 | me-page | handed back | 15 / 0 / 0 / 0 / 2 / 0 | A7b-39 (deferred), A9a-30 (deferred) | `docs/audit/fix/handback/me-page.md` |
 | me-data | handed back | 15 / 1 / 1 / 0 / 1 / 0 | A7b-03 (needs-owner), A7b-08 (partly), A7b-09 (deferred) | `docs/audit/fix/handback/me-data.md` |
-| gate-client | **at work** | 27 / 1 / 3 / 0 / 0 / 0 | A8b-07 (needs-owner), A14-18 (partly), A14-22 (needs-owner), A8b-27 (needs-owner) | `docs/audit/fix/handback/gate-client.md` |
+| gate-client | handed back (08:25) | 27 / 1 / 3 / 0 / 0 / 0 | A8b-07 (needs-owner), A14-18 (partly), A14-22 (needs-owner), A8b-27 (needs-owner) | `docs/audit/fix/handback/gate-client.md` |
 | lock-server | **at work** | 4 / 6 / 10 / 0 / 6 / 0 | A8b-01 (needs-owner), A7b-14 (needs-owner), A8a-04 (partly), A8b-13 (needs-owner), O-01 (partly), O-03 (needs-owner), A15-13 (partly), A15-15 (needs-owner), A8a-07 (needs-owner), A8a-09 (partly), A8a-10 (partly), A8a-12 (needs-owner), A8a-13 (needs-owner), A9c-10 (deferred), O-04 (needs-owner), A10e-20 (needs-owner), A15-07 (partly), A7b-36 (deferred), A8a-19 (deferred), A8a-20 (deferred), A8a-21 (deferred), A8b-25 (deferred) | `docs/audit/fix/handback/lock-server.md` |
-| highlights | **at work** | 16 / 1 / 0 / 0 / 0 / 0 | A9b-33 (partly) | `docs/audit/fix/handback/highlights.md` |
+| highlights | handed back (08:25) | 16 / 1 / 0 / 0 / 0 / 0 | A9b-33 (partly) | `docs/audit/fix/handback/highlights.md` |
 | pipeline | handed back | 16 / 5 / 0 / 2 / 1 / 0 | A8b-02 (upstream), A10e-07 (upstream), A10a-10 (partly), A6a-24 (partly), A6b-07 (partly), A6a-35 (partly), A6b-14 (partly), A6b-17 (deferred) | `docs/audit/fix/handback/pipeline.md` |
 | provenance | **at work** | 18 / 0 / 2 / 0 / 1 / 0 | A10e-16 (needs-owner), A12-18 (needs-owner), A6a-32 (deferred) | `docs/audit/fix/handback/provenance.md` |
 | shell-header | **at work** | 19 / 3 / 0 / 0 / 2 / 0 | A9b-29 (partly), A9c-09 (partly), A9d-16 (partly), A9a-31 (deferred), A9b-32 (deferred) | `docs/audit/fix/handback/shell-header.md` |

@@ -75,6 +75,10 @@ session's commit attribution lines; every script below takes `LOCK_DIR` and `TRA
 revert that file to its last clean version.
 
 **Step 2 — release 15.** Read `docs/handover/auto_r15.log`:
+- *Known blocker found at 08:25:* the flow `14.5-catalogues` must count every part of a knowledge domain (the
+  stories domain "History / Sacred History" now comes in two files) — `docs/audit/fix/requests/qa-flows--gate-client--A11-12.md`,
+  "Later, 08:25 UTC". The qa-flows second run was asked to fix it first; if the release run stopped at the flows
+  stage on that flow, check the fix is in, then run the release again.
 - *"release exit 0"* and a new "Release 15" commit on v-atlas `main` → only publishing is left: Lovable MCP
   `get_project` until `latest_commit_sha` is that v-atlas commit → `deploy_project` → `bash scripts/ops/verify_live.sh
   <deployment id>` → `node scripts/qa/liveprobe.cjs <out folder>` → `python3 scripts/ops/record_release.py

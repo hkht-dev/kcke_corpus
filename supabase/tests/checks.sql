@@ -1,15 +1,19 @@
 -- ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════
 -- TEST FILE — NEVER RUN IT ON SUPABASE, ON LOVABLE CLOUD OR IN LOVABLE'S SQL EDITOR. Only supabase/tests/test_rules.sh
 -- runs it, on a throwaway PostgreSQL 16 that it starts for the purpose. It makes t.count_sql, which runs ANY SQL with
--- full rights and may be called by anyone (anon included) — on a real database that would hand the whole database to
--- every visitor. It refuses to run on a server that was not started with  -c vani.rules_test=throwaway, and t.count_sql
--- is made only inside that check, so it cannot be made without it even where errors do not stop the script.
+-- full rights and which anyone may call (anon included): on a real database that would hand the whole database to
+-- every visitor. It stops at its first statements unless the session has  vani.rules_test = 'throwaway', which only
+-- test_rules.sh sets — never set it on a real database. (Its functions live in the schema t, which seed.sql makes
+-- only after the same check.)
 -- ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+\set ON_ERROR_STOP on
 do $$ begin
   if coalesce(current_setting('vani.rules_test', true), '') <> 'throwaway' then
     raise exception 'supabase/tests/checks.sql is a test file for supabase/tests/test_rules.sh only: never run it on Supabase or Lovable Cloud.';
   end if;
 end $$;
+-- From here an error does not stop the file: test_rules.sh counts it as a failure and the other checks still run.
+\set ON_ERROR_STOP off
 -- The rules of 0001–0005, checked person by person after seed.sql and 0005.
 -- Every check prints one notice line that starts with PASS or FAIL.
 create or replace function t.ok(_cond boolean, _what text) returns void language plpgsql as $$
@@ -33,14 +37,9 @@ begin
 exception when others then
   raise notice 'FAIL % (got % %)', _what, sqlstate, sqlerrm;
 end $$;
--- counts rows the person under test cannot see (runs _sql with full rights): made only on the test server
-do $guard$ begin
-  if coalesce(current_setting('vani.rules_test', true), '') <> 'throwaway' then
-    raise exception 't.count_sql is made only on the throwaway test server of supabase/tests/test_rules.sh';
-  end if;
-  execute $f$create or replace function t.count_sql(_sql text) returns bigint language plpgsql security definer set search_path = '' as $b$
-    declare n bigint; begin execute _sql into n; return n; end $b$ $f$;
-end $guard$;
+-- counts rows the person under test cannot see (runs _sql with full rights: test server only, see the header)
+create or replace function t.count_sql(_sql text) returns bigint language plpgsql security definer set search_path = '' as $$
+declare n bigint; begin execute _sql into n; return n; end $$;
 grant execute on all functions in schema t to anon, authenticated;
 
 -- ── the database owner's view: what 0005 left in place

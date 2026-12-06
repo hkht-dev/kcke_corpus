@@ -1,14 +1,14 @@
 -- ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════
 -- TEST FILE — NEVER RUN IT ON SUPABASE, ON LOVABLE CLOUD OR IN LOVABLE'S SQL EDITOR. Only supabase/tests/test_rules.sh
 -- runs it, on a throwaway PostgreSQL 16 that it starts for the purpose. It adds made-up accounts to auth.users and
--- makes functions that act for any user (t.act_as) and that anyone may call. It refuses to run on a server that was
--- not started with  -c vani.rules_test=throwaway: the schema t is made only after that check, so nothing below can be
--- made without it (in psql the file also stops at the first error).
+-- makes functions that anyone may call and that act for any user (t.act_as). It stops at its first statements unless
+-- the session has  vani.rules_test = 'throwaway', which only test_rules.sh sets — never set it on a real database.
+-- The schema t is made only after that check.
 -- ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════
 \set ON_ERROR_STOP on
 do $$ begin
   if coalesce(current_setting('vani.rules_test', true), '') <> 'throwaway' then
-    raise exception 'supabase/tests/seed.sql is a test file for supabase/tests/test_rules.sh only: never run it on Supabase or Lovable Cloud. Nothing was changed.';
+    raise exception 'supabase/tests/seed.sql is a test file for supabase/tests/test_rules.sh only: never run it on Supabase or Lovable Cloud.';
   end if;
   create schema if not exists t;
 end $$;

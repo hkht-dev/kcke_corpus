@@ -88,3 +88,33 @@ each count is written beside it):
 - **timeplace-places, index-a (A3b-09)** — rows 3.3, 3.4 (112 places, 100 on the map, 12 country / state / district
   entries without a point: `places.json` of 06:58).
 - Row 2.3: an unescaped `|` broke the table (now `\|`); both records' tables checked by program after each batch.
+
+Later (08:07–08:25), from the hand-backs of palette, reader-books, home-journeys-network, talks-ui, me-data, me-page,
+kg-atlas, kg-catalogs, kg-generator, sem, design-ui, qa-smoke, qa-flows, release-ops, pipeline, fidelity, index-a,
+shared-build, and — after the coordinator's note of 08:16 — explore, letters-people, shared-text and sync: rows 1.1,
+1.3, 1.4, 1.6, 2.3–2.5, 3.2, 3.6, 4.1–4.3, 6.2–6.4, 7.1–7.5, 8.1–8.4, 9.1–9.3, 10.2, 10.3, 11.3, 11.5–11.8, 12.1,
+12.3, 14.1–14.5, 14.7, 14.9–14.11, 15.1–15.5, 15.7, 16.2, 16.3, 16.5, 17.1, 17.3–17.9, the data line of the summary
+block, and the tracker's change log (08:25). `docs/STATUS_REPORT.md`: §1 (data, tests, the audit build), §2 rows 1.3,
+3.3, 3.4, 4.2, 4.3, 6.3, 6.4, 8.1, §3 (songs, knowledge layer), §5 items 2 and 7 — the "As of" line and the sentence
+naming the live release untouched.
+
+Counted or run here, after the data run's part 1 (`fa88b43`; index of 08:05, coverage 08:07, digest 08:11):
+- `public/index/figures.json`: 40 figures (songs counted; 32,705 = 20,301 + 3,854 + 6,582 + 402 + 1,566); books: 334
+  chapters, 41 other sections, 18 heading-only files = 402; places 112 = 100 towns + 12 region names; versesCited 2,313.
+- `public/index/unresolved.json` (06:58): 271 references, 2,472 places, 1,693 texts (row 2.3).
+- Link code in stage 3 (08:17): as shown 1,697 links in 1,128 files; stored twice per file, so 3,394 occurrences.
+  **shared-text's figure "3,221 links in 1,638 files" was not written**: 1,638 is the number of verse and book files
+  that contain "[[" at all — 526 of all 1,654 such files hold no link but bold bracketed notes ("**[[When he was …]").
+- `public/index/stage4/summary.json` (08:07): 31,139 / 32,705 covered; letters 6,582 / 6,582; empty extractions
+  81 files / 80 parts (talks 64 / 63 — one stray copy —, letters 3, chunks 14); `scripts/validate_coverage.py` OK (08:20).
+- `public/kg/build_report.json` (08:11): 31,541 files, 359.0 MB, 398.9 MiB on disk (240.7 MiB in release 14 —
+  for the coordinator: the hosting must take it); claims with a passage 329,829 / 343,071; asked 16,885 (wording
+  8,045 / 3,415 / 5,425); `validate_kg.py`: ALL CHECKS PASSED (08:15).
+- `scripts/qa/links.py` (08:22): 1,405,238 references, none broken. Fidelity, all PASS: songs 08:00, talks 08:04,
+  prose 08:09, letters 08:19, verses 08:23. `flows.mjs --list` (08:23): 276 flows over 77 rows.
+- Marked fixed (mine): A10c-16 (KG_PIPELINE.md regenerated, 50,977 files), A10d-14, A10d-15 (HANDOFF §6/§11 checked).
+
+Not yet folded in (packages still running or handed back after 08:24): search (handed back about 08:24), and the
+running ones — reader-verse, timeplace-days, kg-panel, index-b, gate-client, lock-server, highlights, provenance,
+shell-header, shell-features, design-css, upstream, ask, plans. Not yet applied: sem's request to `docs/SEM_NOTES.md`
+(its figures wait for the meaning index of part 2 of the data run).

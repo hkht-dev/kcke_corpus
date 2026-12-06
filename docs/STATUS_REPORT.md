@@ -116,8 +116,8 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 
 | Area | State | Notes |
 |---|---|---|
-| Songs (1,566; 93 authors; 26 songbooks; sing-along mode) | 🟡 | No knowledge layer yet (none upstream; the source has specified one for songs — HANDOFF §7); since the audit build also pages per rāga and mood. Translations are marked "translator unnamed, reference only" (owner decision 6). |
-| Knowledge layer: hub, concept galaxy (4,000 concepts), concept and subject pages, six catalogues, unit view, panel on reading pages | 🟡 | On the real digest (102,170 concepts, 342,883 claims, 308,060 questions answered …); always labelled "AI-extracted, pending review". Finished against the design review (23:41, release 9); the panel no longer pushes the page. |
+| Songs (1,566; 93 authors; 26 songbooks; sing-along mode) | 🟡 | No knowledge layer yet (none upstream; the source has specified one for songs — HANDOFF §7); since the audit build also pages per rāga and mood. Translations are marked "translator unnamed, reference only" (owner decision 6). In release 14 some stanzas show Śrīla Prabhupāda's translation of the verse they render under that label; in the tree, not yet released, the page says so — 916 stanzas in 55 songs (counted with the page's own code) — and the song files' own English stays "translator unnamed" (tracker 13.4). |
+| Knowledge layer: hub, concept galaxy (4,000 concepts), concept and subject pages, six catalogues, unit view, panel on reading pages | 🟡 | On the real digest (102,170 concepts, 342,883 claims, 308,060 questions answered …); always labelled "AI-extracted, pending review". Finished against the design review (23:41, release 9); the panel no longer pushes the page. Rebuilt in the tree for release 15 (08:11; 102,272 concepts, 343,071 claims): 96.1 % of statements carry the passage they rest on; quotation marks only around words that stand in the source; "Śrīla Prabhupāda" in the extraction's own texts; a concept search that knows everyday spellings; 31,541 files, 398.9 MiB on disk (240.7 in release 14) — tracker 14.1. |
 | Question atlas (`/knowledge/asked`) | 🟡 | Live since 22:21; about 115 scripted checks and every figure matched against the data (23:15); phone targets, cut-off names and the Back position fixed (release 8). |
 | Themes over time (`/knowledge/time`) | 🟡 | New in release 8: what each year holds, subject areas rising / steady / fading, concepts that rose and fell, compare up to five concepts. 34 scripted checks in three themes and two widths. |
 | Stage 3 ↔ stage 4 coverage for every file ("Extraction coverage") | ✅ data · ✅ pages | The owner's request: every text shows whether its knowledge file exists and links to it, with summary statistics per collection. Since release 9 the marker is one quiet line from the real index ("Knowledge file: extracted · 21 concepts · File and status →"), and every number on the coverage pages was checked against the tables. |
@@ -150,7 +150,8 @@ What each builder left open is listed in `HANDOFF.md` §7 (items 8–9) and in t
 2. ~~Finish what is in flight (§4) and publish it.~~ **Done 00:45–01:01** (releases 9–13). Next, the small open ends
    the builders left (`HANDOFF.md` §7 items 8–9): `/qa` still moves while it loads at desktop width; phone layouts
    for the time lens year grid and the song toolbar; 44 px chips (the song toolbar and the mood chips are 44 px in the
-   audit build); a map of the corpus by meaning (its data exists).
+   audit build); a map of the corpus by meaning (its data exists). In the tree, not yet released: `/qa` no longer
+   moves while it loads, and the map by meaning is built (`/meaning/map`).
 3. **Prove the lock with real people** (with the owner): approve a second reader; try an e-mail sign-in link; block
    and restore someone; open the site on a real iPhone and Android phone and in Safari and Firefox.
 4. **A reviewer's tool for the knowledge layer.** Everything from stage 4 is "pending review". A simple page where
@@ -163,7 +164,8 @@ What each builder left open is listed in `HANDOFF.md` §7 (items 8–9) and in t
    the sign-in-complete screen; reading plans with a gentle daily reminder (for approved readers).
 7. **Data quality:** show partly dated items with their year or month instead of "undated"; mark duplicate
    recordings; every recipient of shared letters in the letters list too (the network and person pages count them
-   already); a manual alias table for names. Bring in the 44 letter extractions the source added at 04:43 on 6 Dec.
+   already); a manual alias table for names. Bring in the 44 letter extractions the source added at 04:43 on 6 Dec. (In the tree
+   for release 15: every recipient in the letters list, and the 44 letter extractions mirrored.)
 8. **Per-page titles on the hosting** (each address gets its own title in the first response, not only after the app
    starts).
 9. **Operations:** the read token, the branch and the schedule switch for the scheduled sync (owner decision 4), so

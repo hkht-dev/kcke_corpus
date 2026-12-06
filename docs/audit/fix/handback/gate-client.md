@@ -56,7 +56,12 @@ Owns `src/features/me/{AccessGate,Landing,access,pass,accessAdmin,AdminAccessPag
 ## What the coordinator must do
 - Release as usual: every release runs both lock suites. The browser one is now 67 + 7 checks, the core flows and the
   129 smoke addresses behind the lock: about 15 minutes at load ~25, 40 or more at load ~90. No new file in the
-  Lovable tree; the gate files changed.
+  Lovable tree; the gate files changed. On the whole current tree it passes but for one flow (next point).
+- **Before the next release:** the flow `14.5-catalogues` (qa-flows' `scripts/qa/flows/knowledge.mjs`, finished
+  package) fails on the current data — the stories domain "History / Sacred History" now comes in two files and the
+  flow counts only the first. It stops the release twice (the flows stage and the lock suite's flows). The fix is in the
+  flow (count every part listed under `shards` in `catalog/<name>/index.json`), not in the app:
+  `requests/qa-flows--gate-client--A11-12.md`, "Later, 08:25 UTC".
 - Owner: A8b-07 / A8b-27 need who runs the site and one contact address to publish (and whether conditions of use are
   wanted); A14-22 (idea): `docs/audit/fix/owner/gate-client--A14-22.sql`, only if waiting people may leave one line;
   applying `docs/owner/0005_lock_rules.sql` (lock-server) switches on "Withdraw my request", "Delete my account" and
@@ -101,4 +106,8 @@ Owns `src/features/me/{AccessGate,Landing,access,pass,accessAdmin,AdminAccessPag
   flows 11/11 in 1 m 46 s; smoke behind the lock 122/129 — the seven are addresses this old copy cannot have
   (`/meaning/map`, `/songs/ragas`, `/songs/ragas/:id`, `/songs/moods/:id`, `/stage4`, `/stage4/:kind` are routes
   added after release 14; `/places/no-such-place` got its not-found screen since), not the lock or the stand-in.
-- step7 (the current tree behind the lock): running.
+- step7 (the whole current tree behind the lock, data as generated at 08:11, load ~20): browser suite 67/67, no cookie
+  7/7, smoke behind the lock 129/129 (about 6 minutes), flows 10/11 — `14.5-catalogues` counts only the first file of
+  the stories domain "History / Sacred History", which now comes in two parts that the page rightly joins (6,790 shown,
+  3,395 in the first file). Not the lock and not the gate: written to qa-flows (`requests/qa-flows--gate-client--A11-12.md`,
+  "Later, 08:25 UTC") and to the coordinator above.

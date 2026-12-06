@@ -18,7 +18,7 @@ import { fmtDate, to, verseLabel } from "@/lib/refs";
 import { useTimeLens } from "@/lib/store";
 import { VerseRef } from "@/components/RichText";
 import { BookmarkButton } from "@/components/BookmarkButton";
-import { ErrorState, Loading, NotFoundState, Page, PageHeader, Stat, nf } from "@/components/ui";
+import { Empty, ErrorState, Loading, NotFoundState, Page, PageHeader, Stat, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { usePageTitle } from "@/features/shell/title";
 import { useYearRecords } from "./dayData";
@@ -182,7 +182,7 @@ export default function PeriodPage() {
   return (
     <Page wide>
       <PageHeader crumbs={[{ label: "Timeline", to: to.timeline() }, { label }]}
-        eyebrow={`A period of the life · ${count(spanDays, "day")}`} title={label} lede={lede}
+        eyebrow={`Period · ${count(spanDays, "day")}`} title={label} lede={lede}
         actions={<>
           {inCollection(prev) && <Link to={periodPath(prev.from, prev.to)} className={btn} aria-label={`The period before: ${periodLabel(prev)}`} title={periodLabel(prev)}><ArrowLeft className="size-4" aria-hidden /><span className="hidden sm:inline">{periodLabel(prev)}</span></Link>}
           {inCollection(next) && <Link to={periodPath(next.from, next.to)} className={btn} aria-label={`The period after: ${periodLabel(next)}`} title={periodLabel(next)}><span className="hidden sm:inline">{periodLabel(next)}</span><ArrowRight className="size-4" aria-hidden /></Link>}
@@ -202,7 +202,7 @@ export default function PeriodPage() {
 
       {recs.error ? <ErrorState error={recs.error} /> : !ready || !held ? <Loading label="Gathering the records of this period…" /> : (
         <div className="space-y-8">
-          <section aria-label="This period in figures" className="card p-4">
+          {held.rows.length > 0 && <section aria-label="This period in figures" className="card p-4">
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
               <Stat size="sm" label="Talks" value={nf(spoken)} tone="lectures" to={oneYear ? `${to.lectures()}?y=${oneYear}` : undefined}
                 sub={silent ? `and ${count(silent, "recording")} without a transcript` : "each recording once"} />
@@ -214,7 +214,7 @@ export default function PeriodPage() {
               <p className="mt-3 text-sm text-muted">The fullest day: <Link to={to.day(fullest.d)} className={textLink}>{fmtDate(fullest.d)}</Link>{" "}
                 — {dayTally(fullest.talks.length - quietOn(fullest), quietOn(fullest), fullest.letters.length, fullest.d > LAST_DAY)}.</p>
             )}
-          </section>
+          </section>}
 
           {(!!here?.length || letters.length > 0 || verses.length > 0 || qaTalks > 0) && (
             <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
@@ -243,13 +243,19 @@ export default function PeriodPage() {
             </div>
           )}
 
-          <section aria-labelledby="period-all">
-            <h2 id="period-all" className="h-section mb-3">Every record in date order <span className="text-base font-normal tabular-nums text-faint">{nf(held.rows.length)}</span></h2>
-            {held.rows.length > 0
-              ? <div className="card p-1 sm:p-2"><VirtualList items={held.rows} getKey={(r) => r.l.id} estimate={68} height={560} resetKey={range}
-                  render={(r) => (r.k === "L" ? <TalkRow l={r.l} also={r.also} /> : <LetterRow l={r.l} />)} /></div>
-              : <p className="text-sm text-muted">No talk or letter of this collection is dated in this period.</p>}
-          </section>
+          {held.rows.length > 0 && (
+            <section aria-labelledby="period-all">
+              <h2 id="period-all" className="h-section mb-3">Every record in date order <span className="text-base font-normal tabular-nums text-faint">{nf(held.rows.length)}</span></h2>
+              <div className="card p-1 sm:p-2"><VirtualList items={held.rows} getKey={(r) => r.l.id} estimate={68} height={560} resetKey={range}
+                render={(r) => (r.k === "L" ? <TalkRow l={r.l} also={r.also} /> : <LetterRow l={r.l} />)} /></div>
+            </section>
+          )}
+          {held.rows.length === 0 && held.loose.length === 0 && (
+            <Empty>
+              Nothing in this collection is dated in this period.
+              <div className="mt-4 flex flex-wrap justify-center gap-3"><Link to={`${to.timeline()}?from=${p.from}&to=${p.to}`} className={btn}>Open on the timeline</Link></div>
+            </Empty>
+          )}
 
           {held.loose.length > 0 && (
             <section aria-labelledby="period-loose">

@@ -41,3 +41,25 @@ Answer here or in your hand-back.
 `docs/audit/fix/requests/gate-client--lock-server--A15-06.md` (it points to this file for the stage text). One thing
 from my side that helps: the login stand-in now keeps each made-up reader's rows, so pages that read the account (for
 example /me) show what a test saved instead of an empty account.
+
+---
+
+## Answer from gate-client (6 Dec 2026, 08:30 UTC) — done; first runs pass
+
+`scripts/release/locktest.sh` (gate-client's) has the stage **"smoke behind the lock"** right after "flows behind the
+lock", on the same harness and mock, before the mock stops: your command as given, plus `SMOKE_ONLY=<prefixes>` passed
+as `--only` for a trial run (never for a release). The result is read with `grep -E '^[0-9]+/[0-9]+ passed'` rather
+than the last line ("no result (exit N)" when there is none); `D_OK` is in the verdict, so a failed address fails the
+lock suite and stops a release; on failure the first 14 lines that are not `ok` are shown under the stage line.
+`docs/RELEASING.md` (the browser lock) says so. This also answers release-ops' §7 of `release-ops--qa-smoke--A9c-16.md`.
+
+First runs (my throwaway copies of the Lovable repository, ports 5344/5345):
+- **The whole current tree** (a copy of the clone given this repository by `lovable/apply_overlay.mjs --no-pin`, data as
+  generated at 08:11, load ~20): **129/129 passed**, about 6 minutes at two pages at a time. No address differs behind
+  the lock for a reason of the stand-in, so no `known` note is needed.
+- The release-14 copy with only the gate files new: 122/129 — the seven are addresses that copy cannot have (routes
+  added after release 14: `/meaning/map`, `/songs/ragas`, `/songs/ragas/:id`, `/songs/moods/:id`, `/stage4`,
+  `/stage4/:kind`; `/places/no-such-place` got its not-found screen since). In a release the clone is synced first and
+  the tests come from the released commit, so the patterns match the build.
+
+Nothing to answer.
