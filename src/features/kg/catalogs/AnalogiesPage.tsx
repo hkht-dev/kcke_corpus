@@ -1,7 +1,7 @@
 import { Lightbulb } from "lucide-react";
 import { Inline } from "@/components/RichText";
 import { ExplorerShell, useExplorer } from "./Explorer";
-import { CardFoot, CardShell, Eyebrow, VirtualGrid, soft, useCatalogCtx, useLanes } from "./parts";
+import { CardFoot, CardShell, CardTitle, Eyebrow, VirtualGrid, soft, useCatalogCtx, useLanes } from "./parts";
 import type { Row } from "./lib";
 
 /** A gallery card: the analogy's name large, then what it is used to explain. The text is an AI summary, never a quotation. */
@@ -12,7 +12,7 @@ export function AnalogyCard({ row }: { row: Row }) {
   return (
     <CardShell className="overflow-hidden">
       <Eyebrow><Lightbulb className="size-3.5 text-accent" />Analogy<span className="font-normal normal-case tracking-normal text-faint">· {domain(row.shard)}</span></Eyebrow>
-      <h3 className="h-card text-balance [overflow-wrap:anywhere] mt-2">{soft(it.title)}</h3>
+      <CardTitle className="mt-2">{soft(it.title)}</CardTitle>
       {it.text && <p className="mt-2.5 font-serif text-base leading-relaxed text-muted"><Inline text={it.text} /></p>}
       {illustrates.length > 0 && (
         <p className="mt-3 rounded-xl bg-raised/60 px-3 py-2 text-sm leading-snug text-ink [overflow-wrap:anywhere]">

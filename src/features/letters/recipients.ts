@@ -42,6 +42,8 @@ export interface Recipients {
   byPart: Map<string, string>;
   /** the record of the first-named recipient (its letterIds make the thread) */
   first: PersonDetail | undefined;
+  /** that record has answered (it is there, or it could not be read) */
+  firstIn: boolean;
   /** every lookup has answered */
   settled: boolean;
 }
@@ -74,6 +76,7 @@ export function useRecipients(letter: Pick<LetterStub, "id" | "to" | "toSlug"> |
   return {
     joint, list, byPart,
     first: details[0]?.data,
+    firstIn: !!letter && !!details[0] && !details[0].isLoading,
     settled: !!letter && (!joint || !people.isLoading) && details.every((q) => !q.isLoading),
   };
 }

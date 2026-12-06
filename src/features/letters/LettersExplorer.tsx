@@ -1,4 +1,4 @@
-import { useDeferredValue, useMemo } from "react";
+import { useCallback, useDeferredValue, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { CalendarDays, MapPin, UserRound, Users } from "lucide-react";
 import { useLetters, usePeople, usePerson } from "@/lib/data";
@@ -13,7 +13,10 @@ import { layerOf, useLettersWithoutLayer } from "./layer";
 import { LetterCard } from "./LetterCard";
 import { KgNotice } from "@/features/kg/KgNotice";
 import { AzStrip, CHIP_ON, FacetPicker, Holding, SearchBox, Tally, VirtualGrid, type FacetOption } from "./parts";
-import { FIRST_YEAR, LAST_YEAR, azOf, byDate, inLensLoose, matcher, nameKey, niceDate, useFilters, useQueryParam, withDates, yearOf } from "./lib";
+import {
+  FIRST_YEAR, LAST_YEAR, azOfKey, byDate, inLensLoose, isJointAddress, matcher, nameKey, niceDate, recipientSlugs, sameSpelling, useFilters, useQueryParam,
+  withDates, yearOf,
+} from "./lib";
 
 type SortKey = "old" | "new" | "long" | "short" | "name";
 const SORTS: { value: SortKey; label: string }[] = [
@@ -21,7 +24,8 @@ const SORTS: { value: SortKey; label: string }[] = [
   { value: "short", label: "Shortest" }, { value: "name", label: "Recipient A–Z" },
 ];
 const NO_PLACE = "unknown";
-interface Row { l: LetterStub; hay: string; year: string; az: string; key: string; place: string }
+/** `slugs`: every person the letter is listed under, as far as the letter index says (recipientSlugs) */
+interface Row { l: LetterStub; year: string; az: string; key: string; place: string; slugs: string[] }
 const inc = (m: Map<string, number>, k: string) => m.set(k, (m.get(k) ?? 0) + 1);
 /** The most frequent display label for each key (slugs can cover several spellings). */
 function labelsFor(rows: Row[], keyOf: (r: Row) => string, labelOf: (r: Row) => string | null): Map<string, string> {
@@ -48,32 +52,64 @@ export default function LettersExplorer() {
   const chosen = usePerson(person && people.data?.some((p) => p.slug === person) ? person : undefined);
   const chosenIds = useMemo(() => (chosen.data?.letterIds ? new Set(chosen.data.letterIds) : null), [chosen.data]);
 
-  const rows = useMemo<Row[]>(() => withDates(letters.data ?? []).map((l) => ({
-    l, year: yearOf(l.d), az: azOf(l.to), key: nameKey(l.to), place: l.place ?? (l.loc ? `~${fold(l.loc)}` : NO_PLACE),
-    hay: fold(`${l.to} ${l.loc ?? ""} ${l.sn} ${niceDate(l.d)}`),
-  })), [letters.data]);
+  const rows = useMemo<Row[]>(() => withDates(letters.data ?? []).map((l) => {
+    const key = nameKey(l.to);
+    return { l, year: yearOf(l.d), az: azOfKey(key), key, place: l.place ?? (l.loc ? `~${fold(l.loc)}` : NO_PLACE), slugs: recipientSlugs(l) };
+  }), [letters.data]);
+  // Does the letter index name every recipient of a letter (`toSlugs`), or the first-named one only? (see the picker below)
+  const allNamed = useMemo(() => rows.some((r) => r.slugs.length > 1), [rows]);
   const names = useMemo(() => {
     const person = labelsFor(rows, (r) => r.l.toSlug, (r) => r.l.to);
     for (const p of people.data ?? []) if (p.letters > 0) person.set(p.slug, p.name);      // the person's name as the People pages give it
-    return { place: labelsFor(rows, (r) => r.place, (r) => r.l.loc), person };
+    // One spelling for one person on a screen: a single addressee whose spelling differs from the person's name only in
+    // diacritics or capitals ("Brahmananda" · "Brahmānanda") is headed with the person's name; every other line stays as
+    // the letter has it. letter id → that name.
+    const shown = new Map<string, string>();
+    if (people.data) for (const r of rows) {
+      const n = person.get(r.l.toSlug);
+      if (n && n !== r.l.to && !isJointAddress(r.l.to) && sameSpelling(r.l.to, n)) shown.set(r.l.id, n);
+    }
+    return { place: labelsFor(rows, (r) => r.place, (r) => r.l.loc), person, shown };
   }, [rows, people.data]);
   const recipients = useMemo(() => (people.data ? people.data.filter((p) => p.letters > 0).length : null), [people.data]);
+  // The text a search is tried against (addressee in both spellings, place, opening words, date). It is made for a
+  // letter when a search first needs it — opening the list formats no date and folds no text (finding A9c-06: this
+  // was 0.4 s of the first paint) — and, so that the first keystroke finds it ready, in the browser's idle time.
+  const hays = useMemo(() => new Map<string, string>(), [rows, names.shown]);      // eslint-disable-line react-hooks/exhaustive-deps
+  const hayOf = useCallback((r: Row) => {
+    let h = hays.get(r.l.id);
+    if (h === undefined) { h = fold(`${r.l.to} ${names.shown.get(r.l.id) ?? ""} ${r.l.loc ?? ""} ${r.l.sn} ${niceDate(r.l.d)}`); hays.set(r.l.id, h); }
+    return h;
+  }, [hays, names.shown]);
+  useEffect(() => {
+    if (!rows.length) return;
+    let i = 0, timer = 0, idle = 0;
+    const ric = typeof window.requestIdleCallback === "function";
+    const step = (deadline?: IdleDeadline) => {
+      const stop = Math.min(rows.length, i + 250);
+      while (i < rows.length && (deadline ? deadline.timeRemaining() > 3 : i < stop)) hayOf(rows[i++]);
+      if (i < rows.length) { if (ric) idle = window.requestIdleCallback(step, { timeout: 2000 }); else timer = window.setTimeout(step, 60); }
+    };
+    timer = window.setTimeout(() => step(), 1200);      // after the list has been drawn
+    return () => { window.clearTimeout(timer); if (ric) window.cancelIdleCallback(idle); };
+  }, [rows, hayOf]);
 
   const view = useMemo(() => {
     const match = matcher(dq);
+    const searching = fold(dq).trim() !== "";
     const yearC = new Map<string, number>(), placeC = new Map<string, number>(), personC = new Map<string, number>(), azC = new Map<string, number>();
     const list: Row[] = []; const heat: LetterStub[] = [];
     let noneC = 0, chosenC = 0, jointC = 0;
     for (const r of rows) {
-      if (!inLensLoose(r.l.d, lens) || !match(r.hay)) continue;
+      if (!inLensLoose(r.l.d, lens) || (searching && !match(hayOf(r)))) continue;
       const okY = !year || r.year === year, okP = !place || r.place === place, okA = !az || r.az === az;
-      const mine = chosenIds ? chosenIds.has(r.l.id) : r.l.toSlug === person;
+      const mine = chosenIds ? chosenIds.has(r.l.id) : !!person && r.slugs.includes(person);
       const okT = !person || mine;
       const bare = layer.none?.has(r.l.id) ?? false;
       const okK = !onlyNone || bare;
       if (okP && okT && okA && okK) { inc(yearC, r.year); heat.push(r.l); }
       if (okY && okT && okA && okK) inc(placeC, r.place);
-      if (okY && okP && okA && okK) { inc(personC, r.l.toSlug); if (person && mine) chosenC++; }
+      if (okY && okP && okA && okK) { for (const s of r.slugs) inc(personC, s); if (person && mine) chosenC++; }
       if (okY && okP && okT && okK) inc(azC, r.az);
       if (okY && okP && okT && okA && bare) noneC++;
       if (okY && okP && okT && okA && okK) { list.push(r); if (person && r.l.toSlug !== person) jointC++; }
@@ -94,13 +130,29 @@ export default function LettersExplorer() {
     };
     const years = opts(yearC, (k) => (k === "undated" ? "Undated" : k), year).sort((a, b) => a.value.localeCompare(b.value));
     const places = opts(placeC, (k) => (k === NO_PLACE ? "Place not recorded" : names.place.get(k) ?? k), place).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
-    // the picker counts each letter under its first-named recipient; the chosen person shows what the list shows
-    const peopleOpts = opts(personC, (k) => names.person.get(k) ?? k, person).map((o) => (o.value === person ? { ...o, count: chosenC } : o))
-      .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
-    return { list, heat, words, years, places, people: peopleOpts, azC, noneC, jointC };
-  }, [rows, dq, year, place, person, az, sort, names, lens, chosenIds, onlyNone, layer.none]);
+    // The Recipient picker offers every person the People pages count as a recipient, with the number of letters the
+    // list will show for them. That number is counted from the letters when the index names every recipient of a letter
+    // (`toSlugs`). While it names the first one only: with no other filter set the number is the person's own (people.json,
+    // the length of the list on their page); under a filter it is what can be counted — the letters that name the person
+    // first — and the picker says so (`firstOnly`). The chosen person always shows what the list shows.
+    const plain = !searching && !year && !place && !az && !onlyNone && !lens.active;
+    const firstOnly = !allNamed && !plain;
+    let peopleOpts: FacetOption[];
+    if (people.data) {
+      peopleOpts = [];
+      for (const p of people.data) {
+        if (p.letters <= 0) continue;
+        const n = p.slug === person ? chosenC : !allNamed && plain ? p.letters : personC.get(p.slug) ?? 0;
+        if (n > 0 || p.slug === person) peopleOpts.push({ value: p.slug, count: n, label: p.name });
+      }
+      if (person && !peopleOpts.some((o) => o.value === person)) peopleOpts.push({ value: person, count: chosenC, label: names.person.get(person) ?? person });
+    } else peopleOpts = opts(personC, (k) => names.person.get(k) ?? k, person).map((o) => (o.value === person ? { ...o, count: chosenC } : o));
+    peopleOpts.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+    return { list, heat, words, years, places, people: peopleOpts, firstOnly, azC, noneC, jointC };
+  }, [rows, dq, year, place, person, az, sort, names, lens, chosenIds, onlyNone, layer.none, hayOf, allNamed, people.data]);
 
-  if (letters.isLoading) return <Holding label="Opening the letter archive…" />;
+  // the names and the number of recipients come with the people list: the page is drawn once, with both
+  if (letters.isLoading || (people.isLoading && !letters.error)) return <Holding label="Opening the letter archive…" />;
   if (letters.error) return <Page wide><PageHeader title="Letters" /><ErrorState error={letters.error} /></Page>;
   const all = letters.data ?? [];
   const filtered = !!(q || year || place || person || az || onlyNone);
@@ -123,7 +175,8 @@ export default function LettersExplorer() {
           <SearchBox className="min-w-[14rem] flex-1" value={q} onChange={setQ} label="Search letters" placeholder="Search recipient, place or opening words…" />
           <FacetPicker label="Year" icon={<CalendarDays className="size-4 text-letters" aria-hidden />} value={year} options={view.years} onChange={(v) => setParams({ year: v })} />
           <FacetPicker label="Place" icon={<MapPin className="size-4 text-letters" aria-hidden />} value={place} options={view.places} onChange={(v) => setParams({ place: v })} />
-          <FacetPicker label="Recipient" icon={<UserRound className="size-4 text-letters" aria-hidden />} value={person} options={view.people} onChange={(v) => setParams({ to: v })} align="right" />
+          <FacetPicker label="Recipient" icon={<UserRound className="size-4 text-letters" aria-hidden />} value={person} options={view.people} onChange={(v) => setParams({ to: v })} align="right"
+            note={view.firstOnly ? "With another filter on, a letter addressed to several people is counted here under the first name only. Choose a person: the list then shows every letter of theirs that fits." : undefined} />
           <label className="flex h-10 items-center gap-2 rounded-full border border-line bg-surface pl-3.5 pr-2 text-sm text-muted max-sm:h-11">
             <span className="text-faint">Sort</span>
             <select value={sort} onChange={(e) => setParams({ sort: e.target.value === "old" ? null : e.target.value })} className="h-full cursor-pointer rounded-full bg-transparent pr-1 font-medium text-ink focus:outline-none">
@@ -168,7 +221,7 @@ export default function LettersExplorer() {
         ? (layer.failed ? <Empty>The extraction coverage could not be loaded, so the letters without a knowledge layer cannot be told apart.</Empty> : <Loading label="Checking the knowledge layer…" />)
         : view.list.length === 0
           ? <Empty>No letters match these filters{lens.active ? " within the time lens" : ""}.</Empty>
-          : <VirtualGrid label="Letters" items={view.list} rowHeight={150} minCol={330} maxCols={3} render={(r) => <LetterCard key={r.l.id} l={r.l} layer={layerOf(r.l.id, layer)} />} />}
+          : <VirtualGrid label="Letters" items={view.list} rowHeight={150} minCol={330} maxCols={3} render={(r) => <LetterCard key={r.l.id} l={r.l} layer={layerOf(r.l.id, layer)} toName={names.shown.get(r.l.id)} />} />}
     </Page>
   );
 }

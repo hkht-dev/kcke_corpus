@@ -1,8 +1,8 @@
 # Audit build — progress
 
-Written by `scripts/audit/progress.py` at 2026-12-06 05:06 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
+Written by `scripts/audit/progress.py` at 2026-12-06 05:16 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
 
-**730 findings: 2 fixed, 1 partly, 0 need the owner, 0 upstream, 0 deferred, 0 left as they are, 0 not reproduced, 727 open (2 closed, 0 %).**
+**730 findings: 4 fixed, 2 partly, 0 need the owner, 0 upstream, 0 deferred, 0 left as they are, 0 not reproduced, 724 open (4 closed, 0 %).**
 
 ## By severity
 
@@ -10,8 +10,8 @@ Written by `scripts/audit/progress.py` at 2026-12-06 05:06 UTC. Source: `docs/au
 |---|---|---|---|---|---|---|---|---|---|
 | critical | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 |
 | high | 19 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 18 |
-| medium | 243 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 241 |
-| low | 318 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 318 |
+| medium | 243 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 239 |
+| low | 318 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 317 |
 | upgrade ideas | 144 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 144 |
 
 ## By package
@@ -25,7 +25,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | letters-people | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 | at work since 06 Dec 04:42 |
 | reader-verse | 25 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 25 | at work since 06 Dec 04:42 |
 | reader-books | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 8 | at work since 06 Dec 04:42 |
-| language | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | at work since 06 Dec 04:42 |
+| language | 5 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 2 | at work since 06 Dec 04:42 |
 | timeplace-days | 25 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 25 | at work since 06 Dec 04:42 |
 | timeplace-places | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | at work since 06 Dec 04:42 |
 | home-journeys-network | 20 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | at work since 06 Dec 04:42 |

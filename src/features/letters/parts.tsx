@@ -1,8 +1,9 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { useWindowVirtualizer } from "@tanstack/react-virtual";
-import { Check, ChevronDown, Search, X } from "lucide-react";
+import { Check, ChevronDown, Orbit, Search, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { fold } from "@/lib/refs";
+import { fold, to } from "@/lib/refs";
 import { Loading, Page, nf } from "@/components/ui";
 import { AZ, useWidth } from "./lib";
 
@@ -15,12 +16,21 @@ export function VirtualGrid<T>({ items, rowHeight, gap = 12, minCol = 320, maxCo
   const cols = width ? Math.max(1, Math.min(maxCols, Math.floor((width + gap) / (minCol + gap)))) : 1;
   const rows = Math.ceil(items.length / cols);
   const [margin, setMargin] = useState(0);
-  // Keep the virtualiser aligned with wherever the list currently starts on the page.
-  useLayoutEffect(() => {
+  // Keep the virtualiser aligned with wherever the list currently starts on the page. The place is read when the page
+  // that holds the list draws again (new items, a filter, a new width) and when the page changes height for any other
+  // reason (the chart above arrives, a banner opens) — not on every drawing of the grid itself: scrolling re-draws it
+  // many times a second, and each reading made the browser lay the page out on the spot (finding A9c-06).
+  const measure = useCallback(() => {
     const el = ref.current; if (!el) return;
     const top = Math.round(el.getBoundingClientRect().top + window.scrollY);
     setMargin((m) => (Math.abs(m - top) > 1 ? top : m));
-  });
+  }, [ref]);
+  useLayoutEffect(measure, [measure, items, render, width, cols, rowHeight, gap]);
+  useEffect(() => {
+    const ro = new ResizeObserver(measure);
+    ro.observe(document.body);
+    return () => ro.disconnect();
+  }, [measure]);
   const v = useWindowVirtualizer({ count: rows, estimateSize: () => rowHeight + gap, overscan: 6, scrollMargin: margin });
   return (
     <div ref={ref} role="list" aria-label={label} style={{ height: Math.max(0, v.getTotalSize() - gap), position: "relative" }}>
@@ -66,8 +76,10 @@ export function Segmented<V extends string>({ value, options, onChange, label, c
 
 /* ---------- facet picker: a small searchable popover list with counts ---------- */
 export interface FacetOption { value: string; label: string; count: number }
-export function FacetPicker({ label, icon, value, options, onChange, align = "left" }: {
+export function FacetPicker({ label, icon, value, options, onChange, align = "left", note }: {
   label: string; icon?: ReactNode; value: string | null; options: FacetOption[]; onChange: (v: string | null) => void; align?: "left" | "right";
+  /** a line under the list: what the numbers count, when that needs saying */
+  note?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
@@ -129,6 +141,7 @@ export function FacetPicker({ label, icon, value, options, onChange, align = "le
             ))}
             {options.length > shown.length && !q && <div className="px-3 py-2 text-xs text-faint">Type to search all {nf(options.length)}…</div>}
           </div>
+          {note && <div className="border-t border-line px-3 py-2 text-xs leading-relaxed text-faint">{note}</div>}
         </div>
       )}
     </div>
@@ -221,6 +234,16 @@ export function Tally({ n, noun, plural, of, children, className }: { n: number;
   );
 }
 
+/** "Explore its constellation": from a talk, a letter, a person or a place to the map of everything tied to it — the
+ *  same link, in the same words, as beside "Often quoted together" on a verse page. `children` replaces the words. */
+export function ConstellationLink({ kind, id, className, children }: { kind: "verse" | "person" | "place" | "talk" | "letter"; id: string; className?: string; children?: ReactNode }) {
+  return (
+    <Link to={to.constellation(kind, id)} className={cn("inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent max-sm:min-h-11", className)}>
+      <Orbit className="size-4 shrink-0" aria-hidden />{children ?? "Explore its constellation"}
+    </Link>
+  );
+}
+
 /** Selected look of a filter chip: the `.tab` look (accent on accent-soft), never a solid fill. */
 export const CHIP_ON = "!border-accent/50 !bg-accent-soft !text-accent";
 
@@ -228,7 +251,7 @@ export const CHIP_ON = "!border-accent/50 !bg-accent-soft !text-accent";
 export function FacetRow({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
   return (
     <div className={cn("flex items-center gap-2 sm:items-start", className)} role="group" aria-label={label}>
-      <span aria-hidden className="label w-[4.75rem] shrink-0 sm:pt-[0.4rem]">{label}</span>
+      <span aria-hidden className="label w-[6.25rem] shrink-0 sm:pt-[0.4rem]">{label}</span>
       <div className="scrollbar-thin -mr-4 flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto pb-1 pr-4 sm:mr-0 sm:flex-wrap sm:pr-0">{children}</div>
     </div>
   );

@@ -2,7 +2,7 @@ import { ChevronRight, Workflow } from "lucide-react";
 import { Inline } from "@/components/RichText";
 import { cn } from "@/lib/cn";
 import { ExplorerShell, useExplorer } from "./Explorer";
-import { CardFoot, CardShell, Eyebrow, VirtualGrid, soft, useCatalogCtx, useLanes } from "./parts";
+import { CardFoot, CardShell, CardTitle, Eyebrow, VirtualGrid, soft, useCatalogCtx, useLanes } from "./parts";
 import { looksLikeType, pretty, type Row } from "./lib";
 
 /** "Label: description" steps are split so the label can lead. */
@@ -67,7 +67,7 @@ export function ChainCard({ row }: { row: Row }) {
         <Eyebrow><Workflow className="size-3.5 text-accent" />{steps.length ? `${steps.length} step${steps.length === 1 ? "" : "s"}` : "Process"}<span className="font-normal normal-case tracking-normal text-faint">· {domain(row.shard)}</span></Eyebrow>
         {type && <span className="chip !py-0">{type}</span>}
       </div>
-      <h3 className="h-card text-balance [overflow-wrap:anywhere] mt-2">{soft(it.title)}</h3>
+      <CardTitle className="mt-2">{soft(it.title)}</CardTitle>
       {!type && it.text && <p className="mt-2 font-serif text-base leading-relaxed text-muted"><Inline text={it.text} /></p>}
       {steps.length > 0 ? <Stepper steps={steps} /> : <p className="mt-3 text-sm text-faint">The individual steps were not extracted for this one — follow it in the source.</p>}
       {steps.length >= STEP_CAP && <p className="mt-3 text-xs text-faint">The catalogue lists at most {STEP_CAP} steps — this process may go on. Follow it in the source.</p>}

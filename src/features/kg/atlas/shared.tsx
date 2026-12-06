@@ -1,15 +1,16 @@
 /* Shared pieces of the knowledge atlas (hub, galaxy, concept, domain, review pages): theme palette for
    canvas/SVG work, colour assignment, plain-word labels, links back to the source texts, the
    "being prepared" state, a size hook, two small charts and the instant concept search box. */
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Search, Telescope } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { nf, type Tone } from "@/components/ui";
 import { useBooks, useLectureMap, useLetterMap } from "@/lib/data";
-import { BOOK_TITLES, fmtDate, fold, to, verseLabel } from "@/lib/refs";
+import { BOOK_TITLES, fmtDate, to, verseLabel } from "@/lib/refs";
 import { kgTo, useConceptSearch, type ConceptSearchRow, type KgKind, type KgSrc } from "@/lib/kg";
 import { bookCodeOf, conceptFamily, type MarkShape } from "@/features/kg/panel/kgview";
+import { prepare, searchConcepts, type Found } from "./search";
 
 /* ------------------------------------------------------------------ palette */
 export interface Pal {
@@ -90,13 +91,18 @@ export const relPhrase = (rel: string | null | undefined) => (!rel || rel === "C
 export const relTag = (rel: string | null | undefined) => (!rel || rel === "CO" ? "mentioned together" : `link: “${relWords(rel)}”`);
 
 export const KIND_ORDER: KgKind[] = ["v", "l", "t", "b"];
-/** many: the collection ("mentions in …"); units: what one source unit of that kind is */
-export const KIND: Record<KgKind, { one: string; many: string; units: string; css: string; dot: string; tone: Tone }> = {
-  v: { one: "Verse", many: "Verses", units: "Verses", css: "var(--c-verses)", dot: "bg-verses", tone: "verses" },
-  l: { one: "Talk", many: "Talks", units: "Talks", css: "var(--c-lectures)", dot: "bg-lectures", tone: "lectures" },
-  t: { one: "Letter", many: "Letters", units: "Letters", css: "var(--c-letters)", dot: "bg-letters", tone: "letters" },
-  b: { one: "Book chapter", many: "Books", units: "Book chapters", css: "var(--c-books)", dot: "bg-books", tone: "books" },
+/** many: the collection ("found in …"); units: what one source unit of that kind is; parts: what a mention or a tag is
+    COUNTED in — a verse, a segment of a talk, a letter, a passage of a book chapter. A talk is cut into about nine
+    segments and a chapter into about three passages, so a figure of mentions is never labelled "Talks" or "Books":
+    "Talks 9,453" stood beside a library of 3,854 talks (review finding A5a-21). */
+export const KIND: Record<KgKind, { one: string; many: string; units: string; parts: string; css: string; dot: string; tone: Tone }> = {
+  v: { one: "Verse", many: "Verses", units: "Verses", parts: "Verses", css: "var(--c-verses)", dot: "bg-verses", tone: "verses" },
+  l: { one: "Talk", many: "Talks", units: "Talks", parts: "Talk segments", css: "var(--c-lectures)", dot: "bg-lectures", tone: "lectures" },
+  t: { one: "Letter", many: "Letters", units: "Letters", parts: "Letters", css: "var(--c-letters)", dot: "bg-letters", tone: "letters" },
+  b: { one: "Book chapter", many: "Books", units: "Book chapters", parts: "Book passages", css: "var(--c-books)", dot: "bg-books", tone: "books" },
 };
+/** The same in a sentence: "counted once in each verse, talk segment, letter and book passage that mentions it". */
+export const PARTS_SENTENCE = "verse, talk segment, letter and book passage";
 
 /* ------------------------------------------------------------------ links back to the source texts */
 export interface SrcInfo { kind: KgKind; id: string; href: string; label: string; sub: string | null }
@@ -124,7 +130,11 @@ export function useSrcInfo() {
     }
     const ch = chapters.get(id);
     const code = ch?.code ?? bookCodeOf(id);
-    return { kind, id, href: to.proseChapter(code, id), label: ch ? ch.title || (ch.n != null ? `Chapter ${ch.n}` : prettyId(id)) : prettyId(id), sub: ch?.book ?? code };
+    /* A book chapter is cut into passages and the digest names the passage a statement comes from (1 = the chapter's
+       first; it is chunk_index + 1 of the source file, also in the chapters that are split over several files). The
+       link carries it in the form of a talk link, "#S03", so that the chapter page can open at the passage
+       (asked of the chapter page: docs/audit/fix/requests/reader-books--kg-atlas--A5a-06.md). */
+    return { kind, id, href: `${to.proseChapter(code, id)}${part ? `#S${String(part).padStart(2, "0")}` : ""}`, label: ch ? ch.title || (ch.n != null ? `Chapter ${ch.n}` : prettyId(id)) : prettyId(id), sub: ch?.book ?? code };
   }, [lm, tm, chapters]);
 }
 
@@ -145,13 +155,16 @@ export function KgPreparing({ what = "This part of the map", className }: { what
 }
 export const Skeleton = ({ className }: { className?: string }) => <div aria-hidden className={cn("animate-pulse rounded-xl bg-raised", className)} />;
 
-export function Section({ title, hint, children, className, id }: { title: ReactNode; hint?: ReactNode; children: ReactNode; className?: string; id?: string }) {
+/** `hint`: a short remark at the right of the heading. `note`: a full-width line under the heading, for what a reader has
+    to know before reading the section (a hint at the far right of a wide screen is not read: review finding A5a-02). */
+export function Section({ title, hint, note, children, className, id }: { title: ReactNode; hint?: ReactNode; note?: ReactNode; children: ReactNode; className?: string; id?: string }) {
   return (
     <section id={id} className={cn("mt-10", className)}>
-      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+      <div className={cn("flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1", note ? "mb-2" : "mb-4")}>
         <h2 className="h-section">{title}</h2>
         {hint && <div className="text-sm text-muted">{hint}</div>}
       </div>
+      {note && <p className="mb-4 max-w-3xl text-sm text-muted">{note}</p>}
       {children}
     </section>
   );
@@ -177,20 +190,62 @@ export function useSize<T extends HTMLElement>() {
 const niceMax = (m: number) => { if (m <= 4) return 4; const p = 10 ** Math.floor(Math.log10(m)); const f = m / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; };
 const short = (n: number) => (n >= 10000 ? `${Math.round(n / 1000)}k` : n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, "")}k` : String(n));
 
-/** Vertical bars over the years (one series, so the title names it — no legend). Hover or focus a bar for the exact figure. */
-export function YearChart({ data, unit = "mentions", color = "var(--accent)", height = 220, label }: { data: Record<string, number>; unit?: string; color?: string; height?: number; label: string }) {
-  const [ref, { w }] = useSize<HTMLDivElement>();
-  const [hot, setHot] = useState<number | null>(null);
+/** R11: no chart with fewer than five marks. The number is kept here only. */
+export const MIN_MARKS = 5;
+export const enoughMarks = (n: number) => n >= MIN_MARKS;
+
+/** Vertical bars over the years (one series, so the title names it — no legend).
+    · One tab stop: Left and Right read the years, Home and End jump to the first and the last one, Escape lets go; the
+      figure of the year is shown and read out (findings A9b-14, A5a-33: there were up to 67 unnamed tab stops a page).
+    · Fewer than five years with a figure: no chart (R11), the years stand as a small table (finding A9d-22).
+    · `undated`: what the same count holds in sources without a known year — said in words, never drawn. */
+export function YearChart({ data, unit = "mentions", color = "var(--accent)", height = 220, label, undated: undatedGiven = 0, undatedIn = "sources without a known year" }: {
+  data: Record<string, number>; unit?: string; color?: string; height?: number; label: string; undated?: number; undatedIn?: string;
+}) {
   const { years, undated, max } = useMemo(() => {
     const dated = Object.entries(data).filter(([y]) => /^\d{4}$/.test(y)).map(([y, n]) => [Number(y), n] as const);
-    const und = Object.entries(data).filter(([y]) => !/^\d{4}$/.test(y)).reduce((s, [, n]) => s + n, 0);
-    if (!dated.length) return { years: [] as { y: number; n: number }[], undated: und, max: 0 };
+    const und = undatedGiven + Object.entries(data).filter(([y]) => !/^\d{4}$/.test(y)).reduce((s, [, n]) => s + n, 0);
+    if (!dated.length) return { years: [] as YearCount[], undated: und, max: 0 };
     const by = new Map(dated); const lo = Math.min(...by.keys()); const hi = Math.max(...by.keys());
-    const ys: { y: number; n: number }[] = [];
+    const ys: YearCount[] = [];
     for (let y = lo; y <= hi; y++) ys.push({ y, n: by.get(y) ?? 0 });
     return { years: ys, undated: und, max: Math.max(...ys.map((d) => d.n)) };
-  }, [data]);
-  if (!years.length) return <p className="py-8 text-center text-sm text-muted">No dated {unit} yet{undated ? ` (${nf(undated)} undated)` : ""}.</p>;
+  }, [data, undatedGiven]);
+  const rest = undated > 0 ? <p className="mt-2 text-xs text-muted">Plus {nf(undated)} in {undatedIn}.</p> : null;
+  if (!years.length) return <p className="py-8 text-center text-sm text-muted">No {unit} in a source with a known year{undated ? ` (${nf(undated)} in ${undatedIn})` : ""}.</p>;
+  const filled = years.filter((d) => d.n > 0);
+  if (!enoughMarks(filled.length)) {
+    return (
+      <div>
+        <table className="w-full max-w-[16rem] text-sm">
+          <caption className="sr-only">{label}</caption>
+          <thead>
+            <tr className="border-b border-line text-xs text-muted">
+              <th scope="col" className="py-1.5 pr-4 text-left font-medium">Year</th>
+              <th scope="col" className="py-1.5 text-right font-medium">{unit[0].toUpperCase() + unit.slice(1)}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {filled.map((d) => (
+              <tr key={d.y} className="border-b border-line/60 last:border-0">
+                <th scope="row" className="py-1.5 pr-4 text-left font-normal tabular-nums text-ink">{d.y}</th>
+                <td className="py-1.5 text-right tabular-nums text-ink">{nf(d.n)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {rest}
+      </div>
+    );
+  }
+  return <><YearBars years={years} filled={filled} max={max} unit={unit} color={color} height={height} label={label} />{rest}</>;
+}
+interface YearCount { y: number; n: number }
+/** The drawn chart (a component of its own, so that it measures itself whenever it is on the page). */
+function YearBars({ years, filled, max, unit, color, height, label }: { years: YearCount[]; filled: YearCount[]; max: number; unit: string; color: string; height: number; label: string }) {
+  const [ref, { w }] = useSize<HTMLDivElement>();
+  const [hot, setHot] = useState<number | null>(null);
+  const live = useId();
   const m = { l: 38, r: 6, t: 12, b: 24 };
   const W = Math.max(w, 240); if (W < 420) height = Math.min(height, 220); // a phone keeps the chart compact
   const iw = W - m.l - m.r; const ih = height - m.t - m.b;
@@ -208,9 +263,22 @@ export function YearChart({ data, unit = "mentions", color = "var(--accent)", he
     return every > 1 && (lead || i !== round) ? `’${String(d.y).slice(2)}` : String(d.y);
   };
   const h = hot != null ? years[hot] : null;
+  const peak = filled.reduce((a, d) => (d.n > a.n ? d : a), filled[0]);
+  const onKey = (e: ReactKeyboardEvent) => {
+    const last = years.length - 1;
+    const go = (i: number) => { e.preventDefault(); setHot(Math.max(0, Math.min(last, i))); };
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") go(hot == null ? 0 : hot + 1);
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") go(hot == null ? last : hot - 1);
+    else if (e.key === "Home") go(0);
+    else if (e.key === "End") go(last);
+    else if (e.key === "Escape" && hot != null) { e.preventDefault(); setHot(null); }
+  };
   return (
-    <div ref={ref} className="relative" onPointerLeave={() => setHot(null)}>
-      <svg width="100%" height={height} viewBox={`0 0 ${W} ${height}`} role="img" aria-label={`${label}: ${years.filter((d) => d.n).map((d) => `${d.y} ${d.n}`).join(", ")}`}>
+    <div ref={ref} tabIndex={0} role="group" aria-roledescription="chart" aria-describedby={live}
+      aria-label={`${label}: ${filled.map((d) => `${d.y} ${nf(d.n)}`).join(", ")}. The highest is ${peak.y}. Left and Right arrow keys read the years.`}
+      onKeyDown={onKey} onBlur={() => setHot(null)} onPointerLeave={() => setHot(null)}
+      className="relative rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-accent/60">
+      <svg aria-hidden width="100%" height={height} viewBox={`0 0 ${W} ${height}`} className="block">
         {[0, 0.5, 1].map((f) => (
           <g key={f}>
             <line x1={m.l} x2={W - m.r} y1={y(top * f)} y2={y(top * f)} stroke="var(--line)" strokeWidth={1} strokeDasharray={f ? "2 4" : undefined} />
@@ -222,9 +290,9 @@ export function YearChart({ data, unit = "mentions", color = "var(--accent)", he
           const y0 = m.t + ih; const y1 = y0 - bh;
           return (
             <g key={d.y}>
+              {hot === i && <rect x={m.l + i * step} y={m.t} width={step} height={ih} fill="var(--raised)" opacity={0.7} />}
               {bh > 0 && <path d={`M${x},${y0}V${y1 + r}Q${x},${y1} ${x + r},${y1}H${x + bw - r}Q${x + bw},${y1} ${x + bw},${y1 + r}V${y0}Z`} fill={color} opacity={hot == null || hot === i ? 0.92 : 0.45} />}
-              <rect x={m.l + i * step} y={m.t} width={step} height={ih} fill="transparent" tabIndex={d.n ? 0 : -1} aria-label={`${d.y}: ${nf(d.n)} ${unit}`}
-                onPointerEnter={() => setHot(i)} onFocus={() => setHot(i)} onBlur={() => setHot(null)} className="outline-none" />
+              <rect x={m.l + i * step} y={m.t} width={step} height={ih} fill="transparent" onPointerEnter={() => setHot(i)} onPointerDown={() => setHot(i)} />
               {tickText(i) && <text x={m.l + i * step + step / 2} y={height - 7} textAnchor="middle" fontSize={11} fill="var(--faint)" className="tabular-nums">{tickText(i)}</text>}
             </g>
           );
@@ -232,11 +300,11 @@ export function YearChart({ data, unit = "mentions", color = "var(--accent)", he
       </svg>
       {h && hot != null && (
         <div className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-lg border border-line bg-raised px-2.5 py-1 text-xs text-ink shadow-e2"
-          style={{ left: `${((m.l + hot * step + step / 2) / W) * 100}%`, top: Math.max(26, y(h.n) - 4) }}>
+          style={{ left: `${Math.min(88, Math.max(12, ((m.l + hot * step + step / 2) / W) * 100))}%`, top: Math.max(26, y(h.n) - 4) }}>
           <span className="font-semibold tabular-nums">{nf(h.n)}</span> <span className="text-muted">{unit} · {h.y}</span>
         </div>
       )}
-      {undated > 0 && <p className="mt-1 text-xs text-faint">Plus {nf(undated)} in undated sources.</p>}
+      <span id={live} aria-live="polite" className="sr-only">{h ? `${h.y}: ${nf(h.n)} ${unit}` : ""}</span>
     </div>
   );
 }
@@ -272,8 +340,14 @@ function SearchLoader({ onRows, onFail }: { onRows: (r: ConceptSearchRow[]) => v
   useEffect(() => { if (q.isError) onFail(); }, [q.isError, onFail]);
   return null;
 }
-/** Instant, diacritic-insensitive concept lookup. Without `rows` it loads kg/concepts/search.json on first focus. */
-export function ConceptSearch({ rows: given, onPick, placeholder = "Search concepts…", className, limit = 10 }: { rows?: ConceptSearchRow[]; onPick: (row: ConceptSearchRow) => void; placeholder?: string; className?: string; limit?: number }) {
+/** Instant concept lookup. Diacritics, the common English spellings of Sanskrit names ("Krishna", "Shiva", "Vrindavan")
+    and Devanagari are read alike, and the entry whose name was typed comes first, the most mentioned of that name before
+    its smaller namesakes (./search.ts). Without `rows` it loads kg/concepts/search.json on first focus.
+    `label` names the field for assistive technology — the placeholder is only a hint; `shortPlaceholder` is the hint on a
+    phone, where the long one is cut off. */
+export function ConceptSearch({ rows: given, onPick, placeholder = "Search concepts…", shortPlaceholder, label, className, limit = 10 }: {
+  rows?: ConceptSearchRow[]; onPick: (row: ConceptSearchRow) => void; placeholder?: string; shortPlaceholder?: string; label?: string; className?: string; limit?: number;
+}) {
   const [q, setQ] = useState("");
   const [armed, setArmed] = useState(false);
   const [open, setOpen] = useState(false);
@@ -282,53 +356,51 @@ export function ConceptSearch({ rows: given, onPick, placeholder = "Search conce
   const [failed, setFailed] = useState(false);
   const fail = useCallback(() => setFailed(true), []);
   const listId = useId();
+  const narrow = useMedia("(max-width: 639px)");
   const rows = given ?? loaded;
-  // most-mentioned first, so the scan below can stop as soon as it has enough matches
-  const prepared = useMemo(() => rows && [...rows].sort((a, b) => b[3] - a[3]).map((r) => ({ r, f: fold(r[1]) })), [rows]);
-  const results = useMemo(() => {
-    const s = fold(q.trim());
-    if (!s || !prepared) return [];
-    const starts: ConceptSearchRow[] = []; const words: ConceptSearchRow[] = []; const inner: ConceptSearchRow[] = [];
-    for (const { r, f } of prepared) {
-      const at = f.indexOf(s);
-      if (at < 0) continue;
-      if (at === 0) { if (f.length === s.length) starts.unshift(r); else starts.push(r); }
-      else if (/[\s\-(’']/.test(f[at - 1])) { if (words.length < limit) words.push(r); }
-      else if (inner.length < limit) inner.push(r);
-      if (starts.length >= limit + 1) break;
-    }
-    return [...starts, ...words, ...inner].slice(0, limit);
-  }, [q, prepared, limit]);
-  useEffect(() => setActive(0), [q]);
+  const prepared = useMemo(() => (rows ? prepare(rows) : null), [rows]);
+  const found: Found = useMemo(() => (prepared ? searchConcepts(prepared, q, limit) : { hits: [], guess: false }), [q, prepared, limit]);
+  const results = found.hits;
+  // a guess ("nearest names") is never chosen by Enter alone: nothing is marked until the reader moves down to one
+  useEffect(() => setActive(found.guess ? -1 : 0), [q, found.guess]);
   const pick = (r: ConceptSearchRow) => { onPick(r); setQ(""); setOpen(false); };
   const show = open && q.trim().length > 0;
+  const hint = narrow && shortPlaceholder ? shortPlaceholder : placeholder;
   return (
     <div className={cn("relative", className)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false); }}>
       {armed && !given && <SearchLoader onRows={setLoaded} onFail={fail} />}
       <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-faint" />
-      <input type="search" role="combobox" aria-expanded={show} aria-controls={listId} aria-autocomplete="list" aria-label={placeholder}
+      <input type="search" role="combobox" aria-expanded={show} aria-controls={listId} aria-autocomplete="list" aria-label={label ?? placeholder}
         aria-activedescendant={show && results[active] ? `${listId}-${active}` : undefined}
-        value={q} placeholder={placeholder} autoComplete="off" spellCheck={false}
+        value={q} placeholder={hint} autoComplete="off" spellCheck={false}
         onFocus={() => { setArmed(true); setOpen(true); }}
         onChange={(e) => { setQ(e.target.value); setOpen(true); }}
         onKeyDown={(e) => {
           if (e.key === "ArrowDown") { e.preventDefault(); setOpen(true); setActive((a) => Math.min(results.length - 1, a + 1)); }
           else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(0, a - 1)); }
-          else if (e.key === "Enter" && show && results[active]) { e.preventDefault(); pick(results[active]); }
+          else if (e.key === "Enter" && show && results[active]) { e.preventDefault(); pick(results[active].r); }
           else if (e.key === "Escape") { setOpen(false); }
         }}
-        className="h-11 w-full rounded-full border border-line bg-surface pl-10 pr-4 text-sm text-ink outline-none placeholder:text-faint focus:border-accent" />
+        className="h-11 w-full rounded-full border border-line bg-surface pl-10 pr-4 text-sm text-ink placeholder:text-faint focus:border-accent" />
       {show && (
         <ul id={listId} role="listbox" aria-label="Matching concepts" className="scrollbar-thin absolute inset-x-0 top-full z-40 mt-2 max-h-80 overflow-y-auto rounded-2xl border border-line bg-surface p-1.5 shadow-e3">
-          {results.map((r, i) => (
-            <li key={r[0]} id={`${listId}-${i}`} role="option" aria-selected={i === active}
-              onPointerEnter={() => setActive(i)} onPointerDown={(e) => e.preventDefault()} onClick={() => pick(r)}
-              className={cn("flex cursor-pointer items-baseline justify-between gap-3 rounded-xl px-3 py-2 text-sm", i === active ? "bg-raised text-ink" : "text-ink")}>
-              <span className="min-w-0 truncate">{r[1]} <span className="text-xs text-faint">· {human(r[2])}</span></span>
-              <span className="shrink-0 text-xs tabular-nums text-muted">{nf(r[3])}</span>
-            </li>
-          ))}
-          {!results.length && <li className="px-3 py-3 text-sm text-muted">{failed ? "The concept index is still being prepared." : !rows ? "Loading the concept index…" : "No concept matches that spelling."}</li>}
+          {found.guess && results.length > 0 && <li role="presentation" className="px-3 pb-1 pt-2 text-xs text-muted">No concept is named like that. Nearest names:</li>}
+          {results.map((h, i) => {
+            const r = h.r;
+            const more = h.via ? `also called ${h.via}` : h.twin ? (h.twin.first ? `most mentioned of ${nf(h.twin.of)} entries with this name` : "another entry with this name") : null;
+            return (
+              <li key={r[0]} id={`${listId}-${i}`} role="option" aria-selected={i === active}
+                onPointerEnter={() => setActive(i)} onPointerDown={(e) => e.preventDefault()} onClick={() => pick(r)}
+                className={cn("flex cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm text-ink max-sm:min-h-11", i === active && "bg-raised")}>
+                <span className="min-w-0">
+                  <span className="block truncate">{r[1]} <span className="text-xs text-faint">· {human(r[2])}</span></span>
+                  {more && <span className="block truncate text-xs text-muted">{more}</span>}
+                </span>
+                <span className="shrink-0 text-xs tabular-nums text-muted" title="mentions">{nf(r[3])}</span>
+              </li>
+            );
+          })}
+          {!results.length && <li role="presentation" className="px-3 py-3 text-sm text-muted">{failed ? "The concept index is still being prepared." : !rows ? "Loading the concept index…" : "No concept is named like that. Try another spelling, or one word of the name."}</li>}
         </ul>
       )}
     </div>
@@ -373,5 +445,5 @@ export function useMedia(query: string) {
 }
 
 /* A card that is a link: the shared .card with its hover lift (R5). `pill` is the small inline link in the same family. */
-export const tile = "card card-hover outline-none focus-visible:border-accent";
-export const pill = "inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-sm text-ink outline-none transition-colors hover:border-accent hover:text-accent focus-visible:border-accent sm:min-h-0";   // 44 px on a phone (R12)
+export const tile = "card card-hover focus-visible:border-accent";
+export const pill = "inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-sm text-ink transition-colors hover:border-accent hover:text-accent focus-visible:border-accent sm:min-h-0";   // 44 px on a phone (R12); the site's focus ring is kept

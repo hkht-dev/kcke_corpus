@@ -5,7 +5,7 @@ import { Inline } from "@/components/RichText";
 import { nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { ExplorerShell, ROW, useExplorer, type Explorer } from "./Explorer";
-import { CardFoot, CardShell, Eyebrow, Facet, VirtualGrid, soft, useCatalogCtx, useLanes } from "./parts";
+import { CardFoot, CardShell, CardTitle, Eyebrow, Facet, VirtualGrid, soft, useCatalogCtx, useLanes } from "./parts";
 import { tallyExtra, xkey, xkeys, xlabel, type Row } from "./lib";
 
 export function StoryCard({ row, who, onWho }: { row: Row; who?: string; onWho?: (name: string) => void }) {
@@ -16,7 +16,7 @@ export function StoryCard({ row, who, onWho }: { row: Row; who?: string; onWho?:
   return (
     <CardShell>
       <Eyebrow><BookOpenText className="size-3.5 text-accent" />Story<span className="font-normal normal-case tracking-normal text-faint">· {domain(row.shard)}</span></Eyebrow>
-      <h3 className="h-card text-balance [overflow-wrap:anywhere] mt-2">{soft(it.title)}</h3>
+      <CardTitle className="mt-2">{soft(it.title)}</CardTitle>
       {cast.length > 0 && (
         <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
           <Users className="size-3.5 text-faint" aria-label="Who appears" />

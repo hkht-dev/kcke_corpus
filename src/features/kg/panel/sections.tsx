@@ -27,14 +27,23 @@ const isCode = (s: string) => /^[A-Za-z0-9]+(?:_[A-Za-z0-9]+)+$/.test(s);
 /** Small-caps margin label: the shared `.label` (11 px, 12 px on a phone). */
 export const LABEL = "label";
 const NOTE = "rounded-xl border border-line bg-surface px-3 py-2.5";
+/** A small text control ("Show all 12", "+7 more", "fewer"): the words stay small; on a phone the control itself is
+    44 px high and at least as wide (R12 — it was 16 px high: review findings A5b-25, A5b-20). */
+const MORE = "text-xs font-medium text-accent hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:min-w-11 max-sm:items-center";
 
 /* ------------------------------------------------------------------ atoms */
 function SegMark({ c, seg }: { c: SectionCtx; seg: number | null }) {
   if (!c.showSeg || seg == null) return null;
   const name = `${partNoun(c.kind).toLowerCase()} ${seg}`;
   const cls = "shrink-0 rounded-md border border-line px-1.5 py-px text-xs font-medium tabular-nums text-faint";
+  /* In a talk the mark is a link to that segment. The mark keeps its size; on a phone the link around it is a 44 px
+     square (R12 — it was 29 × 20 px), which also keeps the marks of two short rows from sharing a touch area. */
   return c.kind === "l"
-    ? <Link to={to.lecture(c.id, seg)} title={`Read ${name} of the talk`} aria-label={`Read ${name} of the talk`} className={cn(cls, "transition-colors hover:border-accent hover:text-accent")}>§{seg}</Link>
+    ? (
+      <Link to={to.lecture(c.id, seg)} title={`Read ${name} of the talk`} aria-label={`Read ${name} of the talk`} className="group/seg shrink-0 rounded-md max-sm:grid max-sm:size-11 max-sm:place-items-center">
+        <span className={cn(cls, "block transition-colors group-hover/seg:border-accent group-hover/seg:text-accent")}>§{seg}</span>
+      </Link>
+    )
     : <span title={`From ${name}`} className={cls}><span className="sr-only">From {name}</span><span aria-hidden>§{seg}</span></span>;
 }
 
@@ -74,7 +83,7 @@ function Capped<T>({ items, limit, className, children }: { items: T[]; limit: n
     <>
       <ul className={className}>{shown.map(children)}</ul>
       {over && (
-        <button type="button" onClick={() => setAll((a) => !a)} aria-expanded={all} className="mt-2.5 text-xs font-medium text-accent hover:underline">
+        <button type="button" onClick={() => setAll((a) => !a)} aria-expanded={all} className={cn(MORE, "mt-2.5 max-sm:mt-0.5")}>
           {all ? "Show fewer" : `Show all ${items.length.toLocaleString("en-US")}`}
         </button>
       )}
@@ -123,7 +132,7 @@ export function DomainTags({ tags, max = 10, className }: { tags: KgView["tags"]
           {tag}{n > 1 && <span className="tabular-nums text-faint">×{n}</span>}
         </Link>
       ))}
-      {over && <button type="button" onClick={() => setAll((a) => !a)} aria-expanded={all} className="text-xs font-medium text-accent hover:underline">{all ? "fewer" : `+${tags.length - max} more`}</button>}
+      {over && <button type="button" onClick={() => setAll((a) => !a)} aria-expanded={all} className={cn(MORE, "max-sm:justify-center")}>{all ? "fewer" : `+${tags.length - max} more`}</button>}
     </div>
   );
 }
@@ -425,7 +434,7 @@ export function ReviewLine({ v, max = 4, className }: { v: KgView; max?: number;
         <span className="inline-flex flex-wrap items-center gap-1.5">
           <span className={cn(LABEL, "inline-flex items-center gap-1")}><ShieldAlert aria-hidden className="size-3 text-warn" />Siddhānta review</span>
           {flags.map((f) => <span key={f} title={isCode(f) ? f : undefined} className="max-w-full break-words rounded-md border border-warn/35 bg-warn/5 px-1.5 py-px text-xs text-muted">{isCode(f) ? humanize(f) : f}</span>)}
-          {v.flags.length > max && <button type="button" onClick={() => setAll((a) => !a)} aria-expanded={all} className="font-medium text-accent hover:underline">{all ? "fewer" : `+${v.flags.length - max} more`}</button>}
+          {v.flags.length > max && <button type="button" onClick={() => setAll((a) => !a)} aria-expanded={all} className={cn(MORE, "max-sm:justify-center")}>{all ? "fewer" : `+${v.flags.length - max} more`}</button>}
         </span>
       )}
     </div>

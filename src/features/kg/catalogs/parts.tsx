@@ -16,13 +16,33 @@ import { BROWSE, CATALOGS, KIND_META, conceptFallback, itemHref, pretty, type Ca
 
 /* ------------------------------------------------------------------ context: source + concept lookups, built once per page */
 export interface SrcInfo { kind: KgKind; href: string; label: string; sub: string | null }
-interface Ctx { name: CatalogName; meta: CatalogMeta; resolve: (src: KgSrc, d: string | null) => SrcInfo; concept: (id: string) => string; domain: (key: string) => string }
+interface Ctx {
+  name: CatalogName; meta: CatalogMeta; resolve: (src: KgSrc, d: string | null) => SrcInfo; concept: (id: string) => string; domain: (key: string) => string;
+  /** a card names a source of this kind: read the list that knows its title (talks, letters, books) */ need: (kind: KgKind) => void;
+}
 const CatalogCtx = createContext<Ctx | null>(null);
 export const useCatalogCtx = () => { const c = useContext(CatalogCtx); if (!c) throw new Error("CatalogProvider missing"); return c; };
 
-const shortDate = (d: string) => fmtDate(d, { year: "numeric", month: "short", day: d.length > 7 ? "numeric" : undefined });
+/** "14 Mar 1973" · "Feb 1972" for a source dated only to its month · "1966" for one dated only to its year */
+const shortDate = (d: string) => (d.length <= 4 ? d : fmtDate(d, { year: "numeric", month: "short", day: d.length > 7 ? "numeric" : undefined }));
+type TalkMap = NonNullable<ReturnType<typeof useLectureMap>["data"]>;
+type LetterMap = NonNullable<ReturnType<typeof useLetterMap>["data"]>;
+type BookList = NonNullable<ReturnType<typeof useBooks>["data"]>;
+/** Reads one list and hands it up. Mounted only once a card needs that list. */
+function Fetch<T>({ use, onData }: { use: () => { data: T | undefined }; onData: (d: T) => void }) {
+  const d = use().data;
+  useEffect(() => { if (d !== undefined) onData(d); }, [d, onData]);
+  return null;
+}
 export function CatalogProvider({ name, domains, children }: { name: CatalogName; domains?: { key: string; label: string }[]; children: ReactNode }) {
-  const lectures = useLectureMap().data, letters = useLetterMap().data, books = useBooks().data;
+  /* The lists of talks (1.0 MB), letters (2.1 MB) and books give a source its title, date and place. Each is read only
+     when a card that names such a source is on the page: a first screen of verses and talks does not fetch the letters
+     (review finding A9c-04). Until a list has arrived the card shows what the catalogue itself knows (kind and date). */
+  const [need, setNeed] = useState<Record<"l" | "t" | "b", boolean>>({ l: false, t: false, b: false });
+  const needKind = useCallback((k: KgKind) => { if (k !== "v") setNeed((n) => (n[k] ? n : { ...n, [k]: true })); }, []);
+  const [lectures, setLectures] = useState<TalkMap>();
+  const [letters, setLetters] = useState<LetterMap>();
+  const [books, setBooks] = useState<BookList>();
   const concepts = useConceptSearch().data;   // resolves in the background; chips show a readable fallback until then
   const chapters = useMemo(() => {
     const m = new Map<string, { code: string; book: string; title: string }>();
@@ -50,8 +70,16 @@ export function CatalogProvider({ name, domains, children }: { name: CatalogName
     name, meta: CATALOGS[name], resolve,
     concept: (id) => labels.get(id) ?? conceptFallback(id),
     domain: (key) => domainMap.get(key) ?? pretty(key),
-  }), [name, resolve, labels, domainMap]);
-  return <CatalogCtx.Provider value={value}>{children}</CatalogCtx.Provider>;
+    need: needKind,
+  }), [name, resolve, labels, domainMap, needKind]);
+  return (
+    <CatalogCtx.Provider value={value}>
+      {need.l && <Fetch use={useLectureMap} onData={setLectures} />}
+      {need.t && <Fetch use={useLetterMap} onData={setLetters} />}
+      {need.b && <Fetch use={useBooks} onData={setBooks} />}
+      {children}
+    </CatalogCtx.Provider>
+  );
 }
 
 /* ------------------------------------------------------------------ source link, concept chips, card chrome */
@@ -69,8 +97,10 @@ export function soft(text: string): ReactNode {
 }
 /** The way back to the original text. Deliberately a reference, never a quotation. */
 export function SourceLink({ row, cta = "Read it in the source", className }: { row: Row; cta?: string; className?: string }) {
-  const { resolve } = useCatalogCtx();
-  const s = resolve(row.it.src, row.it.d);
+  const { resolve, need } = useCatalogCtx();
+  const kind = row.it.src[0];
+  useEffect(() => need(kind), [need, kind]);
+  const s = resolve(row.it.src, row.it.d ?? row.dp);
   const k = KIND_META[s.kind];
   // a class is titled after its verse ("Śrīmad-Bhāgavatam 1.2.13"): say that it is a talk, in words, not by the colour bar alone
   const sub = s.kind === "l" ? ["Talk", s.sub].filter(Boolean).join(" · ") : s.sub;
@@ -91,8 +121,10 @@ export function SourceLink({ row, cta = "Read it in the source", className }: { 
 }
 /** One compact line naming the source (for dense layouts). */
 export function SourceLine({ row, className }: { row: Row; className?: string }) {
-  const { resolve } = useCatalogCtx();
-  const s = resolve(row.it.src, row.it.d);
+  const { resolve, need } = useCatalogCtx();
+  const kind = row.it.src[0];
+  useEffect(() => need(kind), [need, kind]);
+  const s = resolve(row.it.src, row.it.d ?? row.dp);
   const k = KIND_META[s.kind];
   return (
     <Link to={s.href} className={cn("group/src inline-flex min-w-0 max-w-full items-center gap-1.5 text-xs text-muted hover:text-accent max-sm:min-h-11", className)}>
@@ -149,6 +181,26 @@ export function CardShell({ children, className, accent }: { children: ReactNode
 export const Eyebrow = ({ children, className }: { children: ReactNode; className?: string }) => (
   <div className={cn("label flex items-center gap-1.5", className)}>{children}</div>
 );
+const SERIF_TITLE = "font-serif text-[1.0625rem] font-normal leading-snug text-ink";
+/** The title of a catalogue card. Design rule R9: the display face never runs beyond two lines. So a title that is a
+    sentence (a view, a question) is set in the reading serif from the start, and a name (an analogy, a process, a
+    story) keeps the display face only while it fits on two lines of its card: it is measured where it stands, at
+    every width, and changes to the serif when it would need a third line. No word is ever cut. */
+export function CardTitle({ children, sentence, className }: { children: ReactNode; sentence?: boolean; className?: string }) {
+  const ref = useRef<HTMLHeadingElement>(null);
+  const [long, setLong] = useState(false);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || sentence || long) return;
+    const check = () => { const lh = parseFloat(getComputedStyle(el).lineHeight) || 24; if (el.getBoundingClientRect().height > lh * 2 + 2) setLong(true); };
+    check();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [sentence, long]);
+  return <h3 ref={ref} className={cn(sentence || long ? SERIF_TITLE : "h-card text-balance", "[overflow-wrap:anywhere]", className)}>{children}</h3>;
+}
 export function Facet({ active, onClick, children, count, dot, title }: { active: boolean; onClick: () => void; children: ReactNode; count?: number; dot?: string; title?: string }) {
   return (
     <button type="button" aria-pressed={active} onClick={onClick} title={title}

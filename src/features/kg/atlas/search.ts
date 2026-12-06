@@ -89,6 +89,8 @@ export interface Found {
 /** How many entries of one and the same name a list shows (the extraction recorded "Lord Śiva" under nine entries: the
     three most mentioned are listed, and the first says how many there are; the concept page lists the others). */
 export const SAME_NAME_CAP = 3;
+/** How many entries of the name that was typed open the list before everything else is ranked by mentions. */
+const SAME_HEAD = 5;
 
 /** Where `needle` stands in `hay`: 3 at its start, 2 at the start of a later word, 1 inside a word, 0 not at all. */
 function where(hay: string, needle: string): number {
@@ -119,28 +121,41 @@ export function searchConcepts(list: Prepared[], query: string, limit = 10): Fou
       const w = Math.max(BONUS[where(a.p, qp)], BONUS[where(a.k, qk)] * 0.5);
       if (w > other) { other = w; via = a.name; }
     }
-    if (viaExact) { known.push({ r: x.r, via }); continue; }
+    // "also called …" is said only where the entry's own name does not show why it is listed
+    if (viaExact) { known.push(own > 0 ? { r: x.r } : { r: x.r, via }); continue; }
     if (own <= 0 && other <= 0) continue;
     // found by another name of the entry: half again, so that an entry found by its own name stands above it
     const byOwn = x.r[3] * own, byOther = x.r[3] * other * 0.5;
-    rest.push({ h: byOwn >= byOther ? { r: x.r } : { r: x.r, via }, s: Math.max(byOwn, byOther) });
+    rest.push({ h: own > 0 ? { r: x.r } : { r: x.r, via }, s: Math.max(byOwn, byOther) });
   }
-  rest.sort((a, b) => b.s - a.s || a.h.r[1].length - b.h.r[1].length);
-  const all = [...same, ...known, ...rest.map((x) => x.h)];
-  if (!all.length) return { hits: qp.length >= 4 ? nearest(list, qk, 3) : [], guess: true };
+  if (!same.length && !known.length && !rest.length) return { hits: qp.length >= 4 ? nearest(list, qk, 3) : [], guess: true };
   // entries that carry the very same name: the most mentioned ones are listed and told apart for the reader
   const names = new Map<string, number>();
-  for (const h of all) { const n = fold(h.r[1]); names.set(n, (names.get(n) ?? 0) + 1); }
+  for (const h of same) { const n = fold(h.r[1]); names.set(n, (names.get(n) ?? 0) + 1); }
+  for (const h of known) { const n = fold(h.r[1]); names.set(n, (names.get(n) ?? 0) + 1); }
+  for (const x of rest) { const n = fold(x.h.r[1]); names.set(n, (names.get(n) ?? 0) + 1); }
   const shown = new Map<string, number>();
-  const hits: Hit[] = [];
-  for (const h of all) {
+  const keep = (h: Hit): Hit | null => {
     const n = fold(h.r[1]), of = names.get(n) ?? 1, at = shown.get(n) ?? 0;
-    if (at >= SAME_NAME_CAP) continue;
+    if (at >= SAME_NAME_CAP) return null;
     shown.set(n, at + 1);
-    hits.push(of > 1 ? { ...h, twin: { of, first: at === 0 } } : h);
-    if (hits.length >= limit) break;
+    return of > 1 ? { ...h, twin: { of, first: at === 0 } } : h;
+  };
+  // the head of the list: the entries of that name, most mentioned first. A name the extraction recorded under many
+  // small entries must not fill the whole list ("krsna": twelve entries named Kṛṣṇa, five named Lord Kṛṣṇa …), so the
+  // head holds SAME_HEAD of them and the others take their place among the rest, by mentions, with the highest bonus.
+  const head: Hit[] = [];
+  for (const h of same) {
+    if (head.length < SAME_HEAD) { const k = keep(h); if (k) head.push(k); }
+    else rest.push({ h, s: h.r[3] * 8 });
   }
-  return { hits, guess: false };
+  rest.sort((a, b) => b.s - a.s || a.h.r[1].length - b.h.r[1].length);
+  const hits: Hit[] = head;
+  for (const h of [...known, ...rest.map((x) => x.h)]) {
+    if (hits.length >= limit) break;
+    const k = keep(h); if (k) hits.push(k);
+  }
+  return { hits: hits.slice(0, limit), guess: false };
 }
 
 /* ------------------------------------------------------------------ nearest names, when nothing matches */

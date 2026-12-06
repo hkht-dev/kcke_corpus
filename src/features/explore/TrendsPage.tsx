@@ -12,7 +12,7 @@ import { CAT_GROUPS, TALK_KIND_COLOR, type CatGroup } from "@/features/lectures/
 import { LensBanner, useLensFilter, type LensFilter } from "@/features/shell/TimeLens";
 import { TALK_KIND_PLURAL } from "@/features/timeplace/shared";
 import { topRound } from "./CorpusPulse";
-import { AXIS_FROM, EARLY_LABEL, ExploreNav, Legend, MILESTONES, Tip, TipHint, TipRow, TipTitle, VizCard, earlyAxis, earlyHref, foldEarly, otherKinds, useBox, useTip, useYearSeries, yearHref, yearInLens, type YearPoint, type YearSeries } from "./viz";
+import { AXIS_FROM, EARLY_LABEL, ExploreNav, Legend, MILESTONES, Tip, TipHint, TipRow, TipTitle, VizCard, columnInLens, earlyAxis, earlyHref, foldEarly, lensHint, otherKinds, useBox, useTip, useYearSeries, yearHref, yearInLens, type YearPoint, type YearSeries } from "./viz";
 
 const TALKS = "var(--c-lectures)", LETTERS = "var(--c-letters)";
 const tnum = { fontVariantNumeric: "tabular-nums" } as const;
@@ -51,6 +51,7 @@ function KindsChart({ series, lens }: { series: YearSeries; lens: LensFilter }) 
       {active.map((k) => <TipRow key={k} color={TALK_KIND_COLOR[k]} label={<span className={g === k ? "font-medium text-ink" : undefined}>{TALK_KIND_PLURAL[k]}</span>} value={nf(r.kinds[k])} />)}
       <div className="mt-1 border-t border-line pt-1"><TipRow label={active.length === present.length ? "All talks" : "Talks shown"} value={nf(colTotal(r))} /></div>
       <TipHint>Select to open the {g ? TALK_KIND_PLURAL[g].toLowerCase() : "talks"} of {r.year}</TipHint>
+      {lensHint(r.year, lens) && <TipHint>{lensHint(r.year, lens)}</TipHint>}
     </>);
   };
   const out = () => { setHot(null); hide(); };
@@ -145,7 +146,7 @@ function YearMini({ title, sub, series, pts, mode, kind, lens, unit }: {
             </g>
             {mode === "columns" ? pts.map((p, i) => {
               let acc = 0; const left = mid(p) - bw / 2; const n = p.v.filter((v) => v > 0).length; let drawn = 0;
-              const dim = (hot != null && hot !== i) || (p.year != null && !!lens && !yearInLens(p.year, lens));
+              const dim = (hot != null && hot !== i) || (!!lens && !columnInLens(p.year, lens));
               return (
                 <g key={i} opacity={dim ? 0.4 : 1} style={{ transition: "opacity 160ms" }}>
                   {p.v.map((v, k) => {
@@ -173,6 +174,7 @@ function YearMini({ title, sub, series, pts, mode, kind, lens, unit }: {
                   {series.map((s, k) => <TipRow key={s.label} color={s.color} label={s.label} value={nf(p.v[k])} />)}
                   {series.length > 1 && <div className="mt-1 border-t border-line pt-1"><TipRow label="Together" value={nf(total(p))} /></div>}
                   <TipHint>{unit}{p.year == null ? " · eighteen years in one column" : ""} · select to open {p.year == null ? "these years" : p.year} {kind === "letters" && p.year != null ? "in the letters" : "on the timeline"}</TipHint>
+                  {lens && lensHint(p.year, lens) && <TipHint>{lensHint(p.year, lens)}</TipHint>}
                 </>); }}
                 onPointerLeave={() => { setHot(null); hide(); }} onClick={() => nav(p.year == null ? earlyHref() : yearHref(p.year, kind))} />
             ))}
@@ -226,9 +228,11 @@ function Open({ stats, manifest, series }: { stats: Stats; manifest?: Manifest; 
 function FiguresTable({ series }: { series: YearSeries }) {
   const rows = series.rows.filter((r) => r.talks || r.letters);
   const kinds = CAT_GROUPS.filter((g) => rows.some((r) => r.kinds[g] > 0));
-  const a = "text-ink hover:text-accent hover:underline";
+  // on a phone every link of the table is a full 44 px target (the row grows with it); elsewhere the table stays compact
+  const a = "text-ink hover:text-accent hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:min-w-11 max-sm:items-center max-sm:justify-end";
   const sum = (f: (r: YearPoint) => number) => d3.sum(rows, f);
   const th = "label px-2.5 py-2";
+  const td = "px-2.5 py-1.5 max-sm:py-0";
   return (
     <details className="card p-5 text-sm sm:p-6">
       <summary className="cursor-pointer font-medium text-accent hover:underline max-sm:flex max-sm:min-h-11 max-sm:items-center">Show the yearly figures as a table</summary>
@@ -241,11 +245,11 @@ function FiguresTable({ series }: { series: YearSeries }) {
           <tbody>
             {rows.map((r) => (
               <tr key={r.year} className="border-t border-line/60 text-muted">
-                <th scope="row" className="px-2.5 py-1.5 text-left font-medium"><Link to={yearHref(r.year)} className={a} title={`${r.year} on the timeline`}>{r.year}</Link></th>
-                {kinds.map((g) => <td key={g} className="px-2.5 py-1.5">{r.kinds[g] ? <Link to={yearHref(r.year, "lectures", g)} className={a}>{nf(r.kinds[g])}</Link> : <span className="text-faint">—</span>}</td>)}
-                <td className="px-2.5 py-1.5">{r.talks ? <Link to={yearHref(r.year, "lectures")} className={a}>{nf(r.talks)}</Link> : <span className="text-faint">—</span>}</td>
-                <td className="px-2.5 py-1.5">{r.letters ? <Link to={yearHref(r.year, "letters")} className={a}>{nf(r.letters)}</Link> : <span className="text-faint">—</span>}</td>
-                <td className="px-2.5 py-1.5">{nf(r.wTalks + r.wLetters)}</td>
+                <th scope="row" className={cn(td, "text-left font-medium")}><Link to={yearHref(r.year)} className={cn(a, "max-sm:justify-start")} title={`${r.year} on the timeline`}>{r.year}</Link></th>
+                {kinds.map((g) => <td key={g} className={td}>{r.kinds[g] ? <Link to={yearHref(r.year, "lectures", g)} className={a}>{nf(r.kinds[g])}</Link> : <span className="text-faint">—</span>}</td>)}
+                <td className={td}>{r.talks ? <Link to={yearHref(r.year, "lectures")} className={a}>{nf(r.talks)}</Link> : <span className="text-faint">—</span>}</td>
+                <td className={td}>{r.letters ? <Link to={yearHref(r.year, "letters")} className={a}>{nf(r.letters)}</Link> : <span className="text-faint">—</span>}</td>
+                <td className={td}>{nf(r.wTalks + r.wLetters)}</td>
               </tr>
             ))}
             {series.undatedLetters + series.undatedTalks > 0 && (
@@ -253,7 +257,7 @@ function FiguresTable({ series }: { series: YearSeries }) {
                 <th scope="row" className="px-2.5 py-1.5 text-left font-medium text-ink">No date</th>
                 {kinds.map((g) => <td key={g} className="px-2.5 py-1.5 text-faint">—</td>)}
                 <td className="px-2.5 py-1.5">{series.undatedTalks ? nf(series.undatedTalks) : <span className="text-faint">—</span>}</td>
-                <td className="px-2.5 py-1.5">{series.undatedLetters ? <Link to={yearHref("undated", "letters")} className={a}>{nf(series.undatedLetters)}</Link> : <span className="text-faint">—</span>}</td>
+                <td className={td}>{series.undatedLetters ? <Link to={yearHref("undated", "letters")} className={a}>{nf(series.undatedLetters)}</Link> : <span className="text-faint">—</span>}</td>
                 <td className="px-2.5 py-1.5 text-faint">—</td>
               </tr>
             )}

@@ -33,7 +33,8 @@ interface TimeLens {
 }
 export const useTimeLens = create<TimeLens>()(persist((set) => ({
   from: null, to: null,
-  setLens: (from, to) => set({ from, to }), clearLens: () => set({ from: null, to: null }),
+  // a period that covers every year (1947–1977) is no lens: stored as one it would hide every undated record
+  setLens: (from, to) => set((!from || from <= "1947-01-01") && (!to || to >= "1977-12-31") ? { from: null, to: null } : { from, to }), clearLens: () => set({ from: null, to: null }),
 }), { name: "vani-lens" }));
 /** True when a date falls inside the active lens (undated items pass only when no lens is set). */
 export function inLens(d: string | null | undefined, lens: { from: string | null; to: string | null }) {

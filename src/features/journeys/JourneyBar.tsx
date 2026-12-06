@@ -100,7 +100,7 @@ function Bar({ slug, n }: { slug: string; n: number | null }) {
         <motion.nav aria-label={`Guided journey: ${j.title}`} className={shell} {...slide}>
           <div className="mx-auto flex h-[59px] max-w-[1400px] items-center gap-1.5 px-2 sm:gap-2.5 sm:px-6">
             <Link to={home} title="Open the itinerary" className={titleLink}>
-              <span className="label block truncate">This page is not a stop on the journey</span>
+              <span className="label block truncate"><span className="sm:hidden">Not a stop of</span><span className="max-sm:hidden">This page is not a stop on the journey</span></span>
               <span className="block truncate font-display text-[15px] font-semibold leading-tight text-ink group-hover:text-accent sm:text-base">{j.title}</span>
             </Link>
             <Link to={withJourney(stop.href, j.slug, back)} title={`Stop ${nf(back)} of ${nf(total)}: ${stop.title}`} className="btn btn-primary shrink-0 gap-1 pl-2 pr-3.5 max-sm:h-11">

@@ -31,7 +31,10 @@ export interface Manifest {
     [k: string]: unknown;
   };
   files: Record<string, { bytes: number; sha256: string }>;
-  first_query: { raw: number; gzip: number; files: string[] };
+  first_query: { raw: number; gzip: number; files: string[]; postings_file_median?: number; postings_file_max?: number };
+  /** the rail files (rail/**): one small file per group of works with what "Close in meaning" shows — absent in an
+   *  index built before they existed */
+  rail?: { limit: number; share: number; verse_block: number; book_shards: number; works: number; files: number; bytes: number };
   eval?: Record<string, unknown>;
 }
 
@@ -309,13 +312,94 @@ export function unitsOf(t: UnitTable, kind: SemKind, id: string, seg?: number | 
   return out;
 }
 
-/** The work a unit belongs to — a talk, a letter, a prose chapter; for a verse its chapter (as in the build). */
-export function workKey(t: UnitTable, i: number): string {
-  if (t.kind[i] === 0) {
-    const p = t.labels.verse.ids[t.row[i]].split("_");
-    return "v:" + (p[0] === "ISO" || p[0] === "NOI" ? p[0] : p.slice(0, -1).join("_"));
+/** BG_2_13 → BG_2 · SB_1_02_006 → SB_1_02 · ISO_02 → ISO (verse_chapter in scripts/sem/build_sem.py). */
+export function verseChapter(id: string): string {
+  const p = id.split("_");
+  return p[0] === "ISO" || p[0] === "NOI" ? p[0] : p.slice(0, -1).join("_");
+}
+
+const canon = new WeakMap<UnitTable, Int32Array>();
+/** Per talk row: the row of the recording's first file — itself, unless the talk is a second transcript file of a
+ *  recording (labels: "duplicate of"). The two files of one recording are one work. */
+export function talkCanon(t: UnitTable): Int32Array {
+  let c = canon.get(t);
+  if (!c) {
+    const L = t.labels.talk;
+    c = new Int32Array(L.length);
+    for (let r0 = 0; r0 < L.length; r0++) {
+      let r = r0;
+      const seen = new Set([r]);
+      for (;;) {
+        const d = L[r][7];
+        const n = d ? t.talkIndex.get(d) : undefined;
+        if (n === undefined || seen.has(n)) break;
+        seen.add(n);
+        r = n;
+      }
+      c[r0] = r;
+    }
+    canon.set(t, c);
   }
-  return `${t.kind[i]}:${t.row[i]}`;
+  return c;
+}
+
+/** The name of a work from its kind and id — the same names workKey gives ("v:BG_2", "t:<talk id>", "l:<letter id>",
+ *  "b:<chapter stem>"; a talk id here is taken as the recording's first file). */
+export function workOf(kind: SemKind, id: string): string {
+  return kind === "verse" ? "v:" + verseChapter(id) : `${kind[0]}:${id}`;
+}
+
+/** The work a unit belongs to — a talk (the two files of one recording are one work), a letter, a prose chapter; for
+ *  a verse its chapter (twin: label_works in scripts/sem/build_sem.py). */
+export function workKey(t: UnitTable, i: number): string {
+  const r = t.row[i], L = t.labels;
+  switch (t.kind[i]) {
+    case 0: return "v:" + verseChapter(L.verse.ids[r]);
+    case 1: return "t:" + L.talk[talkCanon(t)[r]][0];
+    case 2: return "l:" + L.letter[r][0];
+    default: return "b:" + L.book.rows[r][0];
+  }
+}
+
+/** What one result card stands for: a talk or a prose chapter (their other passages fold under the card), or the
+ *  single verse or letter. */
+export function cardKey(t: UnitTable, i: number): string {
+  return t.kind[i] === 1 || t.kind[i] === 3 ? workKey(t, i) : `u:${i}`;
+}
+
+export interface Card { head: Hit; more: Hit[] }
+
+/**
+ * The hits as cards: one card per work — the work's closest passage; its other passages fold under it — and the
+ * collections in turn while their closest remaining cards are close to each other (a card's score within `close` of the
+ * best remaining one); otherwise simply closest first. Measured on the test sets: scripts/sem/eval_sem.py.
+ */
+export function arrange(hits: Hit[], cardOf: (i: number) => string, kindOf: (i: number) => number, close = 0.9): Card[] {
+  const cards: Card[] = [];
+  const at = new Map<string, number>();
+  for (const h of hits) {
+    const c = cardOf(h.i), k = at.get(c);
+    if (k === undefined) { at.set(c, cards.length); cards.push({ head: h, more: [] }); }
+    else cards[k].more.push(h);
+  }
+  const queues: Card[][] = KINDS.map(() => []);
+  for (const c of cards) queues[kindOf(c.head.i)].push(c);
+  const pos = queues.map(() => 0), dealt = queues.map(() => 0);
+  const out: Card[] = [];
+  while (out.length < cards.length) {
+    let best = -Infinity;
+    queues.forEach((q, k) => { if (pos[k] < q.length) best = Math.max(best, q[pos[k]].head.score); });
+    let pick = -1;
+    queues.forEach((q, k) => {
+      if (pos[k] >= q.length) return;
+      const s = q[pos[k]].head.score;
+      if (s < close * best) return;
+      if (pick < 0 || dealt[k] < dealt[pick] || (dealt[k] === dealt[pick] && s > queues[pick][pos[pick]].head.score)) pick = k;
+    });
+    out.push(queues[pick][pos[pick]++]);
+    dealt[pick]++;
+  }
+  return out;
 }
 
 /* ------------------------------------------------------------------------------------------------ neighbours */
@@ -367,14 +451,70 @@ export function sentences(text: string): [number, number][] {
   return out;
 }
 
-export interface Excerpt { parts: { text: string; best: boolean }[]; gapBefore: boolean[]; gapAfter: boolean }
+export interface Excerpt {
+  /** consecutive sentences of the passage, exactly as written; `br`: a new paragraph of the text starts with this one */
+  parts: { text: string; best: boolean; br?: boolean }[];
+  /** [0]: the passage has text before the excerpt (the excerpt itself is one continuous piece: the others are false) */
+  gapBefore: boolean[];
+  gapAfter: boolean;
+  /** talks: the transcript's own speaker mark that the first sentence stands under, when it does not carry one itself */
+  speaker?: string;
+  /** the closest sentence, whole — what a link to the passage carries (see arrive.ts) */
+  best?: string;
+}
+
+// the talk page's own rule for a speaker mark at the start of a paragraph (src/features/lectures/lib.ts)
+const BOLD_MARK = /^\*\*\s*['"“‘]?([^*\n:]{1,60}?)\s*(?::\s*\*\*|\*\*\s*:)/;
+const PLAIN_MARK = /^([A-ZÀ-ſḀ-ỿ][^:\n*[\]"“]{0,40}?):\s+(?=\S)/;
+// a mark inside a paragraph (a few transcripts run the speakers on in one paragraph): after the end of a sentence
+const INLINE_MARK = /[.?!…"”’)\]][ \t]+(?:\*\*)?([A-ZÀ-ſḀ-ỿ][^:\n*[\]"“.?!]{0,40}?)(?:\*\*)?:(?:\*\*)?(?=[ \t]+\S)/g;
+const markAt = (text: string, at: number): string | null => {
+  const head = text.slice(at, at + 80);
+  const m = BOLD_MARK.exec(head) ?? PLAIN_MARK.exec(head);
+  return m ? m[1].trim() : null;
+};
 
 /**
- * The 2–3 sentences of a passage closest to the query, exactly as written, in reading order; the closest is marked.
- * Same rule as the ranking: 0.8 · (weight of the query's stems in the sentence / best sentence) + 0.2 · cosine.
+ * The speaker mark of the transcript that the text at `pos` stands under: the nearest mark before it — at the start of
+ * a paragraph, or inside one when that name is a speaker elsewhere in the text. null when the text at `pos` begins with
+ * a mark of its own, when there is none before it, or when the nearest one is doubtful: a label is never guessed.
+ */
+export function speakerAt(text: string, pos: number): string | null {
+  if (markAt(text, pos)) return null;
+  const paras: { at: number; name: string }[] = [];
+  for (let at = 0; at >= 0 && at < text.length; ) {
+    const name = markAt(text, at);
+    if (name) paras.push({ at, name });
+    const nl = text.indexOf("\n", at);
+    if (nl < 0) break;
+    at = nl + 1;
+    while (text[at] === "\n" || text[at] === " " || text[at] === "\t") at++;
+  }
+  const inline: { at: number; name: string }[] = [];
+  for (const m of text.matchAll(INLINE_MARK)) inline.push({ at: m.index! + m[0].indexOf(m[1]), name: m[1].trim() });
+  let near: { at: number; name: string; inline: boolean } | null = null;
+  for (const p of paras) if (p.at < pos) near = { ...p, inline: false };
+  for (const p of inline) if (p.at < pos && (!near || p.at > near.at)) near = { ...p, inline: true };
+  if (!near) return null;
+  if (near.at + near.name.length + 3 >= pos && text.slice(near.at, pos).trim().replace(/[*:\s]/g, "") === near.name.replace(/\s/g, "")) return null;
+  // a name counts as a speaker when the transcript marks it at least twice (or it is Śrīla Prabhupāda): a paragraph that
+  // begins "So Kṛṣṇa says: …" is not a change of speaker, and after such a doubtful mark nothing is said at all
+  const name = near.name;
+  const times = paras.filter((p) => p.name === name).length + inline.filter((p) => p.name === name).length;
+  return times >= 2 || /Prabhup[āa]da/.test(name) ? name : null;
+}
+
+/**
+ * The sentence of a passage closest to the query with the sentences directly before and after it — one continuous
+ * piece, exactly as written, the closest sentence marked. (Until 6 Dec 2026 this gave the three closest sentences
+ * wherever they stood; joined by "…" they could read as the opposite of what the passage says.) The sentence before
+ * and the one after are added in turn while the piece stays within `budget` characters and `take` sentences; only
+ * the closest sentence itself is ever cut (at `maxChars`). Closest = the rule of the ranking: 0.8 · (weight of the
+ * query's stems in the sentence / best sentence) + 0.2 · cosine. With `speaker` (talks) the excerpt also says under
+ * which speaker mark of the transcript its first sentence stands.
  */
 export function closestSentences(text: string, q: ParsedQuery, wt: WordTable, wv: WordVectors, qv: Float64Array | null,
-  weight: (stem: number) => number, fuseLex: number, take = 3, maxChars = 360): Excerpt {
+  weight: (stem: number) => number, fuseLex: number, take = 5, maxChars = 360, budget = 520, speaker = false): Excerpt {
   const spans = sentences(text);
   const qs = new Set(q.stems);
   const D = wv.dims;
@@ -403,14 +543,28 @@ export function closestSentences(text: string, q: ParsedQuery, wt: WordTable, wv
   const mx = Math.max(0, ...scored.map((s) => s.lex)) || 1;
   const order = scored.map((s) => ({ ...s, score: fuseLex * (s.lex / mx) + (1 - fuseLex) * s.cos - (s.short ? 1 : 0) }))
     .sort((x, y) => y.score - x.score || x.j - y.j);
-  const pick = order.slice(0, take).sort((x, y) => x.j - y.j);
   const bestJ = order[0]?.j;
-  const parts = pick.map((s) => {
-    let t = text.slice(s.a, s.b);
-    if (t.length > maxChars) { const cut = t.lastIndexOf(" ", maxChars); t = t.slice(0, cut > maxChars / 2 ? cut : maxChars) + " …"; }
-    return { text: t, best: s.j === bestJ };
-  });
-  const gapBefore = pick.map((s, k) => (k === 0 ? s.j > 0 : s.j !== pick[k - 1].j + 1));
-  const last = pick[pick.length - 1];
-  return { parts, gapBefore, gapAfter: !!last && last.j < spans.length - 1 };
+  if (bestJ === undefined) return { parts: [], gapBefore: [], gapAfter: false };
+  const len = (j: number) => Math.min(spans[j][1] - spans[j][0], maxChars);
+  let a = bestJ, b = bestJ, used = len(bestJ), side = 0;        // side 0: the sentence before · 1: the one after
+  const open = [true, true];
+  while ((open[0] || open[1]) && b - a + 1 < take) {
+    if (open[side]) {
+      const j = side === 0 ? a - 1 : b + 1;
+      if (j < 0 || j >= spans.length || used + len(j) > budget) open[side] = false;
+      else { used += len(j); if (side === 0) a = j; else b = j; }
+    }
+    side = 1 - side;
+  }
+  const parts: Excerpt["parts"] = [];
+  for (let j = a; j <= b; j++) {
+    let t = text.slice(spans[j][0], spans[j][1]);
+    if (j === bestJ && t.length > maxChars) { const cut = t.lastIndexOf(" ", maxChars); t = t.slice(0, cut > maxChars / 2 ? cut : maxChars) + " …"; }
+    parts.push({ text: t, best: j === bestJ, ...(j > a && text.slice(spans[j - 1][1], spans[j][0]).includes("\n") ? { br: true } : {}) });
+  }
+  const who = speaker ? speakerAt(text, spans[a][0]) : null;
+  return {
+    parts, gapBefore: parts.map((_, k) => k === 0 && a > 0), gapAfter: b < spans.length - 1,
+    best: text.slice(spans[bestJ][0], spans[bestJ][1]), ...(who ? { speaker: who } : {}),
+  };
 }

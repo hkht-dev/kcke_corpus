@@ -14,8 +14,11 @@ import { BookmarkButton } from "@/components/BookmarkButton";
 import { EmbedButton, KnowledgePanel, Stage4Card } from "@/components/Guarded";
 import { CloseInMeaning } from "@/features/sem";
 import { isWidgetTarget } from "@/features/shell/dom";
-import { CITED_VERSE, Holding, RAIL, RailCard, useBothIn } from "./parts";
-import { addressParts, byDate, dateParts, isFullDate, niceDate, parseLetter, plural, reflow, snippet, titleCase, withDates, yearOf, MONTHS } from "./lib";
+import { CITED_VERSE, ConstellationLink, Holding, RAIL, RailCard, useBothIn } from "./parts";
+import {
+  addressParts, byDate, dateParts, isFullDate, listHeading, longList, niceDate, parseLetter, plural, recipientSlugs, reflow, sameSpelling, snippet, titleCase,
+  withDates, yearOf, MONTHS,
+} from "./lib";
 import { useRecipients, type Recipients } from "./recipients";
 
 /** Paper that still belongs to the theme: surface colour, a warm wash of the accent, faint laid lines in ink. */
@@ -49,16 +52,17 @@ export default function LetterPage() {
   const thread = useMemo(() => {
     if (!stub) return [];
     if (firstIds?.includes(stub.id)) { const mine = new Set(firstIds); return sorted.filter((l) => mine.has(l.id)); }
-    return sorted.filter((l) => l.toSlug === stub.toSlug);
+    return sorted.filter((l) => recipientSlugs(l).includes(stub.toSlug));
   }, [sorted, stub, firstIds]);
   const tpos = thread.findIndex((l) => l.id === id);
   const firstName = recipients.first?.name ?? (stub ? (recipients.joint ? addressParts(stub.to)[0] ?? stub.to : stub.to) : "");
   // The knowledge panel is asked for only when the stage 4 index says the letter has one (a few letters do not yet).
   const s4 = useStage4For("t", id);
   const kgId = s4.isError || s4.data === null ? id : s4.data?.kgId ?? null;
-  // The heading and its chips need the letter and the index (place, recipient's page, reply): the page is drawn once both
-  // are in (or 1.5 s after the letter when the index is slow), in its final layout, so nothing above the letter moves.
-  const ready = useBothIn(id, !!letter.data, !!index.data || index.isError);
+  // The heading and its chips need the letter, the index (place, recipient's page, reply) and the first recipient's own
+  // record (the name as the People pages spell it): the page is drawn once they are in (or 1.5 s after the letter when
+  // one of them is slow), in its final layout, so nothing above the letter moves and no name changes its spelling.
+  const ready = useBothIn(id, !!letter.data, index.isError || (!!index.data && (!stub || recipients.firstIn)));
   const parsed = useMemo(() => (ready && letter.data ? parseLetter(letter.data) : null), [ready, letter.data]);
 
   // ← / → move through the archive chronologically
@@ -79,7 +83,22 @@ export default function LetterPage() {
   const meta = (raw?.metadata ?? {}) as Partial<RawLetter["metadata"]> & { recipient_role?: string | null };
   const date = meta.date_written ?? stub?.d ?? null;
   const place = meta.place_written ?? stub?.loc ?? null;
-  const recipient = meta.recipient_name ?? stub?.to ?? "an unnamed recipient";
+  // The addressee. `written` is the file's own line; `named` is that line as the letter index keeps it (the index removes
+  // what is not a name: " — Unknown Place, Unknown Date", a postal address). What the heading, the breadcrumb, the tab and
+  // the bookmark say is `shown`: the person's name as the People pages spell it when the letter's spelling differs only
+  // in diacritics or capitals; the first name "and N others" for a long list; otherwise the line as the index has it.
+  // Whenever that is not the file's line, or may not fit the heading's two lines, the line stands in full at the head
+  // of the letter itself (below, in the address block).
+  const written = meta.recipient_name ?? stub?.to ?? "an unnamed recipient";
+  const named = stub?.to ?? written;
+  const list = longList(named);
+  const personName = recipients.first?.name;
+  const respelt = !list && !recipients.joint && personName && personName !== named && sameSpelling(named, personName) ? personName : null;
+  const shown = list ? listHeading(list) : respelt ?? named;
+  const long = shown.length > 30;
+  const showWritten = written !== shown || long;
+  /** the name of a neighbouring letter's addressee: the same person in the same spelling as this page's heading */
+  const toName = (l: LetterStub) => (respelt && stub && l.toSlug === stub.toSlug && sameSpelling(l.to, respelt) ? respelt : l.to);
   const year = yearOf(date);
   const auth = (raw?.authority_profile ?? {}) as Record<string, unknown>;
   const sensitivity = typeof auth.default_context_sensitivity === "string" ? auth.default_context_sensitivity : null;
@@ -88,7 +107,7 @@ export default function LetterPage() {
   const today = isFullDate(date) ? days.data?.[date] : undefined;
   const sameDayLetters = (today?.T ?? []).filter((x) => x !== id);
   const sameDayTalks = today?.L ?? [];
-  const title = `Letter to ${recipient}, ${niceDate(date)}`;
+  const title = `Letter to ${shown}, ${niceDate(date)}`;
   // The rail's cards under "Verses cited" (recipients and thread, from the recipients' own records; the same day and its
   // talks; the neighbours) are drawn together once what they list is in — or 1.5 s after the page, if something is slow —
   // in their final size, instead of growing and pushing one another down (layout shifts in the rail at 1440 px).
@@ -112,9 +131,19 @@ export default function LetterPage() {
   return (
     <Page wide>
       <PageHeader
-        crumbs={[{ label: "Letters", to: to.letters() }, ...(year !== "undated" ? [{ label: year, to: `${to.letters()}?year=${year}` }] : []), { label: `To ${recipient}` }]}
+        crumbs={[{ label: "Letters", to: to.letters() }, ...(year !== "undated" ? [{ label: year, to: `${to.letters()}?year=${year}` }] : []), { label: clip(`To ${shown}`, 36) }]}
         eyebrow={<>Letter{place ? <> · {place}</> : null}</>}
-        title={<>To <Addressee text={recipient} slug={stub?.toSlug} recipients={recipients} /></>}
+        title={(
+          // R9: the display face holds two lines. A long addressee is set a size smaller; what still does not fit is cut
+          // with an ellipsis, and the whole line stands at the head of the letter (the padding keeps the focus ring whole).
+          <span className={cn(long && "-m-1 line-clamp-2 p-1", long && (shown.length > 38 ? "text-xl sm:text-4xl" : "text-2xl sm:text-4xl"))}>
+            To {list
+              ? <><Addressee text={list.first} slug={stub?.toSlug} recipients={recipients} />{shown.slice(list.first.length)}</>
+              : respelt && stub
+                ? <Link to={to.person(stub.toSlug)} className={NAME_LINK}>{respelt}</Link>
+                : <Addressee text={named} slug={stub?.toSlug} recipients={recipients} />}
+          </span>
+        )}
         actions={<>{embed}<BookmarkButton kind="letter" id={id} title={title} href={to.letter(id)} /></>}
       />
 
@@ -161,11 +190,19 @@ export default function LetterPage() {
 
             {raw && parsed && (
               <div className="relative text-ink">
-                {(parsed.address.length > 0 || meta.recipient_address) && (
-                  <address className="mb-8 max-w-[75%] font-sans text-sm not-italic leading-relaxed text-muted">
+                {(parsed.address.length > 0 || meta.recipient_address || showWritten) && (
+                  <address className={cn("mb-8 font-sans text-sm not-italic leading-relaxed text-muted", written.length > 120 ? "max-w-none" : "max-w-[75%]")}>
+                    {/* the addressee as the file writes it: always with a postal address from the file's own fields, and
+                        whenever the heading above spells or shortens it (each name the people index confirms is a link) */}
+                    {(parsed.address.length > 0 ? showWritten && !parsed.address.some((l) => sameSpelling(l, written) || l.includes(written)) : true) && (
+                      <div className="font-medium text-ink/80" title="The addressee as the letter's file gives it">
+                        <span className="sr-only">Addressed to: </span>
+                        {list || recipients.joint ? <Addressee text={written} slug={stub?.toSlug} recipients={recipients} quiet /> : written}
+                      </div>
+                    )}
                     {parsed.address.length > 0
                       ? parsed.address.map((l, i) => <div key={i}>{l}</div>)
-                      : <><div className="font-medium text-ink/80">{recipient}</div><div>{meta.recipient_address!.replace(/,(?=\S)/g, ", ")}</div></>}
+                      : meta.recipient_address ? <div>{meta.recipient_address.replace(/,(?=\S)/g, ", ")}</div> : null}
                   </address>
                 )}
                 {parsed.salutation && <p className="mb-5 font-serif text-[1.3rem] leading-snug text-ink">{parsed.salutation}</p>}
@@ -178,7 +215,7 @@ export default function LetterPage() {
                       {parsed.signature.map((s, i) => (
                         <p key={i} className={cn(i === parsed.signature.length - 1 ? "mt-4 text-[1.4rem] italic leading-tight tracking-tight text-ink sm:text-[1.65rem]" : "mt-3 text-sm text-muted")}>{s}</p>
                       ))}
-                      {parsed.typist && <p className="mt-2 font-sans text-xs uppercase tracking-[0.12em] text-faint" title="Typist's reference">{parsed.typist}</p>}
+                      {parsed.typist && <p className="mt-2 font-sans text-xs tracking-[0.12em] text-faint" title="Typist's reference">{parsed.typist}</p>}
                     </div>
                   </div>
                 )}
@@ -198,8 +235,8 @@ export default function LetterPage() {
           {kgId && <KnowledgePanel kind="t" id={kgId} className="mx-auto mt-8 max-w-[46rem]" />}
 
           <nav aria-label="Previous and next letter" className="mx-auto mt-8 grid grid-cols-1 max-w-[46rem] gap-3 sm:grid-cols-2">
-            <Neighbour dir="prev" l={prev} />
-            <Neighbour dir="next" l={next} />
+            <Neighbour dir="prev" l={prev} name={prev && toName(prev)} />
+            <Neighbour dir="next" l={next} name={next && toName(next)} />
           </nav>
           {pos >= 0 && <p className="mx-auto mt-3 max-w-[46rem] text-center text-xs text-faint">Letter <span className="tabular-nums">{nf(pos + 1)}</span> of <span className="tabular-nums">{nf(sorted.length)}</span> in date order<span className="hidden lg:inline"> · use ← → to turn the page</span></p>}
           {/* passages from other works closest in wording (search by meaning); loads only near the window */}
@@ -207,6 +244,8 @@ export default function LetterPage() {
         </div>
 
         <aside className={RAIL} aria-label="Connections">
+          {/* the letter among everything tied to it: its recipients, its place, its day, the verses it cites */}
+          <ConstellationLink kind="letter" id={id} className="px-1" />
           {stub && stub.refs.length > 0 && (
             <RailCard title="Verses cited" aside={<span className="tabular-nums">{stub.refs.length}</span>}>
               <div className="flex flex-wrap gap-1.5">
@@ -281,7 +320,7 @@ export default function LetterPage() {
                       <li key={lid}>
                         <Link to={to.letter(lid)} className="group flex items-start gap-2 text-sm">
                           <ScrollText className="mt-0.5 size-3.5 shrink-0 text-letters" aria-hidden />
-                          <span className="min-w-0"><span className="line-clamp-1 font-medium text-ink group-hover:text-accent">{l ? `Letter to ${l.to}` : lid}</span>{l && <span className="block text-xs tabular-nums text-muted">{nf(l.wc)} words</span>}</span>
+                          <span className="min-w-0"><span className="line-clamp-1 font-medium text-ink group-hover:text-accent">{l ? `Letter to ${toName(l)}` : lid}</span>{l && <span className="block text-xs tabular-nums text-muted">{nf(l.wc)} words</span>}</span>
                         </Link>
                       </li>
                     );
@@ -295,8 +334,8 @@ export default function LetterPage() {
 
           {(prev || next) && (
             <RailCard title="Earlier / later letter">
-              <Neighbour dir="prev" l={prev} compact />
-              <Neighbour dir="next" l={next} compact />
+              <Neighbour dir="prev" l={prev} name={prev && toName(prev)} compact />
+              <Neighbour dir="next" l={next} name={next && toName(next)} compact />
             </RailCard>
           )}
           {/* stage 3 → stage 4 status of this file (pipeline feature); renders nothing until that feature exists */}
@@ -309,22 +348,27 @@ export default function LetterPage() {
 }
 
 const NAME_LINK = "underline decoration-accent/40 decoration-2 underline-offset-[6px] transition-colors hover:text-accent";
-/** The addressee line exactly as the file gives it. One recipient: the name opens that person. Several: each name the
- *  people index confirms for this letter opens its own person; a group the index keeps whole ("Boys and Girls") stays one link. */
-function Addressee({ text, slug, recipients }: { text: string; slug?: string; recipients: Recipients }) {
+const NAME_LINK_QUIET = "underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent";
+/** An addressee line exactly as it is given — or one name out of it (the first of a long list). One recipient: the name
+ *  opens that person. Several: each name the people index confirms for this letter opens its own person; a group the
+ *  index keeps whole ("Boys and Girls") stays one link. `quiet`: the look for small text. */
+function Addressee({ text, slug, recipients, quiet }: { text: string; slug?: string; recipients: Recipients; quiet?: boolean }) {
+  const cls = quiet ? NAME_LINK_QUIET : NAME_LINK;
   if (!slug) return <>{text}</>;
-  if (!recipients.joint || (recipients.settled && recipients.byPart.size === 0)) return <Link to={to.person(slug)} className={NAME_LINK}>{text}</Link>;
+  if (!recipients.joint || (recipients.settled && recipients.byPart.size === 0)) return <Link to={to.person(slug)} className={cls}>{text}</Link>;
   return (
     <>
       {text.split(/(,|\band\b|\/|&)/).map((t, i) => {
         const person = i % 2 === 0 ? recipients.byPart.get(addressParts(t)[0] ?? "") : undefined;
         if (!person) return <Fragment key={i}>{t}</Fragment>;
         const lead = /^\s*/.exec(t)![0], tail = /\s*$/.exec(t)![0];
-        return <Fragment key={i}>{lead}<Link to={to.person(person)} className={NAME_LINK}>{t.trim()}</Link>{tail}</Fragment>;
+        return <Fragment key={i}>{lead}<Link to={to.person(person)} className={cls}>{t.trim()}</Link>{tail}</Fragment>;
       })}
     </>
   );
 }
+/** A label cut at a word, with an ellipsis, when it is longer than `max` characters. */
+const clip = (s: string, max: number) => (s.length <= max ? s : `${s.slice(0, max - 1).replace(/\s+\S*$/, "").replace(/[\s,;(]+$/, "")}…`);
 
 function Pill({ children, icon, to: href, title, className }: { children: ReactNode; icon?: ReactNode; to?: string; title?: string; className?: string }) {
   const cls = cn("chip !py-1 !text-sm max-sm:min-h-11 max-sm:!px-3", href && "hover:!border-accent hover:!text-accent", className);
@@ -332,15 +376,16 @@ function Pill({ children, icon, to: href, title, className }: { children: ReactN
   return href ? <Link to={href} title={title} className={cls}>{inner}</Link> : <span title={title} className={cls}>{inner}</span>;
 }
 
-function Neighbour({ dir, l, compact }: { dir: "prev" | "next"; l?: LetterStub; compact?: boolean }) {
+function Neighbour({ dir, l, name, compact }: { dir: "prev" | "next"; l?: LetterStub; name?: string; compact?: boolean }) {
   if (!l) return compact ? null : <div aria-hidden className="hidden sm:block" />;
   const isPrev = dir === "prev";
+  const toWhom = name ?? l.to;
   if (compact) {
     // inside the rail: a plain row, like the talk page's "Earlier / later talk"
     return (
       <Link to={to.letter(l.id)} className="group -mx-2 block rounded-xl px-2 py-1.5 hover:bg-raised">
         <span className="label block">{isPrev ? "Earlier" : "Later"}</span>
-        <span className="block truncate text-sm font-medium text-ink group-hover:text-accent">To {l.to}</span>
+        <span className="block truncate text-sm font-medium text-ink group-hover:text-accent">To {toWhom}</span>
         <span className="block truncate text-xs text-muted">{niceDate(l.d, true)}{l.loc ? ` · ${l.loc}` : ""}</span>
       </Link>
     );
@@ -350,7 +395,7 @@ function Neighbour({ dir, l, compact }: { dir: "prev" | "next"; l?: LetterStub; 
       <span className={cn("label flex items-center gap-1.5", !isPrev && "sm:justify-end")}>
         {isPrev && <ArrowLeft className="size-3.5" aria-hidden />}{isPrev ? "Earlier letter" : "Later letter"}{!isPrev && <ArrowRight className="size-3.5" aria-hidden />}
       </span>
-      <span className="h-card mt-1 block truncate group-hover:text-accent">To {l.to}</span>
+      <span className="h-card mt-1 block truncate group-hover:text-accent">To {toWhom}</span>
       <span className="mt-0.5 block text-xs text-muted">{niceDate(l.d, true)}{l.loc ? ` · ${l.loc}` : ""}</span>
     </Link>
   );

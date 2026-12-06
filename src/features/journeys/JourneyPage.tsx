@@ -2,7 +2,7 @@
    path of stops. The itinerary is virtualised against the window, so a journey of thousands of stops stays light. */
 import { Component, Suspense, lazy, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
-import { useWindowVirtualizer } from "@tanstack/react-virtual";
+import { useWindowVirtualizer, type VirtualItem } from "@tanstack/react-virtual";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, CalendarDays, Check, Clock, LocateFixed, MapPin, Play, RotateCcw, Undo2 } from "lucide-react";
 import { ErrorState, Loading, Page, PageHeader } from "@/components/ui";
@@ -16,6 +16,11 @@ import { GROUPS, KIND, KindBadge, KindLegend, ProgressRing, Spark } from "./part
 
 /** How long "Undo" stays on screen after the progress of a journey was cleared. */
 const UNDO_MS = 9000;
+/** The row heights measured on the reader's last visit to each journey in this session, with the window width they
+    belong to. Coming back from a stop with the browser's Back button, the itinerary is laid out as it was, so the
+    position the router restores is the stop the reader left from (with estimated heights alone it was several stops off). */
+const measuredRows = new Map<string, { width: number; items: VirtualItem[] }>();
+const NO_ROWS: VirtualItem[] = [];
 
 /* ---------- the shared 2D map, owned by another feature: loaded lazily and optional ---------- */
 interface MapPlace { lat: number; lng: number; weight: number; label?: string; slug?: string }
@@ -95,6 +100,7 @@ function JourneyView({ j, list }: { j: Journey; list: Journey[] }) {
   const listRef = useRef<HTMLDivElement>(null);
   const aboveRef = useRef<HTMLDivElement>(null);
   const [margin, setMargin] = useState(0);
+  const [knownRows] = useState(() => { const m = measuredRows.get(j.slug); return m && m.width === window.innerWidth ? m.items : NO_ROWS; });
   useLayoutEffect(() => {
     const el = listRef.current; if (!el) return;
     const update = () => setMargin(Math.round(el.getBoundingClientRect().top + window.scrollY));
@@ -105,12 +111,18 @@ function JourneyView({ j, list }: { j: Journey; list: Journey[] }) {
     return () => { ro.disconnect(); window.removeEventListener("resize", update); };
   }, []);
   const virt = useWindowVirtualizer({
+    // The list starts from the top of the page. Left to itself it takes the window's position at its first render —
+    // still that of the page the reader comes from (far down the gallery, or the end of the neighbouring journey) —
+    // and writes it back after the router has scrolled to the top, so the journey opened in the middle of its itinerary.
+    // Coming back with the browser's Back button, the router restores the saved position after this.
+    initialOffset: 0, initialMeasurementsCache: knownRows,
     count: rows.length, overscan: 8, scrollMargin: margin, scrollPaddingStart: 76,
     estimateSize: (i) => { const r = rows[i]; return r.t === "h" ? 84 : j.stops[r.i].snippet ? 156 : 118; },
     getItemKey: (i) => { const r = rows[i]; return r.t === "h" ? `h${r.si}` : j.stops[r.i].id; },
     // The site sets `scroll-behavior: smooth` on <html>; jumps and measurement corrections of the list must not animate.
     scrollToFn: (offset, { adjustments = 0 }) => window.scrollTo({ top: offset + adjustments, behavior: "instant" }),
   });
+  useEffect(() => () => { measuredRows.set(j.slug, { width: window.innerWidth, items: virt.takeSnapshot() }); }, [j.slug, virt]);
   const scrollToRow = useCallback((row: number) => virt.scrollToIndex(row, { align: "start" }), [virt]);
   const onToggle = useCallback((id: string) => toggle(j.slug, id), [toggle, j.slug]);
 

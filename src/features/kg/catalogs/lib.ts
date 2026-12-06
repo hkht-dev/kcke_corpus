@@ -5,9 +5,9 @@ import { useQueries, useQueryClient } from "@tanstack/react-query";
 import { useSearchParams } from "react-router-dom";
 import { BookOpenText, Lightbulb, ListChecks, MessageCircleQuestion, Scale, Workflow, type LucideIcon } from "lucide-react";
 import { getJSON } from "@/lib/data";
-import { kgTo, kgUrl, type CatalogIndex, type CatalogItem, type CatalogName, type KgKind } from "@/lib/kg";
+import { kgTo, kgUrl, type CatalogIndex, type CatalogItem, type CatalogName, type KgKind, type KgSrc } from "@/lib/kg";
 import { fold } from "@/lib/refs";
-import { inLens } from "@/lib/store";
+import { talkInLens } from "@/features/lectures/lib";
 
 /* ------------------------------------------------------------------ catalogue metadata */
 export interface CatalogMeta {
@@ -40,8 +40,22 @@ export const KINDS: { k: KgKind; label: string; one: string; color: string }[] =
 export const KIND_META = Object.fromEntries(KINDS.map((k) => [k.k, k])) as Record<KgKind, (typeof KINDS)[number]>;
 
 /* ------------------------------------------------------------------ rows */
-/** One catalogue item prepared for the explorers. `ht`/`hx` are folded haystacks, filled lazily. */
-export interface Row { it: CatalogItem; id: string; shard: string; y: number | null; ht?: string; hx?: string }
+/** One catalogue item prepared for the explorers. `ht`/`hx` are folded haystacks, filled lazily.
+    `dp`: the month or year ("1972-02", "1966") of a source that has no full date — see partialDate(). */
+export interface Row { it: CatalogItem; id: string; shard: string; y: number | null; dp: string | null; ht?: string; hx?: string }
+
+/* A few talks and letters are dated only to a month or a year. The catalogue files carry `d: null` for their entries,
+   but the id of the source says what is known: a talk id begins YYMMDD_ ("720200_SB_1_1_1_LOS_ANGELES" = February 1972,
+   "660000_…" = 1966), a letter id LTR_YYYYMMDD_ ("LTR_19640000_SIR_001" = 1964); 00 stands for what is not recorded.
+   The talks list, the letters list and the Question atlas read the same ids the same way. */
+const TALK_ID = /^(\d\d)(\d\d)\d\d_/, LETTER_ID = /^LTR_(\d{4})(\d\d)\d\d_/;
+export function partialDate(src: KgSrc): string | null {
+  const t = src[0] === "l" ? TALK_ID.exec(src[1]) : src[0] === "t" ? LETTER_ID.exec(src[1]) : null;
+  if (!t) return null;
+  const y = src[0] === "l" ? 1900 + Number(t[1]) : Number(t[1]), m = Number(t[2]);
+  if (!(y > 1800 && y < 2100)) return null;
+  return m >= 1 && m <= 12 ? `${y}-${t[2]}` : String(y);
+}
 
 /** 53-bit string hash (cyrb53) — stable, collision-safe ids for keys, bookmarks and ?pick= permalinks. */
 function hash53(str: string): number {
@@ -68,7 +82,7 @@ export const isCodeLike = (s: string) => /^[A-Za-z0-9]+(?:_[A-Za-z0-9.-]+)+$/.te
 
 const prepared = new WeakMap<CatalogItem[], Row[]>();
 /** Rows of one shard, computed once per fetched array (exact duplicates inside a shard are dropped). */
-function rowsOf(data: CatalogItem[], shard: string): Row[] {
+export function rowsOf(data: CatalogItem[], shard: string): Row[] {
   let rows = prepared.get(data);
   if (rows) return rows;
   rows = [];
@@ -78,77 +92,90 @@ function rowsOf(data: CatalogItem[], shard: string): Row[] {
     const id = hash53(`${it.src[0]}|${it.src[1]}|${it.src[2] ?? ""}|${it.title}`).toString(36);
     if (seen.has(id)) continue;
     seen.add(id);
-    const y = it.d ? Number(it.d.slice(0, 4)) : NaN;
-    rows.push({ it, id, shard, y: Number.isFinite(y) && y > 0 ? y : null });
+    const dp = it.d ? null : partialDate(it.src);
+    const y = Number((it.d ?? dp ?? "").slice(0, 4));
+    rows.push({ it, id, shard, y: Number.isFinite(y) && y > 0 ? y : null, dp });
   }
   prepared.set(data, rows);
   return rows;
 }
 
-/* ------------------------------------------------------------------ progressive shard loading */
+/* ------------------------------------------------------------------ reading the domain files */
 export interface ShardInfo { key: string; label: string; n: number }
+/** The index with the fields asked of the generator (request A9c-04), each used when it is there: the entries of the
+    whole catalogue by kind of source and by year — so that these figures need not be counted from every domain file —
+    and, per domain, a few entries to show before its file is read. */
+export type IndexPlus = Omit<CatalogIndex, "shards"> & {
+  kinds?: Partial<Record<KgKind, number>>; years?: Record<string, number>;
+  shards: (ShardInfo & { sample?: CatalogItem[] })[];
+};
+export type ShardStatus = "ok" | "err" | "load" | "wait";
 export interface Loaded {
   rows: Row[];
-  /** shards in loading order (largest first in "all domains" mode) */
+  /** the domains in reading order: largest first on the page of all domains, the one domain on its own page */
   order: ShardInfo[];
-  done: number; failed: number; wanted: number;
-  itemsLoaded: number; itemsExpected: number;
+  /** domain files read · domain files that could not be read */
+  done: number; failed: number;
   /** nothing has arrived yet */
   first: boolean;
-  /** still fetching something */
+  /** a domain file is on its way */
   busy: boolean;
-  /** loading stopped at the size budget; call more() to fetch the remaining domains */
-  paused: boolean; more: () => void;
-  /** the single requested shard does not exist / could not be read */
-  missing: boolean;
-  status: Map<string, "ok" | "err" | "load" | "wait">;
+  /** every domain file of this page has been read (or has failed) */
+  complete: boolean;
+  /** read every domain · read the next largest one · read one by its key · ask again for the files that failed */
+  more: () => void; next: () => void; want: (key: string) => void; retry: () => void;
+  /** entries of one domain: counted where its file has been read (identifier titles and repeats left out),
+      the figure of the index where it has not */
+  countOf: (key: string) => number;
+  /** the same for everything this page lists, and for the whole catalogue (the two differ on the page of one domain) */
+  total: number; catalogTotal: number;
+  /** the address names a domain the index does not list: nothing is requested */
+  unknown: boolean;
+  /** the one domain of a domain page could not be read; `error` is the first failure of any domain file */
+  missing: boolean; error: unknown;
+  status: Map<string, ShardStatus>;
 }
-const shardPath = (name: CatalogName, key: string) => `catalog/${name}/${key}.json`;
+export const shardPath = (name: CatalogName, key: string) => `catalog/${name}/${key}.json`;
+export const shardQuery = (name: CatalogName, key: string) => ({
+  queryKey: ["kg", shardPath(name, key)], queryFn: () => getJSON<CatalogItem[]>(kgUrl(shardPath(name, key))), staleTime: Infinity, gcTime: 10 * 60_000, retry: 0,
+});
 
-/** Loads one domain shard, or — with no shard — all of them progressively, biggest first.
-    `eager` shards start at once, the rest follow `concurrency` at a time until `budget` items are in memory. */
+/** Reads the domain files of a catalogue. On the page of one domain: that file. On the page of all domains: the
+    `eager` largest at once and the others only when they are asked for — `all` (the reader searches, filters, sorts
+    or has the time lens on: every entry must be looked at), more(), next() or want(key). A first visit therefore
+    costs one file, not thirty (review finding A9c-04). Files already in memory are always part of `rows`. */
 export function useCatalogRows(name: CatalogName, index: CatalogIndex | undefined, shard: string | undefined,
-  opts: { eager?: number; concurrency?: number; budget?: number } = {}): Loaded {
-  const { eager = 3, concurrency = 2, budget = 60_000 } = opts;
+  opts: { eager?: number; concurrency?: number; all?: boolean } = {}): Loaded {
+  const { eager = 1, concurrency = 2, all = false } = opts;
   const qc = useQueryClient();
-  const [unlocked, setUnlocked] = useState(false);
-  useEffect(() => { setUnlocked(false); }, [name, shard]);
+  // what the reader has asked for on this page; a new catalogue or domain starts afresh
+  const scope = `${name}|${shard ?? ""}`;
+  const [asked, setAsked] = useState<{ scope: string; all: boolean; keys: string[] }>({ scope, all: false, keys: [] });
+  const ask = asked.scope === scope ? asked : { scope, all: false, keys: [] as string[] };
 
-  const order = useMemo<ShardInfo[]>(() => {
-    const all = (index?.shards ?? []).filter((s) => s && s.key);
-    if (shard) return [all.find((s) => s.key === shard) ?? { key: shard, label: shard.replace(/[-_]+/g, " "), n: 0 }];
-    return [...all].sort((a, b) => b.n - a.n);
-  }, [index, shard]);
+  const list = useMemo<ShardInfo[]>(() => (index?.shards ?? []).filter((s) => s && s.key), [index]);
+  const order = useMemo<ShardInfo[]>(() => (shard ? list.filter((s) => s.key === shard) : [...list].sort((a, b) => b.n - a.n)), [list, shard]);
+  const unknown = !!shard && !!index && order.length === 0;
 
-  // how many shards the size budget allows before the reader has to ask for the rest
-  const allowed = useMemo(() => {
-    if (shard || unlocked) return order.length;
-    let sum = 0, i = 0;
-    for (; i < order.length; i++) { sum += order[i].n; if (i >= eager && sum > budget) break; }
-    return i;
-  }, [order, shard, unlocked, eager, budget]);
-
-  const keyOf = (k: string) => ["kg", shardPath(name, k)];
+  const everything = !!shard || all || ask.all;
+  const wanted = new Set<number>();
+  order.forEach((s, i) => { if (everything || i < eager || ask.keys.includes(s.key)) wanted.add(i); });
+  // `concurrency` files at a time, in reading order
   let settled = 0;
-  for (let i = 0; i < allowed; i++) { const st = qc.getQueryState(keyOf(order[i].key))?.status; if (st === "success" || st === "error") settled++; }
-  const limit = index ? Math.min(allowed, Math.max(eager, settled + concurrency)) : 0;
+  for (const i of wanted) { const st = qc.getQueryState(shardQuery(name, order[i].key).queryKey)?.status; if (st === "success" || st === "error") settled++; }
+  const active = new Set(index ? [...wanted].slice(0, settled + concurrency) : []);
 
-  const results = useQueries({
-    queries: order.map((s, i) => ({
-      queryKey: keyOf(s.key), queryFn: () => getJSON<CatalogItem[]>(kgUrl(shardPath(name, s.key))),
-      staleTime: Infinity, gcTime: 10 * 60_000, retry: 0, enabled: i < limit,
-    })),
-  });
+  const results = useQueries({ queries: order.map((s, i) => ({ ...shardQuery(name, s.key), enabled: active.has(i) })) });
 
   const sig = results.map((r) => (Array.isArray(r.data) ? "1" : r.isError ? "x" : "0")).join("");
   const orderSig = order.map((s) => s.key).join("|");
-  const rows = useMemo(() => {
-    const parts: Row[][] = [];
-    order.forEach((s, i) => { const d = results[i]?.data; if (Array.isArray(d)) parts.push(rowsOf(d, s.key)); });
-    if (parts.length === 1) return parts[0];
+  const { rows, counts } = useMemo(() => {
+    const parts: Row[][] = []; const counts = new Map<string, number>();
+    order.forEach((s, i) => { const d = results[i]?.data; if (Array.isArray(d)) { const p = rowsOf(d, s.key); parts.push(p); counts.set(s.key, p.length); } });
+    if (parts.length === 1) return { rows: parts[0], counts };
     const out: Row[] = []; const seen = new Set<string>();
     for (const p of parts) for (const r of p) { if (seen.has(r.id)) continue; seen.add(r.id); out.push(r); }   // an item can sit in several domains
-    return out;
+    return { rows: out, counts };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [name, orderSig, sig]);
 
@@ -160,21 +187,32 @@ export function useCatalogRows(name: CatalogName, index: CatalogIndex | undefine
     return () => clearTimeout(h);
   }, [rows]);
 
-  const status = new Map<string, "ok" | "err" | "load" | "wait">();
-  let done = 0, failed = 0, itemsExpected = 0;
+  const status = new Map<string, ShardStatus>();
+  let done = 0, failed = 0, pending = 0, sum = 0; let error: unknown = null;
   order.forEach((s, i) => {
     const r = results[i];
-    const st = Array.isArray(r?.data) ? "ok" : r?.isError || r?.isSuccess ? "err" : i < limit ? "load" : "wait";
+    const st: ShardStatus = Array.isArray(r?.data) ? "ok" : r?.isError || r?.isSuccess ? "err" : wanted.has(i) ? "load" : "wait";
     status.set(s.key, st);
-    if (st === "ok") done++; else if (st === "err") failed++;
-    if (i < allowed) itemsExpected += s.n;
+    if (st === "ok") done++; else if (st === "err") { failed++; error ??= r?.error ?? new Error("This domain file is not a list."); } else if (st === "load") pending++;
+    sum += counts.get(s.key) ?? s.n;
   });
-  const more = useCallback(() => setUnlocked(true), []);
+  const complete = !!index && done + failed === order.length;
+  const countOf = (key: string) => counts.get(key) ?? list.find((s) => s.key === key)?.n ?? 0;
+  // every figure of a screen comes from here: counted for the files that are read, from the index for the others
+  const total = complete && !failed && !shard ? rows.length : sum;
+  const catalogTotal = shard ? list.reduce((a, s) => a + countOf(s.key), 0) : total;
+
+  const more = useCallback(() => setAsked((a) => ({ scope, all: true, keys: a.scope === scope ? a.keys : [] })), [scope]);
+  const want = useCallback((key: string) => setAsked((a) => {
+    const cur = a.scope === scope ? a : { scope, all: false, keys: [] as string[] };
+    return cur.keys.includes(key) ? cur : { ...cur, keys: [...cur.keys, key] };
+  }), [scope]);
+  const live = useRef({ order, status, results }); live.current = { order, status, results };
+  const next = useCallback(() => { const { order: o, status: s } = live.current; const k = o.find((x) => s.get(x.key) === "wait"); if (k) want(k.key); }, [want]);
+  const retry = useCallback(() => { for (const r of live.current.results) if (r.isError) void r.refetch(); }, []);
   return {
-    rows, order, done, failed, wanted: allowed, itemsLoaded: rows.length, itemsExpected,
-    first: done === 0 && done + failed < allowed,
-    busy: done + failed < allowed, paused: !shard && !unlocked && allowed < order.length && done + failed >= allowed, more,
-    missing: !!shard && failed > 0, status,
+    rows, order, done, failed, first: done === 0 && pending > 0, busy: pending > 0, complete, more, next, want, retry,
+    countOf, total, catalogTotal, unknown, missing: !!shard && failed > 0, error, status,
   };
 }
 
@@ -251,11 +289,19 @@ export interface Filters {
   extra?: (r: Row) => boolean;
   strictTitle?: boolean;
 }
-export interface View { list: Row[]; kindCounts: Record<KgKind, number>; years: Map<number, number>; searched: boolean; relaxed: boolean }
-const byDate = (a: Row, b: Row) => (a.it.d ?? "9999").localeCompare(b.it.d ?? "9999");
-const byDateDesc = (a: Row, b: Row) => (b.it.d ?? "0000").localeCompare(a.it.d ?? "0000");
+export interface View {
+  list: Row[]; kindCounts: Record<KgKind, number>; years: Map<number, number>; searched: boolean; relaxed: boolean;
+  /** entries of the list per domain */ byShard: Map<string, number>;
+  /** rows the time lens leaves out because their source has no date at all (verses, books, undated letters) */ undated: number;
+}
+/* a source dated only to its month or year stands at the head of that month or year ("1972-02" before "1972-02-01") */
+const when = (r: Row) => r.it.d ?? r.dp;
+const byDate = (a: Row, b: Row) => (when(a) ?? "9999").localeCompare(when(b) ?? "9999");
+const byDateDesc = (a: Row, b: Row) => (when(b) ?? "0000").localeCompare(when(a) ?? "0000");
 
-/** One pass over the loaded rows: the visible list plus facet counts (each facet ignores its own filter). */
+/** One pass over the loaded rows: the visible list plus facet counts (each facet ignores its own filter).
+    Under the time lens a source known only to its month or year is inside when that period touches the lens — the
+    rule of the talks and letters lists (talkInLens); a source without any date is left out and counted. */
 export function applyFilters(rows: Row[], f: Filters): View {
   const all = tokenize(f.q);
   const tokens = f.strictTitle ? contentTokens(all) : all;
@@ -263,11 +309,16 @@ export function applyFilters(rows: Row[], f: Filters): View {
   const kindCounts: Record<KgKind, number> = { v: 0, l: 0, t: 0, b: 0 };
   const years = new Map<number, number>();
   const hasKinds = f.kinds.size > 0, hasYears = f.y1 != null || f.y2 != null;
+  const lensOn = !!(f.lens.from || f.lens.to);
+  let undated = 0;
   const run = (allowMiss: number) => {
     const out: { r: Row; s: number }[] = [];
-    kindCounts.v = kindCounts.l = kindCounts.t = kindCounts.b = 0; years.clear();
+    kindCounts.v = kindCounts.l = kindCounts.t = kindCounts.b = 0; years.clear(); undated = 0;
     for (const r of rows) {
-      if (!inLens(r.it.d, f.lens)) continue;
+      if (lensOn) {
+        if (!r.it.d && !r.dp) { undated++; continue; }
+        if (!talkInLens({ d: r.it.d, dp: r.dp }, f.lens)) continue;
+      }
       if (f.extra && !f.extra(r)) continue;
       const s = tokens.length ? score(r, tokens, phrase, f.strictTitle, allowMiss) : 1;
       if (s === 0) continue;
@@ -284,7 +335,9 @@ export function applyFilters(rows: Row[], f: Filters): View {
   if (f.sort === "date") out.sort((a, b) => byDate(a.r, b.r));
   else if (f.sort === "-date") out.sort((a, b) => byDateDesc(a.r, b.r));
   else if (tokens.length) out.sort((a, b) => b.s - a.s);
-  return { list: out.map((o) => o.r), kindCounts, years, searched: tokens.length > 0, relaxed };
+  const byShard = new Map<string, number>();
+  for (const o of out) byShard.set(o.r.shard, (byShard.get(o.r.shard) ?? 0) + 1);
+  return { list: out.map((o) => o.r), kindCounts, years, searched: tokens.length > 0, relaxed, byShard, undated };
 }
 
 /* ------------------------------------------------------------------ small helpers */
@@ -298,16 +351,39 @@ export const conceptFallback = (id: string) => id.replace(/^[A-Za-z]+_/, "").rep
 export const itemHref = (name: CatalogName, r: Row) => `${kgTo.catalog(name, r.shard)}?pick=${r.id}`;
 export const pickRandom = <T,>(a: T[]): T | undefined => (a.length ? a[Math.floor(Math.random() * a.length)] : undefined);
 
-/* One person, several spellings: the extraction wrote "Śrīla Prabhupāda" (702 stories), "A.C. Bhaktivedanta Swami
-   Prabhupada" (489) and "Prabhupāda" (206) as three characters. They are one filter and one name here — the site
-   always says "Śrīla Prabhupāda". Only the bare name is folded; "Prabhupāda's father" stays what it is. */
+/* One person, several spellings. The extraction wrote "Śrīla Prabhupāda" (702 stories), "A.C. Bhaktivedanta Swami
+   Prabhupada" (489) and "Prabhupāda" (206) as three characters, and "Śrī Caitanya Mahāprabhu" (1,030), "Caitanya
+   Mahāprabhu" (185), "Lord Caitanya Mahāprabhu" (101) and "Lord Śrī Caitanya Mahāprabhu" (41) as four. Each is one
+   filter and one name here (review finding A5b-15):
+   - the spellings of Śrīla Prabhupāda's bare name are one key, and the site always says "Śrīla Prabhupāda";
+   - a leading honorific (Śrī, Śrīla, Śrīmatī, Śrīman, Lord) does not make another person;
+   - "Mahārāja Parīkṣit" and "Parīkṣit Mahārāja" are one name; "Krishna" is "Kṛṣṇa";
+   - a node id where a name was expected ("Concept_Vyasadeva") is read as the name it spells.
+   Nothing else is folded: "King Uttara" and "Uttarā", or the several persons called Bharata or Vāsudeva, cannot be told
+   apart or joined by their spelling — that needs the identity of the person in the data (asked of the generator). */
 const SP = "srila prabhupada";
 const NAME_ALIAS = new Set(["prabhupada", "a.c. bhaktivedanta swami prabhupada", "a. c. bhaktivedanta swami prabhupada", "a.c. bhaktivedanta swami prabhupada…",
   "ac bhaktivedanta swami prabhupada", "his divine grace a.c. bhaktivedanta swami prabhupada", "bhaktivedanta swami prabhupada"]);
+const HONORIFIC = /^(?:(?:sri|srila|srimati|sriman|lord)\s+)+(?=\S)/;
+/** A node id of the extraction standing where words were expected ("Concept_NaradaMuni", "Person_Arjuna"). */
+export const isNodeId = (s: string) => /^(?:Concept|Person)_[A-Za-z0-9]+(?:_[A-Za-z0-9]+)*$/.test(s);
 /** Folded key of one `extra` value (an application area, a character). */
-export const xkey = (label: string) => { const k = ffold(label.trim()); return NAME_ALIAS.has(k) ? SP : k; };
-/** The label to show for an `extra` value: as extracted, except for the spellings folded above. */
-export const xlabel = (label: string) => (xkey(label) === SP ? "Śrīla Prabhupāda" : label);
+export const xkey = (label: string) => {
+  const raw = label.trim();
+  let k = ffold(isNodeId(raw) ? conceptFallback(raw) : raw);
+  if (NAME_ALIAS.has(k)) return SP;
+  k = k.replace(HONORIFIC, "").replace(/\bkrishna\b/g, "krsna");
+  const m = /^maharaja (\S+)$/.exec(k);
+  if (m) k = `${m[1]} maharaja`;
+  return NAME_ALIAS.has(k) ? SP : k;
+};
+/** The label to show for an `extra` value: as extracted, except that Śrīla Prabhupāda is always named in full
+    ("Prabhupāda's father" reads "Śrīla Prabhupāda's father") and a node id is shown as the name it spells. */
+export const xlabel = (label: string) => {
+  if (xkey(label) === SP) return "Śrīla Prabhupāda";
+  const raw = label.trim();
+  return isNodeId(raw) ? conceptFallback(raw) : raw.replace(/^Prabhup[āa]da(?=['’\s(])/, "Śrīla Prabhupāda");
+};
 /** Folded keys of a row's `extra` values (application domains, characters), cached per row. */
 const extraKeys = new WeakMap<Row, string[]>();
 export function xkeys(r: Row): string[] {
@@ -315,17 +391,23 @@ export function xkeys(r: Row): string[] {
   if (!k) { k = (r.it.extra ?? []).map((e) => xkey(String(e ?? ""))).filter(Boolean); extraKeys.set(r, k); }
   return k;
 }
-/** Tally of `extra` values across rows: [key, label, count], most frequent first. */
+/** Tally of `extra` values across rows: [key, label, count], most frequent first. The label of a key is the spelling
+    the rows use most often for it (a spelling written out before a node id). */
 export function tallyExtra(rows: Row[]): [string, string, number][] {
-  const m = new Map<string, [string, string, number]>();
+  const m = new Map<string, { n: number; spell: Map<string, number> }>();
   for (const r of rows) {
     const ks = xkeys(r); const ex = r.it.extra ?? []; const once = new Set<string>();   // a row counts once per key
     for (let i = 0, j = 0; i < ex.length; i++) {
       const label = String(ex[i] ?? "").trim(); if (!label) continue;
       const k = ks[j++]; if (!k || once.has(k)) continue;
       once.add(k);
-      const e = m.get(k); if (e) e[2]++; else m.set(k, [k, xlabel(label), 1]);
+      let e = m.get(k); if (!e) { e = { n: 0, spell: new Map() }; m.set(k, e); }
+      e.n++;
+      const shown = xlabel(label);
+      e.spell.set(shown, (e.spell.get(shown) ?? 0) + (isNodeId(label) ? 0.001 : 1));
     }
   }
-  return [...m.values()].sort((a, b) => b[2] - a[2]);
+  const out: [string, string, number][] = [];
+  for (const [k, e] of m) { let best = "", top = -1; for (const [sp, n] of e.spell) if (n > top) { top = n; best = sp; } out.push([k, best, e.n]); }
+  return out.sort((a, b) => b[2] - a[2]);
 }

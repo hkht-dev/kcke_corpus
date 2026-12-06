@@ -143,7 +143,7 @@ export function KeyDateNote({ k, year, link, className }: { k: KeyDate; year?: b
     <p className={cn("flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm text-muted", className)}>
       <span className="label inline-flex items-center gap-1.5"><svg aria-hidden width="9" height="9" viewBox="0 0 10 10" className="shrink-0 self-center"><path d="M5 .5 9.5 5 5 9.5.5 5z" fill="var(--ink)" /></svg>Key date</span>
       {year && <span className="tabular-nums">{k.date.slice(0, 4)}</span>}
-      {link ? <Link to={to.day(k.date)} className="font-medium text-ink underline decoration-accent/50 underline-offset-4 hover:text-accent">{k.label}</Link> : <span className="font-medium text-ink">{k.label}</span>}
+      {link ? <Link to={to.day(k.date)} className="font-medium text-ink underline decoration-accent/50 underline-offset-4 hover:text-accent max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">{k.label}</Link> : <span className="font-medium text-ink">{k.label}</span>}
       <span className="text-faint">from the standard biography, not a record of this collection</span>
     </p>
   );
@@ -230,12 +230,19 @@ export function SeriesKey({ kind, children, className }: { kind: "talks" | "lett
 }
 
 /* ------------------------------------------------------------------ regions (the stay strip of the timeline) */
-/** Three regions, in the order the life reached them. They wear the first three chart tokens — the only three that stay
-    apart for every pair under colour blindness — and every stay is also named in text. */
+/** Three regions, in the order the life reached them, drawn in three tints of the ink colour — dark, middle, light —
+    and not in hues. Every hue of the chart palette lies close to one of the collection colours in the light and sepia
+    themes (OKLab distance × 100 between 5 and 11; talks against letters is 24–27), and the teal that means "talk" in the
+    lanes of the timeline must not mean "outside India and North America" in the strip above them. A tint also survives
+    every kind of colour blindness. Every stay is named in text as well; a block wide enough carries an outline, so the
+    light tint keeps its edge. `tint` is the share of ink in the surface colour; `css` the same as a colour for DOM and
+    SVG (`regionFill` gives it for a canvas). `cssVar` and `color` are the former hues, kept for callers not yet moved. */
+const tintCss = (t: number) => `color-mix(in srgb, var(--ink) ${Math.round(t * 100)}%, var(--surface))`;
+export const REGION_EDGE = tintCss(0.85);
 export const REGIONS = [
-  { key: "india", label: "India", cssVar: "--chart-1", color: "chart1" },
-  { key: "north-america", label: "North America", cssVar: "--chart-2", color: "chart2" },
-  { key: "elsewhere", label: "Rest of the world", cssVar: "--chart-3", color: "chart3" },
+  { key: "india", label: "India", tint: 0.85, css: tintCss(0.85), cssVar: "--chart-1", color: "chart1" },
+  { key: "north-america", label: "North America", tint: 0.49, css: tintCss(0.49), cssVar: "--chart-2", color: "chart2" },
+  { key: "elsewhere", label: "Rest of the world", tint: 0.2, css: tintCss(0.2), cssVar: "--chart-3", color: "chart3" },
 ] as const;
 const NORTH_AMERICA = new Set(["USA", "Canada", "Mexico"]);
 export const regionOf = (country: string | null | undefined): 0 | 1 | 2 => (country === "India" ? 0 : country && NORTH_AMERICA.has(country) ? 1 : 2);
@@ -307,6 +314,26 @@ export function alpha(hex: string, a: number) {
   if (h.length !== 6 && h.length !== 3) return hex;
   const f = h.length === 3 ? h.split("").map((x) => x + x).join("") : h;
   return `rgba(${parseInt(f.slice(0, 2), 16)},${parseInt(f.slice(2, 4), 16)},${parseInt(f.slice(4, 6), 16)},${a})`;
+}
+const rgbOf = (hex: string): [number, number, number] | null => {
+  const h = hex.replace("#", ""); const f = h.length === 3 ? h.split("").map((x) => x + x).join("") : h;
+  return /^[0-9a-f]{6}$/i.test(f) ? [parseInt(f.slice(0, 2), 16), parseInt(f.slice(2, 4), 16), parseInt(f.slice(4, 6), 16)] : null;
+};
+/** `share` of colour a mixed into colour b, as "#rrggbb" — what `color-mix(in srgb, a share, b)` gives in a style sheet. */
+export function mixHex(a: string, b: string, share: number) {
+  const A = rgbOf(a), B = rgbOf(b); if (!A || !B) return a;
+  return `#${A.map((v, i) => Math.round(v * share + B[i] * (1 - share)).toString(16).padStart(2, "0")).join("")}`;
+}
+/** Contrast ratio of two colours (WCAG relative luminance), 1 to 21. */
+export function contrast(a: string, b: string) {
+  const lum = (hex: string) => { const c = rgbOf(hex); if (!c) return 0.5; const [r, g, bl] = c.map((v) => { const s = v / 255; return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * bl; };
+  const la = lum(a), lb = lum(b); return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+/** The three region tints for a canvas: the fill of each region, the colour a label on it must have (whichever of ink
+    and surface stands out more), and the outline shared by all three. */
+export function regionPaint(c: ThemeColors) {
+  const fill = REGIONS.map((r) => mixHex(c.ink, c.surface, r.tint));
+  return { fill, text: fill.map((f) => (contrast(f, c.ink) >= contrast(f, c.surface) ? c.ink : c.surface)), edge: mixHex(c.ink, c.surface, 0.85) };
 }
 
 /* ------------------------------------------------------------------ the screen */

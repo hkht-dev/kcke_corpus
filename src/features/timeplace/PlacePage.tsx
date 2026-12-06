@@ -1,27 +1,47 @@
 /* One place: what the records hold for it — first and last record, stays, talks and letters year by year, the kinds of talk
    given there, whom the letters went to, where the journey led before and after — and then every talk and letter from there.
    Counted from the talk and letter records themselves: one recording is one talk, and a record dated to a month or a year
-   only still counts in its year. */
-import { useMemo, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+   only still counts in its year. The circles of the map are counted the same way, so the label of this place on the map
+   is the sum of the two tiles above it.
+
+   The address keeps what the reader chose: ?tab=letters (the list shown), ?stays=all (every stay listed) and
+   ?stay=<day> (the stay that is told: its first day, or any day inside it). All three are written with replace, so Back
+   leaves the page and comes back to it as it was. */
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { scaleLinear } from "d3";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown, Route, X } from "lucide-react";
 import { BookmarkButton } from "@/components/BookmarkButton";
-import { useJourney, useLetters, usePeople, usePlaces } from "@/lib/data";
-import type { LectureStub, LetterStub } from "@/lib/types";
+import { useLectures, useLetters, usePeople, usePlaces } from "@/lib/data";
+import type { LectureStub, LetterStub, Place, Stay } from "@/lib/types";
 import { fmtDate, to } from "@/lib/refs";
 import { Empty, ErrorState, Loading, Page, PageHeader, Stat, TabPanel, Tabs, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { CAT_GROUPS, catGroup } from "@/features/lectures/lib";
+import { placeJourneys } from "@/features/journeys/definitions";
 import { LensBanner, useLensFilter, type LensFilter } from "@/features/shell/TimeLens";
 import { MiniMap } from "./MiniMap";
-import { LetterRow, REGIONS, SeriesKey, TALKS_LETTERS, TALK_KIND_PLURAL, TalkRow, VirtualList, dayNum, fmtRange, isIso, isoToMs, recordInLens, regionOf, useRecordings, useSize, yearOfRecord } from "./shared";
+import { LetterRow, NO_TALLY, REGIONS, SeriesKey, TALKS_LETTERS, TALK_KIND_PLURAL, TalkRow, VirtualList, dayNum, fmtRange, isIso, isoToMs, recordInLens, regionOf, stayOn, tallyPlaces, useRecordings, useSize, useStays, yearOfRecord } from "./shared";
 
 const plural = (n: number, one: string, many = `${one}s`) => `${nf(n)} ${n === 1 ? one : many}`;
+/** "3 talks and 5 letters" · "5 letters" · "" — a number that is nought is not said. */
+const talksAndLetters = (T: number, L: number, sep = " and ") => [T ? plural(T, "talk") : "", L ? plural(L, "letter") : ""].filter(Boolean).join(sep);
 const byWhen = (a: { d: string | null; dp?: string; id: string }, b: { d: string | null; dp?: string; id: string }) => (a.d ?? a.dp ?? "9999").localeCompare(b.d ?? b.dp ?? "9999") || a.id.localeCompare(b.id);
 const yearSpan = (y: number) => `from=${y}-01-01&to=${y}-12-31`;
 const talksIn = (slug: string, y?: number, cat?: string) => `${to.lectures()}?place=${slug}${y ? `&y=${y}` : ""}${cat ? `&cat=${cat}` : ""}`;
 const lettersIn = (slug: string, y?: number, person?: string) => `${to.letters()}?place=${slug}${y ? `&year=${y}` : ""}${person ? `&to=${person}` : ""}`;
+/** The address of one stay on its place page. */
+const stayAt = (place: string, from: string) => `${to.place(place)}?stay=${from}`;
+const inkLink = "text-ink hover:text-accent hover:underline";
+
+/* The guided journey of a place ("Śrīla Prabhupāda in …"): the journeys module says which places have one. Built once
+   per data set — every place page asks the same question of the same three indexes. */
+let pathsMemo: { key: [unknown, unknown, unknown]; map: Map<string, string> } | null = null;
+function journeyOfPlace(lectures: LectureStub[] | undefined, letters: LetterStub[] | undefined, places: Place[] | undefined, slug: string): string | null {
+  if (!lectures || !letters || !places) return null;
+  if (!pathsMemo || pathsMemo.key[0] !== lectures || pathsMemo.key[1] !== letters || pathsMemo.key[2] !== places) pathsMemo = { key: [lectures, letters, places], map: placeJourneys({ lectures, letters, places }) };
+  return pathsMemo.map.get(slug) ?? null;
+}
 
 /* ------------------------------------------------------------------ talks and letters per year */
 interface YearRow { y: number; T: number; L: number }
@@ -81,9 +101,9 @@ function YearChart({ rows, slug, name, lens }: { rows: YearRow[]; slug: string; 
             <tbody>
               {rows.filter((d) => d.T + d.L > 0).map((d) => (
                 <tr key={d.y} className="border-t border-line/60">
-                  <th scope="row" className="px-3 py-1.5 text-left font-medium"><Link to={`${to.timeline()}?${yearSpan(d.y)}`} className="text-ink hover:text-accent hover:underline" title={`${d.y} on the timeline`}>{d.y}</Link></th>
-                  <td className="px-3 py-1.5">{d.T ? <Link to={talksIn(slug, d.y)} className="text-ink hover:text-accent hover:underline">{nf(d.T)}</Link> : <span className="text-faint">—</span>}</td>
-                  <td className="px-3 py-1.5">{d.L ? <Link to={lettersIn(slug, d.y)} className="text-ink hover:text-accent hover:underline">{nf(d.L)}</Link> : <span className="text-faint">—</span>}</td>
+                  <th scope="row" className="px-3 py-1.5 text-left font-medium"><Link to={`${to.timeline()}?${yearSpan(d.y)}`} className={inkLink} title={`${d.y} on the timeline`}>{d.y}</Link></th>
+                  <td className="px-3 py-1.5">{d.T ? <Link to={talksIn(slug, d.y)} className={inkLink}>{nf(d.T)}</Link> : <span className="text-faint">—</span>}</td>
+                  <td className="px-3 py-1.5">{d.L ? <Link to={lettersIn(slug, d.y)} className={inkLink}>{nf(d.L)}</Link> : <span className="text-faint">—</span>}</td>
                   <td className="px-3 py-1.5 text-muted">{nf(d.T + d.L)}</td>
                 </tr>
               ))}
@@ -103,9 +123,9 @@ function YearTable({ rows, slug }: { rows: YearRow[]; slug: string }) {
       <tbody>
         {rows.filter((d) => d.T + d.L > 0).map((d) => (
           <tr key={d.y} className="border-t border-line/60">
-            <th scope="row" className="px-2 py-2 text-left font-medium"><Link to={`${to.timeline()}?${yearSpan(d.y)}`} className="text-ink hover:text-accent hover:underline" title={`${d.y} on the timeline`}>{d.y}</Link></th>
-            <td className="px-2 py-2">{d.T ? <Link to={talksIn(slug, d.y)} className="text-ink hover:text-accent hover:underline">{nf(d.T)}</Link> : <span className="text-faint">—</span>}</td>
-            <td className="px-2 py-2">{d.L ? <Link to={lettersIn(slug, d.y)} className="text-ink hover:text-accent hover:underline">{nf(d.L)}</Link> : <span className="text-faint">—</span>}</td>
+            <th scope="row" className="px-2 py-2 text-left font-medium"><Link to={`${to.timeline()}?${yearSpan(d.y)}`} className={inkLink} title={`${d.y} on the timeline`}>{d.y}</Link></th>
+            <td className="px-2 py-2">{d.T ? <Link to={talksIn(slug, d.y)} className={inkLink}>{nf(d.T)}</Link> : <span className="text-faint">—</span>}</td>
+            <td className="px-2 py-2">{d.L ? <Link to={lettersIn(slug, d.y)} className={inkLink}>{nf(d.L)}</Link> : <span className="text-faint">—</span>}</td>
           </tr>
         ))}
       </tbody>
@@ -114,10 +134,10 @@ function YearTable({ rows, slug }: { rows: YearRow[]; slug: string }) {
 }
 
 /* ------------------------------------------------------------------ stays */
-interface StayRow { from: string; to: string; days: number; talks: number; letters: number; href: string }
-/** Every stay on one time axis: when he was here, and for how long. Shown from five stays up; the list below has the same stays as links. */
-function StayStrip({ stays, color, name }: { stays: StayRow[]; color: string; name: string }) {
-  const nav = useNavigate();
+interface StayRow { from: string; to: string; days: number; talks: number; letters: number; href: string; prev: Stay | null; next: Stay | null }
+/** Every stay on one time axis: when he was here, and for how long. Shown from five stays up; a bar opens its stay, as its
+    button in the list below does (the list is the way in for the keyboard). */
+function StayStrip({ stays, color, name, open, onPick }: { stays: StayRow[]; color: string; name: string; open: string | null; onPick: (from: string) => void }) {
   const [setEl, { w }] = useSize<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
   const y0 = +stays[0].from.slice(0, 4), y1 = +stays[stays.length - 1].to.slice(0, 4);
@@ -132,10 +152,11 @@ function StayStrip({ stays, color, name }: { stays: StayRow[]; color: string; na
       <svg width={W} height={H} role="img" aria-label={`${plural(stays.length, "stay")} in ${name} between ${y0} and ${y1}, on one time axis. The list below gives each stay.`} onMouseLeave={() => setHover(null)}>
         <rect x={L} y={8} width={W - L - R} height={24} rx={4} fill="var(--raised)" />
         {years.map((y) => <line key={y} x1={x(Date.UTC(y, 0, 1))} x2={x(Date.UTC(y, 0, 1))} y1={8} y2={36} stroke="var(--line)" />)}
-        {stays.map((s, i) => { const a = x(isoToMs(s.from)), b = x(isoToMs(s.to) + 86_400_000); const wid = Math.max(3, b - a); return (
-          <g key={s.from} className="cursor-pointer" onMouseEnter={() => setHover(i)} onClick={() => nav(s.href)}>
+        {stays.map((s, i) => { const a = x(isoToMs(s.from)), b = x(isoToMs(s.to) + 86_400_000); const wid = Math.max(3, b - a); const on = hover === i || open === s.from; return (
+          <g key={s.from} className="cursor-pointer" onMouseEnter={() => setHover(i)} onClick={() => onPick(s.from)}>
             <rect x={a - 3} y={4} width={wid + 6} height={32} fill="transparent" />
-            <rect x={a} y={8} width={wid} height={24} rx={Math.min(3, wid / 2)} fill={color} stroke={hover === i ? "var(--ink)" : "var(--surface)"} strokeWidth={hover === i ? 1.5 : 1} />
+            <rect x={a} y={8} width={wid} height={24} rx={Math.min(3, wid / 2)} fill={color} stroke={on ? "var(--ink)" : "var(--surface)"} strokeWidth={on ? 1.5 : 1} />
+            {open === s.from && <path d={`M${a + wid / 2 - 4},1H${a + wid / 2 + 4}L${a + wid / 2},6Z`} fill="var(--ink)" />}
           </g>
         ); })}
         {years.slice(0, -1).map((y) => (y - y0) % every === 0 && <text key={y} x={x(Date.UTC(y, 6, 1))} y={H - 6} textAnchor="middle" fontSize={11} fill="var(--muted)" className="tabular-nums">{yw >= 34 || every > 1 ? y : `’${String(y).slice(2)}`}</text>)}
@@ -149,13 +170,82 @@ function StayStrip({ stays, color, name }: { stays: StayRow[]; color: string; na
   );
 }
 
+/** One stay told from the records: how long, what was spoken, whom the letters went to, where the journey came from and
+    went on to, and then every talk and letter of the stay in date order. Everything is counted from the records of this
+    place dated inside the stay; nothing is said that they do not hold. */
+function StayPanel({ s, nth, total, place, talks, lets, also, personName, placeName, setRef, onClose }: {
+  s: StayRow; nth: number; total: number; place: Place; talks: LectureStub[]; lets: LetterStub[]; also: (id: string) => number | undefined;
+  personName: (slug: string, fallback: string) => string; placeName: (slug: string) => string; setRef: (el: HTMLElement | null) => void; onClose: () => void;
+}) {
+  const d = useMemo(() => {
+    const within = (l: { d: string | null }) => !!l.d && l.d >= s.from && l.d <= s.to;
+    const T = talks.filter(within), L = lets.filter(within);
+    const items: { d: string; id: string; talk?: LectureStub; letter?: LetterStub }[] = [...T.map((l) => ({ d: l.d!, id: l.id, talk: l })), ...L.map((l) => ({ d: l.d!, id: l.id, letter: l }))];
+    items.sort((a, b) => a.d.localeCompare(b.d) || (a.talk ? 0 : 1) - (b.talk ? 0 : 1) || a.id.localeCompare(b.id));   // date order; on one day the talks, then the letters
+    const kinds = new Map<string, number>(); for (const l of T) { const g = catGroup(l.cat); kinds.set(g, (kinds.get(g) ?? 0) + 1); }
+    const who = new Map<string, { slug: string; name: string; n: number }>();
+    for (const l of L) { if (!l.toSlug) continue; const e = who.get(l.toSlug); if (e) e.n++; else who.set(l.toSlug, { slug: l.toSlug, name: l.to, n: 1 }); }
+    return {
+      items, T: T.length, L: L.length, recordDays: new Set(items.map((r) => r.d)).size,
+      kinds: CAT_GROUPS.filter((g) => kinds.has(g)).map((g) => ({ g, n: kinds.get(g)! })),
+      who: [...who.values()].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name)).slice(0, 3),
+    };
+  }, [s, talks, lets]);
+  const dt = "label mb-1", dd = "text-sm leading-relaxed text-muted";
+  const leg = (o: Stay | null, before: boolean) => {
+    if (!o) return <>{before ? "Nothing earlier: this is the first stay of the travel record." : "Nothing later: this is the last stay of the travel record."}</>;
+    const apart = before ? dayNum(s.from) - dayNum(o.to) : dayNum(o.from) - dayNum(s.to);
+    return (
+      <>
+        <Link to={stayAt(o.place, o.from)} className={cn("font-medium", inkLink)}>{o.place === place.slug ? `${place.name} again` : placeName(o.place)}</Link>
+        <br />{fmtRange(o.from, o.to)}
+        <span className="block text-xs text-faint">{before ? (apart <= 1 ? "that stay ends the day before this one begins" : `that stay ends ${nf(apart)} days before this one begins`) : apart <= 1 ? "that stay begins the day after this one ends" : `that stay begins ${nf(apart)} days after this one ends`}</span>
+      </>
+    );
+  };
+  const oneDay = s.days === 1;
+  return (
+    <section ref={setRef} id="place-stay" aria-labelledby="place-stay-title" className="card scroll-mt-40 border-accent/40 p-4 sm:p-5">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <div className="label">Stay {nf(nth)} of {nf(total)} at {place.name}</div>
+          <h3 id="place-stay-title" className="h-card mt-0.5">{fmtRange(s.from, s.to)}</h3>
+          <p className="mt-1 text-sm text-muted">{plural(s.days, "day")}{!oneDay && d.recordDays > 0 ? `, ${nf(d.recordDays)} of them with a record` : ""}{d.T + d.L > 0 ? ` · ${talksAndLetters(d.T, d.L)}` : ""}</p>
+        </div>
+        <button type="button" className="btn btn-ghost btn-icon btn-sm max-sm:size-11" aria-label="Close this stay" title="Close this stay" onClick={onClose}><X aria-hidden className="size-4" /></button>
+      </div>
+      <dl className="mt-4 grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div><dt className={dt}>Came from</dt><dd className={dd}>{leg(s.prev, true)}</dd></div>
+        <div><dt className={dt}>Went on to</dt><dd className={dd}>{leg(s.next, false)}</dd></div>
+        {d.kinds.length > 0 && <div><dt className={dt}>Spoken during this stay</dt><dd className={dd}>{d.kinds.map(({ g, n }, i) => <span key={g}>{i > 0 && " · "}{TALK_KIND_PLURAL[g]} <span className="tabular-nums text-ink">{nf(n)}</span></span>)}</dd></div>}
+        {d.who.length > 0 && <div><dt className={dt}>Letters went most often to</dt><dd className={dd}>{d.who.map((r, i) => <span key={r.slug}>{i > 0 && " · "}<Link to={to.person(r.slug)} className={inkLink}>{personName(r.slug, r.name)}</Link> <span className="tabular-nums">{nf(r.n)}</span></span>)}<span className="mt-1 block text-xs text-faint">Counted by the first-named recipient of each letter.</span></dd></div>}
+      </dl>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Link to={s.href} className="btn btn-sm">{oneDay ? "Open this day" : "This stay on the timeline"}<ArrowRight aria-hidden className="size-3.5" /></Link>
+        <Link to={`${to.globe()}?m=${s.from.slice(0, 7)}&place=${place.slug}`} className="btn btn-sm">On the globe, {fmtDate(`${s.from.slice(0, 7)}-01`, { month: "long", year: "numeric" })}<ArrowRight aria-hidden className="size-3.5" /></Link>
+      </div>
+      {d.items.length > 0 && (
+        <>
+          <h4 className="label mb-1.5 mt-5">Spoken and written during this stay, in date order</h4>
+          <div className="rounded-xl border border-line p-1.5">
+            <VirtualList items={d.items} height={420} estimate={64} resetKey={s.from} getKey={(r) => r.id}
+              render={(r) => (r.talk ? <TalkRow l={r.talk} showPlace={false} also={also(r.id)} /> : <LetterRow l={r.letter!} showPlace={false} />)} />
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
+
 /* ------------------------------------------------------------------ page */
+const FIRST_STAYS = 12;
 export default function PlacePage() {
   const { slug = "" } = useParams();
-  const places = usePlaces(); const rec = useRecordings(); const letters = useLetters(); const journey = useJourney(); const people = usePeople();
+  const [sp, setSp] = useSearchParams();
+  const places = usePlaces(); const lectures = useLectures(); const rec = useRecordings(); const letters = useLetters(); const stays = useStays(); const people = usePeople();
   const lens = useLensFilter();
-  const [tab, setTab] = useState<"talks" | "letters">("talks");
-  const [allStays, setAllStays] = useState(false);
+  const patch = (next: Record<string, string | null>) => setSp((prev) => { const n = new URLSearchParams(prev); for (const [k, v] of Object.entries(next)) { if (v == null) n.delete(k); else n.set(k, v); } return n; }, { replace: true, preventScrollReset: true });
+  const tab: "talks" | "letters" = sp.get("tab") === "letters" ? "letters" : "talks";
   const place = useMemo(() => (places.data ?? []).find((p) => p.slug === slug) ?? null, [places.data, slug]);
   const bySlug = useMemo(() => new Map((places.data ?? []).map((p) => [p.slug, p])), [places.data]);
 
@@ -178,7 +268,7 @@ export default function PlacePage() {
     const toWhom = new Map<string, { slug: string; name: string; n: number }>();
     for (const l of allLets) { if (!l.toSlug) continue; const e = toWhom.get(l.toSlug); if (e) e.n++; else toWhom.set(l.toSlug, { slug: l.toSlug, name: l.to, n: 1 }); }
     return {
-      years, withRecord: byYear.size, undated, busiest, first: dated[0] ?? null, last: dated[dated.length - 1] ?? null,
+      years, withRecord: byYear.size, undated, busiest, first: dated[0] ?? null, last: dated[dated.length - 1] ?? null, datedDays: [...new Set(dated.map((r) => r.d))],
       kinds: CAT_GROUPS.filter((g) => kinds.has(g)).map((g) => ({ g, n: kinds.get(g)! })),
       toWhom: [...toWhom.values()].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name)).slice(0, 5),
     };
@@ -186,50 +276,97 @@ export default function PlacePage() {
   const names = useMemo(() => new Map((people.data ?? []).map((p) => [p.slug, p.name])), [people.data]);
 
   const stay = useMemo(() => {
-    const all = (journey.data ?? []).filter((s) => isIso(s.from) && isIso(s.to));
+    const all = (stays.data ?? []).filter((s) => isIso(s.from) && isIso(s.to));
     const rows: StayRow[] = []; const from = new Map<string, number>(), on = new Map<string, number>();
     all.forEach((s, i) => {
       if (s.place !== slug) return;
       const days = dayNum(s.to) - dayNum(s.from) + 1;
       const within = (l: { d: string | null }) => !!l.d && l.d >= s.from && l.d <= s.to;
-      rows.push({ from: s.from, to: s.to, days, talks: allTalks.filter(within).length, letters: allLets.filter(within).length, href: days === 1 ? to.day(s.from) : `${to.timeline()}?from=${s.from}&to=${s.to}` });
-      const prev = all[i - 1]?.place, next = all[i + 1]?.place;
-      if (prev && prev !== slug) from.set(prev, (from.get(prev) ?? 0) + 1);
-      if (next && next !== slug) on.set(next, (on.get(next) ?? 0) + 1);
+      const prev = all[i - 1] ?? null, next = all[i + 1] ?? null;
+      rows.push({ from: s.from, to: s.to, days, talks: allTalks.filter(within).length, letters: allLets.filter(within).length, href: days === 1 ? to.day(s.from) : `${to.timeline()}?from=${s.from}&to=${s.to}`, prev, next });
+      if (prev && prev.place !== slug) from.set(prev.place, (from.get(prev.place) ?? 0) + 1);
+      if (next && next.place !== slug) on.set(next.place, (on.get(next.place) ?? 0) + 1);
     });
     const top = (m: Map<string, number>) => [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 3);
     return { rows, days: rows.reduce((a, s) => a + s.days, 0), longest: [...rows].sort((a, b) => b.days - a.days)[0] ?? null, from: top(from), on: top(on) };
-  }, [journey.data, slug, allTalks, allLets]);
+  }, [stays.data, slug, allTalks, allLets]);
 
-  const others = useMemo(() => (places.data ?? []).filter((p) => p.lat != null && p.lng != null).map((p) => ({ lat: p.lat!, lng: p.lng!, weight: p.lectures + p.letters, label: p.name, slug: p.slug })), [places.data]);
+  /* A place with records and no stay: say where its days went. The travel record gives a day to the place where the
+     most was recorded on it, so a place that never had the most has no stay — its days lie inside stays elsewhere. */
+  const elsewhere = useMemo(() => {
+    if (stay.rows.length || !stays.data) return null;
+    const at = new Map<string, number>(); let none = 0;
+    for (const d of profile.datedDays) { const s = stayOn(stays.data, d); if (s) at.set(s.place, (at.get(s.place) ?? 0) + 1); else none++; }
+    return { days: profile.datedDays.length, none, at: [...at].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])) };
+  }, [stay.rows.length, stays.data, profile.datedDays]);
+
+  // The circles of the map are counted like the tiles: recordings and letters, over all years.
+  const tallies = useMemo(() => (rec.talks && letters.data ? tallyPlaces(rec.talks, letters.data) : null), [rec.talks, letters.data]);
+  const others = useMemo(() => (places.data ?? []).filter((p) => p.lat != null && p.lng != null).map((p) => { const t = tallies?.get(p.slug) ?? NO_TALLY; return { lat: p.lat!, lng: p.lng!, weight: t.talks + t.letters, label: p.name, slug: p.slug }; }), [places.data, tallies]);
+  const journey = useMemo(() => journeyOfPlace(lectures.data, letters.data, places.data, slug), [lectures.data, letters.data, places.data, slug]);
   const showTab = tab === "talks" && talks.length === 0 && lets.length > 0 ? "letters" : tab === "letters" && lets.length === 0 && talks.length > 0 ? "talks" : tab;
+
+  // The stay that is told (?stay=<its first day, or a day inside it>).
+  const wanted = sp.get("stay");
+  const openIdx = wanted && isIso(wanted) ? stay.rows.findIndex((r) => r.from <= wanted && r.to >= wanted) : -1;
+  const open = openIdx >= 0 ? stay.rows[openIdx] : null;
+  const allStays = sp.get("stays") === "all" || openIdx >= FIRST_STAYS;
+  const loading = rec.isLoading || letters.isLoading || !rec.talks || !letters.data;
+  /* Bring the stay into view when the reader asked for it on this page (its button, a bar of the strip, a link to it)
+     or arrived by a link to it (the page is still at its top). A position the browser restored — Back, a reload — is
+     left alone. */
+  const panel = useRef<HTMLElement | null>(null);
+  const shownFor = useRef<string | null>(null);
+  const byHand = useRef(false);
+  const openKey = open ? `${slug}|${open.from}` : null;
+  useEffect(() => {
+    if (!openKey) { shownFor.current = null; return; }
+    if (loading || shownFor.current === openKey) return;
+    shownFor.current = openKey;
+    const asked = byHand.current; byHand.current = false;
+    const el = panel.current; if (!el || (!asked && window.scrollY > 8)) return;
+    const top = el.getBoundingClientRect().top;
+    if (top < 96 || top > window.innerHeight - 200) el.scrollIntoView({ block: "start" });
+  }, [openKey, loading]);
 
   if (places.isLoading) return <Page wide><Loading /></Page>;
   if (places.error) return <Page wide><ErrorState error={places.error} /></Page>;
   if (!place) return <Page wide><Empty>No place called “{slug}” in the corpus. <Link to={to.places()} className="text-accent underline">See all places</Link></Empty></Page>;
   const hasGeo = place.lat != null && place.lng != null;
-  const loading = rec.isLoading || letters.isLoading || !rec.talks || !letters.data;
   const error = rec.error ?? letters.error;
   const { first, last, busiest } = profile;
-  const what = (r: NonNullable<typeof first>) => (r.talk ? <Link to={to.lecture(r.talk.id)} className="text-ink hover:text-accent hover:underline">{r.talk.t || r.talk.id}</Link> : <Link to={to.letter(r.letter!.id)} className="text-ink hover:text-accent hover:underline">Letter to {r.letter!.to || "unknown recipient"}</Link>);
+  const what = (r: NonNullable<typeof first>) => (r.talk ? <Link to={to.lecture(r.talk.id)} className={inkLink}>{r.talk.t || r.talk.id}</Link> : <Link to={to.letter(r.letter!.id)} className={inkLink}>Letter to {r.letter!.to || "unknown recipient"}</Link>);
+  const placeName = (s: string) => bySlug.get(s)?.name ?? s;
   const placeLinks = (list: [string, number][]) => list.map(([s, n], i) => (
-    <span key={s}>{i > 0 && " · "}<Link to={to.place(s)} className="text-ink hover:text-accent hover:underline">{bySlug.get(s)?.name ?? s}</Link>{n > 1 && <span className="tabular-nums text-faint"> ×{n}</span>}</span>
+    <span key={s}>{i > 0 && " · "}<Link to={to.place(s)} className={inkLink}>{placeName(s)}</Link>{n > 1 && <span className="tabular-nums text-faint"> ×{n}</span>}</span>
   ));
-  const shownStays = allStays ? stay.rows : stay.rows.slice(0, 12);
+  const shownStays = allStays ? stay.rows : stay.rows.slice(0, FIRST_STAYS);
+  const pickStay = (from: string | null) => { byHand.current = from != null; patch({ stay: from }); };
   const dt = "label mb-1", dd = "text-sm leading-relaxed text-muted";
+  // An entry that is a country, beside the towns of that country: the records filed here name no town.
+  const sameCountry = place.name === place.country ? (places.data ?? []).filter((p) => p.country === place.country && p.slug !== place.slug).length : 0;
+  const journeyTitle = `Śrīla Prabhupāda in ${place.name}`;
 
   return (
     <Page wide>
       <PageHeader crumbs={[{ label: "Places", to: to.places() }, { label: place.name }]} eyebrow={place.country || "Place"} title={place.name}
-        lede={first && last ? `The records from ${place.name} span ${first.d === last.d ? fmtDate(first.d) : fmtRange(first.d, last.d)}.` : undefined}
-        actions={<BookmarkButton kind="place" id={place.slug} title={place.name} href={to.place(place.slug)} />} />
+        lede={(first && last) || sameCountry > 0 ? (
+          <>
+            {first && last && `The records from ${place.name} span ${first.d === last.d ? fmtDate(first.d) : fmtRange(first.d, last.d)}.`}
+            {sameCountry > 0 && <>{first && last && " "}They are filed under the country only: no town is named. <Link to={`${to.places()}?q=${encodeURIComponent(place.country)}&by=country`} className="text-accent underline-offset-4 hover:underline">{plural(sameCountry, "place")} in {place.country}</Link> {sameCountry === 1 ? "has a page" : "have pages"} of {sameCountry === 1 ? "its" : "their"} own.</>}
+          </>
+        ) : undefined}
+        actions={<>
+          {journey && <Link to={to.journey(journey)} className="btn btn-sm" title={`Guided journey: ${journeyTitle}`}><Route aria-hidden className="size-4" />Guided journey<span className="sr-only">: {journeyTitle}</span></Link>}
+          <BookmarkButton kind="place" id={place.slug} title={place.name} href={to.place(place.slug)} />
+        </>} />
 
       {error ? <ErrorState error={error} /> : loading ? <Loading /> : (
         <>
           <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <Stat label="Talks" tone="lectures" value={nf(allTalks.length)} sub={lens.active ? `${nf(talks.length)} within ${lens.label}` : "recordings from here"} />
-            <Stat label="Letters" tone="letters" value={nf(allLets.length)} sub={lens.active ? `${nf(lets.length)} within ${lens.label}` : "written from here"} />
-            <Stat label="Stays" value={nf(stay.rows.length)} sub={stay.days ? `${plural(stay.days, "day")} in all` : "none on record"} />
+            <Stat label="Talks" tone="lectures" value={nf(allTalks.length)} sub={lens.active ? `${nf(talks.length)} within ${lens.label}` : allTalks.length === 0 ? "none recorded here" : allTalks.length === 1 ? "recording from here" : "recordings from here"} />
+            <Stat label="Letters" tone="letters" value={nf(allLets.length)} sub={lens.active ? `${nf(lets.length)} within ${lens.label}` : allLets.length === 0 ? "none written from here" : "written from here"} />
+            <Stat label="Stays" value={nf(stay.rows.length)} sub={stay.days ? `${plural(stay.days, "day")} in all` : "none of its own"} />
             <Stat label="Years with a record" value={nf(profile.withRecord)} sub={profile.years.length ? (profile.years.length === 1 ? String(profile.years[0].y) : `${profile.years[0].y}–${profile.years[profile.years.length - 1].y}`) : undefined} />
           </div>
 
@@ -252,41 +389,66 @@ export default function PlacePage() {
           <section className="mb-8" aria-labelledby="place-record">
             <h2 id="place-record" className="h-section mb-3">In the record</h2>
             <dl className="card grid grid-cols-1 gap-x-8 gap-y-5 p-5 sm:grid-cols-2 sm:p-6 xl:grid-cols-3">
-              {first && <div><dt className={dt}>First record</dt><dd className={dd}><Link to={to.day(first.d)} className="font-medium text-ink hover:text-accent hover:underline">{fmtDate(first.d)}</Link><br />{what(first)}</dd></div>}
-              {last && last !== first && <div><dt className={dt}>Last record</dt><dd className={dd}><Link to={to.day(last.d)} className="font-medium text-ink hover:text-accent hover:underline">{fmtDate(last.d)}</Link><br />{what(last)}</dd></div>}
-              {busiest && profile.withRecord > 1 && <div><dt className={dt}>Busiest year</dt><dd className={dd}><Link to={`${to.timeline()}?${yearSpan(busiest.y)}`} className="font-medium text-ink hover:text-accent hover:underline">{busiest.y}</Link><br />{plural(busiest.T, "talk")} and {plural(busiest.L, "letter")}</dd></div>}
-              {stay.longest && <div><dt className={dt}>Longest stay</dt><dd className={dd}><Link to={stay.longest.href} className="font-medium text-ink hover:text-accent hover:underline">{fmtRange(stay.longest.from, stay.longest.to)}</Link><br />{plural(stay.longest.days, "day")}{stay.rows.length > 1 ? ` · one of ${nf(stay.rows.length)} stays` : ""}</dd></div>}
-              {profile.kinds.length > 0 && <div><dt className={dt}>Talks given here</dt><dd className={dd}>{profile.kinds.map(({ g, n }, i) => <span key={g}>{i > 0 && " · "}<Link to={talksIn(place.slug, undefined, g)} className="text-ink hover:text-accent hover:underline">{TALK_KIND_PLURAL[g]}</Link> <span className="tabular-nums">{nf(n)}</span></span>)}</dd></div>}
-              {profile.toWhom.length > 0 && <div><dt className={dt}>Letters from here went most often to</dt><dd className={dd}>{profile.toWhom.map((r, i) => <span key={r.slug}>{i > 0 && " · "}<Link to={lettersIn(place.slug, undefined, r.slug)} className="text-ink hover:text-accent hover:underline">{names.get(r.slug) ?? r.name}</Link> <span className="tabular-nums">{nf(r.n)}</span></span>)}<span className="mt-1 block text-xs text-faint">Counted by the first-named recipient of each letter.</span></dd></div>}
+              {first && <div><dt className={dt}>First record</dt><dd className={dd}><Link to={to.day(first.d)} className={cn("font-medium", inkLink)}>{fmtDate(first.d)}</Link><br />{what(first)}</dd></div>}
+              {last && last !== first && <div><dt className={dt}>Last record</dt><dd className={dd}><Link to={to.day(last.d)} className={cn("font-medium", inkLink)}>{fmtDate(last.d)}</Link><br />{what(last)}</dd></div>}
+              {busiest && profile.withRecord > 1 && <div><dt className={dt}>Busiest year</dt><dd className={dd}><Link to={`${to.timeline()}?${yearSpan(busiest.y)}`} className={cn("font-medium", inkLink)}>{busiest.y}</Link><br />{talksAndLetters(busiest.T, busiest.L)}</dd></div>}
+              {stay.longest && <div><dt className={dt}>Longest stay</dt><dd className={dd}><Link to={stayAt(place.slug, stay.longest.from)} preventScrollReset onClick={() => { byHand.current = true; }} className={cn("font-medium", inkLink)}>{fmtRange(stay.longest.from, stay.longest.to)}</Link><br />{plural(stay.longest.days, "day")}{stay.rows.length > 1 ? ` · one of ${nf(stay.rows.length)} stays` : ""}</dd></div>}
+              {profile.kinds.length > 0 && <div><dt className={dt}>Talks given here</dt><dd className={dd}>{profile.kinds.map(({ g, n }, i) => <span key={g}>{i > 0 && " · "}<Link to={talksIn(place.slug, undefined, g)} className={inkLink}>{TALK_KIND_PLURAL[g]}</Link> <span className="tabular-nums">{nf(n)}</span></span>)}</dd></div>}
+              {profile.toWhom.length > 0 && <div><dt className={dt}>Letters from here went most often to</dt><dd className={dd}>{profile.toWhom.map((r, i) => <span key={r.slug}>{i > 0 && " · "}<Link to={lettersIn(place.slug, undefined, r.slug)} className={inkLink}>{names.get(r.slug) ?? r.name}</Link> <span className="tabular-nums">{nf(r.n)}</span></span>)}<span className="mt-1 block text-xs text-faint">Counted by the first-named recipient of each letter.</span></dd></div>}
               {stay.from.length > 0 && <div><dt className={dt}>Came here from</dt><dd className={dd}>{placeLinks(stay.from)}</dd></div>}
               {stay.on.length > 0 && <div><dt className={dt}>Went on to</dt><dd className={dd}>{placeLinks(stay.on)}</dd></div>}
             </dl>
           </section>
 
-          {stay.rows.length > 0 && (
+          {stay.rows.length > 0 ? (
             <section className="mb-8" aria-labelledby="place-stays">
               <h2 id="place-stays" className="h-section">Stays <span className="text-base font-normal tabular-nums text-faint">{nf(stay.rows.length)}</span></h2>
-              <p className="mb-3 mt-1 max-w-3xl text-sm text-muted">A stay runs from the first to the last dated talk or letter at {place.name} before the records move to another place. Days without a record inside a stay are counted with it.</p>
-              {stay.rows.length >= 5 && <div className="card mb-3 px-4 pb-1 pt-4"><StayStrip stays={stay.rows} color={`var(${REGIONS[regionOf(place.country)].cssVar})`} name={place.name} /></div>}
-              <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {shownStays.map((s) => (
-                  <li key={s.from}>
-                    <Link to={s.href} className="card card-hover group block px-4 py-3">
-                      <span className="block truncate text-sm font-medium text-ink group-hover:text-accent">{fmtRange(s.from, s.to)}</span>
-                      <span className="text-xs tabular-nums text-muted">{plural(s.days, "day")} · {plural(s.talks, "talk")} · {plural(s.letters, "letter")}</span>
-                    </Link>
-                  </li>
-                ))}
+              <p className="mb-3 mt-1 max-w-3xl text-sm text-muted">A stay runs from the first to the last dated talk or letter at {place.name} before the records move to another place. Days without a record inside a stay are counted with it. Select a stay to read what was spoken and written during it.</p>
+              {stay.rows.length >= 5 && <div className="card mb-3 px-4 pb-1 pt-4"><StayStrip stays={stay.rows} color={`var(${REGIONS[regionOf(place.country)].cssVar})`} name={place.name} open={open?.from ?? null} onPick={pickStay} /></div>}
+              <ul className="grid grid-flow-row-dense grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {shownStays.map((s, i) => {
+                  const isOpen = open === s;
+                  return (
+                    <Fragment key={s.from}>
+                      <li>
+                        <button type="button" aria-expanded={isOpen} aria-controls={isOpen ? "place-stay" : undefined} onClick={() => pickStay(isOpen ? null : s.from)}
+                          className={cn("card card-hover group flex w-full items-center gap-2 px-4 py-3 text-left", isOpen && "border-accent/60 bg-accent-soft")}>
+                          <span className="min-w-0 flex-1">
+                            <span className={cn("block truncate text-sm font-medium group-hover:text-accent", isOpen ? "text-accent" : "text-ink")}>{fmtRange(s.from, s.to)}</span>
+                            <span className="text-xs tabular-nums text-muted">{[plural(s.days, "day"), talksAndLetters(s.talks, s.letters, " · ")].filter(Boolean).join(" · ")}</span>
+                          </span>
+                          <ChevronDown aria-hidden className={cn("size-4 shrink-0 transition-transform", isOpen ? "rotate-180 text-accent" : "text-faint")} />
+                        </button>
+                      </li>
+                      {isOpen && (
+                        <li className="col-span-full">
+                          <StayPanel s={s} nth={i + 1} total={stay.rows.length} place={place} talks={allTalks} lets={allLets} also={(id) => rec.second?.get(id)?.length}
+                            personName={(sl, fb) => names.get(sl) ?? fb} placeName={placeName} setRef={(el) => { panel.current = el; }} onClose={() => pickStay(null)} />
+                        </li>
+                      )}
+                    </Fragment>
+                  );
+                })}
               </ul>
-              {stay.rows.length > 12 && <button type="button" className="btn btn-sm mt-3 max-sm:h-11" aria-expanded={allStays} onClick={() => setAllStays((v) => !v)}>{allStays ? "Show the first 12 stays" : `Show all ${nf(stay.rows.length)} stays`}</button>}
+              {stay.rows.length > FIRST_STAYS && <button type="button" className="btn btn-sm mt-3 max-sm:h-11" aria-expanded={allStays} onClick={() => patch({ stays: allStays ? null : "all", ...(allStays && openIdx >= FIRST_STAYS ? { stay: null } : {}) })}>{allStays ? `Show the first ${FIRST_STAYS} stays` : `Show all ${nf(stay.rows.length)} stays`}</button>}
+            </section>
+          ) : elsewhere && allTalks.length + allLets.length > 0 && (
+            <section className="mb-8" aria-labelledby="place-stays">
+              <h2 id="place-stays" className="h-section">Stays <span className="text-base font-normal tabular-nums text-faint">0</span></h2>
+              <p className="mt-1 max-w-3xl text-sm text-muted">
+                {elsewhere.days === 0
+                  ? <>No stay is counted at {place.name}: a stay is made of dated days, and {allTalks.length + allLets.length === 1 ? "the one record from here carries" : `none of the ${nf(allTalks.length + allLets.length)} records from here carries`} a full date.</>
+                  : <>No stay is counted at {place.name}. In the travel record a day belongs to the place where the most was recorded on it, and {elsewhere.days === 1 ? "the one day" : `each of the ${nf(elsewhere.days)} days`} with a dated record from {place.name} {elsewhere.at.length > 0 && <>lies inside a stay at {placeLinks(elsewhere.at)}</>}{elsewhere.none > 0 && <>{elsewhere.at.length > 0 && "; "}{plural(elsewhere.none, "day")} {elsewhere.none === 1 ? "lies" : "lie"} in no stay</>}.</>}
+              </p>
             </section>
           )}
 
           <section aria-labelledby="place-items">
             <h2 id="place-items" className="h-section mb-3">Spoken and written here</h2>
+            {journey && <p className="mb-3 max-w-3xl text-sm text-muted">To read them in date order, visit by visit, with your place kept: <Link to={to.journey(journey)} className="font-medium text-accent underline-offset-4 hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">{journeyTitle}, a guided journey <ArrowRight className="inline size-3.5" aria-hidden /></Link></p>}
             <LensBanner className="mb-3" />
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-              <Tabs idBase="place-list" aria-label="Talks or letters" value={showTab} onChange={setTab}
+              <Tabs idBase="place-list" aria-label="Talks or letters" value={showTab} onChange={(v) => patch({ tab: v === "talks" ? null : v })}
                 tabs={[{ id: "talks", label: "Talks", count: nf(talks.length), disabled: talks.length === 0 }, { id: "letters", label: "Letters", count: nf(lets.length), disabled: lets.length === 0 }]} />
               <Link to={showTab === "talks" ? talksIn(place.slug) : lettersIn(place.slug)} className="text-sm font-medium text-accent hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:gap-1">{showTab === "talks" ? "Filter and search these talks" : "Filter and search these letters"} <ArrowRight className="inline size-3.5" aria-hidden /></Link>
             </div>

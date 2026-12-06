@@ -3,20 +3,21 @@
    them) · five lanes of letters and talks. Zooming runs from all thirty-one years (bars: items per period) through
    single items (dots) down to one day (titled labels). The canvas is drawn outside React; the list under the chart holds
    the same items as links, and records without a full date are listed beside it instead of being left out. */
-import { startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { startTransition, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { brushX, easeCubicInOut, easeCubicOut, scaleUtc, select, zoom as d3zoom, zoomIdentity, type BrushBehavior, type ZoomBehavior, type ZoomTransform } from "d3";
-import { ArrowRight, ChevronLeft, ChevronRight, Focus, Maximize2, Minus, Plus } from "lucide-react";
-import { useJourney, useLetters, usePlaces } from "@/lib/data";
+import { ArrowRight, ChevronLeft, ChevronRight, Download, Focus, Maximize2, Minus, Plus } from "lucide-react";
+import { useLetters, usePlaces } from "@/lib/data";
 import type { LectureStub, LetterStub, Stay } from "@/lib/types";
 import { catLabel, fmtDate, to } from "@/lib/refs";
+import { BookmarkButton } from "@/components/BookmarkButton";
 import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { useTimeLens } from "@/lib/store";
 import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
 import {
-  DAY, DateJump, KEY_DATES, LANES, LetterRow, REGIONS, TalkRow, Toggle, VirtualList, alpha, distanceKm, fmtRange, iconBtn, isIso, isoToMs, laneOfCat, msToIso,
-  partialDate, partialSpan, regionOf, useRecordings, useSize, useThemeColors, type KeyDate as KeyDateBase,
+  DAY, DateJump, KEY_DATES, LANES, LetterRow, REGIONS, REGION_EDGE, TOUCH, TalkRow, Toggle, VirtualList, alpha, distanceKm, fmtRange, iconBtn, isIso, isoToMs, laneOfCat, msToIso,
+  partialDate, partialSpan, regionOf, regionPaint, useMedia, useRecordings, useSize, useStays, useThemeColors, type KeyDate as KeyDateBase,
 } from "./shared";
 
 const FULL: [number, number] = [Date.UTC(1947, 0, 1), Date.UTC(1978, 0, 1)];
@@ -74,6 +75,8 @@ const EDGE = 5 * 60_000;
 const viewDays = (r: [number, number]): [number, number] => { const a = Math.floor((r[0] + EDGE) / DAY); return [a, Math.max(a, Math.floor((r[1] - EDGE) / DAY))]; };
 const itemTitle = (it: Item) => (it.lec ? it.lec.t || it.lec.id : `Letter to ${it.let!.to || "unknown recipient"}`);
 const itemHref = (it: Item) => (it.lec ? to.lecture(it.lec.id) : to.letter(it.let!.id));
+/** "Class · 14 March 1973 · Calcutta" */
+const itemLine = (it: Item) => `${it.lec ? catLabel(it.lec.cat || "talk") : "Letter"} · ${fmtDate(msToIso(it.ms))}${(it.lec?.loc ?? it.let?.loc) ? ` · ${it.lec?.loc ?? it.let?.loc}` : ""}`;
 const laneWord = (lane: number, n: number) => (n === 1 ? LANES[lane].one : LANES[lane].label).toLowerCase();
 
 /** Axis ticks that never go below a day: the records carry dates, not hours. */
@@ -101,7 +104,7 @@ function axisTicks(t0: number, t1: number, pxDay: number): { t: number; label: s
 }
 
 export default function TimelinePage() {
-  const rec = useRecordings(); const letters = useLetters(); const journey = useJourney(); const places = usePlaces();
+  const rec = useRecordings(); const letters = useLetters(); const journey = useStays(); const places = usePlaces();      // stays: none runs past the day of disappearance
   const nav = useNavigate();
   const [params, setParams] = useSearchParams();
   const colors = useThemeColors();
@@ -164,7 +167,9 @@ export default function TimelinePage() {
   const yearsRef = useRef<HTMLDivElement>(null);
   const [enabled, setEnabled] = useState<boolean[]>(() => {
     const t = params.get("types"); if (!t) return LANES.map(() => true);
-    const on = new Set(t.split(",")); return LANES.map((l) => on.has(l.key));
+    if (t === "none") return LANES.map(() => false);                          // every kind switched off: a state the page shows, so the address keeps it
+    const on = new Set(t.split(",")); const got = LANES.map((l) => on.has(l.key));
+    return got.some(Boolean) ? got : LANES.map(() => true);                   // a value that names no kind is ignored
   });
   const [range, setRange] = useState<[number, number]>(initial.current);
   const [armed, setArmed] = useState(false);       // the chart has focus: the wheel zooms it instead of scrolling the page
@@ -178,6 +183,8 @@ export default function TimelinePage() {
   const zoomRef = useRef<ZoomBehavior<HTMLCanvasElement, unknown> | null>(null);
   const brushRef = useRef<BrushBehavior<unknown> | null>(null);
   const hoverRef = useRef<{ x: number; y: number; hit: Hit } | null>(null);
+  const cursorRef = useRef<Item | null>(null);                  // the item the keyboard has stepped to with [ and ]: drawn with a ring
+  const ovSvgRef = useRef<SVGSVGElement>(null);
   const targetRef = useRef<[number, number] | null>(null);      // where a running fly-to is heading; null when the view is at rest
   const rafRef = useRef(0); const tweenRef = useRef(0); const rangeTimer = useRef(0); const hintTimer = useRef(0); const brushing = useRef(false);
   const labelEls = useRef<(HTMLDivElement | null)[]>([]);
@@ -199,6 +206,7 @@ export default function TimelinePage() {
     const pxDay = x(DAY) - x(0);
     const mode = modeOf(pxDay);
     const hov = hoverRef.current;
+    const cur = cursorRef.current && s.enabled[cursorRef.current.lane] ? cursorRef.current : null;
 
     // bands: every other year, then every other month, then every other day
     ctx.fillStyle = alpha(c.ink, c.dark ? 0.05 : 0.04);
@@ -232,7 +240,7 @@ export default function TimelinePage() {
 
     // key dates: a diamond, a hairline through the lanes, and a label where there is room
     const evY = AXIS_H + EV_H / 2;
-    ctx.font = `600 10.5px ${FONT}`; ctx.textAlign = "left";
+    ctx.font = `600 11px ${FONT}`; ctx.textAlign = "left";
     let labelEnd = -Infinity, prevPx = -Infinity;
     for (let i = 0; i < s.events.length; i++) {
       const e = s.events[i]; const px = x(e.ms + DAY / 2);
@@ -253,22 +261,26 @@ export default function TimelinePage() {
       else if (px - 9 - ws >= minLeft) { ctx.textAlign = "right"; ctx.fillText(px - 9 - wl >= minLeft ? e.label : e.short, px - 9, evY + 0.5); labelEnd = px + 8; }
     }
 
-    // where he was: one block per stay, coloured by region and named where there is room
+    // where he was: one block per stay, tinted by region (dark, middle, light — see REGIONS) and named where there is room
     const sy = STRIP_TOP;
     ctx.fillStyle = alpha(c.raised, 0.5); ctx.beginPath(); ctx.roundRect(0, sy, s.W, STRIP_H, 6); ctx.fill();
     ctx.save(); ctx.beginPath(); ctx.roundRect(0, sy, s.W, STRIP_H, 6); ctx.clip();
     ctx.textAlign = "left"; ctx.font = `600 11px ${FONT}`;
+    const paint = regionPaint(c);
     for (const st of s.stays) {
       if (st.b < t0 || st.a > t1) continue;
       const xa = x(st.a), xb = x(st.b); const w = Math.max(1, xb - xa - (xb - xa > 5 ? 1.5 : 0));
       const hot = hov?.hit?.kind === "stay" && hov.hit.st === st;
-      ctx.fillStyle = alpha(c[REGIONS[st.region].color], hot ? 1 : 0.86); ctx.fillRect(xa, sy, w, STRIP_H);
+      ctx.fillStyle = paint.fill[st.region]; ctx.fillRect(xa, sy, w, STRIP_H);
+      // a block wide enough has an outline, so the light tint keeps its edge; under the pointer the outline is the accent
+      if (w >= 6) { ctx.strokeStyle = hot ? c.accent : paint.edge; ctx.lineWidth = hot ? 2 : 1; const o = hot ? 1 : 0.5; ctx.strokeRect(xa + o, sy + o, w - 2 * o, STRIP_H - 2 * o); }
+      else if (hot) { ctx.fillStyle = c.accent; ctx.fillRect(xa, sy, w, STRIP_H); }
       if (w > 34) {
         const vis0 = Math.max(xa, 0), vis1 = Math.min(xa + w, s.W); const room = vis1 - vis0 - 10;
         if (room > 24) {
           let label = st.name;
           if (ctx.measureText(label).width > room) { while (label.length > 3 && ctx.measureText(label + "…").width > room) label = label.slice(0, -1); label = label.length > 3 ? label + "…" : ""; }
-          if (label) { ctx.fillStyle = c.dark ? c.bg : c.surface; ctx.fillText(label, vis0 + 5, sy + STRIP_H / 2 + 0.5); }
+          if (label) { ctx.fillStyle = paint.text[st.region]; ctx.fillText(label, vis0 + 5, sy + STRIP_H / 2 + 0.5); }
         }
       }
     }
@@ -304,8 +316,9 @@ export default function TimelinePage() {
           for (const it of list) {
             if (it.lane !== ln) continue;
             if (k >= shown) break;
-            const y = base - k * PILL_STEP - PILL_H; const hot = hov?.hit?.kind === "item" && hov.hit.it === it;
+            const y = base - k * PILL_STEP - PILL_H; const hot = (hov?.hit?.kind === "item" && hov.hit.it === it) || cur === it;
             ctx.fillStyle = alpha(col, on ? (hot ? 0.45 : 0.24) : 0.08); ctx.beginPath(); ctx.roundRect(px, y, pw, PILL_H, 4); ctx.fill();
+            if (cur === it) { ctx.strokeStyle = c.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(px + 1, y + 1, pw - 2, PILL_H - 2, 4); ctx.stroke(); }
             ctx.fillStyle = alpha(col, on ? 1 : 0.3); ctx.beginPath(); ctx.roundRect(px, y, 3, PILL_H, [4, 0, 0, 4]); ctx.fill();
             ctx.save(); ctx.beginPath(); ctx.rect(px + 4, y, pw - 8, PILL_H); ctx.clip();
             ctx.fillStyle = on ? c.ink : c.faint; ctx.fillText(itemTitle(it), txAt(y), y + PILL_H / 2 + 0.5); ctx.restore();
@@ -336,8 +349,9 @@ export default function TimelinePage() {
         }
         ctx.fill();
       }
-      if (hov?.hit?.kind === "item") {
-        const it = hov.hit.it; const yb = LANES_TOP + it.lane * (s.laneH + GAP) + s.laneH - 5 - r;
+      for (const it of [hov?.hit?.kind === "item" ? hov.hit.it : null, cur]) {      // a ring round the dot under the pointer, and round the one the keyboard is on
+        if (!it) continue;
+        const yb = LANES_TOP + it.lane * (s.laneH + GAP) + s.laneH - 5 - r;
         const step = Math.min(2 * r + 1.5, maxStack[it.lane] > 0 ? (s.laneH - 12 - 2 * r) / maxStack[it.lane] : 99);
         ctx.strokeStyle = c.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x(it.ms) + pxDay / 2, yb - it.stack * step, r + 2.5, 0, Math.PI * 2); ctx.stroke();
       }
@@ -347,7 +361,7 @@ export default function TimelinePage() {
       const counts = LANES.map(() => new Uint16Array(nb)); const mx = [0, 0, 0, 0, 0];
       for (let i = i0; i < i1; i++) { const it = s.items[i]; const b = Math.floor(it.day / binDays) - b0; if (b < 0 || b >= nb) continue; const v = ++counts[it.lane][b]; if (v > mx[it.lane]) mx[it.lane] = v; }
       const bw = binDays * pxDay;
-      ctx.font = `500 10px ${FONT}`; ctx.textAlign = "right";
+      ctx.font = `500 11px ${FONT}`; ctx.textAlign = "right";
       for (let ln = 0; ln < LANES.length; ln++) {
         if (!mx[ln]) continue;
         const top = LANES_TOP + ln * (s.laneH + GAP); const yb = top + s.laneH - 3; const maxH = s.laneH - 19;
@@ -364,6 +378,11 @@ export default function TimelinePage() {
       if (hov?.hit?.kind === "bin") {
         const y = LANES_TOP + hov.hit.lane * (s.laneH + GAP);
         ctx.fillStyle = alpha(c.ink, 0.1); ctx.fillRect(x(hov.hit.a), y, Math.max(2, x(hov.hit.b) - x(hov.hit.a)), s.laneH);
+      }
+      if (cur) {      // bars count many items: the one the keyboard is on is marked by a ring on the baseline of its lane, at its day
+        const top = LANES_TOP + cur.lane * (s.laneH + GAP); const cx = x(cur.ms) + pxDay / 2;
+        ctx.fillStyle = alpha(c.ink, 0.35); ctx.fillRect(Math.round(cx) - 0.5, top, 1, s.laneH);
+        ctx.fillStyle = c.surface; ctx.strokeStyle = c.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, top + s.laneH - 7, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       }
     }
     // crosshair with the date under the pointer
@@ -399,7 +418,7 @@ export default function TimelinePage() {
         ctx.fillRect(b * bw, y - h, Math.max(1, bw - 0.5), h); y -= h;
       }
     }
-    ctx.font = `500 10px ${FONT}`; ctx.textBaseline = "alphabetic"; ctx.textAlign = "center";
+    ctx.font = `500 11px ${FONT}`; ctx.textBaseline = "alphabetic"; ctx.textAlign = "center";
     const every = s.W < 520 ? 10 : s.W < 900 ? 5 : 2;
     for (let y = 1950; y <= 1977; y++) {
       if (y % every) continue; const px = x0(Date.UTC(y, 0, 1));
@@ -480,14 +499,14 @@ export default function TimelinePage() {
     return n ? { kind: "bin", lane: ln, a, b: e, n } : null;
   }, [x0]);
 
-  const showTip = useCallback((mx: number, my: number, hit: Hit) => {
+  const showTip = useCallback((mx: number, my: number, hit: Hit, keys = false) => {
     const el = tipRef.current; if (!el) return;
     if (!hit) { el.style.opacity = "0"; return; }
     const [h1, h2, h3] = Array.from(el.children) as HTMLElement[];
     if (hit.kind === "item") {
       const it = hit.it; h1.textContent = itemTitle(it);
-      h2.textContent = `${it.lec ? catLabel(it.lec.cat || "talk") : "Letter"} · ${fmtDate(msToIso(it.ms))}${(it.lec?.loc ?? it.let?.loc) ? ` · ${it.lec?.loc ?? it.let?.loc}` : ""}`;
-      h3.textContent = "Click to open";
+      h2.textContent = itemLine(it);
+      h3.textContent = keys ? "Enter opens it · D opens its day" : "Click to open";
     } else if (hit.kind === "bin") {
       h1.textContent = `${nf(hit.n)} ${laneWord(hit.lane, hit.n)}`;
       h2.textContent = fmtRange(msToIso(hit.a), msToIso(hit.b - DAY)); h3.textContent = "Click to zoom in";
@@ -510,7 +529,7 @@ export default function TimelinePage() {
     } else {
       const st = hit.st; const n = lowerBound(S.current.items, st.b) - lowerBound(S.current.items, st.a); const days = Math.round((st.b - st.a) / DAY);
       h1.textContent = st.name; h2.textContent = `${fmtRange(st.s.from, st.s.to)} · ${nf(days)} day${days === 1 ? "" : "s"}`;
-      h3.textContent = `${nf(n)} talk${n === 1 ? "" : "s"} and letter${n === 1 ? "" : "s"} · click for the place`;
+      h3.textContent = `${nf(n)} ${n === 1 ? "talk or letter" : "talks and letters"} · click for the place`;
     }
     const W = S.current.W; const left = Math.min(Math.max(mx, 120), Math.max(120, W - 120));
     el.style.opacity = "1"; el.style.left = `${left}px`; el.style.top = `${Math.max(my - 14, 64)}px`;
@@ -576,7 +595,7 @@ export default function TimelinePage() {
   useEffect(() => () => { cancelAnimationFrame(rafRef.current); rafRef.current = 0; }, []);
 
   /* ---- URL sync ---- */
-  const lanesKey = enabled.every(Boolean) ? "" : LANES.filter((_, i) => enabled[i]).map((l) => l.key).join(",");
+  const lanesKey = enabled.every(Boolean) ? "" : enabled.some(Boolean) ? LANES.filter((_, i) => enabled[i]).map((l) => l.key).join(",") : "none";
   useEffect(() => {
     const isFull = range[0] <= FULL[0] + DAY / 2 && range[1] >= FULL[1] - DAY / 2;
     const next = new URLSearchParams(window.location.search);

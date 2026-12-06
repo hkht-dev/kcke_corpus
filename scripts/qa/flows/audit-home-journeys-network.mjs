@@ -109,6 +109,48 @@ export default [
     },
   },
   {
+    id: "6.3-journey-top", rows: ["6.3"], title: "A journey opened from far down the gallery starts at its top; Back from a stop returns to the same place of the itinerary",
+    async run(t) {
+      const { page } = t;
+      await t.go("/journeys", { wait: 'main section a.card[href^="/journeys/"]', timeout: 30_000 });
+      const card = page.locator('main section a.card[href^="/journeys/"]').last();
+      const slug = (await card.getAttribute("href")).split("/")[2];
+      t.step(`scroll down to the last card and open the journey ${slug}`);
+      await card.scrollIntoViewIfNeeded();
+      const from = await page.evaluate(() => Math.round(window.scrollY));
+      if (from < 600) throw new SkipFlow("the gallery is too short to tell the top of a page from its middle");
+      await card.click();
+      await page.waitForURL(`**/journeys/${slug}`);
+      await page.locator("main article").first().waitFor({ timeout: 15_000 });
+      await page.waitForTimeout(700);                                      // the list settles its row heights
+      const y = await page.evaluate(() => Math.round(window.scrollY));
+      t.expect(y < 40, "the journey to open at the top of its page", `scrolled to ${y} px (the gallery stood at ${from} px)`, PAGE);
+
+      t.step("scroll down the itinerary, open a stop, press Back");
+      for (let i = 0; i < 6; i++) { await page.evaluate(() => window.scrollTo({ top: window.scrollY + Math.round(window.innerHeight * 0.8), behavior: "instant" })); await page.waitForTimeout(150); }
+      await page.waitForTimeout(400);
+      const at = await page.evaluate(() => {
+        const rows = [...document.querySelectorAll("main article")];
+        const k = rows.findIndex((a) => a.getBoundingClientRect().top > 140 && a.getBoundingClientRect().bottom < window.innerHeight - 140);
+        const a = k < 0 ? null : rows[k].querySelector("h4 a");
+        return a ? { k, href: a.getAttribute("href"), top: Math.round(a.getBoundingClientRect().top), y: Math.round(window.scrollY) } : null;
+      });
+      if (!at || at.y < 400) { t.warn(`the journey ${slug} is too short to test the way back`); return; }
+      await page.locator("main article").nth(at.k).locator("h4 a").click();
+      await page.waitForURL(/[?&]journey=/);
+      await page.locator("main h1").first().waitFor({ timeout: 15_000 });
+      await page.goBack();
+      await page.waitForURL(`**/journeys/${slug}`);
+      const back = await until(() => page.evaluate((href) => {
+        const a = [...document.querySelectorAll("main article h4 a")].find((x) => x.getAttribute("href") === href);
+        return a ? { top: Math.round(a.getBoundingClientRect().top), y: Math.round(window.scrollY) } : null;
+      }, at.href), "the stop the reader left from, in the itinerary again", { timeout: 15_000 });
+      await page.waitForTimeout(500);
+      const top = await page.evaluate((href) => Math.round([...document.querySelectorAll("main article h4 a")].find((x) => x.getAttribute("href") === href)?.getBoundingClientRect().top ?? -9999), at.href);
+      t.expect(Math.abs(top - at.top) <= 6, `that stop where it was on the screen (${at.top} px from the top)`, `${top} px (first seen at ${back.top} px)`, PAGE);
+    },
+  },
+  {
     id: "6.3-journey-bar", rows: ["6.3"], title: "Journey bar: “Next” marks nothing; a page that is not the stop gets “Back to stop N”; a stop opened without its number gets it; Reset can be undone",
     async run(t) {
       const { page } = t;

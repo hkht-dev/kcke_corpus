@@ -1,4 +1,4 @@
-import { useMemo, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import * as d3 from "d3";
 import type { LetterStub } from "@/lib/types";
@@ -23,6 +23,8 @@ export default function CalendarHeatmap({ letters, year, onYear }: { letters: Le
   const [ref, width] = useWidth<HTMLDivElement>();
   const [mode, setMode] = useState<Mode>("week");
   const [hover, setHover] = useState<{ y: number; b: number } | null>(null);
+  const [cursor, setCursor] = useState<number | null>(null);        // the year label the keyboard last stood on
+  const yearEls = useRef(new Map<number, SVGGElement>());
 
   const model = useMemo(() => {
     const rows = new Map<number, Map<number, Bin>>();
@@ -74,7 +76,21 @@ export default function CalendarHeatmap({ letters, year, onYear }: { letters: Le
     const f = (d: Date, withMonth: boolean) => `${d.getUTCDate()}${withMonth ? ` ${MONTHS[d.getUTCMonth()]}` : ""}`;
     return `${f(a, a.getUTCMonth() !== last.getUTCMonth())}–${f(last, true)} ${y}`;
   };
-  const yearKey = (e: KeyboardEvent, y: number) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onYear(selected === y ? null : String(y)); } };
+  // The year labels are one stop for the Tab key; ↑ ↓ Home End move between them (a toolbar, not 31 stops before the
+  // search box). A year without letters is not offered as a filter — unless it is the filter that is set, so that it can
+  // be cleared. On a phone the labels are plain text: rows of 12 px cannot be touched one at a time, and the Year
+  // picker under the calendar (44 px) does the same.
+  const offered = (y: number) => (model.totals.get(y) ?? 0) > 0 || selected === y;
+  const stops = compact ? [] : YEARS.filter(offered);
+  const tabYear = cursor !== null && stops.includes(cursor) ? cursor : selected !== null && stops.includes(selected) ? selected : stops[0];
+  const yearKey = (e: KeyboardEvent, y: number) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onYear(selected === y ? null : String(y)); return; }
+    const i = stops.indexOf(y);
+    const next = e.key === "ArrowDown" ? stops[i + 1] : e.key === "ArrowUp" ? stops[i - 1] : e.key === "Home" ? stops[0] : e.key === "End" ? stops[stops.length - 1] : null;
+    if (next === null) return;
+    e.preventDefault();
+    if (next !== undefined && next !== y) { setCursor(next); yearEls.current.get(next)?.focus(); }
+  };
   const peak = [...model.totals].sort((a, b) => b[1] - a[1])[0];
   const labels = classLabels(THRESHOLDS[mode]);
 
@@ -86,7 +102,7 @@ export default function CalendarHeatmap({ letters, year, onYear }: { letters: Le
           <p className="mt-1 max-w-2xl text-sm text-muted">
             Each row is a year, each cell a {mode}: the stronger the colour, the more letters were written.
             {peak && <> The fullest year is <button type="button" onClick={() => onYear(String(peak[0]))} className="font-medium text-ink underline decoration-accent/50 decoration-dotted underline-offset-4 hover:text-accent">{peak[0]}</button> with {nf(peak[1])}.</>}
-            {" "}Select a cell to open that day; select a year to filter.
+            {" "}Select a cell to open that day{compact ? "." : "; select a year to filter."}
           </p>
         </div>
         <Segmented label="Cell size" value={mode} onChange={(m) => { setMode(m); setHover(null); }} options={[{ value: "week", label: "Weeks" }, { value: "day", label: "Days" }]} />
@@ -108,15 +124,21 @@ export default function CalendarHeatmap({ letters, year, onYear }: { letters: Le
               ))}
               {YEARS.map((y, i) => {
                 const row = model.rows.get(y); const yy = top + i * rowStep; const on = selected === y; const dim = selected !== null && !on;
+                const label = (
+                  <text x={labelW - 8} y={yy + rowH / 2} textAnchor="end" dominantBaseline="central" fontSize={11} fontWeight={on ? 700 : 500}
+                    style={{ fill: on ? "var(--accent)" : model.totals.get(y) ? "var(--muted)" : "var(--faint)", fontVariantNumeric: "tabular-nums" }}>{y}</text>
+                );
                 return (
                   <g key={y} opacity={dim ? 0.35 : 1}>
-                    <g role="button" tabIndex={0} aria-pressed={on} aria-label={`${y}: ${model.totals.get(y) ?? 0} letters. ${on ? "Clear year filter" : "Filter to this year"}`}
-                      onClick={(e) => { e.stopPropagation(); onYear(on ? null : String(y)); }} onKeyDown={(e) => yearKey(e, y)}
-                      className="cursor-pointer outline-none [&:focus-visible>rect]:stroke-[var(--accent)] [&:hover>text]:fill-[var(--accent)]">
-                      <rect x={0} y={yy - 1} width={labelW - 4} height={rowH + 2} rx={4} fill="transparent" stroke="transparent" strokeWidth={1.5} />
-                      <text x={labelW - 8} y={yy + rowH / 2} textAnchor="end" dominantBaseline="central" fontSize={11} fontWeight={on ? 700 : 500}
-                        style={{ fill: on ? "var(--accent)" : "var(--muted)", fontVariantNumeric: "tabular-nums" }}>{y}</text>
-                    </g>
+                    {stops.includes(y) ? (
+                      <g ref={(el) => { if (el) yearEls.current.set(y, el); else yearEls.current.delete(y); }} role="button" tabIndex={y === tabYear ? 0 : -1} aria-pressed={on}
+                        aria-label={`${y}: ${plural(model.totals.get(y) ?? 0, "letter")}. ${on ? "Clear year filter" : "Filter to this year"}`}
+                        onFocus={() => setCursor(y)} onClick={(e) => { e.stopPropagation(); onYear(on ? null : String(y)); }} onKeyDown={(e) => yearKey(e, y)}
+                        className="cursor-pointer outline-none [&:focus-visible>rect]:stroke-[var(--accent)] [&:hover>text]:fill-[var(--accent)]">
+                        <rect x={0} y={yy - 1} width={labelW - 4} height={rowH + 2} rx={4} fill="transparent" stroke="transparent" strokeWidth={1.5} />
+                        {label}
+                      </g>
+                    ) : label}
                     <rect x={labelW} y={yy} width={svgW - labelW - totalW} height={rowH} rx={3} style={{ fill: "color-mix(in oklab, var(--line) 42%, transparent)" }} />
                     {row && [...row].map(([b, bin]) => (
                       <rect key={b} data-y={y} data-b={b} x={labelW + b * step + gap / 2} y={yy} width={Math.max(1, step - gap)} height={rowH} rx={mode === "week" ? 2 : 0}

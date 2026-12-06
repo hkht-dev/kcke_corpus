@@ -4,7 +4,7 @@
    with replace: Back returns to the list as it was left, and the address can be kept or sent. */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowDown, ArrowUp, Search } from "lucide-react";
+import { ArrowDown, ArrowUp, Globe, Search } from "lucide-react";
 import { usePlaces } from "@/lib/data";
 import type { Place } from "@/lib/types";
 import { fmtDate, fold, to } from "@/lib/refs";
@@ -115,8 +115,8 @@ export default function PlacesPage() {
 
   return (
     <Page wide>
-      <PageHeader eyebrow="Place" title="Every place" lede="Each city, village and farm where Śrīla Prabhupāda spoke or wrote, with the number of talks and letters recorded there."
-        actions={<Link to={to.globe()} className="btn btn-sm max-sm:h-11">The journey on the globe</Link>} />
+      <PageHeader eyebrow="Cities, villages and farms" title="Places" lede="Each place where Śrīla Prabhupāda spoke or wrote, with the number of talks and letters recorded there."
+        actions={<Link to={to.globe()} className="btn btn-sm max-sm:h-11"><Globe aria-hidden className="size-4" />Globe</Link>} />
       {error ? <ErrorState error={error} /> : places.isLoading || counting || !tallies ? <Loading /> : (
         <>
           <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">

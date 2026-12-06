@@ -3,7 +3,7 @@
    that has a page is a real, focusable link to it (a concept recorded once has none: its dot is hollow and leads
    nowhere — door.ts). Hue + shape = type family (see the encoding in kgview.ts); a legend and the hover / focus card
    name the type, so identity never rests on colour alone. */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { forceCollide, forceLink, forceManyBody, forceSimulation, forceX, forceY, type SimulationLinkDatum, type SimulationNodeDatum } from "d3";
 import type { KgKind, KgPart } from "@/lib/kg";
 import { cn } from "@/lib/cn";
@@ -118,16 +118,20 @@ export function ConceptMap({ parts, kind, className }: { parts: KgPart[]; kind: 
   const [hot, setHot] = useState<string | null>(null);
   const [said, setSaid] = useState<{ id: string; t: string } | null>(null);   // the answer of the last look-up that did not lead to a page
   const doorOf = useDoors();
-  useEffect(() => {
+  const graph = useMemo(() => buildGraph(parts), [parts]);
+  const count = graph.nodes.length;
+  const shown = parts.length > 1 && count >= MIN_NODES;
+  /* The frame's height depends on its width (460 px from 520 px of width, 330–400 px below), so the width is measured
+     BEFORE the first paint: measured after it, the frame grew by up to 130 px and pushed the notes under it down. */
+  useLayoutEffect(() => {
     const el = box.current;
     if (!el) return;
+    setW(Math.round(el.getBoundingClientRect().width));
     const ro = new ResizeObserver(([e]) => setW(Math.round(e.contentRect.width)));
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [shown]);
 
-  const graph = useMemo(() => buildGraph(parts), [parts]);
-  const count = graph.nodes.length;
   const H = Math.min(W < 520 ? (count > 16 ? 400 : 330) : 460, 140 + 36 * count);   // a few dots do not get a tall frame
   const lay = useMemo(() => (W > 0 ? layout(graph, W, H) : null), [graph, W, H]);
   const near = useMemo(() => {
@@ -136,8 +140,7 @@ export function ConceptMap({ parts, kind, className }: { parts: KgPart[]; kind: 
     return m;
   }, [graph]);
 
-  const multi = parts.length > 1;
-  if (!multi || count < MIN_NODES) return null;
+  if (!shown) return null;
   const noun = partNoun(kind).toLowerCase();
   const fams = familiesOf(graph.nodes);
   const hov = hot && lay ? lay.nodes.find((n) => n.id === hot) : undefined;

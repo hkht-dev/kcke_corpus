@@ -7,6 +7,7 @@ import { Activity, Check, Compass, Grid3x3, LayoutGrid, Link2, Orbit, Type, Wayp
 import { cn } from "@/lib/cn";
 import { catLabel, to } from "@/lib/refs";
 import { useLetters } from "@/lib/data";
+import type { Stats } from "@/lib/types";
 import { CAT_GROUPS, catGroup, type CatGroup } from "@/features/lectures/lib";
 import { useRecordings, yearOfRecord } from "@/features/timeplace/shared";
 import { yearInLens } from "./LensNotice";
@@ -239,6 +240,32 @@ export function CopyViewLink({ className }: { className?: string }) {
       </button>
       <span role="status" className="sr-only">{state === "copied" ? "The link to this view is on the clipboard." : state === "failed" ? "The link could not be copied. Copy it from the address bar." : ""}</span>
     </>
+  );
+}
+/** The foot of a picture's card: what the picture counts (the children), and the link to this very view. */
+export function ViewFoot({ children }: { children?: ReactNode }) {
+  return (
+    <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+      <div className="min-w-0 flex-1 basis-72">{children}</div>
+      <CopyViewLink />
+    </div>
+  );
+}
+/** "verses, talks, letters and books" */
+export const listed = (names: string[]) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`);
+
+/** What one citation is — said in the same words on every citation picture (heat grid, flows, most-cited list). The
+    pictures count what the citation index of the library holds (index/xref, citecounts.json, stats.flows); which
+    references that index reads is the index's to say: when stats.json carries `citations.note`, a sentence written by
+    its builder, it is shown after the definition. Nothing is corrected or estimated on the page. */
+export function CiteBasis({ stats }: { stats?: Stats }) {
+  const note = (stats as (Stats & { citations?: { note?: unknown } }) | undefined)?.citations?.note;
+  return (
+    <span data-cite-basis>
+      One citation is one place that refers to a verse: a passage of a talk, a letter, a chapter of a book, or the purport of another verse.
+      The figures count the references that the index of this library has found, not every time a verse is spoken of.
+      {typeof note === "string" && note.trim() ? ` ${note.trim()}` : ""}
+    </span>
   );
 }
 

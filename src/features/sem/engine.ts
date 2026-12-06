@@ -7,12 +7,18 @@
  *   loadSearch()          the files the first query needs (≈ 5 MB raw, ≈ 3 MB compressed; see manifest.first_query)
  *   search(q, options)    the best units for a thought: { hits, parsed (known / unknown words), ms }
  *   embed(text)           the meaning vector of a text (null when none of its words has one)
- *   neighbours(kind, id)  passages close in meaning to a work, from one neighbour file (+ the unit table)
+ *   neighbours(kind, id)  passages close in meaning to a work: from its rail file (one small request; rail/**), or —
+ *                         for one segment, another number of passages, or an index built before the rail files
+ *                         existed — from one neighbour file and the unit table
  *   loadUnits / loadMap / loadClusters    the unit table, the 2-D map and its labelled regions
+ *
+ * A file that cannot be fetched is reported to the reader in plain words (SemLoadError); which file and which answer
+ * of the server goes to the console.
  */
 import { corpusUrl, getJSON, indexUrl } from "@/lib/data";
 import { BOOK_TITLES, catLabel, rawPath, to, verseBook, verseLabel } from "@/lib/refs";
 import type { RawLecture, RawLetter, RawProse, RawVerse } from "@/lib/types";
+import { withMark } from "./arrive";
 import * as C from "./core";
 
 export type { SemKind, Hit, ParsedQuery, Manifest, Excerpt } from "./core";
@@ -31,6 +37,18 @@ export class SemMissing extends Error {
 }
 export const isMissing = (e: unknown): e is SemMissing => e instanceof SemMissing;
 
+/** A file of the index could not be fetched or is not the one the manifest names. The message is for the reader; the
+ *  particulars (file, answer of the server) are in `detail` and in the console. */
+export class SemLoadError extends Error {
+  detail: string;
+  constructor(detail: string, message = "A file of the meaning index could not be loaded. Check the connection and try again.") {
+    super(message);
+    this.name = "SemLoadError";
+    this.detail = detail;
+    console.warn(`[search by meaning] ${detail}`);
+  }
+}
+
 let manifest: Promise<C.Manifest> | null = null;
 /** The manifest, revalidated once per visit. A missing index is remembered for the visit (one request, never repeated);
  *  any other failure is retried on the next call. */
@@ -38,22 +56,26 @@ export function loadManifest(): Promise<C.Manifest> {
   return (manifest ??= (async () => {
     const r = await fetch(url("manifest.json"), { cache: "no-cache" });
     if (r.status === 404 || r.status === 410) throw new SemMissing();
-    if (!r.ok) throw new Error(`The meaning index could not be loaded (${r.status}).`);
+    if (!r.ok) throw new SemLoadError(`manifest.json: ${r.status}`, "The meaning index could not be loaded. Check the connection and try again.");
     // a host that answers an unknown path with the app's own page has no index either
     if (/html/i.test(r.headers.get("content-type") ?? "")) throw new SemMissing();
     let m: C.Manifest;
     try { m = (await r.json()) as C.Manifest; } catch { throw new SemMissing(); }
-    if (m.format !== 1) throw new Error(`The meaning index is in an unknown format (${m.format}).`);
+    if (m.format !== 1) throw new SemLoadError(`manifest.json: format ${m.format}`, "The meaning index on the server is newer than this page. Reload the page and try again.");
     return m;
   })().catch((e: unknown) => { if (!isMissing(e)) manifest = null; throw e; }));
 }
 
 async function fetchFile(m: C.Manifest, f: string): Promise<ArrayBuffer> {
   const meta = m.files[f];
-  const r = await fetch(`${url(f)}?v=${meta ? meta.sha256.slice(0, 12) : encodeURIComponent(m.built)}`);
-  if (!r.ok) throw new Error(`${f}: ${r.status}`);
+  let r: Response;
+  try { r = await fetch(`${url(f)}?v=${meta ? meta.sha256.slice(0, 12) : encodeURIComponent(m.built)}`); }
+  catch (e) { throw new SemLoadError(`${f}: ${String((e as Error)?.message ?? e)}`); }
+  if (!r.ok) throw new SemLoadError(`${f}: ${r.status}`);
   const b = await r.arrayBuffer();
-  if (meta && b.byteLength !== meta.bytes) throw new Error(`${f} is ${b.byteLength} bytes, the manifest says ${meta.bytes}: the meaning index on the server is incomplete.`);
+  if (meta && b.byteLength !== meta.bytes) {
+    throw new SemLoadError(`${f} is ${b.byteLength} bytes, the manifest says ${meta.bytes}`, "The meaning index on the server is incomplete at the moment. Try again in a minute.");
+  }
   return b;
 }
 const text = (b: ArrayBuffer) => new TextDecoder().decode(b);
@@ -63,7 +85,7 @@ export interface Units { man: C.Manifest; table: C.UnitTable }
 export const loadUnits = once(async (): Promise<Units> => {
   const man = await loadManifest();
   const table = C.buildUnits(JSON.parse(text(await fetchFile(man, "labels.json"))) as C.Labels);
-  if (table.n !== man.counts.units) throw new Error("labels.json does not match the manifest.");
+  if (table.n !== man.counts.units) throw new SemLoadError("labels.json does not match the manifest", "The meaning index on the server is incomplete at the moment. Try again in a minute.");
   return { man, table };
 });
 
@@ -82,7 +104,7 @@ export const loadSearch = once(async (): Promise<SearchCore> => {
   ]);
   const n = man.counts.units, D = man.dims;
   const words = C.parseWords(text(w));
-  if (words.nDense !== man.counts.dense_words || words.index.size !== man.counts.words) throw new Error("words.txt does not match the manifest.");
+  if (words.nDense !== man.counts.dense_words || words.index.size !== man.counts.words) throw new SemLoadError("words.txt does not match the manifest", "The meaning index on the server is incomplete at the moment. Try again in a minute.");
   return {
     ...units, words, wv: C.parseWordVectors(wv, words.nDense, D), uv: C.parseUnitVectors(uv, n, D, man.model.dense.unit_bits),
     year: new Uint8Array(meta, 0, n), flags: new Uint8Array(meta, n, n),
@@ -120,7 +142,22 @@ export interface SearchResult {
   qv: Float64Array | null;
   /** largest word score per stem of the query: weighs the query's words inside a passage */
   weight: (stem: number) => number;
+  /** the words of the thought that count in the ranking (their stem has a word score), in the order typed: one per stem */
+  terms: { word: string; stem: number; weight: number }[];
+  /** per unit among the hits: which of `terms` (by position) the passage contains */
+  found: Map<number, number[]>;
+  /** how much of the thought a hit's words cover, 0–1: the weight of the terms it contains over the weight of all
+   *  terms, the words that occur nowhere in the texts counted as terms it lacks (0 for a unit that is not a hit) */
+  cover: (i: number) => number;
+  /** false when none of the first three passages covers COVER_FLOOR of the thought: the passages then share single
+   *  words with it and the page says so instead of calling them close */
+  close: boolean;
 }
+
+/** A passage is called close to a thought when its words cover at least this share of the thought's weight. Chosen
+ *  on the paraphrase test (60 thoughts): below it the first ten were on the thought in 10 % of the places, above it in
+ *  23 %; 8 of the 60 thoughts fall below (scripts/sem/eval_sem.py, docs/SEM_NOTES.md). */
+export const COVER_FLOOR = 0.5;
 
 export async function search(query: string, opts: SearchOptions = {}): Promise<SearchResult> {
   const core = await loadSearch();
@@ -142,7 +179,25 @@ export async function search(query: string, opts: SearchOptions = {}): Promise<S
     ? C.rank({ n, lex, qv, uv: core.uv, flags: core.flags, fuseLex: core.man.model.fusion.lexical, keep, k: opts.k ?? 50 })
     : [];
   const kindKey = kinds ? C.KINDS.filter((_, k) => kinds.has(k)).join(",") : "";
-  return { query, kinds: kindKey, parsed, hits, ms: performance.now() - t0, qv, weight: (s) => weights.get(s) ?? 0 };
+  // which of the thought's words each hit contains (one pass per stem over its postings; 50 hits)
+  const terms: SearchResult["terms"] = [];
+  for (const w of parsed.known) {
+    const stem = core.words.stem[core.words.index.get(w)!];
+    const weight = weights.get(stem) ?? 0;
+    if (weight > 0 && !terms.some((t) => t.stem === stem)) terms.push({ word: w, stem, weight });
+  }
+  const found = new Map<number, number[]>(hits.map((h) => [h.i, []]));
+  const one = new Float32Array(n);
+  terms.forEach((t, k) => {
+    one.fill(0);
+    C.addPostings(shards[parsed.stems.indexOf(t.stem)], t.stem, one);
+    for (const h of hits) if (one[h.i] > 0) found.get(h.i)!.push(k);
+  });
+  const all = terms.reduce((s, t) => s + t.weight, 0);
+  const whole = all + (terms.length ? all / terms.length : 1) * parsed.unknown.length;
+  const cover = (i: number) => (whole > 0 ? (found.get(i) ?? []).reduce((s, k) => s + terms[k].weight, 0) / whole : 0);
+  const close = hits.slice(0, 3).some((h) => cover(h.i) >= COVER_FLOOR);
+  return { query, kinds: kindKey, parsed, hits, ms: performance.now() - t0, qv, weight: (s) => weights.get(s) ?? 0, terms, found, cover, close };
 }
 
 /** The meaning vector of any text, as the search computes it for a query (null when no word of it has a vector). */
@@ -170,34 +225,37 @@ export interface UnitInfo {
   work: string;
 }
 
+const verseInfo = (i: number, id: string, end: number | undefined, work: string): UnitInfo => (
+  { i, kind: "verse", id, work, title: verseLabel(id) + (end ? `–${end}` : ""), sub: BOOK_TITLES[verseBook(id)], href: to.verse(id), file: rawPath.verse(id) });
+const talkInfo = (i: number, id: string, col: string, seg: number, total: number, title: string, date: string | null, place: string | null, cat: string, work: string): UnitInfo => ({
+  i, kind: "talk", id, work, title, date, place, seg, file: rawPath.lecture(id, col as never),
+  sub: [cat ? catLabel(cat) : "", total > 1 ? `part ${seg} of ${total}` : ""].filter(Boolean).join(" · "),
+  href: to.lecture(id, seg),
+});
+const letterInfo = (i: number, id: string, toWhom: string, date: string | null, place: string | null, work: string): UnitInfo => (
+  { i, kind: "letter", id, work, title: toWhom ? `Letter to ${toWhom}` : "Letter", date, place, href: to.letter(id), file: rawPath.letter(id) });
+/** `lead`: the passage's first words — the link then lands on the passage, not on the top of the chapter (arrive.ts) */
+const bookInfo = (i: number, stem: string, code: string, ctitle: string, j: number, total: number, btitle: string | undefined, work: string, lead?: string): UnitInfo => ({
+  i, kind: "book", id: stem, work, title: ctitle || stem, href: withMark(to.proseChapter(code, stem), lead), file: rawPath.prose(code, stem),
+  sub: [btitle, total > 1 ? `passage ${j + 1} of ${total}` : ""].filter(Boolean).join(" · "),
+});
+
 export function describe(t: C.UnitTable, i: number): UnitInfo {
   const L = t.labels, r = t.row[i], work = C.workKey(t, i);
   switch (t.kind[i]) {
-    case 0: {
-      const id = L.verse.ids[r], end = L.verse.end[String(r)];
-      return { i, kind: "verse", id, work, title: verseLabel(id) + (end ? `–${end}` : ""), sub: BOOK_TITLES[verseBook(id)], href: to.verse(id), file: rawPath.verse(id) };
-    }
+    case 0: return verseInfo(i, L.verse.ids[r], L.verse.end[String(r)], work);
     case 1: {
       const [id, col, title, date, place, cat, segs] = L.talk[r];
-      const seg = t.part[i], total = Array.isArray(segs) ? segs.length : segs;
-      return {
-        i, kind: "talk", id, work, title, date, place, seg, file: rawPath.lecture(id, col as never),
-        sub: [cat ? catLabel(cat) : "", total > 1 ? `part ${seg} of ${total}` : ""].filter(Boolean).join(" · "),
-        href: to.lecture(id, seg),
-      };
+      return talkInfo(i, id, col, t.part[i], Array.isArray(segs) ? segs.length : segs, title, date, place, cat, work);
     }
     case 2: {
       const [id, toWhom, date, place] = L.letter[r];
-      return { i, kind: "letter", id, work, title: toWhom ? `Letter to ${toWhom}` : "Letter", date, place, href: to.letter(id), file: rawPath.letter(id) };
+      return letterInfo(i, id, toWhom, date, place, work);
     }
     default: {
       const [stem, code, ctitle, , offs] = L.book.rows[r];
-      const j = t.part[i], total = offs.length / 2;
-      return {
-        i, kind: "book", id: stem, work, title: ctitle || stem, href: to.proseChapter(code, stem), file: rawPath.prose(code, stem),
-        sub: [L.book.titles[code], total > 1 ? `passage ${j + 1} of ${total}` : ""].filter(Boolean).join(" · "),
-        span: [offs[2 * j], offs[2 * j + 1]],
-      };
+      const j = t.part[i];
+      return { ...bookInfo(i, stem, code, ctitle, j, offs.length / 2, L.book.titles[code], work), span: [offs[2 * j], offs[2 * j + 1]] };
     }
   }
 }
@@ -272,11 +330,110 @@ export async function neighboursOfUnits(units: number[], limit = 8): Promise<Nei
     if (c) pick.push(c);
   }
   for (const x of all) { if (pick.length >= limit) break; if (!pick.includes(x)) pick.push(x); }
-  return pick.sort((a, b) => b.score - a.score || a.i - b.i).map((x) => ({ ...describe(table, x.i), score: x.score }));
+  const out = pick.sort((a, b) => b.score - a.score || a.i - b.i).map((x) => ({ ...describe(table, x.i), score: x.score }));
+  // a passage of a book is linked by its first words, so that the chapter opens at the passage
+  if (out.some((x) => x.kind === "book")) {
+    const ld = await loadLeads().catch(() => null);
+    if (ld) for (const x of out) if (x.kind === "book") x.href = withMark(x.href, ld.lead[x.i - ld.first]);
+  }
+  return out;
 }
 
-/** Passages close in meaning to a work: a verse (id = file stem), a talk (optionally one segment), a letter, a prose chapter. */
+const loadLeads = once(async (): Promise<{ first: number; lead: string[] } | null> => {
+  const man = await loadManifest();
+  if (!man.files["leads.json"]) return null;                 // an index built before the leads existed
+  return JSON.parse(text(await fetchFile(man, "leads.json"))) as { first: number; lead: string[] };
+});
+
+/* ------------------------------------------------------------------------------------------------ rail files */
+/** rail/**: per group of works one small file with what "Close in meaning" shows for each of them (the format is
+ *  described at rails() in scripts/sem/build_sem.py). */
+interface RailFile {
+  format: number;
+  u: [number, number, ...(string | number | null)[]][];
+  bt?: Record<string, string>;
+  r: Record<string, number[]>;
+}
+/** how many passages a rail file holds per work (manifest.rail.limit; the files are read without the manifest) */
+export const RAIL_LIMIT = 8;
+const RAIL_VERSE_BLOCK = 50, RAIL_BOOK_SHARDS = 8;
+
+function fnv1a(s: string): number {
+  let h = 0x811c9dc5;
+  for (const b of new TextEncoder().encode(s)) h = Math.imul(h ^ b, 0x01000193) >>> 0;
+  return h;
+}
+
+/** The rail file of a work, from its kind and id alone (twin: rail_file in scripts/sem/build_sem.py). */
+export function railFile(kind: C.SemKind, id: string): string {
+  const safe = (x: string) => x.replace(/[^A-Za-z0-9_]/g, "_");
+  if (kind === "verse") {
+    const last = id.split("_").pop() ?? "";
+    const n = /^[0-9]+$/.test(last) ? Number(last) : 0;
+    return `v/${safe(C.verseChapter(id))}-${Math.floor(Math.max(n - 1, 0) / RAIL_VERSE_BLOCK)}`;
+  }
+  if (kind === "talk") return `t/${safe(id.slice(0, 4))}`;
+  if (kind === "letter") { const p = id.split("_"); return `l/${safe((p.length > 1 ? p[1] : id).slice(0, 6))}`; }
+  return `b/${fnv1a(id) % RAIL_BOOK_SHARDS}`;
+}
+
+const railFiles = new Map<string, Promise<RailFile | null>>();
+/** The rail file, or null when the server has none of that name. Revalidated once per visit (a 304 when unchanged). */
+function loadRail(name: string): Promise<RailFile | null> {
+  let p = railFiles.get(name);
+  if (!p) {
+    p = (async () => {
+      const r = await fetch(url(`rail/${name}.json`), { cache: "no-cache" });
+      if (r.status === 404 || r.status === 410) return null;
+      if (!r.ok) throw new SemLoadError(`rail/${name}.json: ${r.status}`);
+      if (/html/i.test(r.headers.get("content-type") ?? "")) return null;   // a host that answers unknown paths with the app's page
+      let f: RailFile;
+      try { f = (await r.json()) as RailFile; } catch { return null; }
+      return f.format === 1 && Array.isArray(f.u) && f.r ? f : null;
+    })();
+    p.catch(() => railFiles.delete(name));
+    railFiles.set(name, p);
+  }
+  return p;
+}
+
+function railItems(f: RailFile, id: string): Neighbour[] {
+  const r = f.r[id];
+  if (!r) return [];
+  const out: Neighbour[] = [];
+  for (let k = 0; k + 1 < r.length; k += 2) {
+    const u = f.u[r[k]], score = r[k + 1] / 255;
+    if (!u) continue;
+    const i = u[1];
+    if (u[0] === 0) out.push({ ...verseInfo(i, u[2] as string, u[3] as number | undefined, C.workOf("verse", u[2] as string)), score });
+    else if (u[0] === 1) out.push({ ...talkInfo(i, u[2] as string, u[3] as string, u[4] as number, u[5] as number, u[6] as string, u[7] as string | null, u[8] as string | null, u[9] as string, C.workOf("talk", u[2] as string)), score });
+    else if (u[0] === 2) out.push({ ...letterInfo(i, u[2] as string, u[3] as string, u[4] as string | null, u[5] as string | null, C.workOf("letter", u[2] as string)), score });
+    else out.push({ ...bookInfo(i, u[2] as string, u[3] as string, u[4] as string, u[5] as number, u[6] as number, f.bt?.[u[3] as string], C.workOf("book", u[2] as string), u[7] as string), score });
+  }
+  return out;
+}
+
+/** What "Close in meaning" shows for a whole work, from its rail file: one small request. undefined when it has to be
+ *  worked out from the neighbour files instead (an index without rail files, or the file could not be read). */
+async function rail(kind: C.SemKind, id: string): Promise<Neighbour[] | undefined> {
+  let f: RailFile | null;
+  try { f = await loadRail(railFile(kind, id)); } catch { return undefined; }
+  if (f) return railItems(f, id);
+  // no such file: an index built before the rail files existed — or no text of that group has anything close
+  const man = await loadManifest();
+  return man.rail ? [] : undefined;
+}
+
+/**
+ * Passages close in meaning to a work: a verse (id = file stem), a talk (optionally one segment), a letter, a prose
+ * chapter. A text that holds nothing to compare (a talk without a transcript) has none; the second transcript file of
+ * a recording never lists the first.
+ */
 export async function neighbours(kind: C.SemKind, id: string, opts: { seg?: number | null; limit?: number } = {}): Promise<Neighbour[]> {
+  if (opts.seg == null && (opts.limit ?? RAIL_LIMIT) === RAIL_LIMIT) {
+    const ready = await rail(kind, id);
+    if (ready) return ready;
+  }
   const { table } = await loadUnits();
   return neighboursOfUnits(C.unitsOf(table, kind, id, opts.seg), opts.limit);
 }

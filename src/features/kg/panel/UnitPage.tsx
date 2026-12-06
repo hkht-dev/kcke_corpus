@@ -1,11 +1,11 @@
 /* /knowledge/unit/:kind/:id — the full knowledge view of one item: everything the knowledge layer holds about
    one verse / talk / letter / book chapter, every part expanded, with a concept map and a JSON export.
    The page is a set of study notes ABOUT a text: it names the source and sends the reader back to it. */
-import { useEffect, useMemo, type ReactNode } from "react";
-import { Link, useParams } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, BookOpenText, Braces, Download, FileCheck2, Sparkles } from "lucide-react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { Link, Navigate, useLocation, useParams } from "react-router-dom";
+import { ArrowRight, ArrowUpRight, BookOpenText, Braces, Copy, Download, FileCheck2, Sparkles } from "lucide-react";
 import { kgTo, kgUrl, useKgUnit, type KgKind, type KgPart, type KgUnit } from "@/lib/kg";
-import { useBooks, useLectureMap, useLetterMap, divisionKey } from "@/lib/data";
+import { useBooks, useLectureMap, useLectures, useLetter, useLetterMap, useLetters, divisionKey } from "@/lib/data";
 import { BOOK_TITLES, catLabel, divisionLabel, fmtDate, to, verseBook, verseLabel } from "@/lib/refs";
 import { Empty, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
@@ -57,43 +57,54 @@ function VerseUnit({ id }: { id: string }) {
 function TalkUnit({ id }: { id: string }) {
   const index = useLectures(), map = useLectureMap();
   const loc = useLocation();
+  /* The talks index is read before the notes are asked for, because it also says whether this address is the SECOND
+     file of a recording. The archive keeps 149 recordings in two transcript files; the notes of such a recording are
+     kept under the first file, and the talk's own page shows that panel. So does this view: it goes on to the first
+     file's notes and says so there. (It used to ask for notes that do not exist — a "not found" line in the console —
+     and say "No knowledge layer for this item yet": review finding A5b-28.) */
+  if (map.data === undefined && !index.isError) return <Holding />;
   const l = map.data?.get(id);
-  const ready = map.data !== undefined || index.isError;
-  /* The archive keeps 149 recordings in two transcript files; the second file (`dupOf`) has no notes of its own in the
-     digest — they are kept under the first, and the talk's own page shows that panel. So does this view: it goes on to
-     the first file's notes and says so there (it used to say "No knowledge layer for this item yet": A5b-28). */
   const first = l?.dupOf ? map.data?.get(l.dupOf) : undefined;
   if (first) return <Navigate replace to={`${kgTo.unit("l", first.id)}${loc.hash}`} state={{ secondFile: id }} />;
   const cameFrom = (loc.state as { secondFile?: unknown } | null)?.secondFile;
   const second = typeof cameFrom === "string" && cameFrom !== id ? map.data?.get(cameFrom) : undefined;
-  return <UnitView kind="l" id={id} ready={ready} info={{
+  return <UnitView kind="l" id={id} ready info={{
     title: l?.t || id.replace(/_/g, " "), meta: l ? [dateLabel(l.d, l.dp), l.loc ?? "", catLabel(l.cat)].filter(Boolean) : [],
     href: to.lecture(id), bookmark: { kind: "lecture", id, href: to.lecture(id) },
   }} note={second?.dupOf === id ? (
-    <p role="note" className="mb-6 flex max-w-3xl items-start gap-2.5 rounded-xl border border-dashed border-line px-3.5 py-2.5 text-sm text-muted">
+    <p role="note" data-second-file={second.id} className="mb-6 flex max-w-3xl items-start gap-2.5 rounded-xl border border-dashed border-line px-3.5 py-2.5 text-sm text-muted">
       <Copy aria-hidden className="mt-0.5 size-4 shrink-0 text-faint" />
       <span className="min-w-0">
-        The archive keeps this recording in two files. The address you opened belongs to the second,{" "}
-        <Link to={to.lecture(second.id)} className="font-medium text-accent hover:underline">{second.t || second.id}</Link>; the study notes are kept here, under the first.
+        The archive keeps this recording in two files. The address you opened belongs to the second file,{" "}
+        <Link to={to.lecture(second.id)} className="font-medium text-accent hover:underline">{second.t || second.id.replace(/_/g, " ")}</Link>
+        <span> ({dateLabel(second.d, second.dp)}{second.loc ? `, ${second.loc}` : ""})</span>; the study notes of the recording are kept here, under the first.
       </span>
     </p>
   ) : undefined} />;
 }
 function LetterUnit({ id }: { id: string }) {
-  const index = useLetters(), map = useLetterMap();
-  const indexIn = map.data !== undefined || index.isError;
-  /* The letters index is 2 MB. A reader who lands here directly is not kept waiting for it: after a moment the head is
-     drawn from the letter's own small file instead (as the letter page does) — and stays as drawn, so nothing moves. */
-  const slow = useLate(id, !indexIn, 1200);
-  const [own, setOwn] = useState(false);
-  useEffect(() => { if (slow) setOwn(true); }, [slow]);
-  const raw = useLetter(own ? id : undefined);
-  const l = own ? undefined : map.data?.get(id);
-  const m = own ? raw.data?.metadata : undefined;
-  const ready = own ? raw.data !== undefined || raw.isError : indexIn;
-  return <UnitView kind="t" id={id} ready={ready} info={{
-    title: l ? `Letter to ${l.to}` : m?.recipient_name ? `Letter to ${m.recipient_name}` : id.replace(/_/g, " "),
-    meta: l ? [dateLabel(l.d, l.dp), l.loc ?? ""].filter(Boolean) : m ? [dateLabel(m.date_written), m.place_written ?? ""].filter(Boolean) : [],
+  const index = useLetters(), map = useLetterMap(), own = useLetter(id);
+  /* The head of a letter can be drawn from two files: the letters index (2 MB — the names, dates and places as the
+     library lists them) or the letter's own file (3 KB). The index is used when it is there or arrives within a moment;
+     a reader who lands here directly is not kept waiting for it — the head is then drawn from the letter's own file.
+     Whichever it was drawn from, it stays so (`from`): a head corrected later would push the notes about.
+     From the letter's own file the recipient and the date read exactly as in the index (checked for all 6,582 letters:
+     the index cuts the recipient at the first " — ", and so does this); the place does not (1,254 letters: "Cawnpore"
+     for Kanpur, "Calcutta, May"), so it is left out rather than shown in a second spelling. */
+  const late = useLate(id, map.data === undefined && !index.isError, 1200);
+  const [from, setFrom] = useState<"index" | "own" | "address" | null>(null);
+  const now = from ?? (
+    map.data !== undefined ? "index"
+      : own.data !== undefined && (late || index.isError) ? "own"
+        : index.isError && own.isError ? "address"          // neither could be read: the head names the address
+          : null);
+  useEffect(() => { if (from === null && now !== null) setFrom(now); }, [from, now]);
+  const l = now === "index" ? map.data?.get(id) : undefined;
+  const m = now === "own" ? own.data?.metadata : undefined;
+  const recipient = l?.to ?? m?.recipient_name?.split(/\s+[—–]\s+/)[0].trim();
+  return <UnitView kind="t" id={id} ready={now !== null} info={{
+    title: recipient ? `Letter to ${recipient}` : id.replace(/_/g, " "),
+    meta: l ? [dateLabel(l.d, l.dp), l.loc ?? ""].filter(Boolean) : m ? [dateLabel(m.date_written)] : [],
     href: to.letter(id), bookmark: { kind: "letter", id, href: to.letter(id) },
   }} />;
 }
@@ -126,16 +137,25 @@ export default function UnitPage() {
   return <U key={`${kind}/${id}`} id={id} />;
 }
 
+/** The id as a file name every browser and system accepts: without diacritics, anything else unusual as "_".
+    (Given 721016_SB_1_2_5_VṚNDĀVANA as it is, Chromium saved the export as "download", without ending — 823 talks
+    have Ā, Ṛ, Ī or dots in their id: review finding A5b-21. The file itself holds the id unchanged.) */
+const fileStem = (id: string) => id.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9._-]+/g, "_").replace(/^[._]+|[._]+$/g, "") || "export";
+
 function exportJson(unit: KgUnit) {
   const blob = new Blob([JSON.stringify(unit, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  a.href = url; a.download = `knowledge-${unit.kind ?? "unit"}-${unit.id ?? "export"}.json`;
+  a.href = url; a.download = `knowledge-${unit.kind ?? "unit"}-${fileStem(unit.id ?? "export")}.json`;
   document.body.appendChild(a); a.click(); a.remove();
   window.setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
-function UnitView({ kind, id, info }: { kind: KgKind; id: string; info: SourceInfo }) {
+/** The page while it cannot be drawn yet: as wide as the page and as tall as the screen, so the footer stays below it
+    instead of showing and then being pushed away, and nothing is drawn that would have to move later (A5b-18). */
+const Holding = () => <Page wide><div className="min-h-dvh"><Loading label="Gathering the notes…" /></div></Page>;
+
+function UnitView({ kind, id, info, ready, note }: { kind: KgKind; id: string; info: SourceInfo; ready: boolean; note?: ReactNode }) {
   const q = useKgUnit(kind, id);
   const parts = useMemo(() => normaliseParts(q.data?.parts), [q.data]);
   const all = useMemo(() => buildView(parts), [parts]);
@@ -145,7 +165,7 @@ function UnitView({ kind, id, info }: { kind: KgKind; id: string; info: SourceIn
 
   // deep links (#part-3, #q-…): the content arrives after the navigation, so scroll to the target ourselves
   useEffect(() => {
-    if (!has) return;
+    if (!has || !ready) return;
     let hash = "";
     try { hash = decodeURIComponent(window.location.hash.slice(1)); } catch { /* malformed hash: ignore */ }
     if (!hash) return;
@@ -164,12 +184,13 @@ function UnitView({ kind, id, info }: { kind: KgKind; id: string; info: SourceIn
     const raf = requestAnimationFrame(jump);
     const late = window.setTimeout(jump, 450);
     return () => { cancelAnimationFrame(raf); window.clearTimeout(late); };
-  }, [has]);
+  }, [has, ready]);
 
   const original = (
     <Link to={info.href} className="btn btn-primary max-sm:h-11"><BookOpenText aria-hidden className="size-4" />Read the original<ArrowRight aria-hidden className="size-4" /></Link>
   );
 
+  if (!ready) return <Holding />;
   return (
     <Page wide>
       <PageHeader
@@ -185,9 +206,10 @@ function UnitView({ kind, id, info }: { kind: KgKind; id: string; info: SourceIn
         <span className="max-w-md text-sm text-muted">These are study notes <em>about</em> the text — the words of Śrīla Prabhupāda are in the original.</span>
       </div>
 
+      {note}
       <KgNotice className="mb-6" />
 
-      {q.isLoading ? <Loading label="Gathering the notes…" />
+      {q.isLoading ? <div className="min-h-dvh"><Loading label="Gathering the notes…" /></div>
         : !has ? (
           <Empty icon={<Sparkles />} title="No knowledge layer for this item yet" action={<div className="flex min-w-0 flex-wrap justify-center gap-2">{original}<Link to={kgTo.hub()} className="btn max-sm:h-11">Explore the knowledge layer</Link></div>}>
             The study notes for this {KIND_LABEL[kind].toLowerCase()} have not been prepared — the knowledge layer is still being built, text by text. The original is ready to read.
@@ -198,11 +220,12 @@ function UnitView({ kind, id, info }: { kind: KgKind; id: string; info: SourceIn
             <ConceptMap parts={parts} kind={kind} className="mt-6" />
 
             {multi && (
-              <nav aria-label={`${noun}s of this ${KIND_LABEL[kind].toLowerCase()}`} className="glass sticky top-[calc(var(--header-h,3.5rem)+0.5rem)] z-20 mt-8 flex items-center gap-2 rounded-full px-3 py-1.5">
+              <nav aria-label={`${noun}s of this ${KIND_LABEL[kind].toLowerCase()}`} className="glass sticky top-[calc(var(--header-h,3.5rem)+0.5rem)] z-20 mt-8 flex items-center gap-2 rounded-full px-3 py-1.5 max-sm:py-0.5">
                 <span className={cn(LABEL, "shrink-0")}>{noun}</span>
-                <div className="scrollbar-thin flex min-w-0 flex-1 gap-1 overflow-x-auto">
+                <div className="scrollbar-thin flex min-w-0 flex-1 gap-1 overflow-x-auto max-sm:gap-0">
                   {parts.map((p) => (
-                    <a key={p.seg} href={`#part-${p.seg}`} aria-label={`${noun} ${p.seg}`} className="grid h-7 min-w-7 shrink-0 place-items-center rounded-full px-1.5 text-xs font-medium tabular-nums text-muted transition-colors hover:bg-accent-soft hover:text-accent">{p.seg}</a>
+                    // on a phone each number is a 44 px target (R12), like the pills of the panel on the reading pages
+                    <a key={p.seg} href={`#part-${p.seg}`} aria-label={`${noun} ${p.seg}`} className="grid h-7 min-w-7 shrink-0 place-items-center rounded-full px-1.5 text-xs font-medium tabular-nums text-muted transition-colors hover:bg-accent-soft hover:text-accent max-sm:h-11 max-sm:min-w-11">{p.seg}</a>
                   ))}
                 </div>
               </nav>

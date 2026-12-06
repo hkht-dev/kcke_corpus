@@ -34,13 +34,18 @@ export function niceDate(s: string | null | undefined, short = false): string {
   const p = dateParts(s);
   if (!p) return "Undated";
   if (p.m === null) return String(p.y);
-  const month = short ? "short" : "long";
   const dt = new Date(Date.UTC(p.y, p.m - 1, p.d ?? 1));
-  return p.d === null
-    ? dt.toLocaleDateString("en-GB", { year: "numeric", month, timeZone: "UTC" })
-    : dt.toLocaleDateString("en-GB", { year: "numeric", month, day: "numeric", timeZone: "UTC" });
+  return (p.d === null ? (short ? FMT.monthShort : FMT.monthLong) : short ? FMT.dayShort : FMT.dayLong).format(dt);
 }
-export const weekday = (s: string) => { const p = dateParts(s); return p && p.d !== null ? new Date(Date.UTC(p.y, p.m! - 1, p.d)).toLocaleDateString("en-GB", { weekday: "long", timeZone: "UTC" }) : ""; };
+/* One formatter for each form, made once. `toLocaleDateString(locale, options)` builds a new formatter on every call
+   (0.3 ms each): a list that formats a date for each of its 6,582 letters stood still for that long (finding A9c-06). */
+const fmt = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-GB", { ...o, timeZone: "UTC" });
+const FMT = {
+  dayLong: fmt({ year: "numeric", month: "long", day: "numeric" }), dayShort: fmt({ year: "numeric", month: "short", day: "numeric" }),
+  monthLong: fmt({ year: "numeric", month: "long" }), monthShort: fmt({ year: "numeric", month: "short" }),
+  weekday: fmt({ weekday: "long" }),
+};
+export const weekday = (s: string) => { const p = dateParts(s); return p && p.d !== null ? FMT.weekday.format(new Date(Date.UTC(p.y, p.m! - 1, p.d))) : ""; };
 export const isoOf = (y: number, m: number, d: number) => `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 /** A partial date of the index ("1949", "1972-02") in the raw files' form ("1949-00-00", "1972-02-00"). */
 export const looseDate = (dp: string | null | undefined): string | null => (dp ? (dp.length > 4 ? `${dp.slice(0, 7)}-00` : `${dp.slice(0, 4)}-00-00`) : null);
@@ -77,17 +82,23 @@ export const snippet = (sn: string) => { const s = sn.replace(/\*+/g, "").trim()
 export const byDate = (a: string | null, b: string | null) => (a ?? "9999").localeCompare(b ?? "9999");
 
 /* ---------- names ---------- */
-const HONORIFIC = /^(?:(?:mr|mrs|ms|miss|messrs|dr|prof|professor|sri|sriman|srimati|shri|shriman|smt|sir|rev|pandit|the|his|her|hon'?ble)\b\.?\s+)+/;
-/** Sort key: diacritic-folded, without leading punctuation or honorifics ("Mr. Robert Keene" → "robert keene"). */
+const TITLES = "mr|mrs|ms|miss|messrs|dr|prof|professor|sri|sriman|srimati|shri|shriman|smt|sir|rev|pandit|the|his|her|hon'?ble";
+/** Titles in front of a name, also two joined by "&", "and" or "/" ("Smt. & Sri …", "Mr. and Mrs. …"): the joiner goes
+ *  only when another title follows it, so "Sri Andrew" and "The And Company" keep their names. */
+const HONORIFIC = new RegExp(`^(?:(?:${TITLES})\\b\\.?\\s+(?:(?:&|and|/)\\s+(?=(?:${TITLES})\\b))?)+`);
+/** Sort key: diacritic-folded, without leading punctuation or honorifics ("Mr. Robert Keene" → "robert keene",
+ *  "Smt. & Sri Sadajiwatlal Chandulal Bahl" → "sadajiwatlal chandulal bahl"). */
 export function nameKey(name: string): string {
   const f = fold(name).replace(/^[^a-z0-9]+/, "");
-  const s = f.replace(HONORIFIC, "");
+  const s = f.replace(HONORIFIC, "").replace(/^[^a-z0-9]+/, "");
   return s || f;
 }
-export function azOf(name: string): string {
-  const c = nameKey(name)[0];
+/** The letter of the A–Z strip for a sort key (nameKey): "A" … "Z", or "#" for a digit or another character. */
+export function azOfKey(key: string): string {
+  const c = key[0];
   return c && c >= "a" && c <= "z" ? c.toUpperCase() : "#";
 }
+export const azOf = (name: string): string => azOfKey(nameKey(name));
 export const AZ = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ", "#"];
 export function initials(name: string): string {
   const w = nameKey(name).split(/[^a-z0-9]+/).filter(Boolean);
@@ -117,6 +128,36 @@ export function nameKeys(name: string): string[] {
 export const nameKeyStrict = (name: string) => fold(name.replace(PARENS, " ")).replace(/[^a-z0-9.' -]+/g, " ").replace(/\s+/g, " ").replace(/^[ .,-]+|[ .,-]+$/g, "").replace(NAME_PREFIX, "").replace(/[^a-z0-9]+/g, "");
 /** The names in an addressee line ("Satsvarupa, Hansadutta" → ["Satsvarupa", "Hansadutta"]). */
 export const addressParts = (to: string): string[] => to.replace(PARENS, " ").split(/,|\band\b|\/|&/).map((t) => t.trim()).filter(Boolean);
+/** Every person a letter is listed under. The letter index names them all in `toSlugs` once its generator writes that
+ *  field (asked of index-b, finding A2b-04); until then it knows the first-named recipient only. */
+export const recipientSlugs = (l: LetterStub): string[] => (l as LetterStub & { toSlugs?: string[] }).toSlugs ?? [l.toSlug];
+/** Are two spellings the same name once diacritics, capitals, spaces and punctuation are set aside ("Brahmananda" ·
+ *  "Brahmānanda"), or by the list of known variants ("Hansadutta" · "Haṁsadūta")? A title or an added name makes them
+ *  different ("Mr. Gupta" · "Gupta"), and so they stay as written. */
+export function sameSpelling(a: string, b: string): boolean {
+  const key = (s: string) => { const k = fold(s).replace(/[^a-z0-9]+/g, ""); return NAME_ALIAS[k] ?? k; };
+  const ka = key(a);
+  return !!ka && ka === key(b);
+}
+/** An addressee line that is a long list of names ("Brahmananda, Hayagriva, Kīrtanānanda, Satsvarupa, Gargamuni, …"),
+ *  for a heading that holds two lines: the first name and how many more are named. null for every other line — up to
+ *  60 characters, or fewer than three entries between commas (two entries are as often one person and an office).
+ *  `others` is a number only where the line can be counted: null when the source cut the line ("…"), ends it with
+ *  "others", joins names without a comma, or names two people in one entry; 0 when the entries after the first are a
+ *  postal address. A name given twice counts once. */
+export function longList(to: string): { first: string; others: number | null } | null {
+  if (to.length <= 60) return null;
+  const parts = to.replace(PARENS, " ").split(",").map((t) => t.trim()).filter(Boolean);
+  if (parts.length < 3) return null;
+  const rest = parts.slice(1);
+  if (rest.some((t) => /\d/.test(t))) return { first: parts[0], others: 0 };
+  const vague = /(?:\.\.\.|…)\s*$/.test(to) || rest.some((t) => /^(?:and\s+)?others?\b/i.test(t)) || /\)\s*[^\s,)]/.test(to) || parts.some((t) => /\band\b|&|\//.test(t));
+  if (vague) return { first: parts[0], others: null };
+  const keys = new Set(parts.map((t) => fold(t).replace(/[^a-z0-9]+/g, "")));
+  return { first: parts[0], others: keys.size - 1 };
+}
+/** "Ramesvara and 8 others" · "ISKCON Boston and others" · "Bali Mardan" */
+export const listHeading = (l: { first: string; others: number | null }) => (l.others === 0 ? l.first : l.others === null ? `${l.first} and others` : `${l.first} and ${plural(l.others, "other")}`);
 export const titleCase = (s: string) => s.replace(/_/g, " ").replace(/^\w/, (m) => m.toUpperCase());
 export const plural = (n: number, one: string, many = one + "s") => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
 

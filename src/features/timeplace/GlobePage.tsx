@@ -1,11 +1,12 @@
 /* The globe: places as points, the journeys between them as arcs, and a month-by-month time machine.
    The 3D globe (WebGL, a heavy chunk) arrives after the page is up; until then — and wherever WebGL is missing — the same
    places, arcs and marker are drawn by the light SVG map. Every number on this page is counted from the records themselves:
-   talks are recordings, and everything follows the site-wide time lens (months, places, arcs and the running totals). */
+   talks are recordings, and everything follows the site-wide time lens (months, places, arcs and the running totals).
+   The address keeps the month and the place (?m=1975-07&place=chicago); a place named there is faced when the page opens. */
 import { Component, Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowRight, Globe2, Map as MapIcon, Pause, Play, SkipBack, SkipForward, X } from "lucide-react";
-import { useJourney, usePlaces } from "@/lib/data";
+import { usePlaces } from "@/lib/data";
 import type { LectureStub, LetterStub, Place } from "@/lib/types";
 import { fmtDate, to } from "@/lib/refs";
 import { ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
@@ -15,7 +16,7 @@ import { MiniMap, type MiniMapLeg } from "./MiniMap";
 import type { GArc, GPoint } from "./Globe3D";
 import {
   DAY, KEY_DATES, LetterRow, MONTHS, NO_TALLY, TALKS_LETTERS, TalkRow, VirtualList, canRender3D, distanceKm, fmtRange, iconBtn, isIso, isoToMs, pad2,
-  partialDate, placeInLens, sortTalksForDay, usePlaceTallies, useSize, useThemeColors, useWorld,
+  partialDate, placeInLens, sortTalksForDay, usePlaceTallies, useSize, useStays, useThemeColors, useWorld,
 } from "./shared";
 
 const Globe3D = lazy(() => import("./Globe3D"));
@@ -28,6 +29,8 @@ const START = idxOf("1965-01")!, END = idxOf("1977-11")!;
 const lastDay = (ym: string) => `${ym}-${pad2(new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5, 7), 0)).getUTCDate())}`;
 const dayMonth = (iso: string) => fmtDate(iso, { day: "numeric", month: "short" });
 const VIEW0 = { lat: 22, lng: 58 };      // where both the placeholder and the 3D globe first look
+const STEP_MS = 1150;      // one month of the journey at speed 1
+const SPEEDS = [0.5, 1, 2, 4] as const;
 
 class Boundary extends Component<{ fallback: ReactNode; onError: () => void; children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -37,7 +40,7 @@ class Boundary extends Component<{ fallback: ReactNode; onError: () => void; chi
 }
 
 export default function GlobePage() {
-  const places = usePlaces(); const journey = useJourney(); const world = useWorld();
+  const places = usePlaces(); const journey = useStays(); const world = useWorld();
   const colors = useThemeColors();
   const [params, setParams] = useSearchParams();
   const lens = useLensFilter();
@@ -52,6 +55,8 @@ export default function GlobePage() {
   const [mode, setMode] = useState<"3d" | "2d">(webgl ? "3d" : "2d");
   const [failed, setFailed] = useState<null | "webgl" | "load">(webgl ? null : "webgl");
   const [focusN, setFocusN] = useState(0);
+  const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(1);
+  const [follow, setFollow] = useState(true);
   const [setStage, { w, h }] = useSize<HTMLDivElement>();
   const [setSlider, { w: sliderW }] = useSize<HTMLDivElement>();
 
@@ -156,8 +161,12 @@ export default function GlobePage() {
   const selTally = sel ? tallies?.get(sel.slug) ?? (tallies ? NO_TALLY : null) : null;
   const focus = useMemo(() => {
     if (focusN === 0) return null;
-    const p = sel && sel.lat != null ? sel : here?.p; return p ? { lat: p.lat!, lng: p.lng!, altitude: sel ? 1.25 : 1.9, n: focusN } : null;
+    const p = sel && sel.lat != null ? sel : here?.p;
+    // while the journey plays, the turn to the next place has to end before the month does
+    return p ? { lat: p.lat!, lng: p.lng!, altitude: sel ? 1.25 : 1.9, n: focusN, ms: playing ? Math.round(Math.min(1000, (STEP_MS / speed) * 0.85)) : 1000 } : null;
   }, [focusN]); // eslint-disable-line react-hooks/exhaustive-deps
+  // places with something on record that the journey never stands on (drawn faint): see the note under the scrubber
+  const offJourney = useMemo(() => points.reduce((n, p) => n + (p.visited ? 0 : 1), 0), [points]);
 
   /* the story of the month: journeys made in it, and a key date if one falls in it */
   const keyDates = useMemo(() => (overview ? [] : KEY_DATES.filter((k) => k.date.slice(0, 7) === ym)), [ym, overview]);
@@ -176,10 +185,14 @@ export default function GlobePage() {
     const id = window.setInterval(() => {
       const cur = monthRef.current;
       if (cur == null) setPlaying(false); else if (cur >= hi) { setMonth(null); setPlaying(false); } else setMonth(cur + 1);      // after the last month: the whole record again
-    }, 1150);
+    }, STEP_MS / speed);
     return () => window.clearInterval(id);
-  }, [playing, hi]);
-  useEffect(() => { if (!overview) setFocusN((n) => n + 1); }, [month, overview, here?.p.slug]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [playing, hi, speed]);
+  useEffect(() => { if (!overview && (follow || !playing)) setFocusN((n) => n + 1); }, [month, overview, here?.p.slug]); // eslint-disable-line react-hooks/exhaustive-deps
+  /* A place named in the address (?place=…: "On the globe" on a place page, a shared link) is faced as soon as the
+     places are known — choosing a place on the page turns the globe to it, and so must arriving with one. */
+  const arrived = useRef(!params.get("place"));
+  useEffect(() => { if (!arrived.current && sel) { arrived.current = true; setFocusN((n) => n + 1); } }, [sel]);
   useEffect(() => {
     const t = window.setTimeout(() => {
       const next = new URLSearchParams(window.location.search);
@@ -227,7 +240,7 @@ export default function GlobePage() {
 
   return (
     <Page wide>
-      <PageHeader eyebrow="Place" title="The journey on a globe"
+      <PageHeader eyebrow="The journey, month by month" title="Globe"
         lede="Where the dated talks and letters place Śrīla Prabhupāda, month by month. Press play to follow the journey, or select a place to see what was spoken and written there."
         actions={webgl && !failed ? (
           <div className="flex rounded-full border border-line bg-surface p-0.5 text-sm" role="group" aria-label="Map style">
@@ -247,7 +260,7 @@ export default function GlobePage() {
                       {/* the stand-in stays up until the 3D globe has drawn a frame at its real size */}
                       {!(ready3d && world.data) && standIn}
                       {world.data && (
-                        <div className={cn("absolute inset-0", !ready3d && "pointer-events-none opacity-0")}>
+                        <div className={cn("absolute inset-0 isolate", !ready3d && "pointer-events-none opacity-0")}>
                           <Globe3D world={world.data} points={points} arcs={arcs} current={current} focus={focus} activeSlug={selected} colors={colors} width={w} height={stageH} onSelect={pick} onFail={() => setFailed("webgl")} onReady={() => setReady3d(true)} />
                         </div>
                       )}
@@ -259,7 +272,7 @@ export default function GlobePage() {
                   <>
                     <div className="font-display text-3xl font-semibold leading-none text-ink sm:text-4xl">{lens.active ? lens.label : "All years"}</div>
                     <div className="mt-1.5 text-sm font-medium uppercase tracking-[0.18em] text-accent">{lens.active ? "The whole period" : "1947 – 1977"}</div>
-                    <div className="mt-2 max-w-[13rem] text-sm text-muted">every place and journey on record</div>
+                    <div className="mt-2 max-w-[13rem] text-sm text-muted max-sm:hidden">every place and journey on record</div>
                   </>
                 ) : (
                   <>
@@ -271,6 +284,7 @@ export default function GlobePage() {
               </div>
               <dl className="pointer-events-none absolute right-4 top-3 text-right text-xs text-muted tabular-nums">
                 <div><dd className="inline font-semibold text-ink">{nf(visited.size)}</dd> <dt className="inline">{visited.size === 1 ? "place" : "places"}{overview ? " on the journey" : " so far"}</dt></div>
+                {overview && offJourney > 0 && <div><dd className="inline font-semibold text-ink">{nf(offJourney)}</dd> <dt className="inline">more with records, no stay</dt></div>}
                 <div><dd className="inline font-semibold text-ink">{nf(legCount)}</dd> <dt className="inline">{legCount === 1 ? "journey" : "journeys"} between them</dt></div>
                 {km >= 1 && <div><dd className="inline font-semibold text-ink">{nf(km < 1000 ? Math.round(km / 10) * 10 : Math.round(km / 1000) * 1000)} km</dd> <dt className="inline">in straight lines</dt></div>}
               </dl>
@@ -291,7 +305,7 @@ export default function GlobePage() {
                   {playing ? <Pause className="size-5" /> : <Play className="size-5 translate-x-px" />}
                 </button>
                 <button type="button" className={iconBtn} aria-label={!overview && month >= hi ? wholeName : "Next month"} onClick={() => step(1)} disabled={overview}><SkipForward className="size-4" /></button>
-                <div className="min-w-0 flex-1 truncate pl-1 text-sm text-muted sm:hidden">{nowLabel}</div>
+                <div className="min-w-0 flex-1 pl-1 text-sm leading-snug text-muted sm:hidden">{nowLabel}</div>
                 {/* the scrubber: its own row on a phone */}
                 <div ref={setSlider} className="relative h-12 min-w-0 basis-full sm:ml-1 sm:flex-1 sm:basis-0">
                   <svg className="absolute top-0 h-7" style={{ left: `calc(8px - (100% - 16px) / ${2 * stops})`, width: "calc(100% - 16px)" }} viewBox={`0 0 ${stops} 28`} preserveAspectRatio="none" aria-hidden>
@@ -305,8 +319,16 @@ export default function GlobePage() {
                   </div>
                 </div>
               </div>
+              <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-muted">
+                <div role="group" aria-label="Speed of the journey" className="flex items-center gap-0.5">
+                  <span aria-hidden className="mr-1.5">Speed</span>
+                  {SPEEDS.map((v) => <button key={v} type="button" aria-pressed={speed === v} aria-label={`${v}× speed`} onClick={() => setSpeed(v)} className={cn("tab justify-center px-2.5 py-1 text-xs tabular-nums max-sm:min-h-11 max-sm:min-w-11", speed === v && "is-active")}>{v}×</button>)}
+                </div>
+                {use3d && <label className="inline-flex cursor-pointer items-center gap-2 max-sm:min-h-11"><input type="checkbox" checked={follow} onChange={(e) => setFollow(e.target.checked)} className="size-4 accent-[var(--accent)]" />The globe turns with the journey while it plays</label>}
+              </div>
               <p className="mt-2 text-xs leading-snug text-faint">
                 Bars: talks and letters per month (tallest {nf(activity.max)}). Journeys are read from where consecutive dated records were made; distances are great-circle lines between those places.
+                {overview && offJourney > 0 && <> {nf(offJourney)} of the {nf(points.length)} places shown {offJourney === 1 ? "is" : "are"} faint: something was recorded there, but the journey has no stay there{lens.active ? " in this period" : ""}. A stay is made of days, a day belongs to the place where the most was recorded on it, and a record without a full date belongs to no day.</>}
                 {failed === "webgl" && <> This device cannot draw the 3D globe, so the flat map is shown; everything else on the page works the same.</>}
                 {failed === "load" && <> The 3D globe could not be loaded, so the flat map is shown; reload the page to try again.</>}
               </p>

@@ -42,7 +42,7 @@ export const useDaysWhen = (enabled: boolean) => useIdx<Days>("days.json", enabl
    generator's own rule (scripts/build_graph.py: two people are tied when they speak in at least two talks), and a person
    stays in the network with at least three items, as the generator requires. With no duplicate files the result is the
    generated file, link for link. */
-const NODE_MIN_ITEMS = 3, LINK_MIN_W = 2;
+export const NODE_MIN_ITEMS = 3, LINK_MIN_W = 2;      // exported: a person's page offers "See in the network" by the same rule
 export function recordingNet(net: PeopleNet, lectures: LectureStub[]): PeopleNet {
   const known = new Set(net.nodes.map((n) => n.id));
   const recs = new Map<string, { sp: Set<string>; y: string | null }>();

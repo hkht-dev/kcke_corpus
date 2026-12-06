@@ -300,10 +300,12 @@ export function buildJourneys(c: Corpus): Journey[] {
   if (lastDay) {
     const from = isoOfDay(dayNum(`${+lastDay.slice(0, 4) - 1}${lastDay.slice(4)}`) + 1);
     const { stops: last12, left } = path(timed.filter((s) => inside(s, from, lastDay)));
+    const headings = new Set(last12.map(monthKey)).size;
     if (last12.length) out.push(journey({
       slug: "final-year", group: "time", family: "Periods", title: "The final year", unit: "month", chrono: true,
       blurb: `${talksAndLetters(last12)} from the last twelve months of the record, ${fmtRange(from, lastDay)}, in date order.`,
-      note: notes(`Every talk and letter dated within the twelve months that end with the last dated record (${fmtDay(lastDay)}).`, onceNote(left)),
+      note: notes(`Every talk and letter dated within the twelve months that end with the last dated record (${fmtDay(lastDay)}).`,
+        headings > 12 && `The twelve months begin and end inside a calendar month, so they stand under ${nf(headings)} month headings.`, onceNote(left)),
     }, last12, () => byMonth(last12)));
   }
 

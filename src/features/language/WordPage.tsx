@@ -18,6 +18,8 @@ const BOOK_ORDER = ["BG", "SB", "CC", "ISO", "NOI"];
  *  `b` — the verses per book, over ALL verses of the word — is written by newer builds of the index
  *  (scripts/build_index.py); without it the page can count books only among the verses listed. */
 type Entry = DictShard[string] & { b?: Record<string, number> };
+/** The index keeps the 12 most frequent meanings of a word (scripts/build_index.py: most_common(12)). */
+const MEANINGS_KEPT = 12;
 const versesWord = (n: number) => (n === 1 ? "verse" : "verses");
 /** A share for a reader: "23%", "<1%" for something that is there but rounds to nothing. */
 const pct = (part: number, whole: number) => { const p = (part / Math.max(1, whole)) * 100; return p > 0 && p < 0.5 ? "<1%" : `${Math.round(p)}%`; };
@@ -125,6 +127,7 @@ export default function WordPage() {
 
   const { w, e } = hit;
   const rest = Math.max(0, e.n - e.m.reduce((s, m) => s + m[1], 0));   // verses whose meaning is not among those listed
+  const cut = e.m.length >= MEANINGS_KEPT;                             // …because the index keeps only the most frequent
   const partial = e.v.length < e.n;                                    // not every verse of the word is listed
   const inBooks = books.rows.filter((b) => b.n > 0);
   const codes = inBooks.map((b) => b.book).join(" · ");
@@ -143,7 +146,7 @@ export default function WordPage() {
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Stat label="Verses" value={nf(e.n)} sub="whose word-for-word gives this word" />
-        <Stat label="Meanings" value={nf(e.m.length)} sub={rest > 0 ? `the most frequent; others in ${nf(rest)} ${versesWord(rest)}` : "distinct renderings"} />
+        <Stat label="Meanings" value={nf(e.m.length)} sub={rest > 0 && cut ? `the most frequent; others in ${nf(rest)} ${versesWord(rest)}` : "distinct renderings"} />
         <Stat label="Verses listed" value={nf(e.v.length)} sub={!partial ? "all of them" : e.b ? `of ${nf(e.n)}` : `of ${nf(e.n)}: the first in the order of the books`} />
         <Stat label="Books" value={books.complete ? nf(inBooks.length) : <>{nf(inBooks.length)}<span className="text-xl text-muted"> or more</span></>}
           sub={books.complete ? codes || "—" : `${codes} — counted in the ${nf(e.v.length)} verses listed`} />
@@ -170,7 +173,8 @@ export default function WordPage() {
               {rest > 0 && (
                 <li data-rest>
                   <div className="flex items-baseline justify-between gap-3">
-                    <span className="text-sm text-muted">Other meanings, not listed here</span>
+                    {/* fewer than the index keeps and still a remainder: verses whose word-for-word gives the word without a meaning */}
+                    <span className="text-sm text-muted">{cut ? "Other meanings, not listed here" : "No meaning given"}</span>
                     <span className="shrink-0 text-sm tabular-nums text-muted">{nf(rest)}<span className="ml-1.5 text-xs text-faint">{pct(rest, e.n)}</span></span>
                   </div>
                   <div className="mt-1 h-2 overflow-hidden rounded-full bg-raised" role="img" aria-label={`${nf(rest)} of ${nf(e.n)} ${versesWord(e.n)}`}>

@@ -1,22 +1,27 @@
 /* Songbook data layer: the contract of public/index/songs/** (scripts/build_songs.py), the raw song shape
-   (public/corpus/stage3/songs/SONG_*.json, never modified), typed hooks, route builders and the stanza parser. */
+   (public/corpus/stage3/songs/SONG_*.json, never modified), typed hooks, route builders and the reader's settings.
+   The text layer — the stanza parser, the word-for-word parts and the statements about whose English a page shows —
+   is ./parse: it has no imports, so a program can run it over the whole collection. Everything it exports is
+   exported here too. */
 import { useQuery, type UseQueryResult } from "@tanstack/react-query";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { getJSON, indexUrl, corpusUrl } from "@/lib/data";
-import { fold } from "@/lib/refs";
+import type { CanonLink, RawStanzaIndex, SongCanon, VerseAuthority } from "./parse";
+
+export * from "./parse";
 
 /* ---------- index contract ---------- */
 export interface SongStub {
   id: string;
-  t: string;                 // title (IAST)
+  t: string;                 // title (as the source spells it)
   th: string | null;         // Devanagari title
   a: string;                 // author as found (Latin part), "Unknown" when none is named
   aid: string | null;        // author id (authors.json), null = unknown
   books: string[];           // songbook work ids
   n: number;                 // stanzas
   wc: number;
-  first: string | null;      // first lyric line (IAST)
+  first: string | null;      // first sung line; an opening call ("hari he") carries the next line after " / "
   moods: string[];           // mood ids (moods.json)
   raga: string | null;       // rāga name (ragas.json)
   dup: string | null;        // content_duplicate_of
@@ -29,13 +34,16 @@ export interface SongIndex { total: number; stanzas: number; words: number; song
 export interface SongAuthor { id: string; name: string; nameHi?: string; songs: number; books: string[]; family: string; code: string; attributed: number }
 export interface SongBook { id: string; title: string; songs: [number | null, string][]; chapters: string[]; ch: number[] }
 export interface SongMood { id: string; name: string; nameHi: string | null; songs: number }
-export interface SongRaga { name: string; songs: number }
-export type SongCanon = Record<string, string | null>;
+export interface SongRaga { id?: string; name: string; songs: number }
+/** purports.json — the talks of Śrīla Prabhupāda whose own title names a song (reviewed table in build_songs.py). */
+export interface SongTalk { t: string; d: string | null; loc: string | null; songs: [string, number][] }   // [song id, stanza the talk is about | 0]
+export interface SongPurports { talks: Record<string, SongTalk>; twins: Record<string, string>; songs: Record<string, { t: string; talks: string[] }> }
+/** by_verse.json — verse id → the stanzas that are, or stand for, that verse: [index into songs, stanza, "b" | "l" | "t"]. */
+export interface SongsByVerse { songs: [string, string][]; verses: Record<string, [number, number, "b" | "l" | "t"][]> }
 export const UNKNOWN_AUTHOR = "UNKNOWN";
+export const OTHER_SONGS = "SONGBK_OTHER_SONGS";   // "Other Songs (not in a songbook)": a list, not a book
 
 /* ---------- raw song file (only the fields the UI uses) ---------- */
-export interface CanonLink { unit_id: string; match: "both" | "lyric" | "translation" | string }
-export interface RawStanzaIndex { stanza_id: string; stanza_number: number; stanza_class: string; canonical_links: CanonLink[]; extracted: boolean; words: number; lyric_is_english?: boolean }
 export interface SongMembership { work_id: string; song_number: number | null; book_title: string; chapter: string | null }
 export interface AuthorityProfile {
   authority_code?: string; authority_family?: string; registry_family?: string; verification_status?: string; siddhanta_weight?: string;
@@ -56,6 +64,7 @@ export interface RawSong {
   source_paths?: Record<string, string>;
   [k: string]: unknown;
 }
+export type { CanonLink, RawStanzaIndex, SongCanon, VerseAuthority };
 
 /* ---------- hooks ---------- */
 function useSongsJSON<R>(key: string, url: string | null): UseQueryResult<R> {
@@ -67,6 +76,10 @@ export const useSongBooks = () => useSongsJSON<SongBook[]>("books", indexUrl("so
 export const useSongMoods = () => useSongsJSON<SongMood[]>("moods", indexUrl("songs/moods.json"));
 export const useSongRagas = () => useSongsJSON<SongRaga[]>("ragas", indexUrl("songs/ragas.json"));
 export const useSongCanon = (enabled: boolean) => useSongsJSON<SongCanon>("canon", enabled ? indexUrl("songs/canon.json") : null);
+/** Whose translation each linked verse file holds (the verse file's own authority profile). */
+export const useVerseAuthority = (enabled: boolean) => useSongsJSON<VerseAuthority>("verse-authority", enabled ? indexUrl("songs/verse_authority.json") : null);
+export const useSongPurports = (enabled = true) => useSongsJSON<SongPurports>("purports", enabled ? indexUrl("songs/purports.json") : null);
+export const useSongsByVerse = (enabled = true) => useSongsJSON<SongsByVerse>("by-verse", enabled ? indexUrl("songs/by_verse.json") : null);
 export const songRawPath = (id: string) => `songs/${id}.json`;
 export const useSong = (id?: string | null) => useSongsJSON<RawSong>(`raw:${id}`, id ? corpusUrl(songRawPath(id)) : null);
 
@@ -76,28 +89,39 @@ export const songTo = {
   song: (id: string, book?: string | null, stanza?: number | null) => `/songs/${id}${book ? `?book=${encodeURIComponent(book)}` : ""}${stanza ? `#st${stanza}` : ""}`,
   book: (id: string) => `/songs/books/${id}`,
   author: (id: string | null) => `/songs/authors/${id ?? UNKNOWN_AUTHOR}`,
+  ragas: () => "/songs/ragas",
+  raga: (id: string) => `/songs/ragas/${encodeURIComponent(id)}`,
+  mood: (id: string) => `/songs/moods/${encodeURIComponent(id)}`,
 };
+/** The id of a rāga page: the slug the generator writes; the same slug made here for an index written before it. */
+export const ragaId = (r: SongRaga) => r.id ?? r.name.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
-/* ---------- reading preferences (kept on this device) ---------- */
+/* ---------- the reader's settings (kept on this device) ---------- */
 export type SongView = "both" | "lyrics" | "translation";
-interface SongPrefs { view: SongView; setView: (v: SongView) => void; wfw: boolean; setWfw: (b: boolean) => void; singScale: number; setSingScale: (n: number) => void }
+export const SING_SCALE = { min: 0.7, max: 1.8, step: 0.1 } as const;
+export const SING_TEMPO = { min: 1, max: 9 } as const;
+const within = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
+interface SongPrefs {
+  view: SongView; setView: (v: SongView) => void;
+  wfw: boolean; setWfw: (b: boolean) => void;
+  singScale: number; setSingScale: (n: number) => void;
+  /** sing-along: how fast the page moves by itself (1 slow … 9 fast) */
+  singTempo: number; setSingTempo: (n: number) => void;
+  /** sing-along: the English of each stanza in small print under the lyric */
+  singEnglish: boolean; setSingEnglish: (b: boolean) => void;
+  /** sing-along: the refrain (the first stanza) written out again after every stanza */
+  singRepeat: boolean; setSingRepeat: (b: boolean) => void;
+}
 export const useSongPrefs = create<SongPrefs>()(persist((set) => ({
   view: "both", setView: (view) => set({ view }),
   wfw: false, setWfw: (wfw) => set({ wfw }),
-  singScale: 1, setSingScale: (n) => set({ singScale: Math.min(1.8, Math.max(0.7, Math.round(n * 10) / 10)) }),
+  singScale: 1, setSingScale: (n) => set({ singScale: within(Math.round(n * 10) / 10, SING_SCALE.min, SING_SCALE.max) }),
+  singTempo: 4, setSingTempo: (n) => set({ singTempo: within(Math.round(n), SING_TEMPO.min, SING_TEMPO.max) }),
+  singEnglish: false, setSingEnglish: (singEnglish) => set({ singEnglish }),
+  singRepeat: false, setSingRepeat: (singRepeat) => set({ singRepeat }),
 }), { name: "vani-songs" }));
 
-/* ---------- text helpers ---------- */
-/** Search key: diacritics folded, punctuation dropped — "Kṛṣṇa-nāma" and "krsna nama" meet. */
-export const searchKey = (s: string) => fold(s).replace(/[^a-z0-9ऀ-ॿ]+/g, " ").trim();
-/** Sort key: folded, leading punctuation skipped (same as build_songs.py). */
-export const sortKey = (s: string) => fold(s).replace(/^[^a-z0-9]+/, "") || fold(s);
-/** First a–z letter of the folded text, "_" when there is none (same as the firstlines shards). */
-export const songLetter = (s: string) => fold(s).match(/[a-z]/)?.[0] ?? "_";
-/** The source escapes markdown punctuation (\| \* \`); a literal asterisk must not turn into emphasis. */
-export const unescapeSource = (s: string) => s.replace(/\\(.)/g, (_, c: string) => (c === "*" ? "∗" : c));
-export const humanize = (s: string | undefined | null) => (s ?? "").replace(/_/g, " ").trim();
-
+/* ---------- names and plain words ---------- */
 export const FAMILY_LABEL: Record<string, string> = {
   PRABHUPADA: "Śrīla Prabhupāda", GAUDIYA_ACHARYA: "Gauḍīya ācāryas", SCRIPTURE: "Scripture and its speakers",
   OTHER_SAMPRADAYA: "Ācāryas of other sampradāyas", DEVOTIONAL_POET: "Devotional poets", MODERN_DEVOTEE: "Modern devotees",
@@ -110,100 +134,35 @@ export const FAMILY_ONE: Record<string, string> = {
 };
 export const FAMILY_ORDER = ["PRABHUPADA", "GAUDIYA_ACHARYA", "SCRIPTURE", "OTHER_SAMPRADAYA", "DEVOTIONAL_POET", "MODERN_DEVOTEE", "UNIDENTIFIED", "UNKNOWN"];
 
-/** "Name · देवनागरी (attributed)" → parts. */
-export function splitBilingual(s: string | null | undefined): { name: string; hi: string | null; attributed: boolean } {
-  const raw = (s ?? "").replace(/\s+/g, " ").trim();
-  const attributed = /\(attributed\)\s*$/i.test(raw);
-  const parts = raw.replace(/\s*\(attributed\)\s*$/i, "").split(" · ").map((p) => p.trim()).filter(Boolean);
-  const deva = parts.filter((p) => /[ऀ-ॿ]/.test(p));
-  const latin = parts.filter((p) => !/[ऀ-ॿ]/.test(p));
-  return { name: latin.join(" · ") || raw, hi: deva.join(" · ") || null, attributed };
-}
+/** The site's own name for an author (docs/DESIGN_RULES.md, Names: always "Śrīla Prabhupāda"). The source file is not
+ *  touched; the name as the source spells it stays on the author's page and in every search. */
+const SITE_NAME: Record<string, string> = { AUTH_A_C_BHAKTIVEDANTA_SWAMI_PRABHUPADA: "Śrīla Prabhupāda" };
+export const authorName = (aid: string | null | undefined, asFound: string) => (aid && SITE_NAME[aid]) || asFound;
+export const hasSiteName = (aid: string | null | undefined) => !!aid && aid in SITE_NAME;
 
-/* ---------- stanza parser ---------- */
-export type LyricKind = "line" | "refrain" | "label" | "cite";
-export interface LyricLine { kind: LyricKind; parts: string[] }  // parts = half-lines (the source separates them with wide gaps)
-export interface Stanza {
-  n: number;
-  headNote: string | null;        // bracketed remark on the "Stanza N — [...]" line
-  lyric: LyricLine[];
-  lyricNote: string | null;       // e.g. "the author's own English"
-  wordForWord: string | null;
-  translation: string[];          // paragraphs
-  extended: string[];
-  note: string[];
-  links: CanonLink[];
-  cls: string;                    // stanza_class of the index (OWN, CANONICAL_FULL, …)
-  repeatOf: number | null;        // an earlier stanza with the same lyric
-  sameAs: string | null;          // "identical text to SONG_X" → X
-}
-const HDR = /^Stanza (\d+)(?:\s+—\s+\[(.*)\])?\s*$/;
-const LABEL = /^(Lyric|Word for word|Translation|Extended translation|Note)(?:\s*\(([^)\n]*)\))?:[ \t]*(.*)$/;
-const REFRAIN_LABEL = /^\(((?:first|second|third|fourth)\s+)?refrain\)$/i;
-const CITE_LINE = /^\((?:ŚB|SB|Bg\.?|BG|Cc\.?|CC)\s[^)]*\)$/;
+/** The grades of the source's authority profiles, in plain words (the code itself stays in the badge beside them).
+ *  A grade that is not in these tables is shown as the source writes it, underscores as blanks. */
+const WEIGHT_WORDS: Record<string, string> = {
+  primary_composition: "A composition of Śrīla Prabhupāda himself",
+  sastra_through_prabhupada_context: "Scripture, to be read in the context Śrīla Prabhupāda gives",
+  acharya_reference_expert_review: "The words of an ācārya: a reference, for expert review",
+  comparative_reference: "A reference for comparison",
+  devotional_cultural_support: "Devotional poetry: a cultural support",
+  secondary_explanatory: "A secondary, explanatory source",
+  reference_only_author_unknown: "For reference only: the author is not known",
+  reference_only_author_unidentified: "For reference only: the author is named but not identified",
+  reference_only: "For reference only",
+};
+const VERIFICATION_WORDS: Record<string, string> = {
+  verified: "the attribution is verified",
+  unverified: "the attribution is not verified yet",
+  needs_source_check: "the attribution still needs a check against the source",
+};
+const plain = (table: Record<string, string>, code: string | undefined | null) => (code ? table[code] ?? code.replace(/_/g, " ").trim() : "");
+export const weightWords = (code: string | undefined | null) => plain(WEIGHT_WORDS, code);
+export const verificationWords = (code: string | undefined | null) => plain(VERIFICATION_WORDS, code);
 
-const paragraphs = (lines: string[]) => lines.join("\n").split(/\n\s*\n/).map((p) => p.replace(/\s*\n\s*/g, " ").trim()).filter(Boolean);
-
-function lyricLines(lines: string[]): LyricLine[] {
-  const out: LyricLine[] = []; let inRefrain = false;
-  for (const raw of lines) {
-    const line = raw.trim();
-    if (!line) continue;
-    const lab = line.match(REFRAIN_LABEL);
-    if (lab) { inRefrain = true; out.push({ kind: "label", parts: [`${lab[1] ? `${lab[1].trim()[0].toUpperCase()}${lab[1].trim().slice(1).toLowerCase()} r` : "R"}efrain`] }); continue; }
-    if (CITE_LINE.test(line)) { out.push({ kind: "cite", parts: [line.replace(/^\(ŚB/, "(SB")] }); continue; }
-    const parts = line.split(/\s{3,}|\t+/).map((p) => p.trim()).filter(Boolean);
-    out.push({ kind: inRefrain || /^\(.*\)$/.test(line) ? "refrain" : "line", parts });
-  }
-  return out;
-}
-
-export function parseSong(text: string, index: RawStanzaIndex[] = []): Stanza[] {
-  const byNum = new Map(index.map((s) => [s.stanza_number, s]));
-  const stanzas: Stanza[] = [];
-  type Sec = "lyric" | "wfw" | "tr" | "ext" | "note";
-  let cur: { n: number; head: string | null; lyricNote: string | null; secs: Record<Sec, string[]> } | null = null;
-  let sec: Sec | null = null;
-  const seen = new Map<string, number>();
-  const flush = () => {
-    if (!cur) return;
-    const meta = byNum.get(cur.n);
-    const lyric = lyricLines(cur.secs.lyric);
-    const key = lyric.filter((l) => l.kind !== "label" && l.kind !== "cite").map((l) => fold(l.parts.join(" ")).replace(/[^a-z0-9]+/g, " ").trim()).join("|");
-    let repeatOf: number | null = null;
-    if (key.length > 8) { if (seen.has(key)) repeatOf = seen.get(key)!; else seen.set(key, cur.n); }
-    stanzas.push({
-      n: cur.n, headNote: cur.head, lyric, lyricNote: cur.lyricNote,
-      wordForWord: cur.secs.wfw.join(" ").replace(/\s+/g, " ").trim() || null,
-      translation: paragraphs(cur.secs.tr), extended: paragraphs(cur.secs.ext), note: paragraphs(cur.secs.note),
-      links: meta?.canonical_links ?? [], cls: meta?.stanza_class ?? "OWN", repeatOf,
-      sameAs: cur.head?.match(/identical text to (SONG_[A-Z0-9_]+)/)?.[1] ?? null,
-    });
-  };
-  for (const rawLine of unescapeSource(text.replace(/\r/g, "")).split("\n")) {
-    const h = rawLine.match(HDR);
-    if (h) {
-      flush();
-      cur = { n: Number(h[1]), head: h[2] ?? null, lyricNote: null, secs: { lyric: [], wfw: [], tr: [], ext: [], note: [] } };
-      sec = null;
-      continue;
-    }
-    if (!cur) continue;
-    const m = rawLine.match(LABEL);
-    if (m) {
-      sec = m[1] === "Lyric" ? "lyric" : m[1] === "Word for word" ? "wfw" : m[1] === "Translation" ? "tr" : m[1] === "Extended translation" ? "ext" : "note";
-      if (sec === "lyric" && m[2]) cur.lyricNote = m[2];
-      if (m[3]) cur.secs[sec].push(m[3]);
-      continue;
-    }
-    if (sec) cur.secs[sec].push(rawLine);
-  }
-  flush();
-  return stanzas;
-}
-export const stanzaHasText = (s: Stanza) => s.lyric.length > 0 || s.translation.length > 0;
-
-/** "term—gloss; term—gloss" → pairs (gloss is null when the source did not use the long dash). */
+/** "term—gloss; term—gloss" → pairs. Kept for callers of the first songs page; the page itself uses wfwParts (./parse). */
 export function wordPairs(wfw: string): [string, string | null][] {
   return wfw.split(/;\s*/).map((p) => p.trim()).filter(Boolean).map((p) => {
     const i = p.indexOf("—");

@@ -10,9 +10,9 @@
      · what the page adds — which line is a refrain, where a word ends and its meaning begins — is styling only. */
 
 /** Diacritics off, lower case (the same as `fold` in src/lib/refs.ts). */
-export const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+export const fold = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 /** Search key: diacritics folded, punctuation dropped — "Kṛṣṇa-nāma" and "krsna nama" meet. */
-export const searchKey = (s: string) => fold(s).replace(/[^a-z0-9ऀ-ॿ]+/g, " ").trim();
+export const searchKey = (s: string) => fold(s).replace(/[^a-z0-9\u0900-\u097f]+/g, " ").trim();
 /** Sort key: folded, leading punctuation skipped (same as build_songs.py). */
 export const sortKey = (s: string) => fold(s).replace(/^[^a-z0-9]+/, "") || fold(s);
 /** First a–z letter of the folded text, "_" when there is none. */
@@ -26,8 +26,8 @@ export function splitBilingual(s: string | null | undefined): { name: string; hi
   const raw = (s ?? "").replace(/\s+/g, " ").trim();
   const attributed = /\(attributed\)\s*$/i.test(raw);
   const parts = raw.replace(/\s*\(attributed\)\s*$/i, "").split(" · ").map((p) => p.trim()).filter(Boolean);
-  const deva = parts.filter((p) => /[ऀ-ॿ]/.test(p));
-  const latin = parts.filter((p) => !/[ऀ-ॿ]/.test(p));
+  const deva = parts.filter((p) => /[\u0900-\u097f]/.test(p));
+  const latin = parts.filter((p) => !/[\u0900-\u097f]/.test(p));
   return { name: latin.join(" · ") || raw, hi: deva.join(" · ") || null, attributed };
 }
 
@@ -83,7 +83,7 @@ function citeRef(book: string, rest: string): string | null {
 
 const paragraphs = (lines: string[]) => lines.join("\n").split(/\n\s*\n/).map((p) => p.replace(/\s*\n\s*/g, " ").trim()).filter(Boolean);
 /** What two lyric lines are compared by: letters and figures only. */
-const lineKey = (s: string) => fold(s).replace(/[^a-z0-9ऀ-ॿ]+/g, " ").trim();
+const lineKey = (s: string) => fold(s).replace(/[^a-z0-9\u0900-\u097f]+/g, " ").trim();
 
 interface DraftLine extends LyricLine { bracket?: boolean }
 function lyricLines(lines: string[]): DraftLine[] {
@@ -155,6 +155,8 @@ export function parseSong(text: string, index: RawStanzaIndex[] = []): Stanza[] 
   return stanzas;
 }
 export const stanzaHasText = (s: Stanza) => s.lyric.length > 0 || s.translation.length > 0;
+/** The list that resolves verse ids (canon.json) is needed: a stanza links a verse, or a lyric names one on a line of its own. */
+export const needsCanon = (stanzas: Stanza[]) => stanzas.some((s) => s.links.length > 0 || s.lyric.some((l) => !!l.ref));
 
 /* ---------- word for word ---------- */
 /** One "word — meaning" part of a word-for-word line. term + sep + gloss + tail is the text of the file, character for

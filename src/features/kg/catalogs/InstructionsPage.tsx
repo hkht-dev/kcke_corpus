@@ -89,7 +89,8 @@ export default function InstructionsPage() {
   const [params] = useSearchParams();
   const app = params.get("dom") ?? "";
   const extra = useMemo(() => ({ sig: app, keys: ["dom"], test: app ? (r: Row) => xkeys(r).includes(app) : () => true }), [app]);
-  const ex = useExplorer("instructions", { extra });
+  // this page groups the whole catalogue by area of application and gives each area its figure: every domain is read
+  const ex = useExplorer("instructions", { extra, all: true });
   const apps = useMemo(() => tallyExtra(ex.loaded.rows), [ex.loaded.rows]);
   const list = ex.view.list;
 
