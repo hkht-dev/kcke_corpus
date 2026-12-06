@@ -61,9 +61,10 @@ collection (step 4 below).
      (`scripts/mirror_tool.py`) as "mirror" or "skip" (today: stage 3 `verses`, `lectures`, `letters`, `other_texts`,
      `songs`; stage 4 the four `kg_extracted_*` folders; nothing under "skip"). An unknown one — a new kind of
      content, for example the books about Śrīla Prabhupāda by other authors that upstream prepares under
-     `data/stage3/pastimes` — stops the run before anything is copied (exit 2), for every stage of the run. Adding it is the owner's decision (whether it belongs in
-     the library, who may read it, how it is labelled); `sync_corpus.sh` deliberately has no switch that bypasses the
-     list. A known folder that is gone upstream is only warned about; the deletion limits below decide.
+     `data/stage3/pastimes` — stops the run before anything is copied (exit 2), for every stage of the run. Adding it
+     is the owner's decision (whether it belongs in the library, who may read it, how it is labelled);
+     `sync_corpus.sh` deliberately has no switch that bypasses the list. A known folder that is gone upstream is only
+     warned about; the deletion limits below decide.
    * Files in the mirror that upstream does not have are deleted only if this tool mirrored them earlier (they are in
      the published SHA-256 list). Anything else — a stray note, a `_scratch/` folder — stops the run with the list of
      unknown files; `PRUNE_UNKNOWN=1` deletes them.
@@ -137,22 +138,23 @@ mirror is redirected.
   6 Dec (stage 3 at 07:52, files unchanged; stage 4 at 08:03, 44 letter files added).
 * `SHA256SUMS.txt` / `stage4.SHA256SUMS.txt`: `sha256sum` format, `<hex>  <path relative to the mirror>`, sorted by
   path. `cd data/stage4 && sha256sum -c ../stage4.SHA256SUMS.txt` works. `scripts/verify_mirror.py` also checks that
-  a record's `files` equals the number of lines of its list, and `verified` (out of step = an interrupted sync: run it
-  again).
+  a record's `files` equals the number of lines of its list and that it is marked `verified` (out of step = an
+  interrupted sync: run it again).
 * `changelog.json` (stage 3) and `changelog_stage4.json` (stage 4) in `public/index/`: lists of `SyncEntry`; the
   detail files in `public/index/changes/`.
 * `data/stage4_quarantine.json`: `{about, stage, path, commit, commitDate, files: [{path, folder, file, bytes, gitBlob,
-  reason}], notes, writtenAt}` — 19 files on 6 Dec, with the folder's own note; `build_coverage.py` reads it (which
-  stage 4 files count as held back upstream).
+  reason}], notes, writtenAt}` — on 6 Dec 19 JSON files and the folder's own note (20 files, 2,322,011 bytes, as
+  `excludedFolders` says); `build_coverage.py` reads it (which stage 4 files count as held back upstream).
 * `public/index/privacy.json`: `{schema, about, kinds, stages: {stage3, stage4}, hideKeys}`; per stage the last full
-  scan and the last arrivals (`byKind`, `byKey` with files and different values, `hide`) — never a value. On 6 Dec
-  stage 3 has no case; stage 4 has e-mail addresses in 378 files (2 different) under
-  `source_record.input_file_trace.input_file_supplied_by` and one user folder in 7,727 files under
-  `extraction_metadata.extraction_cli_version`, both accepted for now in `scripts/privacy_allow.json` ("to be confirmed
-  by the owner"). No page reads the report yet: the raw-file viewer withholds e-mail addresses by its own rules
-  (`src/features/pipeline/redact.ts`).
+  scan and the last arrivals (`byKind`, `byKey` with files and different values, `hide`) — never a value. Full scans of
+  6 Dec: stage 3 (32,705 files) no case; stage 4 (50,977 files) e-mail addresses in 378 files (2 different) under
+  `source_record.input_file_trace.input_file_supplied_by`, a local path naming one user account in 7,727 files under
+  `extraction_metadata.extraction_cli_version` — both accepted for now in `scripts/privacy_allow.json`, "to be
+  confirmed by the owner" — and storage addresses in 20,301 files (infrastructure, reported only). The 44 letter files
+  of 08:03 brought the same user folder, nothing new. No page reads the report yet: the raw-file viewer withholds
+  e-mail addresses by its own rules (`src/features/pipeline/redact.ts`).
 
-### Measured (4 cores)
+### Measured (4 cores, 5 Dec 2026, before the privacy check and the known-collections check existed)
 
 | Run | Time | Downloaded |
 | --- | --- | --- |
@@ -172,30 +174,54 @@ identical to the committed mirror.
 
 | order | script | reads | writes |
 | --- | --- | --- | --- |
-| index | `build_index.py` | stage-3 mirror, `SOURCE.json` | its own files in `public/index/` |
+| index | `build_index.py` | stage-3 mirror, `SOURCE.json`, the reviewed lists it names (`scripts/overrides/`: `authorship.json`, `chapter_titles.json`, `source_errata.json`) | its own files in `public/index/` |
 | songs | `build_songs.py` | stage-3 mirror: `songs/` | `public/index/songs/` |
 | graph | `build_graph.py --index` | `public/index` (xref, lectures, letters, people, places) | `public/index/related/`, `network/` |
-| coverage | `build_coverage.py --stage3 --stage4 --out --commit` | both mirrors | `public/index/stage4/` |
-| kg | `build_kg.py --src data/stage4 --out --index --corpus` | stage-4 mirror, stage-3 mirror (the talk transcripts, for `asked/`), `public/index` (every label, date and place) | `public/kg/` |
+| coverage | `build_coverage.py --stage3 --stage4 --out --commit` | both mirrors, `data/stage4_quarantine.json`; then checked by `validate_coverage.py` | `public/index/stage4/` |
+| kg | `build_kg.py --src data/stage4 --out --index --corpus` | stage-4 mirror, stage-3 mirror (the talk transcripts, for `asked/`), `public/index` (every label, date and place), its reviewed lists (`asked.json`, `authorship.json`, `concept_merges.json`) | `public/kg/` |
 | search | `node build_search.mjs` | stage-3 mirror | `public/pagefind/` |
-| sem | `sem/build_sem.py --out public/index/sem` | stage-3 mirror, `public/index` (lists, contents, xref), the question lists of `public/kg` (evaluation only) | `public/index/sem/` |
+| sem | `sem/build_sem.py --out public/index/sem` | stage-3 mirror, `public/index` (lists, contents, xref), the kept model `scripts/sem/model/`, the question lists of `public/kg` (evaluation only) | `public/index/sem/` |
+| kgcensus | `kg/raw_census.py --src data/stage4` | stage-4 mirror (what the raw files hold that the digest leaves out) | `scripts/kg/raw_census.json` |
+| kgdoc | `kg/pipeline_doc.py --out public/kg` | `public/kg/build_report.json`, `raw_census.json`, `data/SOURCE_stage4.json` | `docs/KG_PIPELINE.md` (generated: never edit it by hand) |
 
-A builder runs when its **key** changed: the SHA-256 of its script and of the checksum list(s) of the mirror(s) it reads
-(for `songs` only the `songs/` lines; `kg` both mirrors; `index` also the recorded source commit, so that
-`manifest.json` always names it; `coverage` also the stage 4 commit), plus the script of each builder it runs after
-(`graph`, `kg` and `sem` run after `index`). The key of the last successful run is stored in
-`public/index/build_state.json`, which is committed together with the generated files — a fresh checkout knows what is
-up to date. A builder also runs when its output folder is missing, and is skipped when its script does not exist.
-So: a letter changes → index, graph, coverage, kg, search, sem; a stage-4 file changes → coverage, kg; a song changes →
-all seven (each reads stage 3; `songs` only its `songs/` lines); nothing changes → nothing runs. A new `public/kg` alone does not re-run
-`sem` (its key does not include the digest).
+A builder runs when its **key** changed: the SHA-256 of its script; of the checksum list(s) of the mirror(s) it reads
+(for `songs` only the `songs/` lines; `coverage` and `kg` both mirrors; `kgcensus` stage 4); of the reviewed lists in
+`scripts/overrides/` that its script names, or that `build_index.py` names when it is built from the index (`kg`,
+`sem`) — a list that only another generator reads changes nothing here; for `index` also the recorded source commit,
+so that `manifest.json` always names it; for `coverage` also the stage 4 commit and the quarantine record; for `kgdoc`
+the key of `kg` and the census file; plus the script of each builder it runs after (`graph`, `kg` and `sem` after
+`index`; `kgcensus` after `kg`; `kgdoc` after both). The key of the last successful run is stored in
+`public/index/build_state.json` with `from` (the mirror commits its files are made from) and `check` (what its check
+said) — no time of day; the file is committed together with the generated files, so a fresh checkout knows what is up
+to date. When each builder ran and how long it took is printed and appended to `build_all.log` at the top of the
+checkout (git-ignored). A builder also runs when its output is missing, and is skipped when its script does not exist.
+So: a letter changes → index, graph, coverage, kg, search, sem, kgdoc; a stage-4 file changes → coverage, kg,
+kgcensus, kgdoc; a song changes → every builder but kgcensus (each reads stage 3; `songs` only its `songs/` lines); a
+reviewed list of the index changes → index, kg, sem, kgdoc; nothing changes → nothing runs. A new `public/kg` alone does
+not re-run `sem` (its key does not include the digest).
 
-`sem` needs `numpy scipy gensim scikit-learn umap-learn snowballstemmer`; without them it prints "missing …", leaves
-its files alone and exits 0 (so the scheduled workflow, which does not install them, is not blocked — `docs/SEM_NOTES.md`
-§3.5). `SEM_WORK=<folder>` keeps its intermediate files between runs.
+A build that did not happen is never recorded as done:
+* a builder that cannot do its work on this machine is "skipped — still stale" and stays stale in `--check` and
+  `--list`: `sem` without its Python packages, and `kgcensus` / `kgdoc` on GitHub Actions, where the sync commits
+  `public/` and `data/` only (`BUILD_DOCS=1` lets them run there);
+* a builder that ran while a builder it is built from was stale and not part of the run (`--only sem` with a stale
+  index) has written its files but is not recorded: it runs again after the other one (`kgcensus` and `kgdoc`, which
+  write into the checkout itself, do not run at all then);
+* a builder whose script, the script of a builder it is built from, or a reviewed list it reads was edited while it
+  ran is not recorded;
+* `coverage` is recorded only when its check (`scripts/validate_coverage.py`) passes; a failed check stops the build
+  like a failed builder.
+
+`sem` needs `numpy scipy gensim scikit-learn umap-learn snowballstemmer` (the versions of `docs/SEM_NOTES.md` §3.1; the
+sync workflow installs them). Without them `build_all.py` does not start it, and the script itself exits 3 ("skipped")
+when one is missing: either way nothing is written and nothing recorded. It reuses the trained word vectors kept in
+`scripts/sem/model/` (≈ 3–5 minutes; training anew, `--retrain`, about 8 more) and keeps its intermediate files in a
+temporary folder, or in `SEM_WORK=<folder>` between runs. Run it after `index` (`build_all.py` orders it so).
 
 `--only a,b`, `--skip a,b`, `--force`, `--check` (exit 10 when something is stale), `--list`,
-`--mark kg,search` (record a builder as up to date without running it, e.g. after running it by hand).
+`--mark kg,search` (record a builder as up to date without running it, e.g. after running it by hand), `--verify`
+(rebuild beside the committed data in a scratch copy and compare file by file; exit 11 when a file differs; default
+index, songs, graph, coverage; `--keep` leaves the copy for a look).
 
 `build_index.py` deletes nothing in `public/index/` except files it wrote itself in an earlier run and no longer
 writes (the list is kept in `build_report.json → ownFiles`). Folders of other builders are never touched.

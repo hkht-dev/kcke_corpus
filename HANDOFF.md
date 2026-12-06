@@ -369,7 +369,7 @@ when lock-server's second run has handed back (same folder; the lock-suite check
    shared-text's scratch check `routes_check.mjs` into `scripts/qa/` (A10a-19); framer-motion still
    loaded on every page by `Layout.tsx` (shell-header) and `highlights/SelectionToolbar.tsx` (highlights); sync's
    A8b-24 needs `hideKeys` blanked in pipeline's `RawJson.tsx` and the owner's word on the two accepted privacy
-   cases (§8 item 14).
+   cases (§8 item 14); search (handed back 08:25): remove `phoneKnown` "search" from `scripts/qa/design_routes.cjs`.
 8. Coordinator's decision on talks-ui's A10b-02: the menu group "Listen & Letters" becomes "Talks & Letters" (short
    "Talks") — nothing on the site plays a recording (the talk page names the recording in the archive). Change
    `src/components/shell/nav.ts:33` (shell-header) and the flow `scripts/qa/flows/audit-design-css.mjs:52–53`

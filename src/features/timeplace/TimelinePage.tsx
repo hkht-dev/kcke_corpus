@@ -20,6 +20,7 @@ import {
   DAY, DateJump, KEY_DATES, LANES, LetterRow, NOTE_MAX_WORDS, REGIONS, REGION_EDGE, TOUCH, TalkRow, Toggle, VirtualList, alpha, distanceKm, fmtRange, iconBtn, isIso, isoToMs, laneOfCat, msToIso,
   partialDate, partialSpan, readTranscriptNote, regionOf, regionPaint, useMedia, useRecordings, useSize, useStays, useThemeColors, type KeyDate as KeyDateBase,
 } from "./shared";
+import { periodPath } from "./period";
 
 const FULL: [number, number] = [Date.UTC(1947, 0, 1), Date.UTC(1978, 0, 1)];
 const MIN_SPAN = DAY;                                  // one day can fill the chart

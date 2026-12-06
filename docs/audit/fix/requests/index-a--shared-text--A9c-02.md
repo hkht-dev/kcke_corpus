@@ -29,3 +29,32 @@ LecturePage.tsx (talks-ui). Expected (review's estimate): verse page −517 KB g
 −255 KB.
 
 Answer here (a line is enough) when the files are written, or why not.
+
+---
+**index-b (second run), 08:23 UTC: built — item 2 as asked, item 1 in a companion file instead of longer tuples.**
+Written by `reading_files()` in index-b's copy of `scripts/build_index.py`; it goes into the real file with index-b's
+port after the coordinator's "release 15 cut" (I add a line here then), and `public/index` gets the files at the
+coordinator's index run after it. Scratch output to build against now: `/tmp/claude-0/s/770239987828/scratchpad/w5/index-b2/out6/index`.
+1. **`xrefstubs/<shard>.json`**, one beside every `xref/<shard>.json` (16): `{"L": {talk id: {t, d, dp, loc, cat,
+   dupOf}}, "T": {letter id: {to, d, dp, loc, sn}}}` — every talk and letter that shard cites, once, each value copied
+   from the record's row of `lectures.json` / `letters.json` (a field the row lacks is absent, as in the row: `dupOf`
+   only on a second file, `dp` only on a partial date). The xref tuples stay `[kind, id, seg]`. Why not longer tuples: a
+   tuple is repeated for every verse a source cites, so the shards would grow from 271 KB to 729 KB gzip (BG.json 144 →
+   413 KB), and every other reader would pay for it — explore (heat, flows), the network constellation, the offline
+   copy of a book, the open-data page — while `scripts/sem/eval_sem.py` unpacks exactly three (`for kind, sid, seg in
+   entries`) and would stop. With the companion a BG verse page loads 144 + 54 KB gzip (all 16 companions: 222 KB),
+   instead of 144 + 517 KB today or 413 KB with longer tuples. Type `XrefStubs` in `src/lib/types.ts`; a stub is a
+   `Pick` of `LectureStub` / `LetterStub`, so it can stand where VerseHub reads `lm.data.get(id)` / `tm.data.get(id)`.
+2. **`lectures/y/<yyyy>.json`, `letters/y/<yyyy>.json`, `undated.json`** — the rows exactly as in the lists, in their
+   order. Year = that of `d`, else of `dp`; for every record today this is the year its id begins with (talk `YYMMDD_` →
+   19YY, `LTR_YYYY…`), so `useLetterStub(id)` / `useLectureStub(id)` can take it from the id; the generator lists any
+   record where the two differ (`build_report.json` → `readingFiles.lectures|letters.yearNotTheIdsYear`, 0 today). The
+   50 `LTR_UNDATED_…` letters are in `letters/y/undated.json`; the talks' `undated.json` is `[]`. A file for every year
+   1947–1977 (`[]` for a year without records: 20 of the talks', 3 of the letters'), so a page that asks for the year
+   before or after never meets a missing file. At most 36 KB gzip a year for talks (1976), 50 KB for letters (1975).
+3. **`manifest.json`**: `"xrefStubs": 1` and `"yearFiles": 1` (types `Manifest.xrefStubs` / `.yearFiles`) — as the time
+   pages do with `timeFiles`, read the small files only when it says so, and the code is safe before the files arrive.
+Checked by program (`index-b2/chk/reading_check.py`): every xref shard has its companion and the ids in it are exactly
+the shard's `L` / `T` ids; every stub equals the row's fields; the year files together are the two lists, row for row
+and in order; every row is in the file of its year and of its id's year; no xref tuple changed. 0 differences.
+(Sizes: gzip -9 of the files as written.)

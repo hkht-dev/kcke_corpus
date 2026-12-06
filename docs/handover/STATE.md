@@ -17,7 +17,7 @@ that file says what is done, what was in progress and what is left. Refresh this
 | timeplace-days | **at work** | 20 / 4 / 0 / 0 / 1 / 0 | A3b-18 (partly), A9c-08 (partly), A3a-24 (deferred), A3b-28 (partly), A3b-31 (partly) | `docs/audit/fix/handback/timeplace-days.md` |
 | timeplace-places | **at work** | 11 / 1 / 0 / 0 / 0 / 0 | A3b-30 (partly) | `docs/audit/fix/handback/timeplace-places.md` |
 | home-journeys-network | handed back | 17 / 2 / 0 / 0 / 1 / 0 | A10a-23 (deferred), A3b-29 (partly), A9a-33 (partly) | `docs/audit/fix/handback/home-journeys-network.md` |
-| search | **at work** | 23 / 5 / 0 / 0 / 0 / 0 | A10c-07 (partly), A13-13 (partly), A9c-05 (partly), A10b-39 (partly), A4a-36 (partly) | `docs/audit/fix/handback/search.md` |
+| search | handed back (08:25) | 23 / 5 / 0 / 0 / 0 / 0 | A10c-07 (partly), A13-13 (partly), A9c-05 (partly), A10b-39 (partly), A4a-36 (partly) | `docs/audit/fix/handback/search.md` |
 | palette | handed back | 5 / 1 / 0 / 0 / 0 / 0 | A1b-28 (partly) | `docs/audit/fix/handback/palette.md` |
 | sem | handed back | 14 / 0 / 0 / 0 / 0 / 0 | — | `docs/audit/fix/handback/sem.md` |
 | explore | handed back | 22 / 0 / 0 / 0 / 0 / 0 | — | `docs/audit/fix/handback/explore.md` |
