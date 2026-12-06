@@ -2,7 +2,7 @@
 
 Builder of work package **release-ops** (release script, day-to-day scripts, GitHub workflows, RELEASING.md).
 Scratch: `/tmp/claude-0/s/770239987828/scratchpad/w5/release-ops`; ports 5370, 5371 (rehearsals on PORT_BASE 5870 and
-5880, outside every assigned range). Worked 6 Dec 2026, 06:05–07:40 UTC. No git command that writes; nothing under the
+5880, outside every assigned range). Worked 6 Dec 2026, 06:05–07:45 UTC. No git command that writes; nothing under the
 mirrors touched; nothing written into /home/user/v-atlas (rehearsals on copies), nothing pushed.
 
 ## Findings (status recorded with scripts/audit/mark.py) — 22: 11 fixed, 11 partly
@@ -68,7 +68,9 @@ mirrors touched; nothing written into /home/user/v-atlas (rehearsals on copies),
    suites now come from the commit too.
 5. 07:15 the same: smoke 81/82 (`/embed/today` empty: the old app on today's data) → the tests now read the data
    commit's files.
-6. 07:22 the same: RESULT_6
+6. 07:20 the same: index and pagefind exported from the data commit, smoke 82/82, the commit's server lock 56/56;
+   its browser suite ran and failed only on its own fixed waits at load 90 (first search 20.5 s > 20 s, a screenshot
+   > 30 s — later suites wait 90 s for this). 18½ minutes; nothing pushed. Written into RELEASING §5a.
 
 ## Answers to requests (written into each request file)
 docs-records A10d-08, A10d-13, A10c-16; provenance A6a-34; qa-flows A11-20; timeplace-places A9c-07; sync A10e-21,
@@ -85,3 +87,4 @@ fidelity and talks-text (the stage's contract).
 - A12-14/A12-15: talks-text's talks check and a mark-up check join scripts/qa/fidelity/.
 - A15-17: run scripts/ops/edge_check.js signed in on the live site and record the table.
 - A8b-23: the further checks in its status line; A6b-15: /pipeline display; U13: database back-ups (owner).
+- Going back end to end (A10d-11 is fixed): its browser stage still has to be seen passing at a normal load.

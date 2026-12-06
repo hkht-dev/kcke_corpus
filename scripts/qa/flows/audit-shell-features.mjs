@@ -285,4 +285,30 @@ export default [
     },
     tolerateErrors: true,
   },
+  {
+    id: "audit-A10a-22-did-you-mean", rows: ["11.3"],
+    title: "A10a-22 / A9d-04 — the not-found page: h1 through PageHeader, a mistyped reference offered its page, nothing offered for other words",
+    async run(t) {
+      const { page } = t;
+      t.allow(/404 \/(bg2\.13|read\/BG\/2\/13|this-route)/i);
+      const NF = "src/components/NotFound.tsx";
+      const meant = page.locator('[data-page="not-found"] [aria-live] a');
+      t.step("/bg2.13 and /read/BG/2/13: “Did you mean …2.13?”");
+      for (const typed of ["/bg2.13", "/read/BG/2/13"]) {
+        await t.go(typed, { wait: '[data-page="not-found"] h1' });
+        await meant.waitFor({ timeout: 15_000 }).catch(() => undefined);
+        const got = { n: await meant.count(), text: (await meant.allInnerTexts()).join(" "), href: await meant.first().getAttribute("href").catch(() => null) };
+        t.expect(got.n === 1 && /2\.13/.test(got.text) && got.href === "/verse/BG_2_13", `${typed}: one link to /verse/BG_2_13`, JSON.stringify(got), NF);
+      }
+      t.step("follow it");
+      await meant.click();
+      await heading(page, /2\.13/, "the page of Bg. 2.13");
+      t.step("/this-route-does-not-exist: the heading, no offer");
+      await t.go("/this-route-does-not-exist", { wait: '[data-page="not-found"] h1' });
+      await sleep(1500);
+      const h1 = await page.evaluate(() => { const h = document.querySelector('[data-page="not-found"] h1'); return { text: h?.textContent, header: !!h?.closest("header"), n: document.querySelectorAll("main h1").length }; });
+      t.expect(h1.text === "Page not found" && h1.header && h1.n === 1, "one h1, “Page not found”, inside PageHeader's <header>", JSON.stringify(h1), NF);
+      t.expect((await meant.count()) === 0, "no “Did you mean” for words that are no reference", String(await meant.count()), NF);
+    },
+  },
 ];

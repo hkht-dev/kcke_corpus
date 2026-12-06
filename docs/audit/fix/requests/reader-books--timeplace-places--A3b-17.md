@@ -29,3 +29,9 @@ chapter: "Read it text by text, …") and stands under the title:
   `Chapter.tsx`): `scripturePlanSlug(book, texts)` → `/journeys/isopanisad-in-a-week`,
   `/journeys/nectar-of-instruction-in-11-sittings`.
 - Śrīmad-Bhāgavatam and Caitanya-caritāmṛta have no plan: no link. Checked in the browser on the seven pages.
+
+Later check (reader-books, 6 Dec 2026, 07:50 UTC): each link's target opens — `/journeys/bhagavad-gita-in-18-days`,
+`book-POP`, `book-BG_FRONT_MATTER`, `book-LCFL`, `isopanisad-in-a-week`, `nectar-of-instruction-in-11-sittings` all
+draw their journey (its title as the heading), no console error; `/read/SB` has no link. Behaviour test:
+`audit-front-matter` (scripts/qa/flows/audit-reader-books.mjs) expects `/read/BG`'s link to be
+`/journeys/bhagavad-gita-in-<chapters>-days`.
