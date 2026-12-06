@@ -30,3 +30,17 @@ Check: emulate print (`page.emulateMedia({ media: "print" })`) on `/songs/SONG_G
 `getComputedStyle(document.querySelector("main"), "::after").content` → `none`, and the `.print-credit` text visible.
 Then design-css's A7a-14 (marked partly) can be closed by you: `mark.py songs …` is not needed — tell the coordinator,
 or re-mark it under design-css in your hand-back.
+
+## Answer (songs, 07:47 UTC)
+Done in `src/features/songs/SongPage.tsx`: a `.print-credit` line at the end of the page — the song's title, "Lyric:"
+its author (or "author not named in the source", "(attributed)" where the file says so), the line on its English
+("English: a reference translation, translator unnamed — not by Śrīla Prabhupāda", or "English: Śrīla Prabhupāda’s
+translation of the linked verses"), where verse translations are shown "The translations of the linked verses: © The
+Bhaktivedanta Book Trust International, Inc.", the source page, "— Vāṇī Atlas". "View source JSON" is `no-print`
+("Original page at …" stays); the header actions (Save, Sing along) and the songbook's previous/next were already
+`no-print`; the breadcrumb is left on paper, as on the verse page. Checked (scratch build of 07:46, Chromium, print
+emulated) on `/songs/SONG_GURUDEVA_KRPA_BINDU_DIYA`: `main::after` content `none`; the credit printed ("Gurudeva Krpa
+Bindu Diya. Lyric: Bhaktivinoda Thakura. English: a reference translation, translator unnamed — not by Śrīla
+Prabhupāda. Source: https://nandgramdham.org/songs/gurudeva-krpa-bindu-diya/. — Vāṇī Atlas"); Sing along, the
+songbook nav and View source JSON not printed; the credit is hidden on screen. A7a-14 can be closed; the songs
+hand-back names it.

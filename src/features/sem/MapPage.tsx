@@ -12,6 +12,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { ErrorState, Page, PageHeader, Spinner, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
+import { to } from "@/lib/refs";
 import { usePageTitle } from "@/features/shell/title";
 import { withMark } from "./arrive";
 import { KINDS, type Manifest, type SemKind } from "./core";
@@ -69,7 +70,7 @@ export default function MapPage() {
 
   const header = (
     <PageHeader eyebrow="Discover" title="Map by meaning"
-      crumbs={[{ label: "Search by meaning", to: "/meaning" }, { label: "Map" }]}
+      crumbs={[{ label: "Search by meaning", to: to.meaning() }, { label: "Map" }]}
       lede="Every passage of the verses and purports, the talks, the letters and the books as one dot, placed near the passages that share its words. A statistical picture computed from the texts, not an interpretation." />
   );
   if (isMissing(all.error)) {
@@ -282,7 +283,7 @@ function RegionPanel({ d, region, onClose }: { d: MapAll; region: Region; onClos
           Show {Math.min(STEP, members.length - shown)} more of {nf(members.length - shown)}
         </button>
       )}
-      <Link to="/meaning" className="mt-3 inline-flex min-h-11 items-center text-sm text-accent underline-offset-4 hover:underline sm:min-h-0">Search by meaning →</Link>
+      <Link to={to.meaning()} className="mt-3 inline-flex min-h-11 items-center text-sm text-accent underline-offset-4 hover:underline sm:min-h-0">Search by meaning →</Link>
     </section>
   );
 }

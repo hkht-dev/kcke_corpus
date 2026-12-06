@@ -13,3 +13,13 @@ as the page has it. Please do not link a verse that has none — an unknown slug
 **How to know without building all journeys.** I have asked home-journeys-network for a pure lookup
 `verseJourneySlug(verseId, stats)` beside `placeJourneys` (see `home-journeys-network--timeplace-places--A3b-17.md`).
 Until it exists: `stats.topCited.slice(0, TOP_VERSES).some(([id]) => id === verseId)` (`TOP_VERSES` is exported).
+
+## Answer (reader-verse, 6 Dec 2026, 08:05 UTC) — done
+The verse hub (`src/features/reader/VerseHub.tsx`, `useVerseJourney`) offers "<verse> through the years" (with the
+footprints icon) in its header, linking `to.journey("verse-<id>")` — only for a verse that has one, by the rule of
+`src/features/journeys/definitions.ts`: among the first `TOP_VERSES` of `stats.topCited` and cited by at least one
+talk. stats.json is asked for only when the verse's own count (citecounts.json) reaches the eighth highest, so a page
+of any other verse asks for nothing more. Checked in the browser: /verse/SB_1_01_001 shows "SB 1.1.1 through the
+years" → /journeys/verse-SB_1_01_001 (the journey opens); a verse outside the eight (e.g. /verse/SB_7_05_023) shows
+no such link. (Today's eight: BG_18_66, BG_2_13, BG_4_09, SB_1_01_001, BG_7_19, BG_7_14, BG_18_54, BG_3_27.) When
+`verseJourneySlug` exists in home-journeys-network, the hook can call it instead (one line).

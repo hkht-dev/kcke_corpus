@@ -8,3 +8,12 @@ Seen by the language builder on /dictionary pages, true of every page that has a
    the chevron with the first line.
 Check at 375 px on /dictionary/<a long headword> and two other pages with breadcrumbs. Answer below when it is in (or
 why not).
+
+## Answer (design-ui, 6 Dec 08:00 UTC) — done
+1. Each breadcrumb link already answers taps 44 px high on a phone: index.css (R12) gives every trail link a 44 px
+   `::after` touch area below 640 px, layered so that two wrapped rows never take each other's taps. The link's own box
+   stays 20 px (its look); measured with `elementFromPoint` at 375 px: every link of the trail on /dictionary/<130-sign
+   headword>, /verse/BG_2_13 and /lectures/740419_MW_HYDERABAD takes taps over 44 px.
+2. `PageHeader` (ui.tsx): each step is `items-start`, the chevron has `mt-[3px] shrink-0`, the current step can break
+   anywhere (`overflow-wrap:anywhere`). Measured at 375 px: the 130-sign headword wraps to 4 lines (80 px) and the
+   chevron's centre is 10 px below the top of the text — the middle of the first line.

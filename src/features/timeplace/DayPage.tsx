@@ -7,12 +7,13 @@
      …]", "[Transcript pending.]") is a recording without a transcript, and its note is shown as it stands;
    · after the day of disappearance (LAST_DAY, from the standard biography) no sentence says that Śrīla Prabhupāda was
      somewhere, spoke or wrote: a record the source dates later is listed as a record dated that day;
-   · a key date of the biography is named on its day, with where it comes from. */
+   · a key date of the biography is named on its day, with where it comes from;
+   · the opening a talk's card quotes is Śrīla Prabhupāda's own words by the transcript's speaker marks (opening.ts). */
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, FileJson, MapPin } from "lucide-react";
-import { useDays, useLecture, useLectureMap, useLetterMap, usePeople, usePlaces, useQaYear } from "@/lib/data";
+import { useLecture, usePeople, usePlaces, useQaYear } from "@/lib/data";
 import type { LectureStub, LetterStub } from "@/lib/types";
 import { fmtDate, rawPath, to, verseLabel } from "@/lib/refs";
 import { Inline, VerseRef } from "@/components/RichText";
@@ -20,6 +21,8 @@ import { BookmarkButton } from "@/components/BookmarkButton";
 import { Empty, ErrorState, Loading, NotFoundState, Page, PageHeader, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { MiniMap } from "./MiniMap";
+import { talkOpening } from "./opening";
+import { useDayCounts, useYearRecords } from "./dayData";
 import { useLensFilter } from "@/features/shell/TimeLens";
 import { usePageKeys, type PageKey } from "@/features/shell/pageKeys";
 import { Stage4Dot, s4To, useStage4Status } from "@/features/pipeline";
@@ -28,7 +31,6 @@ import {
   stayOn, talkKind, useStays, useTranscriptNotes,
 } from "./shared";
 
-function excerpt(s: string, n: number) { const t = s.replace(/\s+/g, " ").trim(); if (t.length <= n) return t; const cut = t.slice(0, n); return cut.slice(0, Math.max(cut.lastIndexOf(" "), n - 40)) + "…"; }
 /** "one letter", "3 letters" — and with a capital at the start of a sentence. */
 const count = (n: number, one: string, many = `${one}s`) => (n === 1 ? `one ${one}` : `${nf(n)} ${many}`);
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -91,21 +93,8 @@ function FileLinks({ kind, id, source }: { kind: "l" | "t"; id: string; source: 
 }
 function TalkCard({ l, i, also, after }: { l: LectureStub; i: number; also?: LectureStub[]; after: boolean }) {
   const lane = laneOfCat(l.cat); const raw = useLecture(l.id, l.col);
-  const snippet = useMemo(() => {
-    const segs = raw.data?.segments ?? [];
-    // prefer the first stretch of English prose over an opening Sanskrit recitation
-    const iast = (t: string) => (t.match(/[āīūṛṝḷṅñṭḍṇśṣḥṁṃ]/gi)?.length ?? 0) / Math.max(1, t.length);
-    let fallback: string | null = null;
-    for (const s of segs.slice(0, 4)) {
-      const texts = s.speaker_turns?.length ? s.speaker_turns.filter((t) => t.is_authoritative_teaching).map((t) => t.text) : [s.text];
-      for (const raw of texts) for (const para of (raw ?? "").split(/\n{2,}/)) {
-        const txt = para.trim(); if (txt.length < 60) continue;
-        fallback ??= txt;
-        if (txt.length > 140 && iast(txt) < 0.025) return excerpt(txt, 360);
-      }
-    }
-    return fallback ? excerpt(fallback, 360) : null;
-  }, [raw.data]);
+  // his words by the transcript's own speaker marks, as on the talk page — never the file's guessed speaker_turns (A12-05)
+  const snippet = useMemo(() => (raw.data?.segments?.length ? talkOpening(raw.data.segments) : null), [raw.data]);
   return (
     <motion.article initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 8) * 0.05, duration: 0.3 }} className="card relative overflow-hidden p-5">
       <span className="absolute inset-y-0 left-0 w-1" style={{ background: `var(${LANES[lane].cssVar})` }} aria-hidden />
@@ -215,23 +204,27 @@ const PAGE_KEYS: PageKey[] = [{ keys: ["←"], label: "Previous day with records
 
 export default function DayPage() {
   const { date = "" } = useParams(); const nav = useNavigate();
-  const days = useDays(); const lm = useLectureMap(); const tm = useLetterMap(); const places = usePlaces(); const stays = useStays();
+  const places = usePlaces(); const stays = useStays();
   const valid = isIso(date);
   const after = valid && date > LAST_DAY;
-  const keys = useMemo(() => (days.data ? Object.keys(days.data).filter(isIso).sort() : []), [days.data]);
+  /* the records: the year files of the day and of the days around it, and the count of every day (A9c-08, dayData.ts) */
+  const index = useDayCounts();
+  const recs = useYearRecords(valid ? [+addDays(date, -7).slice(0, 4), +date.slice(0, 4), +addDays(date, 7).slice(0, 4)] : []);
+  const keys = useMemo(() => index.keys ?? [], [index.keys]);
   const { prev, next } = useMemo(() => {
     let lo = 0, hi = keys.length; while (lo < hi) { const m = (lo + hi) >> 1; if (keys[m] < date) lo = m + 1; else hi = m; }
     return { prev: lo > 0 ? keys[lo - 1] : null, next: keys[lo] === date ? keys[lo + 1] ?? null : keys[lo] ?? null };
   }, [keys, date]);
-  const entry = valid ? days.data?.[date] : undefined;
+  const entry = valid ? recs.map?.get(date) : undefined;
   // one recording is one talk: where the source holds a recording in two files, the second file is folded into the first
-  const { talks, second } = useMemo(() => foldRecordings((entry?.L ?? []).map((id) => lm.data?.get(id)).filter((x): x is LectureStub => !!x)), [entry, lm.data]);
-  const letters = useMemo(() => (entry?.T ?? []).map((id) => tm.data?.get(id)).filter((x): x is LetterStub => !!x), [entry, tm.data]);
+  const { talks, second } = useMemo(() => foldRecordings(entry?.L ?? []), [entry]);
+  const letters = useMemo<LetterStub[]>(() => entry?.T ?? [], [entry]);
   // a talk file without a transcript is a recording, not something "spoken"
   const { notes, pending } = useTranscriptNotes(talks);
   const spoken = useMemo(() => talks.filter((l) => !notes.has(l.id)), [talks, notes]);
   const silent = useMemo(() => talks.filter((l) => notes.has(l.id)), [talks, notes]);
-  const ready = !!days.data && (!entry?.L?.length || !!lm.data) && (!entry?.T?.length || !!tm.data) && !pending;
+  const loadError = recs.error ?? index.error;
+  const ready = !!recs.map && !!index.keys && !pending;
   const lens = useLensFilter();
 
   /* where: the stay that holds the day decides; the place most records of the day name is the fallback */
@@ -255,10 +248,10 @@ export default function DayPage() {
 
   /* the days around: 15 on a wide screen, the middle 7 on a phone */
   const strip = useMemo(() => (valid ? Array.from({ length: 15 }, (_, i) => {
-    const d = addDays(date, i - 7); const e = days.data?.[d];
-    const ls = foldRecordings((e?.L ?? []).map((id) => lm.data?.get(id)).filter((x): x is LectureStub => !!x)).talks;
-    return { d, talks: ls, nL: lm.data ? ls.length : e?.L?.length ?? 0, T: e?.T?.length ?? 0 };
-  }) : []), [date, days.data, valid, lm.data]);
+    const d = addDays(date, i - 7); const e = recs.map?.get(d);
+    const ls = foldRecordings(e?.L ?? []).talks;
+    return { d, talks: ls, nL: ls.length, T: e?.T?.length ?? 0 };
+  }) : []), [date, recs.map, valid]);
   const around = useTranscriptNotes(useMemo(() => strip.flatMap((s) => s.talks), [strip]));
   const quietOf = (s: { talks: LectureStub[] }) => s.talks.filter((l) => around.notes.has(l.id)).length;
   const stripQuiet = strip.some((s) => quietOf(s) > 0);
@@ -274,7 +267,7 @@ export default function DayPage() {
   }, [prev, next, nav]);
 
   if (!valid) return <Page wide><NotFoundState thing="Day" crumbs={[{ label: "Timeline", to: to.timeline() }, { label: date }]} back={{ label: "On this day", to: to.today() }} lede={<>“<span className="break-all">{date}</span>” is not a date. A day’s address gives the year, the month and the day, as in 1973-12-09.</>} /></Page>;
-  const total = lm.data && tm.data ? talks.length + letters.length : (entry?.L?.length ?? 0) + (entry?.T?.length ?? 0);
+  const total = talks.length + letters.length;
   const stayLen = stay ? Math.round((isoToMs(stay.to) - isoToMs(stay.from)) / DAY) + 1 : 0;
   const stayDay = stay ? Math.round((isoToMs(date) - isoToMs(stay.from)) / DAY) + 1 : 0;
   const year = date.slice(0, 4);
@@ -284,7 +277,7 @@ export default function DayPage() {
 
   /* ---- the sentence under the heading ---- */
   let lede: ReactNode;
-  if (!ready) lede = days.error ? undefined : <span aria-hidden className="inline-block h-5 w-72 max-w-full animate-pulse rounded bg-raised align-middle" />;
+  if (!ready) lede = loadError ? undefined : <span aria-hidden className="inline-block h-5 w-72 max-w-full animate-pulse rounded bg-raised align-middle" />;
   else if (after) {
     const gap = Math.round((isoToMs(date) - isoToMs(LAST_DAY)) / DAY);
     const what = listed([silent.length ? count(silent.length, "recording") : "", spoken.length ? count(spoken.length, "talk file") : "", letters.length ? count(letters.length, "letter") : ""].filter(Boolean));
@@ -350,7 +343,7 @@ export default function DayPage() {
         </div>
       </nav>
 
-      {days.error ? <ErrorState error={days.error} /> : days.isLoading ? <Loading /> : (
+      {loadError ? <ErrorState error={loadError} /> : !recs.map ? <Loading /> : (
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
           <div className="min-w-0 space-y-8">
             {total === 0 && (

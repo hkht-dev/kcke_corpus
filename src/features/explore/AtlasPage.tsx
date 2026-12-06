@@ -281,7 +281,7 @@ export default function AtlasPage() {
             </>}
             footer={<ViewFoot>
               The map holds the {holds}{root?.items != null && root.words != null ? <>: <span className="tabular-nums">{nf(root.items)}</span> source files with <span className="tabular-nums">{nf(root.words)}</span> words</> : null}. An item is one source file{dup > 0 ? <>, so a recording that the source holds in two files ({nf(dup)} of the talks) is two items here</> : null}.
-              {noSongs && <> The songs are not on this map; they are listed under <Link to={to.songs()} className="text-accent hover:underline">Songs</Link>.</>}
+              {noSongs && <> The songs are not on this map; they are listed under <Link to={to.songs()} className="text-accent">Songs</Link>.</>}
             </ViewFoot>}>
             <Legend className="mb-3" items={tops.map((t) => ({ key: idOf(t), label: t.data.name, color: colorOf(t, pal), value: `${compact(t.value)} ${unit}` }))} />
             <div ref={ref} className="w-full">

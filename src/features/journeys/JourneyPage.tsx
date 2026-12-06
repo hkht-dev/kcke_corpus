@@ -340,7 +340,7 @@ function SectionRow({ sec, stats, first, lit }: { sec: Section; stats: { done: n
         <span className={cn("absolute left-1/2 top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-[3px] border-2", full ? "border-accent bg-accent" : lit ? "border-accent bg-bg" : "border-line bg-bg")} />
       </div>
       <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3 gap-y-0.5 pb-4 pt-7">
-        <h3 className="font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl">{sec.label}</h3>
+        <h3 className="h-card">{sec.label}</h3>
         {sec.sub && <span className="min-w-0 text-sm text-muted">{sec.sub}</span>}
         <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 text-xs tabular-nums text-faint">
           {full && <Check aria-hidden className="size-3.5 text-accent" strokeWidth={3} />}
@@ -384,7 +384,7 @@ const StopRow = memo(function StopRow({ stop, n, slug, label, visited, isNext, f
             {visited && <span className="inline-flex items-center gap-1 text-xs font-medium text-muted"><Check aria-hidden className="size-3 text-accent" strokeWidth={3} />Visited</span>}
             <span className="ml-auto text-xs tabular-nums text-faint" aria-hidden>{nf(n)}</span>
           </div>
-          <h4 className="mt-1.5 font-display text-lg font-semibold leading-snug text-ink">
+          <h4 className="mt-1.5 font-sans text-base font-semibold leading-snug text-ink">
             <Link to={withJourney(stop.href, slug, n)} className="outline-none after:absolute after:inset-0 after:rounded-2xl group-hover:text-accent focus-visible:after:ring-2 focus-visible:after:ring-accent/60">{stop.title}</Link>
           </h4>
           {stop.snippet && <p className="mt-1 line-clamp-2 font-serif text-[15px] leading-relaxed text-muted">{stop.snippet.replace(/\*+/g, "")}</p>}

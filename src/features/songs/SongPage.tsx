@@ -16,6 +16,7 @@ import {
 import { Lotus, Ornament } from "./parts";
 import { StanzaBlock } from "./stanza";
 import { SingAlong } from "./SingAlong";
+import { songLang } from "./lang";
 
 const quiet = "text-accent underline decoration-dotted underline-offset-4 hover:decoration-solid";
 
@@ -36,6 +37,7 @@ export default function SongPage() {
   const own = useMemo(() => (song.data ? parseSong(song.data.full_chapter_text, song.data.stanza_index) : []), [song.data]);
   const borrowed = useMemo(() => (!own.some(stanzaHasText) && primary.data ? parseSong(primary.data.full_chapter_text, primary.data.stanza_index) : null), [own, primary.data]);
   const stanzas = borrowed ?? own;
+  const lang = useMemo(() => songLang(stanzas), [stanzas]);
   // which lists the page needs before it may say whose English it shows
   const wantCanon = useMemo(() => needsCanon(stanzas), [stanzas]);
   const wantAuthority = useMemo(() => stanzas.some((s) => !!trLinkOf(s)), [stanzas]);
@@ -199,7 +201,7 @@ export default function SongPage() {
         {stanzas.map((s, i) => (
           <div key={s.n}>
             {i > 0 && <Ornament className="mx-auto max-w-[14rem] opacity-70" />}
-            <StanzaBlock s={s} songId={id} view={shown} columns={canSwitch && shown === "both"} wfw={wfw} canon={canon.data} authority={authority.data} sourceUrl={p.source_url_en} />
+            <StanzaBlock s={s} songId={id} view={shown} columns={canSwitch && shown === "both"} wfw={wfw} canon={canon.data} authority={authority.data} sourceUrl={p.source_url_en} lang={lang} />
           </div>
         ))}
         {!stanzas.length && <p className="py-12 text-center text-muted">The source file holds no stanzas for this song.</p>}

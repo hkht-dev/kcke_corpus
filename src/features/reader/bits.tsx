@@ -20,9 +20,10 @@ export function Ornament({ className }: { className?: string }) {
 }
 
 /** A small uppercase label over a block of a reading page ("Word for word", "Purport"): the site's `.label`.
- *  (The accent `.eyebrow` is kept for the line above a page or section title.) */
-export const Eyebrow = ({ children, className }: { children: ReactNode; className?: string }) => (
-  <div className={cn("label", className)}>{children}</div>
+ *  (The accent `.eyebrow` is kept for the line above a page or section title.) With `level` it is also a heading for
+ *  assistive technology, so that a screen reader's heading keys land on the blocks of the verse page (A9b-34). */
+export const Eyebrow = ({ children, className, level }: { children: ReactNode; className?: string; level?: 2 | 3 }) => (
+  <div className={cn("label", className)} role={level ? "heading" : undefined} aria-level={level}>{children}</div>
 );
 
 export const btn = "inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-sm text-muted transition-colors hover:border-accent/50 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-40";

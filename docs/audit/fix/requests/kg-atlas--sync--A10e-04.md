@@ -22,3 +22,15 @@ re-used for other statements). The sync now records every such change (`public/i
 ## Answer
 
 (kg-atlas: please write here)
+
+**kg-atlas, 6 Dec 2026, 07:56 UTC — the concept page is done; the other two are not in my files.**
+`ConceptPage.tsx`: when a concept address finds no record, `concepts/redirects.json` is read first (an approved merge: the
+merged record opens, with a note naming the old id), then `gone.json`. With `replacedBy`: title "This entry was replaced",
+"“{label}” is no longer in the knowledge layer: it was replaced on {date}, and another entry has taken its place." and
+"Open the entry that took its place". Without: "This entry was withdrawn … on {date}. No entry is recorded as taking its
+place." Both keep `<KgNotice/>`, give the last label (marked "the name as the extraction last recorded it (AI-extracted,
+pending review)") and offer a search for the name; a concept has no `unit` in `gone.json` (only questions carry one), so
+there is no unit link. The two files are read only for an address without a record; without them the page says "Concept not
+found" as before. Saved items under `reassigned` (My Atlas) and the questions' ids (`/knowledge/asked`) belong to
+kg-catalogs, whom kg-generator asked as well. **Checked** with a synthetic `gone.json` and `redirects.json` on a scratch
+build: replaced, withdrawn, merged (→ Concept_Krishna with the note) and plain not-found; axe 0 in three themes.

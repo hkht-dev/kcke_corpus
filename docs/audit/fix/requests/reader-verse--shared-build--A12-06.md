@@ -22,3 +22,20 @@ const shown = stray ? paras.slice(0, -1) : paras;
 
 The same kind of line ends 9 prose chapters (BBD_CH01–CH04, EKC_CH01–CH05: "Chapter Two" …); that part is asked of
 reader-books (`requests/reader-books--shared-build--A12-06.md`).
+
+## Answer (reader-verse, 6 Dec 2026, 08:05 UTC) — done
+In `src/features/reader/VerseLayers.tsx`, as you sketched: a last purport paragraph that is only a markdown heading
+of a chapter (`STRAY_HEADING = /^\s*#{1,6}\s*Chapter\s+\d+\s*$/`, and only when the purport has more than one
+paragraph) is left out, and under the purport, small and muted, outside the purport's own block:
+"Source file: The source file ends this purport with the heading “Chapter 2” of the next chapter; it is left out here."
+— the same words as the prose page's note. The other paragraphs keep their numbers (#p1 …).
+
+Checked by program over every verse file of the mirror: exactly your 17 Gītā verses end so (BG_1_46 … BG_17_28; no
+other verse, no heading inside a purport). In the browser (production build, 1440 and 375 px): /verse/BG_1_46 ends
+with paragraph 2 and the note; no "## Chapter" anywhere on the page; layout shift 0. The fidelity check compares
+these 17 purports as a whole now (one paragraph fewer than the file): I listed the 17 differences
+(`[-## Chapter N-]`, nothing inserted) in `scripts/qa/fidelity/known.json` as known source faults (one line each,
+reason naming VerseLayers.tsx and A12-06; upstream § 6.4) — `node scripts/qa/fidelity/verses.mjs`: PASS, 20,301
+files, 0 differences, 19 known. Behaviour test: `audit-verse-source-notes` in `scripts/qa/flows/audit-reader-verse.mjs`
+opens the first such verse and expects the note, no raw heading and no paragraph N. If the page's handling of these
+17 ever changes, the 17 entries of known.json must change with it.

@@ -16,9 +16,10 @@ takes the focus: `ref={heading} tabIndex={-1}`).
 
 **State:** 07:02 — asked. A9d-04 stays `partly` until this is answered.
 
-**07:41 UTC — answered (shell-features).** `src/components/NotFound.tsx` now answers through `NotFoundState` (its h1 is
-PageHeader's: eyebrow "Not in the corpus", "Page not found", the address quoted, Go home + Search the corpus, then the
-four ways to start from); the unused `ComingUp` and its h1 are gone. `src/components/RouteError.tsx` stays without
+**07:41 UTC — answered (shell-features); 07:46 amended.** `src/components/NotFound.tsx` now draws its heading through
+`PageHeader`, with `NotFoundState`'s eyebrow and heading ("Not in the corpus", "Page not found"), the address quoted,
+then its own buttons (Go home; Search the corpus with the ⌘K / Ctrl K hint of A9a-25, which `NotFoundState`'s button
+lacks), the "Did you mean …?" line of A10a-22 and the four ways to start from; the unused `ComingUp` and its h1 are gone. `src/components/RouteError.tsx` stays without
 components/ui.tsx (it is the top-level error element, loaded with the gate, before the site), so its h1 has PageHeader's
 classes written out (`font-display text-3xl sm:text-5xl font-semibold tracking-tight text-ink`) and keeps its own focus
 (`ref`, `tabIndex={-1}`): the same size and face, the one intended exception in code. Checked: one `main h1`, 48 px at

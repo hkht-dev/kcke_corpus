@@ -261,10 +261,12 @@ export function PeriodButton({ className }: { className?: string }) {
 }
 
 /** The foot of a picture's card: what the picture counts (the children), and the link to this very view. */
-export function ViewFoot({ children }: { children?: ReactNode }) {
+/** The foot of a picture: what it shows, in running text — a <p>, so that a link in it is underlined (R7a) — then
+    `more` (block content: a fold, a list) under it, and the link to this view. */
+export function ViewFoot({ children, more }: { children?: ReactNode; more?: ReactNode }) {
   return (
     <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-      <div className="min-w-0 flex-1 basis-72">{children}</div>
+      <div className="min-w-0 flex-1 basis-72"><p>{children}</p>{more}</div>
       <CopyViewLink />
     </div>
   );
@@ -317,14 +319,14 @@ export function Legend({ items, onToggle, className, shape = "rect" }: { items: 
 /* ------------------------------------------------------------------ section map + sub-navigation */
 export interface ExploreEntry { path: string; title: string; blurb: string; icon: LucideIcon }
 export const EXPLORE: ExploreEntry[] = [
-  { path: "/explore/atlas", title: "Corpus atlas", blurb: "Every scripture, talk, letter and book as one zoomable map, sized by words.", icon: LayoutGrid },
-  { path: "/explore/heat", title: "Verse heat grids", blurb: "Each verse a cell, glowing by how often it is cited elsewhere in the teachings.", icon: Grid3x3 },
-  { path: "/explore/trends", title: "Trends", blurb: "Thirty-one years of speaking and writing, 1947–1977, year by year, and what the sources leave open.", icon: Activity },
-  { path: "/explore/flows", title: "Citation flows", blurb: "Which kinds of talks, letters and books draw on which scriptures.", icon: Waypoints },
-  { path: "/constellation", title: "Constellation", blurb: "Everything the record connects to one verse, talk, letter, person or place.", icon: Orbit },
-  { path: "/explore/words", title: "Sanskrit words", blurb: "The most frequent words of the word-for-word synonyms, sized by use.", icon: Type },
+  { path: to.exploreView("atlas"), title: "Corpus atlas", blurb: "Every scripture, talk, letter and book as one zoomable map, sized by words.", icon: LayoutGrid },
+  { path: to.exploreView("heat"), title: "Verse heat grids", blurb: "Each verse a cell, glowing by how often it is cited elsewhere in the teachings.", icon: Grid3x3 },
+  { path: to.exploreView("trends"), title: "Trends", blurb: "Thirty-one years of speaking and writing, 1947–1977, year by year, and what the sources leave open.", icon: Activity },
+  { path: to.exploreView("flows"), title: "Citation flows", blurb: "Which kinds of talks, letters and books draw on which scriptures.", icon: Waypoints },
+  { path: to.constellation(), title: "Constellation", blurb: "Everything the record connects to one verse, talk, letter, person or place.", icon: Orbit },
+  { path: to.exploreView("words"), title: "Sanskrit words", blurb: "The most frequent words of the word-for-word synonyms, sized by use.", icon: Type },
   // the page is the meaning search's own (src/features/sem/MapPage.tsx); Explore lists it beside the other pictures
-  { path: "/meaning/map", title: "Map by meaning", blurb: "Every passage placed by the words it shares with the others, in regions named by their frequent words.", icon: ChartScatter },
+  { path: to.meaningMap(), title: "Map by meaning", blurb: "Every passage placed by the words it shares with the others, in regions named by their frequent words.", icon: ChartScatter },
 ];
 
 /** The row of sections under the introduction of every Explore page. Where it is wider than the screen (a phone) it

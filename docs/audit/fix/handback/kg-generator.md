@@ -10,12 +10,13 @@ a usage limit; it had changed nothing in the repository — its work was a patch
   upstream 1 · deferred 6; and **`U2-step1` fixed** (data side; pages: kg-panel).
 - **Generator ported** into `scripts/build_kg.py` (06:13, then the talk-speaker fix 06:20–06:28) and
   `scripts/kg/validate_kg.py`; `scripts/kg/pipeline_doc.py` updated; `scripts/kg/merge_candidates.py` new.
-- **Requests of other packages built 06:45–07:04** (their findings, answered in their files; they mark them):
+- **Requests of other packages built 06:45–07:27** (their findings, answered in their files; they mark them):
   index-a A10c-04 (a rebuild from unchanged sources leaves `public/kg` byte-identical: `fingerprint`); sync A10c-25 and
   pipeline A10c-01 (no typed-in scratch path; plain error when `data/stage4` is missing); sync A10e-04
   (`public/kg/gone.json`: ids no longer published, with successor and day); qa-flows A5b-30 (catalogue chips = rows the
-  list shows: 0 of 200 shards differ); kg-atlas A10e-02 (`review.json → reviewed`: contract field only — waits for the
-  owner, see "Not done").
+  list shows: 0 of 200 shards differ); index-a A10c-15 (the validator warns when the pipeline document or the census is
+  of another build); kg-atlas A10e-02 (`review.json → reviewed`: contract field only — waits for the owner, see "Not
+  done"); kg-atlas A5a-26 (`xref` on concept records: not in this wave, plan in the file).
 - **Person links in `kg/asked`** (coordinator's question, 07:18): a person id only for a person the index lists with a
   page; the validator fails otherwise — see the section below.
 - **No real run by this package** (coordinator's note, 07:04: the coordinator runs `build_all.py` once at the end). The run I
@@ -59,7 +60,8 @@ Read in full (2,345 lines of diff). Sound in design and kept, with these correct
   people, 0 the index does not list** (published digest: 111 to 28); `gone.json` 17 questions; 396.4 MiB on disk, no family
   over its own allowance; talk passages by index-b's rule: 1,728 turns whose label is no speaker mark continue the speech
   before them (1,328 his, 157 another speaker's, 243 "?"), and 6,859 passages now stand before a segment's first turn
-  (4,088 his, 1,842 another speaker's, 929 "?"); claims with a passage 314,485 → 329,641 against the 06:25 build. Logs: `out6/full.log`, `post.log`, `validate_full.log`.
+  (4,088 his, 1,842 another speaker's, 929 "?"); claims with a passage 314,485 → 329,641 against the 06:25 build.
+  Logs: `out6/full.log`, `out6/post.log`, `out6/validate_full.log`.
 - Full scratch build of the ported generator before correction 5 (`out2/kg_full`, 06:01–06:25 at load 46–76, exit 0):
   `scripts/kg/validate_kg.py --full` — ALL CHECKS PASSED; `cmp/compare.py` old digest vs new — **0 problems, every change
   additive** (no key a page reads removed; manifest unit counts equal; 28,068 concept records, same ids; 17,251 search
@@ -78,9 +80,10 @@ Read in full (2,345 lines of diff). Sound in design and kept, with these correct
   when still published); a `--limit` build is not compared with a full digest; an id that comes back leaves the list.
 - Catalogue chips (A5b-30, `cmp/chips_vs_rows.py`, the page's own `rowsOf` rule): published digest 26 shards differ (the
   figures qa-flows found), full scratch build 0 of 200.
-- `npx tsc --noEmit`: 0 errors after the contract additions (07:00).
-- Scratch folder: `/tmp/claude-0/s/770239987828/scratchpad/w5/kg-generator/` (`out2/` full build and logs, `cmp/`
-  comparison and checks, `spk/` speaker scans, `marks/` the mark commands).
+- `npx tsc --noEmit`: 0 errors after the contract additions (06:57).
+- Scratch folder: `/tmp/claude-0/s/770239987828/scratchpad/w5/kg-generator/` (`out6/` the full rehearsal, `out2/` the
+  06:25 full build, `out5/` reproducibility and `gone.json` tests, `out7/` a `--limit 40` build against the index of 06:58,
+  `cmp/` comparison and checks — `compare.py`, `chips_vs_rows.py`, `person_ids.py` —, `spk/` speaker scans, `marks/`).
 
 ## What it costs (size of `public/kg`)
 
@@ -100,11 +103,15 @@ and rebuild).
 - Run **kg, kgcensus and kgdoc** as `build_all.py` defines them — nothing extra to pass. kg needs the index of 06:58 (it
   reads `public/index` and, since 06:25, imports `label_kind` / `clean_label` from `scripts/build_index.py`).
 - kg took 34 min in the rehearsal at a load of 85–110 (map phase 26 min; about 1 min on a quiet machine), the parent up to
-  1.2 GB resident, the four workers about 80 MB each.
-  It writes `public/kg.tmp/` and swaps it in only when complete: if it stops or is **over the total allowance (exit 2)**,
-  `public/kg` stays as it was and the build report names the family that grew.
+  1.2 GB resident, the four workers about 80 MB each. It writes `public/kg.tmp/` and swaps it in only when complete: if it
+  stops or is **over the total allowance (exit 2)**, `public/kg` stays as it was and the build report names the family
+  that grew.
 - What the first run changes: `public/kg` 241 → ~396 MiB on disk (the U2 data; allowance 456), the new `gone.json` lists the
   17 questions that are no longer published, `docs/KG_PIPELINE.md` and `scripts/kg/raw_census.json` are written anew.
+- `build_all.py` runs `search` and `sem` between `kg` and `kgcensus`/`kgdoc`, and a failing builder stops the later ones
+  (in index-a's run of 06:51 `search` announced it needs ~7 GB and index-a stopped it). If that happens, run
+  `python3 scripts/build_all.py --only kgcensus,kgdoc` after it; until then the validator warns that
+  `docs/KG_PIPELINE.md` and `scripts/kg/raw_census.json` describe another build (A10c-15; a warning, not an error).
 - After it: `python3 scripts/kg/validate_kg.py --full` (exit 1 on any error). A second `build_all.py` run with nothing changed
   leaves `public/kg` byte-identical (`fingerprint`), so the data pin does not move.
 
@@ -118,7 +125,10 @@ file (`people/<slug>.json`) — links.py's own rule — otherwise the label stay
 of 06:58 the extra condition changes nothing (all 821 speaker ids of `lectures.json` are listed with a page): a `--limit 40`
 build with it over one without it says "unchanged". `scripts/kg/validate_kg.py` now fails on a person id the index does not
 list (tested by injecting `devotee-or-guest`: exit 1). Program: `cmp/person_ids.py KGDIR INDEXDIR` (asked items, `all.json`
-and `index.json` people). Result on the full rehearsal `out6/`: see "How it was checked".
+and `index.json` people). **Result on the full rehearsal `out6/` (index of 06:58): 8,685 person links to 334 people,
+0 the index does not list; `all.json` and `index.json` people 334, all listed.** So `scripts/qa/links.py` should pass for
+`kg/asked` once the coordinator's `build_all.py` run has re-made the digest (links.py reads `public/` only; not run on
+`out6`).
 
 ## U2 step 1 (roadmap)
 
@@ -138,7 +148,9 @@ A5a-05 (`rec` on chips: 56,927 without a record) · kg-atlas A5a-07 (fifth eleme
 A10c-01, qa-flows A5b-30 — built; index-a A10c-15 — the validator warns when `docs/KG_PIPELINE.md` or
 `scripts/kg/raw_census.json` describe another build (warnings: maintainers' records, never shown to a reader; both fire on
 today's `public/kg` until the coordinator's run makes kgcensus and kgdoc); kg-atlas A10e-02 — contract field, the data
-waits for the owner; kg-atlas A5a-26 (`xref` on concept records) — not in this wave, plan in the file.
+waits for the owner; kg-atlas A5a-26 (`xref` on concept records) — not in this wave, plan in the file; kg-catalogs'
+three points of 07:36 on A9c-04 (`years` with partial dates, samples file, part naming) — the first two next wave, the
+third kept.
 
 ## Requests written
 
@@ -146,6 +158,7 @@ waits for the owner; kg-atlas A5a-26 (`xref` on concept records) — not in this
   **Answered 07:15 by kg-panel: all of it is read** (checked on a production build against `out2/kg_full`); it appears
   with the coordinator's run.
 - `kg-catalogs--kg-generator--A10e-03.md` — key saved items and `?pick=` by `id`; `w`/`note`/`own` on question cards; `at`.
+  **Answered 07:35 by kg-catalogs:** `own`/`note` built; ids, `at` and `gone.json` not in this pass (plan in the file).
 - `kg-atlas--kg-generator--A5a-03.md` — `vb`/`at` claims on the concept page, `same`, redirects; the review page's gap
   table, critical list and `notRead`.
 - `upstream--kg-generator--A10e-15.md` — take over `asked.json` / `concept_merges.json`; stage 7 registry; stage 3/4 code
@@ -169,11 +182,16 @@ waits for the owner; kg-atlas A5a-26 (`xref` on concept records) — not in this
   the owner settles with the source team how `data/stage8/review_decisions.csv` and `item_number_map.csv` come in (a
   read-only mirror or an export beside `data/stage4` — no builder may add either).
 - `build_all.py --verify --only kg` (a second full build) was not run; the reproducibility was shown on `--limit` builds.
-- Not checked in a browser: the pages read the new fields only after the kg-panel / kg-catalogs / kg-atlas changes.
+- Not checked in a browser by this package (kg-panel and kg-catalogs checked their pages on production builds against
+  `out2/kg_full`); nothing new shows on the site before the coordinator's run publishes the digest.
 - `scripts/build_all.py` (index-a) does not take the data lock itself; real runs use `scripts/ops/with_data_lock.sh`.
 
 ## What should be built next
 
-The pages of U2 step 1 (kg-panel first: passages and `vb`), saved items by id (kg-catalogs), the review page's gap table
-(kg-atlas); then Sanskrit terms per unit with a dictionary section (kg-panel, language), and a reviewed spelling list for
-concept labels.
+Pages: saved items and `?pick=` by `id` and the `gone.json` notice (kg-catalogs; their plan is in
+`kg-catalogs--kg-generator--A10e-03.md`), the passages `at` beside catalogue entries, the review page's gap table and
+`notRead` (kg-atlas); kg-panel already reads all of U2 step 1. Generator (next wave, plans in the request files):
+`Concept.xref` (kg-atlas A5a-26); catalogue `years` counting partial dates and the question samples in a file of their own
+(kg-catalogs, A9c-04 follow-up); `review.json → reviewed` once the owner settles the stage 8 record (A10e-02); Sanskrit
+terms per unit with a dictionary section (A10b-17); a reviewed spelling list for concept labels (A5a-10); a second full
+build to run `build_all.py --verify --only kg` on a calm machine.

@@ -2,11 +2,12 @@
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type FocusEvent as ReactFocusEvent, type KeyboardEvent as ReactKeyboardEvent, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Check, Link2 } from "lucide-react";
+import { ArrowUpRight, Check, Highlighter, Link2 } from "lucide-react";
 import type { RawVerse } from "@/lib/types";
 import { Inline, RichText } from "@/components/RichText";
 import { to } from "@/lib/refs";
 import { cn } from "@/lib/cn";
+import { highlightElement } from "@/features/highlights/api";
 import { Eyebrow, Ornament } from "./bits";
 import { isBengali, matchSynonyms, parseSynonyms, tokenizeLines, useCopied, type ReadMode, type Syn } from "./lib";
 import { dropLoneAsterisk } from "./wordforword";
@@ -14,6 +15,8 @@ import { dropLoneAsterisk } from "./wordforword";
 export interface Layers { deva: boolean; iast: boolean; synonyms: boolean; translation: boolean; purport: boolean }
 const ALL: Layers = { deva: true, iast: true, synonyms: true, translation: true, purport: true };
 const scaled = (rem: number) => `calc(${rem}rem * var(--reading-scale, 1))`;
+/** A purport paragraph that is only a markdown heading of a chapter: the next chapter's, carried over by the source's conversion. */
+const STRAY_HEADING = /^\s*#{1,6}\s*Chapter\s+\d+\s*$/;
 
 interface Props {
   verse: RawVerse;
@@ -26,6 +29,9 @@ interface Props {
   targetPara?: number | null;
   compact?: boolean;
   className?: string;
+  /** a known fault of the verse's source file, one sentence (index/source_notes.json, A6b-08): said quietly under the
+   *  translation — or under the purport when the fault is in the purport — outside the text and never in its type */
+  sourceNote?: string | null;
 }
 
 /** A word the reader can ask about: an entry of the word-for-word list (`i` = its place in the list) or a word of the
@@ -39,7 +45,7 @@ function Term({ text }: { text: string }) {
   return <>{text.split(/\*([^*]+)\*/).map((p, i) => (!p ? null : i % 2 ? <i key={i}>{p}</i> : <Fragment key={i}>{p.replace(/\*/g, "")}</Fragment>))}</>;
 }
 
-export function VerseLayers({ verse, id, mode = "study", layers = ALL, anchors, targetPara, compact, className }: Props) {
+export function VerseLayers({ verse, id, mode = "study", layers = ALL, anchors, targetPara, compact, className, sourceNote }: Props) {
   const recite = mode === "recite", focus = mode === "focus";
   const show: Layers = recite ? { deva: true, iast: true, synonyms: false, translation: false, purport: false }
     : focus ? { deva: false, iast: true, synonyms: false, translation: true, purport: true } : layers;
@@ -144,23 +150,37 @@ export function VerseLayers({ verse, id, mode = "study", layers = ALL, anchors, 
   };
   const said = (t: number) => (match.byTok[t] ?? []).map((i) => `${syns[i].word}: ${syns[i].meaning.replace(/\*/g, "")}`).join("; ");
 
-  const paras = useMemo(() => (verse.purport_paragraphs?.length ? verse.purport_paragraphs
-    : verse.purport_full?.trim() ? verse.purport_full.split(/\n{2,}/).map((text, i) => ({ paragraph_id: `p${i + 1}`, paragraph_index: i + 1, text })) : []), [verse]);
+  const { paras, stray } = useMemo(() => {
+    const all = verse.purport_paragraphs?.length ? verse.purport_paragraphs
+      : verse.purport_full?.trim() ? verse.purport_full.split(/\n{2,}/).map((text, i) => ({ paragraph_id: `p${i + 1}`, paragraph_index: i + 1, text })) : [];
+    /* the purports of 17 verses of the Gītā end, in the source file, with the next chapter's heading as a paragraph of
+       its own ("## Chapter 11", A12-06): it is not part of the purport — left out, and said under it */
+    const last = all.length > 1 ? all[all.length - 1].text : "";
+    return STRAY_HEADING.test(last) ? { paras: all.slice(0, -1), stray: last.replace(/^\s*#+\s*/, "").trim() } : { paras: all, stray: null };
+  }, [verse]);
   const href = typeof window !== "undefined" ? `${window.location.origin}${to.verse(id)}` : to.verse(id);
   const bengali = isBengali(script);
   // the purport does not change while the reader moves over the words: it is drawn once
   const purport = useMemo(() => (!show.purport || paras.length === 0 ? null : (
-    <section aria-label="Purport" className={cn("measure mx-auto", compact ? "mt-7" : "mt-12")}>
-      <Ornament className="mb-6" />
-      <Eyebrow className="mb-4 text-center">Purport</Eyebrow>
-      {paras.map((p, i) => {
-        const n = p.paragraph_index || i + 1;
-        return anchors
-          ? <PurportPara key={n} n={n} text={p.text} href={`${href}#p${n}`} target={targetPara === n} />
-          : <RichText key={n} text={p.text} className="text-ink/95" />;
-      })}
-    </section>
-  )), [show.purport, paras, anchors, targetPara, href, compact]);
+    <>
+      <section aria-label="Purport" className={cn("measure mx-auto", compact ? "mt-7" : "mt-12")}>
+        <Ornament className="mb-6" />
+        <Eyebrow className="mb-4 text-center" level={compact ? undefined : 2}>Purport</Eyebrow>
+        {paras.map((p, i) => {
+          const n = p.paragraph_index || i + 1;
+          return anchors
+            ? <PurportPara key={n} n={n} text={p.text} href={`${href}#p${n}`} target={targetPara === n} />
+            : <RichText key={n} text={p.text} className="text-ink/95" />;
+        })}
+      </section>
+      {stray && <p className="measure mx-auto mt-4 text-xs text-muted"><span className="font-medium">Source file:</span> The source file ends this purport with the heading “{stray}” of the next chapter; it is left out here.</p>}
+    </>
+  )), [show.purport, paras, stray, anchors, targetPara, href, compact]);
+
+  /* the note on the source file: under the purport when it speaks of the purport alone ("this purport has a scanning
+     error"), else under the translation (A6b-08) */
+  const noteAt = !sourceNote ? null : /\bpurport\b/i.test(sourceNote) && !/\btranslation\b/i.test(sourceNote) ? "purport" : "translation";
+  const noteLine = sourceNote && <p className="measure mx-auto mt-3 text-xs text-muted"><span className="font-medium">Source file:</span> {sourceNote}</p>;
 
   const anchor = spot ? els[spot.on].get(spot.i) ?? null : null;
   const items = !spot ? [] : spot.on === "list" ? [spot.i] : match.byTok[spot.i] ?? [];
@@ -198,7 +218,7 @@ export function VerseLayers({ verse, id, mode = "study", layers = ALL, anchors, 
 
       {live && (
         <section aria-label="Word-for-word" className={compact ? "mt-6" : "mt-9"}>
-          <Eyebrow className="mb-2.5 text-center">Word for word</Eyebrow>
+          <Eyebrow className="mb-2.5 text-center" level={compact ? undefined : 2}>Word for word</Eyebrow>
           {/* on a phone every line is 44 px high and every term at least 44 px wide (R12): a finger hits the word it means */}
           <p role="list" className="text-pretty font-serif leading-[max(2.75rem,1.8em)] text-muted sm:text-center sm:leading-[2]" style={{ fontSize: scaled(1.02) }}>
             {syns.map((s, i) => {
@@ -231,30 +251,58 @@ export function VerseLayers({ verse, id, mode = "study", layers = ALL, anchors, 
 
       {show.translation && verse.translation && (
         <section aria-label="Translation" className={cn("measure mx-auto", recite ? "hidden" : compact ? "mt-6" : "mt-10")}>
-          {!focus && <><Ornament className="mb-6" /><Eyebrow className="mb-2.5 text-center">Translation</Eyebrow></>}
+          {!focus && <><Ornament className="mb-6" /><Eyebrow className="mb-2.5 text-center" level={compact ? undefined : 2}>Translation</Eyebrow></>}
           <p className="text-pretty font-serif font-semibold leading-[1.6] text-ink" style={{ fontSize: scaled(compact ? 1.2 : 1.32) }}><Inline text={dropLoneAsterisk(verse.translation)} /></p>
         </section>
       )}
+      {noteAt === "translation" && show.translation && verse.translation && !recite && noteLine}
 
       {purport}
+      {noteAt === "purport" && purport && noteLine}
     </div>
   );
 }
 
 function PurportPara({ n, text, href, target }: { n: number; text: string; href: string; target: boolean }) {
   const [copied, copy] = useCopied();
+  /* "Highlight paragraph n": the keyboard and screen-reader way to a highlight (A9b-33, highlights' api) — the paragraph's
+     own text is kept, with its section and citation, painted at once; the same paragraph again recolours it */
+  const box = useRef<HTMLDivElement>(null);
+  const [marked, setMarked] = useState(false);
+  const timer = useRef(0);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const mark = () => {
+    if (!box.current || !highlightElement(box.current)) return;
+    setMarked(true);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setMarked(false), 2500);
+  };
   return (
-    <div id={`p${n}`} className={cn("group/para relative scroll-mt-28 rounded-xl transition-colors duration-700", target && "bg-accent-soft/50 px-3 pt-3 -mx-3 ring-1 ring-accent/30")}>
+    <div ref={box} id={`p${n}`} className={cn("group/para relative scroll-mt-28 rounded-xl transition-colors duration-700", target && "bg-accent-soft/50 px-3 pt-3 -mx-3 ring-1 ring-accent/30")}>
       <RichText text={text} className="text-ink/95" />
-      <button type="button" onClick={() => copy(href)} aria-label={`Copy link to paragraph ${n}`} title={`Copy link to paragraph ${n}`}
-        className={cn("no-print absolute -left-11 top-1 hidden h-7 items-center gap-1 rounded-full px-1.5 text-xs tabular-nums text-faint transition-opacity hover:text-accent focus-visible:opacity-100 lg:inline-flex",
-          copied ? "opacity-100" : "opacity-0 group-hover/para:opacity-100")}>
-        {copied ? <Check className="size-3.5 text-accent" /> : <Link2 className="size-3.5" />}<span>{n}</span>
-      </button>
-      <button type="button" onClick={() => copy(href)} aria-label={`Copy link to paragraph ${n}`}
-        className="no-print relative -mt-3 mb-4 flex w-fit items-center gap-1 text-xs tabular-nums text-faint after:absolute after:-inset-x-3 after:-inset-y-3.5 hover:text-accent lg:hidden">
-        {copied ? <Check className="size-3 text-accent" /> : <Link2 className="size-3" />}{copied ? "Link copied" : `¶ ${n}`}
-      </button>
+      <span className="no-print absolute -left-11 top-1 hidden flex-col items-start gap-1 lg:flex">
+        <button type="button" onClick={() => copy(href)} aria-label={`Copy link to paragraph ${n}`} title={`Copy link to paragraph ${n}`}
+          className={cn("inline-flex h-7 items-center gap-1 rounded-full px-1.5 text-xs tabular-nums text-faint transition-opacity hover:text-accent focus-visible:opacity-100",
+            copied ? "opacity-100" : "opacity-0 group-hover/para:opacity-100")}>
+          {copied ? <Check className="size-3.5 text-accent" /> : <Link2 className="size-3.5" />}<span>{n}</span>
+        </button>
+        <button type="button" onClick={mark} aria-label={`Highlight paragraph ${n}`} title={`Highlight paragraph ${n}`}
+          className={cn("inline-flex h-7 items-center rounded-full px-1.5 text-faint transition-opacity hover:text-accent focus-visible:opacity-100",
+            marked ? "opacity-100" : "opacity-0 group-hover/para:opacity-100")}>
+          {marked ? <Check className="size-3.5 text-accent" /> : <Highlighter className="size-3.5" />}
+        </button>
+      </span>
+      <span className="no-print -mt-3 mb-4 flex w-fit items-center gap-6 text-xs tabular-nums text-faint lg:hidden">
+        <button type="button" onClick={() => copy(href)} aria-label={`Copy link to paragraph ${n}`}
+          className="relative flex items-center gap-1 after:absolute after:-inset-x-3 after:-inset-y-3.5 hover:text-accent">
+          {copied ? <Check className="size-3 text-accent" /> : <Link2 className="size-3" />}{copied ? "Link copied" : `¶ ${n}`}
+        </button>
+        <button type="button" onClick={mark} aria-label={`Highlight paragraph ${n}`}
+          className="relative flex items-center gap-1 after:absolute after:-inset-x-3 after:-inset-y-3.5 hover:text-accent">
+          {marked ? <Check className="size-3 text-accent" /> : <Highlighter className="size-3" />}{marked ? "Highlighted" : "Highlight"}
+        </button>
+      </span>
+      <span role="status" className="sr-only">{marked ? `Paragraph ${n} highlighted — see Highlights & notes` : ""}</span>
     </div>
   );
 }

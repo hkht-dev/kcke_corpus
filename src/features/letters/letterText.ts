@@ -88,7 +88,7 @@ const SIGN_OFF = /\b(?:yours?|well[- ]?wisher|sincerely|affectionately|faithfull
  *  and files the rest as the postscript — also where the name stands inside the text: in a sentence ("He is | A.C.
  *  Bhaktivedanta Swami | , a messenger from India …"), in a form ("in the name of", "Signed:"), or as the letterhead
  *  above a letter that then stands whole in `postscript` ("A.C. Bhaktivedanta Swami | Camp Bombay July 28, 1965 My dear
- *  Buro, …"): 77 files. That is no postscript. A real one follows a sign-off ("Your ever well-wisher,") or a finished
+ *  Buro, …"): 78 files. That is no postscript. A real one follows a sign-off ("Your ever well-wisher,") or a finished
  *  sentence, or opens with its label. */
 export function postscriptGoesOn(raw: RawLetter): boolean {
   const ps = raw.postscript?.trim();
@@ -98,6 +98,8 @@ export function postscriptGoesOn(raw: RawLetter): boolean {
   if (!m) return false;
   const head = body.slice(0, m.index).trim();
   if (!head) return true;                                                         // nothing but the letterhead
+  // the postscript closes a quotation that the body left open (a telegram quoted: "… Letter follows. | " The idea is …")
+  if (/^["”]/.test(ps) && (head.match(/["“”]/g) ?? []).length % 2 === 1) return true;
   const last = head.slice(head.lastIndexOf("\n") + 1).trim();
   return !(SIGN_OFF.test(last) || CLOSING_LINE.test(last) || /[.!?]["”’')\]]*$/.test(head));
 }

@@ -207,6 +207,49 @@ export default [
     },
   },
   {
+    id: "audit-A1a-11-named-forms", rows: ["2.3"],
+    title: "Purport: “Gītā (18.66)”, “[Īśo mantra 1]”, “Upadeśāmṛta (9)” and “Madhya-līlā (13.193)” are links to their verses; a līlā of the Caitanya-bhāgavata is not",
+    async run(t) {
+      const { page } = t;
+      const FORMS = [
+        { name: "Īśo", book: "SB", rx: /\[(Īśo mantra (\d{1,2}))\]/u, id: (m) => `ISO_${pad(m[2], 2)}` },
+        { name: "Gītā", book: "SB", rx: /(?:^|[^\p{L}\-*])(Gītā \((\d{1,2})\.(\d{1,2})\))/u, id: (m) => `BG_${parseInt(m[2], 10)}_${pad(m[3], 2)}` },
+        { name: "Upadeśāmṛta", book: "CC", rx: /(Upadeśāmṛta \((\d{1,2})\))/u, id: (m) => `NOI_${pad(m[2], 2)}` },
+        { name: "līlā", book: "CC", rx: /(?:^|[^\p{L}\p{N}\-*])((Ādi|Madhya|Antya)-līlā \((\d{1,2})\.(\d{1,3})\))/u, id: (m) => `CC_${m[2].normalize("NFD").replace(/\p{M}/gu, "").toUpperCase()}_${pad(m[3], 2)}_${pad(m[4], 3)}`, not: /Caitanya-bhāgavata/ },
+      ];
+      const PURPORT = 'main section[aria-label="Purport"]';
+      for (const f of FORMS) {
+        let hit = null;
+        for (const vid of versesOf(t, f.book)) {
+          const text = t.index(`public/corpus/stage3/verses/${f.book}/${vid}.json`)?.purport_full ?? "";
+          const m = f.rx.exec(text);
+          if (!m || text.includes("[[") || (f.not && f.not.test(text.slice(Math.max(0, m.index - 80), m.index)))) continue;
+          const id = f.id(m), ch = t.index(`public/index/verses/ch/${chapterKey(id)}.json`);
+          if (ch?.verses?.some((v) => v.id === id)) { hit = { verse: vid, label: m[1], id }; break; }
+        }
+        if (!hit) { t.warn(`no purport has the ${f.name} form`); continue; }
+        t.step(`${f.name}: ${hit.label} in ${hit.verse}`);
+        await t.go(`/verse/${hit.verse}`, { wait: `${PURPORT} [data-verse]` });
+        const texts = await page.locator(`${PURPORT} [data-verse="${hit.id}"]`).allInnerTexts();
+        t.expect(texts.some((s) => s.trim() === hit.label), `“${hit.label}” to be a link to ${hit.id}`, texts.join(" | ") || "no link", RICH);
+        if (f.name === "Īśo") await opensVerse(t, page.locator(`${PURPORT} [data-verse="${hit.id}"]`).first(), hit.id);
+      }
+      // a līlā of another life of Lord Caitanya stays text
+      let other = null;
+      for (const vid of versesOf(t, "CC")) {
+        const text = t.index(`public/corpus/stage3/verses/CC/${vid}.json`)?.purport_full ?? "";
+        const m = /Caitanya-bhāgavata, ((?:Ādi|Madhya|Antya)-līlā \d{1,2}\.\d{1,3})/u.exec(text);
+        if (m && !text.includes("[[")) { other = { verse: vid, label: m[1] }; break; }
+      }
+      if (!other) return;
+      t.step(`Caitanya-bhāgavata: ${other.label} in ${other.verse}`);
+      await t.go(`/verse/${other.verse}`, { wait: PURPORT });
+      t.expect((await page.locator(PURPORT).innerText()).includes(other.label), `the purport to read “${other.label}”`, "not found", RICH);
+      const linked = await page.locator(`${PURPORT} [data-verse]`).allInnerTexts();
+      t.expect(!linked.some((s) => s.includes(other.label)), `“${other.label}” (Caitanya-bhāgavata) not to be a link`, linked.join(" | "), RICH);
+    },
+  },
+  {
     id: "audit-A2b-30-plain-names", rows: ["4.1"],
     title: "A person address with an encoded '../' is not looked up: “Person not found”, and the person's file is not asked for",
     async run(t) {

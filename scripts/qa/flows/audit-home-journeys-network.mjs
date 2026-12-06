@@ -306,7 +306,10 @@ export default [
       for (const [sel, what] of [["#net-q", "the search field"], ["#net-w", "the threshold"]]) {
         t.step(`move the keyboard to ${what}`);
         await page.locator(sel).focus(); await page.keyboard.press("Shift+Tab"); await page.keyboard.press("Tab");
-        const ring = await page.evaluate((sel) => { const el = document.querySelector(sel); return getComputedStyle(sel === "#net-q" ? el.parentElement : el).boxShadow; }, sel);
+        // the ring grows in with a short transition: read it until it is drawn (or 2 s have passed)
+        const ringOf = () => page.evaluate((sel) => { const el = document.querySelector(sel); return getComputedStyle(sel === "#net-q" ? el.parentElement : el).boxShadow; }, sel);
+        let ring = await ringOf();
+        await until(async () => / 3px(,|$)/.test(ring = await ringOf()), `the ring on ${what}`, { timeout: 2_000 }).catch(() => {});
         t.expect(/ 3px(,|$)/.test(ring), `the 3 px focus ring of every text field on ${what}`, ring.slice(0, 120), NET);
       }
     },
@@ -364,7 +367,9 @@ export default [
       // a long name wraps (WCAG 1.4.12: nothing is lost with wider text spacing either)
       t.expect(cut.length === 0, "every recipient's name shown whole (a long one wraps)", cut.slice(0, 4).join(", "), NET);
       await t.go("/constellation", { wait: "main h1", timeout: 30_000 });
-      t.expect((await page.locator("main").getByRole("link", { name: /^Network$/ }).count()) === 1, "the constellation's button to the network called “Network”", await page.locator("main header a, main a.btn").allInnerTexts().then((a) => a.join(" | ")), "src/features/network/ConstellationPage.tsx");
+      const netLink = page.locator("main").getByRole("link", { name: /^Network$/ });
+      await netLink.first().waitFor({ timeout: 15_000 }).catch(() => {});      // the header's buttons come with the page's data
+      t.expect((await netLink.count()) === 1, "the constellation's button to the network called “Network”", await page.locator("main header a, main a.btn").allInnerTexts().then((a) => a.join(" | ")), "src/features/network/ConstellationPage.tsx");
     },
   },
   {

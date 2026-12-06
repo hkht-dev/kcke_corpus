@@ -148,7 +148,7 @@ export default function AskedPage() {
         actions={<Link to={to.qa()} className="btn max-sm:h-11"><MessageCircleQuestion aria-hidden className="size-4" />Questions people asked</Link>} />
       <KgNotice className="mb-6" />
       {/* the three lists of questions, told apart; year, kind of talk, person and search words go along (talks-ui, A10b-16) */}
-      <QuestionSwitch here="atlas" carry={{ y: filters.y, q: filters.q, cat: filters.cat, who: filters.who }} className="mb-6" />
+      <QuestionSwitch here="atlas" carry={{ y: filters.y, q: filters.q, cat: filters.cat, who: filters.who, talk: filters.talk }} className="mb-6" />
     </>
   );
 
@@ -165,6 +165,9 @@ export default function AskedPage() {
   const ix = index.data;
 
   const active = anyFilter(filters);
+  // `?talk=` alone (a talk page's link): the knowledge layer has no question for about one talk in twenty that has some
+  // on Q&A — say so and lead there, rather than "no match" (talks-ui, A10b-08)
+  const talkAlone = !!filters.talk && !anyFilter({ ...filters, talk: null }) && !lens.active;
   const counts = res?.counts;
   const total = counts ? counts.matches.length : 0;
 
@@ -213,9 +216,11 @@ export default function AskedPage() {
             ? <ErrorState error={facets.error} title="The year files could not be read, so this filter cannot be applied." onRetry={facets.retry} />
             : <Loading label={`Reading the year files · ${facets.done} of ${facets.total}`} />)
           : total === 0 ? (
-            <Empty icon={<MessageCircleQuestion />} title="No question matches these filters"
+            <Empty icon={<MessageCircleQuestion />} title={talkAlone ? "The knowledge layer lists no question of this talk" : "No question matches these filters"}
               action={active ? <button type="button" onClick={clearAll} className="btn">Clear all</button> : undefined}>
-              {lens.active ? <>The time lens ({lens.label}) narrows this list as well; it is set in the header.</> : active ? <>Remove a filter, or clear them all, to see more.</> : <>The table of questions is empty.</>}
+              {lens.active ? <>The time lens ({lens.label}) narrows this list as well; it is set in the header.</>
+                : talkAlone ? <>The questions asked in it, in the exact words of the talk, are on <Link to={`${to.qa()}?${new URLSearchParams({ talk: filters.talk! })}`} className="text-accent hover:underline">Questions people asked Śrīla Prabhupāda</Link>.</>
+                : active ? <>Remove a filter, or clear them all, to see more.</> : <>The table of questions is empty.</>}
             </Empty>
           ) : <AskedList table={res.table} matches={res.counts.matches} sig={`${sig}|${lens.from}|${lens.to}`} />}
       </div>

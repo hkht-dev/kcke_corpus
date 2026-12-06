@@ -4,12 +4,13 @@ Owner of: `scripts/qa/flows.mjs`, `scripts/qa/flows/**` (the existing files, and
 `audit-<package>.mjs` files belong to their packages and were not edited here — their loading is unchanged).
 Scratch: `/tmp/claude-0/s/770239987828/scratchpad/w5/qa-flows`. Ports 5368 / 5369.
 
-## Result (6 Dec 2026, 07:3x UTC)
+## Result (6 Dec 2026, 07:58 UTC — work finished)
 
 13 findings: **fixed 11** (A11-01, A11-05, A11-09, A11-10, A11-12, A11-20, A2b-26, A3b-19, A4b-19, A5a-32, A5b-30),
-**partly 2** (A11-11 — 60 rows had no flow, most now have one, see below; A11-24 — slow phone, animations, other
-engines and an accessibility pass: runner options and a Chromium accessibility check done, the engines and axe-core
-are the coordinator's or owner's call). Every mark is in `docs/audit/fix/status/qa-flows.jsonl`.
+**partly 2** (A11-11 — flows now cover 76 of the 108 tracker rows, 48 before; what is left is listed below; A11-24 —
+slow phone, animations, other engines and an accessibility pass: runner options, a Chromium accessibility check and a
+6× slowed-processor run done; installing Firefox/WebKit and adding axe-core are the coordinator's or owner's call).
+Every mark is in `docs/audit/fix/status/qa-flows.jsonl`.
 
 ## What the coordinator must do
 1. Nothing to release by hand: every release runs `scripts/qa/flows.mjs` (desktop and, since release-ops' change,
@@ -23,9 +24,14 @@ are the coordinator's or owner's call). Every mark is in `docs/audit/fix/status/
 4. Decide for A11-24: install Firefox and WebKit for Playwright on the release machine
    (`npx playwright install firefox webkit`, then `--browser firefox|webkit` works), and whether `@axe-core/playwright`
    may be added (a new dependency; meanwhile `10.3-names` checks accessible names through Chromium's own tree).
-5. Rows still without a behaviour flow (A11-11): 8.3 (carry-over on sign-in: needs the locked build with a reader
-   who saved before signing in), 10.1 (offline: the runner blocks service workers), 9.5 (embeds: ⏸ owner decision),
-   12.x, 13.1/13.4/13.6, 15.1/15.2/15.6/15.7, 16.x (the lock suites cover the lock), 17.x (the process rows).
+5. Rows still without a behaviour flow (A11-11; 32 of 108): 9.5 (embeds: ⏸ owner decision), 10.4/10.5 (link
+   previews, pre-rendered pages: build output), 12.1–12.12 (hosting), 13.6, 15.1 (mirror), 15.7 (documentation),
+   16.1/16.3–16.6 (the lock suites), 17.1–17.9 (the test process). The tracker should say plainly which rows have no
+   flow (docs-records). Next for this package: the cross-device round trip behind the lock (lock-server's request,
+   plan in the file) and carry-over on sign-in (8.3) on the locked test build.
+6. Open with search: `requests/search--qa-flows--A11-10.md` — the same search address gives about 1.8× the results
+   right after typing than after a reload (176 vs 97 letters of 1970 for “devotional service”); 6.1-search reports it
+   as FLAKY/FAIL until fixed.
 
 ## What changed in the runner (`scripts/qa/flows.mjs`)
 - Verdict over all attempts (A11-01): FLAKY line, count, ids on the last line (release.sh quotes it), first error of
@@ -78,18 +84,52 @@ Written by qa-flows:
   their run at 07:02: 11/11 flows passed as the approved reader on the locked build.
 - `requests/kg-generator--qa-flows--A5b-30.md` — **built** by kg-generator (07:01); reaches `public/kg` with the
   next generator run.
+- `requests/search--qa-flows--A11-10.md` — the same search address gives 176 then 97 (871 then 492) results:
+  first search of a cold tab vs after a reload. Open.
 Received (answered in each file):
 - `requests/qa-flows--timeplace-places--A3b-14.md` — kept (3.4-place waits for `/places/<slug>` after Back).
 - `requests/qa-flows--qa-smoke--A6a-16.md` — 15.5-markers added; 9.2/9.4/11.8 already in `audit-provenance.mjs`.
 - `requests/qa-flows--release-ops--A11-06.md` — touch versions of 1.5-share, 7.2-heat, 8.5-highlight done.
+- `requests/qa-flows--gate-client--A11-12.md` — gate-client's answer (stage added, 11/11): nothing to do.
+- `requests/qa-flows--coordinator--timeplace-flows.md` — timeplace-days' selector changes in 3.1-timeline and
+  3.6-today kept (no conflict with this package's changes).
+- `requests/qa-flows--me-data--A7b-17.md` — 8.1-time compares the letter's seconds from the same moment as the
+  day's (taken; passes at both sizes).
+- `requests/qa-flows--lock-server--A15-07.md` — the cross-device round trip behind the lock: **deferred** (it can be
+  checked only behind the lock; plan written in the file: `8.4-roundtrip`, skipped unless signed in, then one word in
+  locktest.sh's list).
 
 ## Verification
-RESULTS_PLACEHOLDER
+All on snapshot builds of the present tree served by `scripts/qa/serve.mjs` (dist2 06:39, dist3 07:00, dist4 07:31),
+machine at load 75–100 on 4 processors (waits ×4). Logs and report.json of each run in the scratch folder.
+- Desktop: rV (26 changed flows, 06:4x: all pass after fixes), rW (13 flows, 07:0x), rX (18 flows incl. the audit
+  flows that had failed on waits in the morning — 4.3-network-address/list, 5.1-english-word, audit-sem-rail,
+  audit-globe-*: all pass now; audit-map-keyboard FLAKY), rY/rZ (8.1, 8.2, 8.4, 8.5, 6.1, 7.2 on dist4: pass), rD3
+  (2.6-together, 15.3, 15.5-marker, 15.5-markers, 13.2, 14.4: pass).
+- Phone size (touch, `--mobile`, as every release now runs): rP (17 flows: 1.5-share, 7.2-heat, 8.5-highlight by
+  touch, and the new flows), rP2 (2.4, 2.5, 7.5, 8.1, 8.2, 8.5, 15.5-markers), rP3 (6.1-search, 2.6-together): all
+  pass after the fixes listed above.
+- Processor slowed 6× (`--cpu 6`, A11-24): 1.3-command, 1.7-keys, 5.3-forgiving, 6.1-search, 6.4-meaning,
+  13.5-palette-song — 6/6 pass, no letter lost (6.1 FLAKY on the search count difference below) (rC).
+- timeplace-days' changes to 3.1-timeline and 3.6-today, with 4.2-qa: pass at desktop and phone size (rT, rTm).
+- Behind the lock: gate-client's lock run (07:02): 11/11 flows passed as the approved reader.
+- Mutation check (A11-10): a scratch build with five one-line faults — each strengthened flow failed on its fault
+  (2.3 drawer named “Bg. 7.2” for another verse; 4.2 14,538 vs 14,539; 1.5 card without the translation; 15.3 a
+  figure off; 6.2 the same verse three times) and passed on the real build.
+- `node --check` on every flow file; `node scripts/qa/flows.mjs --list` loads all 263 flows (no `load-<name>`).
+- Failures found on the way and where they went: 6.1-search once counted 176 letters of 1970 before a reload and 97
+  after (the same address) → `requests/search--qa-flows--A11-10.md`; the catalogue chips → kg-generator (built).
+- Changed by app changes since the morning and fixed in the flows: inks renamed (8.5), the hub's book-chapter figure
+  (7.5, manifest prose.chapters), the book address `/read/` (2.5), the results panel `#search-results` (6.1, 5.x), the
+  phone's filter sheet and year grid (6.1), the tracker's 3-minute window on a text (8.1, read from Tracker.tsx; the
+  clock paused so the test's own seconds are not counted).
 
 ## Notes
 - The repository build was blocked by Vite's lock (another builder's build); the checks used snapshot builds of the
-  present tree in the scratch folder (`dist2` 06:39, `dist3` 07:00) served by `scripts/qa/serve.mjs`.
+  present tree in the scratch folder (`dist2` 06:39, `dist3` 07:00, `dist4` 07:31) served by `scripts/qa/serve.mjs`.
 - 06:3x: the tree was briefly not buildable (SearchPage.tsx imported `firstOfKind` before pagefind.ts exported it —
   the search builder mid-change); fixed by 06:57.
-- Two edits by other packages to files of this package were kept: explore's `?view=flows` in 2.5-flows (07:09) and a
-  change in me.mjs (07:15).
+- Edits by other packages to files of this package were kept: explore's `?view=flows` in 2.5-flows (07:09, a phone
+  opens the matrix), timeplace-days' selectors in 3.1-timeline and 3.6-today, timeplace-places' line in 3.4-place.
+- The flows use the present app: the release builds the tree it releases, so flows changed here follow pages that
+  other builders changed this morning (listed under Verification).

@@ -10,8 +10,12 @@ import { cn } from "@/lib/cn";
    verse arrives, so the lines were drawn in a fallback face and jumped when the real one swapped in. Asking for the
    faces as soon as a reading page starts to load lets them arrive together with the text. */
 const FACES = {
-  serif: ['1em "Source Serif 4 Variable"', "aā"],              // running text (basic Latin + the diacritics of IAST)
-  italic: ['italic 1em "Source Serif 4 Variable"', "aā"],      // verse lines in transliteration, word-for-word terms
+  serif: ['1em "Source Serif 4 Variable"', "a"],               // running text (basic Latin)
+  italic: ['italic 1em "Source Serif 4 Variable"', "a"],       // verse lines in transliteration, word-for-word terms
+  // the diacritics of IAST come from their own small cut ("Vani Diacritics Serif", index.css): asking the family itself
+  // for "ā" fetched its whole latin-ext file, 85 KB with the italic (design-css, audit A9c-03)
+  serifIast: ['1em "Vani Diacritics Serif"', "ā"],
+  italicIast: ['italic 1em "Vani Diacritics Serif"', "ā"],
   deva: ['1em "Noto Serif Devanagari"', "क"],                  // Devanāgarī (Bhagavad-gītā, Śrīmad-Bhāgavatam, Īśopaniṣad, Nectar of Instruction)
   beng: ['1em "Noto Serif Bengali"', "ক"],                     // Bengali (Caitanya-caritāmṛta)
 } as const;
@@ -20,7 +24,7 @@ type Face = keyof typeof FACES;
 export type ReadingScript = "deva" | "beng" | false;
 /** The script of a verse book's original text. */
 export const scriptOfBook = (book: string): ReadingScript => (book === "CC" ? "beng" : "deva");
-const facesFor = (script: ReadingScript): Face[] => (script ? ["serif", "italic", script] : ["serif", "italic"]);
+const facesFor = (script: ReadingScript): Face[] => (script ? ["serif", "italic", "serifIast", "italicIast", script] : ["serif", "italic", "serifIast", "italicIast"]);
 const fontsApi = () => (typeof document !== "undefined" && document.fonts && typeof document.fonts.load === "function" ? document.fonts : null);
 const loaded = (f: Face) => { try { return fontsApi()?.check(FACES[f][0], FACES[f][1]) ?? true; } catch { return true; } };
 

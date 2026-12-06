@@ -132,13 +132,16 @@ export function AreaPanel({ tl, kind, row }: { tl: KgTimeline; kind: Kind; row: 
     ));
   };
   const out = () => { setHot(null); hide(); };
-  const aria = `${name}: ${pct(row.early.share ?? 0)} of the ${K.many} of ${early}, ${pct(row.late.share ?? 0)} of those of ${late}, a change of ${points(row.delta)} points; highest ${pct(row.peak.share)} in ${ax.years[row.peak.at]}. Open the subject area.`;
+  /* the link is named by what it shows — the name first, then the figures in words (the figures as drawn are hidden from
+     a screen reader): an aria-label would not contain the visible text (axe label-content-name-mismatch) */
+  const said = `: ${pct(row.early.share ?? 0)} of the ${K.many} of ${early}, ${pct(row.late.share ?? 0)} of those of ${late}, a change of ${points(row.delta)} points; highest ${pct(row.peak.share)} in ${ax.years[row.peak.at]}. Open the subject area.`;
 
   return (
-    <Link to={kgTo.domain(a.slug)} aria-label={aria} className="card card-hover group block min-w-0 p-3 outline-none focus-visible:border-accent sm:p-4">
+    <Link to={kgTo.domain(a.slug)} className="card card-hover group block min-w-0 p-3 outline-none focus-visible:border-accent sm:p-4">
       {/* two lines are kept for every name, so that the small charts of a row line up */}
       <span className="line-clamp-2 block min-h-[2.25rem] text-[0.8125rem] font-semibold leading-snug text-ink group-hover:text-accent">{name}</span>
-      <span className="mt-1 flex items-baseline justify-between gap-2 text-xs tabular-nums">
+      <span className="sr-only">{said}</span>
+      <span aria-hidden className="mt-1 flex items-baseline justify-between gap-2 text-xs tabular-nums">
         <span className="min-w-0 text-muted">{pct(row.early.share ?? 0)} → {pct(row.late.share ?? 0)}</span>
         <span className="shrink-0 font-semibold text-ink">{points(row.delta)}</span>
       </span>

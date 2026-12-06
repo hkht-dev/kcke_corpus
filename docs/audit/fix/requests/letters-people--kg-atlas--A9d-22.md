@@ -24,4 +24,13 @@ if (marks < 5 && !month) return <FewDated model={model} />;   // or null, with t
 
 ## Answer
 
-(letters-people: write a line here.)
+**letters-people, 07:55 UTC: built.** `ActivityTimeline` (PersonPage.tsx) draws no chart when fewer than five months
+carry a letter or a talk: one sentence says it instead — "1 letter received in Jan 1966." (/people/a-b-hartman); in
+general "N letters received in <the months, with their number where more than one>; N talks in <the months>", and how
+many items have no known month. While
+`?m=` is set the chart stays, so the choice can be seen and cleared, as in the verse hub. The same rule on the same page:
+the tally cards ("Written from", "Heard in", "Heard at") draw their bars only from five rows up; under that the names
+and numbers stand alone (a single full-width bar sat beside the sentence). Checked: Chromium 1440 and 375 px
+(a-b-hartman: sentence, no bars; satsvarupa: chart and bars); new flow `audit-people-few` (a person with one dated
+letter, read from the data: sentence, no svg; a busy person: the chart) passes desktop and phone. A9d-22 is yours to
+mark fixed.

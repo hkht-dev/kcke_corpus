@@ -6,7 +6,7 @@
 import { Fragment, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { Link, Navigate, useLocation, useNavigate, useNavigationType, useParams } from "react-router-dom";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { ArrowRight, BookOpen, Clock, Footprints, History, List, X } from "lucide-react";
+import { ArrowRight, BookOpen, Clock, Footprints, History, List, Search, X } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { getJSON, indexUrl, useBooks, useManifest, useProse } from "@/lib/data";
 import type { ProseBook, SourceNotes } from "@/lib/types";
@@ -22,8 +22,8 @@ import { arrival, keepPlace, markShown } from "@/features/lectures/position";
 import { CloseInMeaning } from "@/features/sem";
 import { bookJourneySlug } from "@/features/journeys/definitions";
 import { hasFiguresFile } from "@/features/provenance/figures";
-import { AuthorityBadge, btn, HeatBar, NavArrow, Ornament, PrevNext, SourceLink } from "./bits";
-import { BodySkeleton, PageSkeleton, useReadingFonts } from "./skeleton";
+import { AuthorityBadge, btn, HeatBar, iconBtn, NavArrow, Ornament, PrevNext, SourceLink } from "./bits";
+import { BodySkeleton, PAGE_FILL, PageSkeleton, useReadingFonts } from "./skeleton";
 import { clearPosition, isTyping, loadPositions, readMinutes, savePosition, useDocTitle, type SavedPos } from "./lib";
 import { KnowledgePanel, Stage4Card } from "./Guarded";
 import {
@@ -34,6 +34,8 @@ import {
 type Entry = ProseBook["chapters"][number];
 /** The keys the handler in ChapterView adds, for the "?" list of shortcuts ("On this page"). */
 const PAGE_KEYS: PageKey[] = [{ keys: ["←"], label: "Previous chapter" }, { keys: ["→"], label: "Next chapter" }];
+/** The search page narrowed to one book, the box empty (A4a-36: "Search in this book"). */
+const searchIn = (code: string) => `/search?book=${encodeURIComponent(code)}`;
 /** What there is to read in a book: its files without those that hold only a heading (./proseText: headingOnly). */
 const readable = (book: ProseBook): Entry[] => book.chapters.filter((c) => !headingOnly(c.title, c.wc));
 /** A known fault of the chapter's source file — index/source_notes.json, unit id → one plain sentence (A1a-15: the
@@ -150,7 +152,7 @@ export function ProseLibrary() {
 function NotInBooks({ what, crumb, book }: { what: "book" | "chapter"; crumb: string; book?: ProseBook }) {
   useDocTitle(what === "book" ? "Book not found" : "Chapter not found");
   return (
-    <Page>
+    <Page className={PAGE_FILL}>{/* as tall as the skeleton before it: the footer does not jump up (A1a-03) */}
       <PageHeader crumbs={[{ label: "Books", to: to.proseBooks() }, ...(book ? [{ label: book.title, to: to.proseBook(book.code) }] : []), { label: crumb }]} eyebrow="Not in the corpus"
         title={what === "book" ? "Book not found" : "Chapter not found"}
         lede={what === "book" ? <>No prose book has the code “{crumb}”.</> : <>No chapter of the prose books has the address “{crumb}”.</>} />
@@ -171,7 +173,7 @@ export function ProseBookToc() {
   useDocTitle(book?.title);
   const saved = useMemo(() => loadPositions(), []);
   if (q.isLoading) return <PageSkeleton label="Opening the contents…" />;
-  if (q.error) return <Page><PageHeader crumbs={[{ label: "Books", to: to.proseBooks() }, { label: code }]} title="Books" /><ErrorState error={q.error} /></Page>;
+  if (q.error) return <Page className={PAGE_FILL}><PageHeader crumbs={[{ label: "Books", to: to.proseBooks() }, { label: code }]} title="Books" /><ErrorState error={q.error} /></Page>;
   if (!book) {
     /* the codes are written in capitals: an address in another letter case is sent on to the book's own */
     const own = q.data?.find((b) => b.code === code.toUpperCase());
@@ -186,6 +188,7 @@ export function ProseBookToc() {
   return (
     <Page>
       <PageHeader crumbs={[{ label: "Books", to: to.proseBooks() }, { label: book.title }]} eyebrow="Prose book" title={book.title}
+        actions={<Link to={searchIn(book.code)} className={cn(btn, "no-print max-sm:min-h-11")}><Search aria-hidden className="size-4" />Search in this book</Link>}
         lede={plan ? <Link to={to.journey(plan)} className="touch-target inline-flex items-center gap-1.5 text-accent underline-offset-4 hover:underline"><Footprints aria-hidden className="size-4 shrink-0" />Read it chapter by chapter, with your place kept: a guided journey</Link> : undefined} />
       <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {n.chapters > 0
@@ -505,11 +508,12 @@ function ChapterView({ code, stem, book, entry, pending }: { code: string; stem:
   const place = usePlace({ shown, blocks, resolve, text, storeKey: prosePosKey(code, stem), label: where, title: n != null ? `${title} — ${bookTitle}` : bookTitle });
 
   if (q.isLoading || !fontsReady) return <PageSkeleton label="Opening the chapter…" reading />;
-  if (q.error || !d) return <Page><PageHeader crumbs={crumbs} title={entry ? entryTitle(entry) : "Chapter"} /><ErrorState error={q.error ?? "Missing chapter"} /></Page>;
+  if (q.error || !d) return <Page className={PAGE_FILL}><PageHeader crumbs={crumbs} title={entry ? entryTitle(entry) : "Chapter"} /><ErrorState error={q.error ?? "Missing chapter"} /></Page>;
   const actions = (
     <span className="no-print contents">{/* on paper: the text, not the controls (index.css, print) */}
       <NavArrow dir="prev" href={prev?.href} label={prev ? `Previous: ${prev.label}` : "Previous chapter"} />
       <NavArrow dir="next" href={next?.href} label={next ? `Next: ${next.label}` : "Next chapter"} />
+      <Link to={searchIn(code)} aria-label={`Search in ${bookTitle}`} title="Search in this book" className={cn(iconBtn, "max-sm:size-11")}><Search className="size-4" /></Link>
       {!bare && <BookmarkButton kind="chapter" id={stem} title={`${title} — ${bookTitle}`} href={to.proseChapter(code, stem)} />}
     </span>
   );
@@ -518,7 +522,7 @@ function ChapterView({ code, stem, book, entry, pending }: { code: string; stem:
   if (bare) {
     const titlePage = norm(title) === norm(bookTitle);
     return (
-      <Page>
+      <Page className={PAGE_FILL}>{/* a short page after the tall skeleton: the footer stays below the window (A1a-03) */}
         <PageHeader crumbs={crumbs} eyebrow={titlePage ? "Title page" : bookTitle} title={title} actions={actions} />
         <div className="measure">
           <p className="text-pretty text-lg text-muted">

@@ -2,8 +2,8 @@
    stanzas, and which statement each piece of English on a song page stands under.
 
    Pure functions with no import, on purpose: the page uses them, and a program can load this very file in Node and run
-   them over all the song files (scripts/qa/flows/audit-songs.mjs; the whole-corpus count is in
-   docs/audit/fix/handback/songs.md). Rules of the text:
+   them over all the song files (scripts/qa/fidelity/songs.mjs draws every song page with them and compares it with its
+   file word for word; the whole-corpus counts are in docs/audit/fix/handback/songs.md). Rules of the text:
      · every character of a lyric line, a word-for-word part, a translation, an extended translation and a note is
        shown as the file has it (only the markdown escapes \| \* \` \. \- are undone and runs of blanks are one blank);
      · nothing is added: no separator, no punctuation, no label in place of the file's own words;

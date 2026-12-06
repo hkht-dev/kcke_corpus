@@ -336,7 +336,7 @@ function AccountBar({ configured, signedIn, name, email }: { configured: boolean
             </div>
           </div>
           <div className="flex flex-wrap gap-2 max-sm:w-full max-sm:*:flex-1">
-            {accessRequired && isAdmin && <Link to="/admin/access" className={BTN}><ShieldCheck className="size-4" />Manage access</Link>}
+            {accessRequired && isAdmin && <Link to={to.admin()} className={BTN}><ShieldCheck className="size-4" />Manage access</Link>}
             <button type="button" className={BTN} disabled={syncing} onClick={() => void syncNow({ pull: true })}><RefreshCw className={cn("size-4", syncing && "animate-spin")} />Sync now</button>
             <button type="button" className={BTN} disabled={leaving} title={accessRequired ? "Signs you out and removes what was saved for reading on this device" : undefined}
               onClick={() => { setLeaving(true); void signOut().finally(() => setLeaving(false)); }}><LogOut className="size-4" />{leaving ? "Signing out…" : "Sign out"}</button>

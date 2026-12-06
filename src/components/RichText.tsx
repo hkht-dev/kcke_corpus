@@ -26,14 +26,15 @@ export function VerseRef({ id, children, className }: { id: string; children?: R
    never "*", so an emphasised run that is a whole citation ("*Bg 4.3*") is taken as emphasis and linked inside it.
    Also (finding A1a-11): the Gītā named alone ("Gītā (18.66)", "*Śrī Gītā* (4.34)"); Śrī Īśopaniṣad ("[Īśo mantra 1]",
    "(Īśopaniṣad 7)", "(*Śrī Īśopaniṣad*, Mantra 4)", "*Īśopaniṣad, mantra* 11"); The Nectar of Instruction by its name
-   Upadeśāmṛta ("Upadeśāmṛta (9)", "(Upadeśāmṛta 3)"); and a līlā of Caitanya-caritāmṛta named without the book
-   ("Madhya-līlā 8.227", "Ādi-līlā (10.149)", and inside brackets "(Madhya 20.108)") — but not where the words just
-   before name another life of Lord Caitanya divided the same way ("Caitanya-bhāgavata, Antya-līlā 5.318-94", in
-   Cc. Ādi 10.53): that reference stays text. A bare number ("(1.2.6)") names no book and is not linked: in a purport it
-   often belongs to the work named just before it. */
+   Upadeśāmṛta ("Upadeśāmṛta (9)", "(Upadeśāmṛta 3)"); the book written without its hyphen ("Caitanya caritāmṛta (Ādi
+   5.142)"); and a līlā of Caitanya-caritāmṛta named without the book ("Madhya-līlā 8.227", "Ādi-līlā (10.149)") — but
+   not where the words just before name another life of Lord Caitanya divided the same way ("Caitanya-bhāgavata,
+   Antya-līlā 5.318-94", in Cc. Ādi 10.53): that reference stays text. A division without "-līlā" and without the book
+   is not linked ("the Mahābhārata (Ādi 85.34)" is the Mahābhārata's Ādi-parva), nor is a bare number ("(1.2.6)"): it
+   names no book, and in a purport it often belongs to the work named just before it. */
 const T_BG = String.raw`Bhagavad-g[īi]t[āa]|Bg\.?|BG|(?:Śrī\s+)?G[īi]t[āa]`;
 const T_SB = String.raw`Śrīmad-Bhāgavatam|Srimad-Bhagavatam|Bh[āa]gavatam|Bh[āa]g\.?|SB`;
-const T_CC = String.raw`(?:Śrī\s+)?Caitanya-carit[āa]mṛta|Cc\.?|CC`;
+const T_CC = String.raw`(?:Śrī\s+)?Caitanya[-\s]carit[āa]mṛta|Cc\.?|CC`;
 const T_ISO = String.raw`(?:(?:Śrī|Sri)\s+)?(?:Īśopaniṣad|Isopanisad|Īśo)`;
 const T_NOI = String.raw`Upade[śs][āa]m[ṛr]ta|(?:The\s+)?Nectar of Instruction`;
 const LILA = String.raw`(Ādi|Adi|Madhya|Antya)`;
@@ -42,7 +43,7 @@ const ONE = String.raw`(\d{1,2})(?!\.?\d)`; // a text or mantra of a one-chapter
 const MANTRA = String.raw`(?:,?\s+[Mm]antra)?`;
 // groups: 1 the character before · 2 stars · Bg 3 ( 4 5 · SB 6 ( 7 8 9 · Cc 10 ( 11 līlā 12 13 · Īśo 14 · NoI 15 ( 16 ·
 // a līlā alone 17 līlā 18 "-līlā" 19 ( 20 21
-const CITE = String.raw`(^|[^\p{L}\p{N}_*])(\*{0,2})(?:(?:${T_BG})\2${OPEN}(\d{1,2})\.(\d{1,2})|(?:${T_SB})\2${OPEN}(\d{1,2})\.(\d{1,2})\.(\d{1,3})|(?:${T_CC})\2${OPEN}${LILA}(?:-l[īi]l[āa])?\s*(\d{1,2})\.(\d{1,3})|(?:${T_ISO})${MANTRA}\2${MANTRA}\s+${ONE}|(?:${T_NOI})\2${OPEN}${ONE}|${LILA}(-l[īi]l[āa])?\2${OPEN}(\d{1,2})\.(\d{1,3}))`;
+const CITE = String.raw`(^|[^\p{L}\p{N}_*])(\*{0,2})(?:(?:${T_BG})\2${OPEN}(\d{1,2})\.(\d{1,2})|(?:${T_SB})\2${OPEN}(\d{1,2})\.(\d{1,2})\.(\d{1,3})|(?:${T_CC})\2${OPEN}${LILA}(?:-l[īi]l[āa])?\s*(\d{1,2})\.(\d{1,3})|(?:${T_ISO})${MANTRA}\2${MANTRA}\s+${ONE}|(?:${T_NOI})\2${OPEN}${ONE}|${LILA}(-l[īi]l[āa])\2${OPEN}(\d{1,2})\.(\d{1,3}))`;
 const CITE_ONLY = new RegExp(CITE, "gu");
 const TOKENS = new RegExp(String.raw`${CITE}|(\*\*[^*]+\*\*|\*[^*\n]+\*)`, "gu"); // group 22: **bold** or *italic*
 const EM = 22;
@@ -59,7 +60,6 @@ function citeId(m: RegExpMatchArray, s: string): string | null {
   if (m[11]) return `CC_${fold(m[11]).toUpperCase()}_${pad(m[12], 2)}_${pad(m[13], 3)}`;
   if (m[14]) return `ISO_${pad(m[14], 2)}`;
   if (m[16]) return `NOI_${pad(m[16], 2)}`;
-  if (!m[18] && m[1] !== "(") return null;                                  // "Madhya 20.108" only inside brackets
   if (OTHER_LIFE.test(s.slice(Math.max(0, m.index! - 80), m.index! + m[1].length))) return null;
   return `CC_${fold(m[17]).toUpperCase()}_${pad(m[20], 2)}_${pad(m[21], 3)}`;
 }

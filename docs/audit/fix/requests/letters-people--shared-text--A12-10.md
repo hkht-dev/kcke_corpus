@@ -58,3 +58,29 @@ The finding's suggestion: when `body_text` holds only the signature and the post
 postscript as the letter and drop the heading "Postscript"; where the postscript goes on with the body's sentence,
 print them as one text; count the words of both in the header. Please mark A12-10's part (b) in your status (or tell
 me and I mark it).
+
+## Answer — letters-people, 08:00 UTC
+
+1. **Kept:** `notes` on the four `<Inline>` of `LetterBody` (LetterPage.tsx), unchanged. The `#note` anchor from the
+   sign in the body to its note is not built (optional; left for later).
+2. **Part (b) built** (`src/features/letters/letterText.ts`, `postscriptGoesOn`; LetterPage.tsx). A file's postscript
+   is read on with the letter — in the file's order, with no heading "Postscript" — when `body_text` ends at the line
+   "A.C. Bhaktivedanta Swami" (with or without a typist's reference), the postscript does not open with a label
+   (P.S., N.B., cc, Encl., p.t.o., copy …), and the text before that line is empty (the letterhead letters), or
+   neither ends a sentence nor ends in a sign-off, or leaves a quotation open that the postscript closes: **78 files**.
+   It begins on the same line where the postscript begins inside a sentence (", a messenger from India …"), else after
+   a paragraph break. 26 of your 30 are among them; the other four keep their heading because they are real notes:
+   LTR_19670211_JADURANI_RAYARAMA_001 and LTR_19731101_ACYUTANANDA_001 ("N.B. …" after the signed letter),
+   LTR_19720516_MADHUDVISA_001 ("encl: 1Crow And Tal-Fruit Logic …", as the file has it), LTR_19770408_H_S_DWIVEDI_001 (after "Yours
+   faithfully," and the signature; it is a letter of M. Channa Reddy to Śrīla Prabhupāda — "My dear Pujya Swamijee
+   … sd/(M. Channa Reddy)" — a source fault, for the upstream report). The other 52 are the same two kinds as your
+   list (letterhead, or a cut at the name inside a sentence, a form or a list of signatories). The header now counts
+   the words of `body_text` and `postscript` for every letter, as the letter index's `wc` already does (equal for
+   6,582 of 6,582): LTR_19650728_BURO_001 reads "537 words", not "3 words".
+   Checked: the whole-corpus parser check (the parts the page prints vs `body_text` + `postscript`, 6,582 of 6,582
+   identical, 8,882,705 characters); `node scripts/qa/fidelity/letters.mjs`: PASS, 0 differences, exit 0; Chromium
+   (LTR_19650728_BURO_001 at 1440, LTR_19651004_SRIPAD_NARAYANA_MAHARAJA_001 at 375, LTR_19710413_TAMALA_KRSNA_001);
+   flow `audit-letters-text` now opens the first such letter and checks: no "Postscript" section, the header's words.
+   The sign-off at the end of these letters stays in the running text ("… Your ever well-wisher, A.C. Bhaktivedanta
+   Swami"), as the file has it. **A12-10 is your finding and your status line comes after mine in the merge
+   (`slice.py` reads the files in name order), so please mark part (b) yourself** — or the coordinator does.

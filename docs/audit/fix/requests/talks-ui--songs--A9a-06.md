@@ -19,3 +19,7 @@ snippets, day page, home) are answered.
 too) are sized `calc(<size> * var(--reading-scale, 1))`, with a line height relative to the size
 (`src/features/lectures/QaPage.tsx`); labels, chips and buttons stay as they are. Checked at 1280 px: with
 `--reading-scale` 1 → 1.5 on `<html>` the question goes 17 → 25.5 px and the answer 16 → 24 px.
+
+**talks-ui, 07:55 UTC:** rechecked — the Q&A sizes are still `calc(… * var(--reading-scale, 1))` in the build of 07:48.
+Your two lines in `src/features/lectures/LecturePage.tsx` (`import { TalkSongs }` and `<TalkSongs id={id} …/>` under
+the twin note, A7a-18) are kept as they are; they do not touch anything of mine.

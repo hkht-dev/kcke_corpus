@@ -6,7 +6,7 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate, useNavigationType, useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowUpRight, BookOpen, ChevronDown, ChevronsDownUp, ChevronsUpDown, Footprints, List, Loader2, RotateCcw } from "lucide-react";
+import { ArrowUpRight, BookOpen, ChevronDown, ChevronsDownUp, ChevronsUpDown, Footprints, List, Loader2, RotateCcw, Search } from "lucide-react";
 import { useBooks, useVerse, useVerseChapter } from "@/lib/data";
 import type { VerseStub } from "@/lib/types";
 import { BOOK_TITLES, divisionKey, divisionLabel, fold, to, unwiki, verseBook } from "@/lib/refs";
@@ -18,9 +18,9 @@ import { isWidgetTarget } from "@/features/shell/dom";
 import { usePageKeys, type PageKey } from "@/features/shell/pageKeys";
 import { arrival, markShown } from "@/features/lectures/position";
 import { scripturePlanSlug } from "@/features/journeys/definitions";
-import { btn, NavArrow, PrevNext } from "./bits";
-import { PageSkeleton, scriptOfBook, useReadingFonts, warmReadingFonts } from "./skeleton";
-import { canonicalId, clearPosition, heatBg, heatScale, isTyping, lastNum, loadPositions, savePosition, stubEnd, useDocTitle, verseQuery, type HeatScale } from "./lib";
+import { btn, iconBtn, NavArrow, PrevNext } from "./bits";
+import { PAGE_FILL, PageSkeleton, scriptOfBook, useReadingFonts, warmReadingFonts } from "./skeleton";
+import { canonicalId, clearPosition, heatBg, heatScale, isInvocation, isTyping, lastNum, loadPositions, savePosition, stubEnd, textLabel, useDocTitle, verseQuery, type HeatScale } from "./lib";
 import { VerseLayers, type Layers } from "./VerseLayers";
 import { bareTitle, FRONT_MATTER, headingOnly } from "./proseText";
 
@@ -189,12 +189,14 @@ function ChapterView({ divKey, book }: { divKey: string; book: string }) {
   /* ---- the address and the memory follow the reading; the cache is warmed for the verse being read ----
        The router is not told of the new address (it would scroll the page to the text's top at every change): the
        history entry is replaced in place, with the router's own state, so Back and Forward still work as before. */
+  const restarted = useRef(0);      // when "Start over" was pressed: a place read before it is not written after it
   useEffect(() => {
     if (!ch || !active) return;
     const s = byId.get(active);
     const path = window.location.pathname;
+    const since = performance.now();
     const t = window.setTimeout(() => {
-      if (ready.current && s && window.location.pathname === path && window.location.hash === known.current) {
+      if (ready.current && s && restarted.current < since && window.location.pathname === path && window.location.hash === known.current) {
         const top = active === ch.verses[0]?.id;      // back at the start: there is no place to remember
         if (top) clearPosition(ch.key);
         else savePosition(ch.key, { id: active, label: s.label, title: ch.title || ch.label, t: Date.now() });
@@ -244,7 +246,7 @@ function ChapterView({ divKey, book }: { divKey: string; book: string }) {
   if (q.error || !ch) {
     /* a key the index has no chapter for is said plainly, with the ways on; any other failure is shown as one */
     const missing = !ch && (!q.error || /^404\b/.test(q.error instanceof Error ? q.error.message : String(q.error)));
-    return missing ? <ChapterNotFound divKey={divKey} book={book} /> : <Page><PageHeader crumbs={[{ label: "Scriptures", to: to.library() }, { label: BOOK_TITLES[book] ?? book, to: to.book(book) }, { label: divisionLabel(divKey) }]} title={divisionLabel(divKey)} /><ErrorState error={q.error} /></Page>;
+    return missing ? <ChapterNotFound divKey={divKey} book={book} /> : <Page className={PAGE_FILL}><PageHeader crumbs={[{ label: "Scriptures", to: to.library() }, { label: BOOK_TITLES[book] ?? book, to: to.book(book) }, { label: divisionLabel(divKey) }]} title={divisionLabel(divKey)} /><ErrorState error={q.error} /></Page>;
   }
 
   const single = divKey === book;
@@ -271,6 +273,8 @@ function ChapterView({ divKey, book }: { divKey: string; book: string }) {
         actions={<span className="no-print contents">
           <NavArrow dir="prev" href={prev?.href} label={prev ? `Previous: ${prev.label}` : "Previous chapter"} />
           <NavArrow dir="next" href={next?.href} label={next ? `Next: ${next.label}` : "Next chapter"} />
+          {/* the search page narrowed to this book, the box empty (A4a-36) */}
+          <Link to={`/search?book=${encodeURIComponent(book)}`} aria-label={`Search in ${BOOK_TITLES[book] ?? book}`} title="Search in this book" className={cn(iconBtn, "max-sm:size-11")}><Search className="size-4" /></Link>
           <BookmarkButton kind="chapter" id={ch.key} title={`${title} — ${ch.label}`} href={to.chapter(ch.key)} />
         </span>}
       />
@@ -281,7 +285,7 @@ function ChapterView({ divKey, book }: { divKey: string; book: string }) {
           <Minimap verses={verses} active={active} scale={scale} onJump={go} horizontal className="min-w-0 flex-1 lg:hidden" />
           <div className="hidden min-w-0 flex-1 items-baseline gap-2 lg:flex">
             <span className="truncate font-display text-sm font-medium text-ink">{title}</span>
-            {active && byId.get(active) && <span className="shrink-0 text-xs tabular-nums text-accent">Text {byId.get(active)!.label}</span>}
+            {active && byId.get(active) && <span className="shrink-0 text-xs tabular-nums text-accent">{textLabel(byId.get(active)!)}</span>}
           </div>
           <button type="button" onClick={() => { if (anyOpen) { setAllOpen(false); setOpen(new Set()); } else setAllOpen(true); }} className={cn(btn, "shrink-0 justify-center max-sm:min-h-11 max-sm:min-w-11")} title={anyOpen ? "Collapse every verse" : "Show every layer of every verse (loads as you scroll)"}>
             {anyOpen ? <ChevronsDownUp className="size-4" /> : <ChevronsUpDown className="size-4" />}<span className="hidden sm:inline">{anyOpen ? "Collapse all" : "Expand all"}</span>
@@ -292,7 +296,7 @@ function ChapterView({ divKey, book }: { divKey: string; book: string }) {
       {resumed && byId.get(resumed) && (
         <div role="status" className={cn("fixed inset-x-0 z-30 mx-auto flex w-fit max-w-[92vw] items-center gap-3 rounded-full border border-accent/40 bg-raised px-4 py-2 text-sm shadow-xl", onJourney ? "bottom-20" : "bottom-5")}>
           <span className="text-muted">Resumed at <span className="font-medium tabular-nums text-ink">text {byId.get(resumed)!.label}</span></span>
-          <button type="button" onClick={() => { clearPosition(ch.key); setResumed(null); window.scrollTo({ top: 0 }); }} className="inline-flex items-center gap-1 text-accent hover:underline"><RotateCcw className="size-3.5" />Start over</button>
+          <button type="button" onClick={() => { restarted.current = performance.now(); clearPosition(ch.key); setResumed(null); window.scrollTo({ top: 0 }); }} className="inline-flex items-center gap-1 text-accent hover:underline"><RotateCcw className="size-3.5" />Start over</button>
         </div>
       )}
 
@@ -329,7 +333,7 @@ function ChapterNotFound({ divKey, book }: { divKey: string; book: string }) {
   const known = !!BOOK_TITLES[book];
   useDocTitle("Chapter not found");
   return (
-    <Page>
+    <Page className={PAGE_FILL}>
       <PageHeader crumbs={[{ label: "Scriptures", to: to.library() }, ...(known ? [{ label: BOOK_TITLES[book], to: to.book(book) }] : []), { label: divKey }]}
         eyebrow="Not in the corpus" title="Chapter not found"
         lede={<>No chapter of {known ? BOOK_TITLES[book] : "the scriptures"} has the address “{divKey}”.</>} />
@@ -374,12 +378,12 @@ function Minimap({ verses, active, scale, onJump, horizontal, className }: { ver
         const h = scale.level(v.cites);
         return (
           <button key={v.id} type="button" data-cell={v.id} onClick={() => onJump(v.id)} aria-current={on ? "location" : undefined}
-            title={`Text ${v.label}${v.cites ? ` · cited ${v.cites}×` : ""}`} aria-label={`Go to text ${v.label}`}
+            title={`${textLabel(v)}${v.cites ? ` · cited ${v.cites}×` : ""}`} aria-label={isInvocation(v.id) ? "Go to the invocation" : `Go to text ${v.label}`}
             className={cn("relative h-7 shrink-0 rounded-md border text-[11px] tabular-nums transition-all focus-visible:outline-2 focus-visible:outline-accent",
               horizontal ? "min-w-8 px-1.5 max-sm:h-11 max-sm:min-w-11 max-sm:text-xs" : "min-w-0 px-0.5",
               on ? "z-10 scale-110 border-accent font-semibold text-ink shadow-md ring-2 ring-accent/40" : "border-line/70 text-ink hover:border-accent/60")}
             style={{ background: h > 0 ? heatBg(h * CELL) : "var(--surface)" }}>
-            {short(v.label)}
+            {isInvocation(v.id) ? "Inv." : short(v.label)}{/* the invocation is no verse 0 (A1a-05) */}
           </button>
         );
       })}
@@ -391,20 +395,22 @@ function Minimap({ verses, active, scale, onJump, horizontal, className }: { ver
 const VerseRow = memo(function VerseRow({ stub, open, near, active, onToggle, layers }: { stub: VerseStub; open: boolean; near: boolean; active: boolean; onToggle: (id: string) => void; layers: Layers }) {
   const q = useVerse(open && near ? stub.id : undefined);
   const full = open && q.data;
+  /* "Text 2.13"; the invocation by its name ("SB 2.1 Invocation"), never "Text 2.1.0" (A1a-05) */
+  const name = textLabel(stub), named = isInvocation(stub.id) ? "the invocation" : `text ${stub.label}`;
   return (
-    <article id={`v-${stub.id}`} data-vid={stub.id} aria-label={`Text ${stub.label}`} className="group/verse relative scroll-mt-32 border-b border-line/60 py-9 last:border-b-0">
+    <article id={`v-${stub.id}`} data-vid={stub.id} aria-label={name} className="group/verse relative scroll-mt-32 border-b border-line/60 py-9 last:border-b-0">
       <span aria-hidden className={cn("absolute -left-4 top-9 hidden h-6 w-0.5 rounded-full bg-accent transition-opacity sm:block", active ? "opacity-100" : "opacity-0")} />
       <header className="measure mx-auto mb-5 flex items-center gap-2">
         {/* on a phone the label is a 44 px target, as the two controls beside it (R12) */}
-        <Link to={to.verse(stub.id)} className="eyebrow underline-offset-4 hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">Text {stub.label}</Link>
+        <Link to={to.verse(stub.id)} className="label underline-offset-4 hover:text-accent hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">{name}</Link>
         {stub.cites > 0 && <span className="chip tabular-nums" title={`Cited ${stub.cites} times elsewhere in the corpus`}>{nf(stub.cites)} cited</span>}
         {/* never dimmed with opacity: at 70 % the label "Full text" stood at 3.75:1 (review finding A9b-10) */}
         <span className="no-print ml-auto flex items-center gap-1">
-          <button type="button" onClick={() => onToggle(stub.id)} aria-expanded={open} aria-label={open ? `Less: close text ${stub.label}` : `Full text: text ${stub.label} with script, word-for-word and purport`}
+          <button type="button" onClick={() => onToggle(stub.id)} aria-expanded={open} aria-label={open ? `Less: close ${named}` : `Full text: ${named} with script, word-for-word and purport`}
             className="inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2.5 py-1 text-xs text-muted hover:border-accent/50 hover:text-ink max-sm:min-h-11 max-sm:px-3.5 max-sm:text-sm">
             {open && q.isLoading ? <Loader2 className="size-3.5 animate-spin" /> : <ChevronDown className={cn("size-3.5 transition-transform", open && "rotate-180")} />}{open ? "Less" : "Full text"}
           </button>
-          <Link to={to.verse(stub.id)} aria-label={`Open text ${stub.label} on its own page`} title="Open verse page" className="grid size-7 place-items-center rounded-full border border-line bg-surface text-muted hover:border-accent/50 hover:text-ink max-sm:size-11"><ArrowUpRight className="size-3.5" /></Link>
+          <Link to={to.verse(stub.id)} aria-label={`Open ${named} on its own page`} title="Open verse page" className="grid size-7 place-items-center rounded-full border border-line bg-surface text-muted hover:border-accent/50 hover:text-ink max-sm:size-11"><ArrowUpRight className="size-3.5" /></Link>
         </span>
       </header>
       {full ? <VerseLayers verse={q.data!} id={stub.id} layers={layers} compact /> : (

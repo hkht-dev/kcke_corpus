@@ -1,5 +1,5 @@
-import { Fragment, useEffect, useId, useMemo, type CSSProperties, type ReactNode } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Fragment, useEffect, useId, useMemo, useRef, type CSSProperties, type ReactNode } from "react";
+import { Link, useLocation, useNavigate, useNavigationType, useParams } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, CalendarDays, CornerUpLeft, FileJson, Info, MapPin, Mic, ScrollText } from "lucide-react";
 import { useStage4For } from "@/lib/stage4";
@@ -15,6 +15,7 @@ import { EmbedButton, KnowledgePanel, Stage4Card } from "@/components/Guarded";
 import { CloseInMeaning } from "@/features/sem";
 import { isWidgetTarget } from "@/features/shell/dom";
 import { usePageKeys, type PageKey } from "@/features/shell/pageKeys";
+import { arrival, keepPlace, markShown } from "@/features/lectures/position";
 import { CITED_VERSE, ConstellationLink, Holding, RAIL, RailCard, useBothIn } from "./parts";
 import {
   addressParts, byDate, dateParts, isFullDate, listHeading, longList, niceDate, parseLetter, plural, recipientSlugs, reflow, sameSpelling, snippet, titleCase,
@@ -83,6 +84,25 @@ export default function LetterPage() {
     window.addEventListener("keydown", h);
     return () => window.removeEventListener("keydown", h);
   }, [prev, next, navigate]);
+
+  // A place inside the letter in the address (#p7, from "Continue reading" or a saved place): on arriving there by a link
+  // or a new tab, the paragraph is gone to once the text is drawn — the browser cannot, the text comes after the page —
+  // and held there while the page settles (fonts, the panels beside it) until the reader moves (finding A13-24; the
+  // paragraphs are numbered in LetterBody). A return to the entry (Back, Forward, a reload) is left to the shell, which
+  // puts the reader back where they left it (components/shell/place.ts); `arrival` tells the two apart, as for a talk.
+  const loc = useLocation();
+  const navType = useNavigationType();
+  const arrived = useRef<{ key: string; fresh: boolean } | null>(null);
+  if (arrived.current?.key !== loc.key) arrived.current = { key: loc.key, fresh: arrival(navType, loc.key) === "fresh" };
+  useEffect(() => { markShown(loc.key); }, [loc.key]);
+  const textRef = useRef<HTMLDivElement>(null);
+  const bodyBlocks = useMemo(() => (parsed ? reflow(parsed.body).length : 0), [parsed]);
+  const goTo = arrived.current.fresh && /^#p\d+$/.test(loc.hash) ? loc.hash.slice(1) : null;
+  useEffect(() => {
+    const el = parsed && goTo ? document.getElementById(goTo) : null;
+    if (!el) return;
+    return keepPlace(() => el.scrollIntoView({ behavior: "instant", block: "start" }), textRef.current);
+  }, [parsed, goTo]);
 
   const raw: RawLetter | undefined = ready ? letter.data : undefined;
   const meta = (raw?.metadata ?? {}) as Partial<RawLetter["metadata"]> & { recipient_role?: string | null };
@@ -204,7 +224,7 @@ export default function LetterPage() {
               // data-letter-text holds the file's own text (body_text, postscript); whatever the page adds to it (the
               // addressee line and the address of the file's fields, the word "Postscript") is marked data-added, so
               // that a test can compare the letter on the page with its file, character for character
-              <div className="relative text-ink" data-letter-text>
+              <div ref={textRef} className="relative text-ink" data-letter-text>
                 {(parsed.address.length > 0 || meta.recipient_address || showWritten) && (
                   <address className={cn("mb-8 font-sans text-sm not-italic leading-relaxed text-muted", written.length > 120 ? "max-w-none" : "max-w-[75%]")}>
                     {/* the addressee as the file writes it: always with a postal address from the file's own fields, and
@@ -239,7 +259,7 @@ export default function LetterPage() {
                 {parsed.postscript && (
                   <section aria-label="Postscript" className="mt-10 border-t border-dashed border-line pt-6">
                     <div className="label mb-2" data-added>Postscript</div>
-                    <LetterBody text={parsed.postscript} lead={parsed.psLabel} />
+                    <LetterBody text={parsed.postscript} lead={parsed.psLabel} from={bodyBlocks + 1} />
                   </section>
                 )}
               </div>
@@ -442,12 +462,15 @@ function Postmark({ place, date }: { place: string | null; date: string | null }
   );
 }
 
-/** Letter text: paragraphs rebuilt from the file's hard line breaks; quoted verses and address blocks keep their lines. */
-function LetterBody({ text, lead }: { text: string; lead?: string | null }) {
+/** Letter text: paragraphs rebuilt from the file's hard line breaks; quoted verses and address blocks keep their lines.
+ *  Each block is a place an address can name, "#p1", "#p2" …, numbered through the whole letter (`from`: the number of
+ *  the first block; the postscript goes on from the body), as a verse's purport and a book chapter are (A13-24). */
+function LetterBody({ text, lead, from = 1 }: { text: string; lead?: string | null; from?: number }) {
   const blocks = useMemo(() => reflow(text), [text]);
   return (
     <div className="prose-reading text-ink">
       {blocks.map((b, i) => {
+        const id = `p${from + i}`;
         // the label in front of a postscript ("P.S.", "NB:") is followed by a real space, not a margin: the page's text
         // (copied, read aloud, found, printed) keeps the label and the first word apart, as the file does
         const first = i === 0 && lead ? <><strong className="font-semibold">{lead}</strong>{" "}</> : null;
@@ -456,7 +479,7 @@ function LetterBody({ text, lead }: { text: string; lead?: string | null }) {
           return (
             <Fragment key={i}>
               {first && <p>{first}</p>}
-              <blockquote className="my-5 border-l-2 border-accent/60 pl-4 italic text-ink/90">
+              <blockquote id={id} className="my-5 scroll-mt-28 border-l-2 border-accent/60 pl-4 italic text-ink/90">
                 {b.lines.map((l, j) => (/^[[(].*[\])]$/.test(l)
                   ? <div key={j} className="mb-3 mt-1 text-sm not-italic text-muted last:mb-0"><Inline text={l} notes /></div>
                   : <div key={j}><Inline text={l} notes /></div>))}
@@ -465,8 +488,8 @@ function LetterBody({ text, lead }: { text: string; lead?: string | null }) {
           );
         }
         // `notes`: a letter's asterisks are the signs of its notes, never emphasis (A12-10, @/components/RichText)
-        if (b.kind === "lines") return <p key={i} className="leading-relaxed">{first}{b.lines.map((l, j) => <Fragment key={j}>{j > 0 && <br />}<Inline text={l} notes /></Fragment>)}</p>;
-        return <p key={i}>{first}<Inline text={b.lines[0]} notes /></p>;
+        if (b.kind === "lines") return <p key={i} id={id} className="scroll-mt-28 leading-relaxed">{first}{b.lines.map((l, j) => <Fragment key={j}>{j > 0 && <br />}<Inline text={l} notes /></Fragment>)}</p>;
+        return <p key={i} id={id} className="scroll-mt-28">{first}<Inline text={b.lines[0]} notes /></p>;
       })}
     </div>
   );

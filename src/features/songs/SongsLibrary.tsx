@@ -129,7 +129,7 @@ function AuthorsGrid({ authors }: { authors: SongAuthor[] }) {
                   <span className="h-card block text-pretty [overflow-wrap:anywhere] group-hover:text-accent">{a.id === UNKNOWN_AUTHOR ? "Author not named" : authorName(a.id, a.name)}</span>
                   {a.nameHi ? <span lang="hi" className="deva block text-sm text-muted">{a.nameHi}</span> : a.id === UNKNOWN_AUTHOR ? <span className="block text-sm text-faint">The source gives no author</span> : null}
                 </span>
-                <span className="shrink-0 text-right"><span className="block font-display text-2xl tabular-nums text-songs">{nf(a.songs)}</span><span className="label block">{a.songs === 1 ? "song" : "songs"}</span></span>
+                <span className="shrink-0 text-right"><span className="block font-display text-2xl tabular-nums text-ink">{nf(a.songs)}</span><span className="label block">{a.songs === 1 ? "song" : "songs"}</span></span>
               </Link>
             ))}
           </div>

@@ -13,13 +13,14 @@ The test types “devotional service” into `/search`, chooses the Letters tab,
 | phone, 07:1x (rP) | **871** (“Show 871 results”) | **1970: 176** | — (test stopped at the tap) |
 | desktop, 07:2x (rX, first attempt) | ? | **1970: 176**, and the list said 176 | **97** |
 | desktop, 07:2x (rX, second attempt) | | | passed (same before and after) |
+| desktop, processor slowed 6× (`--cpu 6`), 07:5x (rC, first attempt) | | **1970: 176** | **97** |
 
 On an idle tab, the addresses alone give: `q=devotional+service&kind=Letter` → **492**,
 `…&year=1970` → **97**; `q=devotional&kind=Letter` → 700, `…&year=1970` → 140 (so 871 / 176 is not the first word
 alone either). The address after the choices was `/search?q=devotional+service&kind=Letter&year=1970` in both states.
 
 So the same address shows 176 (871) results right after typing and 97 (492) after a reload: about 1.8 times as many.
-It comes and goes with the timing (the second attempt passed).
+It comes and goes with the timing (the second attempt passed); a slow processor (`--cpu 6`) brings it out.
 
 ## Guess (not checked)
 Something the search adds depending on what has loaded by then — e.g. the second spelling (`also` / `alsoWay` in

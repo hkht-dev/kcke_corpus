@@ -350,15 +350,16 @@ export default [
     },
   },
   {
-    id: "11.3-shell-arrival", rows: ["11.3", "10.3"], desktop: true, title: "A link moves focus to the new page's h1; Back says the page's name in one polite live region (no second announcer)",
+    id: "11.3-shell-arrival", rows: ["11.3", "10.3"], title: "A link of the frame (footer; tab bar on a phone) moves focus to the new page's h1; Back says the page's name in one polite live region",
     async run(t) {
       const { page } = t;
       await t.go(START);
-      t.step("footer: Letters");
-      await page.locator('footer nav[aria-label="Sitemap"] a[href="/letters"]').last().click();
-      await heading(page, /^Letters$/, "the Letters page");
+      const [where, link, name] = t.mobile ? ["tab bar: Talks", 'nav[data-shell="tabbar"] a[href="/lectures"]', "Talks"] : ["footer: Letters", 'footer nav[aria-label="Sitemap"] a[href="/letters"]', "Letters"];
+      t.step(where);
+      if (t.mobile) await page.locator(link).last().tap(); else { await page.locator(link).last().focus(); await page.keyboard.press("Enter"); }
+      await heading(page, new RegExp(`^${name}$`), `the ${name} page`);
       const focused = await until(() => page.evaluate(() => document.activeElement?.matches("main h1") ? document.activeElement.textContent.trim() : null), "focus on the h1", { timeout: 8000 }).catch(() => null);
-      t.expect(focused === "Letters", "focus on the new page's h1", focused, "src/features/shell/title.ts");
+      t.expect(focused === name, "focus on the new page's h1 (the frame's link let go of it)", focused ?? await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 80)), "src/components/shell/handover.ts");
       const y = await scrollY(page);
       t.expect(y === 0, "the focus did not scroll the page", `scrollY ${y}`, "src/features/shell/title.ts");
       t.step("Back");
@@ -367,6 +368,64 @@ export default [
       t.expect(!!said && /page opened/.test(said), "Back is announced (a polite live region)", said, "src/features/shell/title.ts");
       const regions = await page.evaluate(() => [...document.querySelectorAll('[aria-live="polite"]')].filter((r) => /page opened/.test(r.textContent ?? "")).length);
       t.expect(regions === 1, "one announcer, not two", regions, LAYOUT);
+    },
+  },
+  {
+    id: "13-shell-tabbar-typing", rows: ["11.3"], title: "Phone: while a text field of the page has focus (the keyboard is up) the tab bar steps aside; it comes back once the field lets go",
+    async run(t) {
+      phoneOnly(t);
+      const { page } = t;
+      await t.go("/search", { wait: "#content main input" });
+      const bar = () => page.evaluate(() => {
+        const nav = document.querySelector('nav[data-shell="tabbar"]');
+        return { off: document.documentElement.classList.contains("tabbar-off"), shown: !!nav && getComputedStyle(nav).display !== "none" && nav.getBoundingClientRect().height > 0 };
+      });
+      const before = await bar();
+      t.expect(!before.off && before.shown, "the tab bar shown before typing", JSON.stringify(before), MOBILE_NAV);
+      t.step("tap the search box and type");
+      await page.locator("#content main input").first().tap();
+      await until(async () => (await bar()).off, "html.tabbar-off", { timeout: 3000 }).catch(() => {});
+      await page.keyboard.type("krsna");
+      const typing = await bar();
+      t.expect(typing.off && !typing.shown, "no tab bar while the box has focus", JSON.stringify(typing), AWAY);
+      t.step("leave the box");
+      await page.evaluate(() => document.activeElement?.blur());
+      await until(async () => !(await bar()).off, "the tab bar back", { timeout: 3000 }).catch(() => {});
+      const after = await bar();
+      t.expect(!after.off && after.shown, "the tab bar back once the box lets go", JSON.stringify(after), AWAY);
+    },
+  },
+  {
+    id: "11.3-shell-offline-sign", rows: ["11.3", "10.1"], title: "Offline: a small sign in the header and one status line say so (nothing about the contents); both go when the connection is back; the header still fits on a phone",
+    async run(t) {
+      const { page } = t;
+      t.allow(/ERR_INTERNET_DISCONNECTED|Failed to fetch|net::/i);
+      await t.go(START);
+      await sleep(600);
+      const state = () => page.evaluate(() => {
+        const sign = document.querySelector('[data-shell="offline"]'), row = document.querySelector('[data-shell="header"] > div');
+        return { sign: !!sign && sign.getBoundingClientRect().width > 0, status: document.querySelector('[data-shell="online-status"]')?.textContent ?? null, over: row ? row.scrollWidth - row.clientWidth : -1 };
+      });
+      const before = await state();
+      t.expect(!before.sign && before.status === "", "online: no sign, an empty status line", JSON.stringify(before), LAYOUT);
+      t.step("the connection goes");
+      await page.context().setOffline(true);
+      await until(async () => (await state()).sign, "the offline sign", { timeout: 5000 }).catch(() => {});
+      const off = await state();
+      t.expect(off.sign && off.status === "Offline — showing what is kept on this device", "the sign shows; the status line: “Offline — showing what is kept on this device”", JSON.stringify(off), LAYOUT);
+      for (const width of t.mobile ? [375, 320] : []) {
+        await page.setViewportSize({ width, height: 760 });
+        await sleep(200);
+        const s = await state();
+        t.expect(s.over <= 1, `${width} px: the header row fits with the sign`, `${s.over} px over`, LAYOUT);
+        const hdr = await small(page, '[data-shell="header"]');
+        t.expect(!hdr.length, `${width} px: header controls still 44 px`, hdr.join(" · "), LAYOUT);
+      }
+      t.step("the connection is back");
+      await page.context().setOffline(false);
+      await until(async () => !(await state()).sign, "the sign gone", { timeout: 5000 }).catch(() => {});
+      const on = await state();
+      t.expect(!on.sign && on.status === "", "back online: no sign, an empty status line", JSON.stringify(on), LAYOUT);
     },
   },
 ];

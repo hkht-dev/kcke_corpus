@@ -42,3 +42,13 @@ anyway), the id until that file is in; "Clear all" removes it too. Checked on kg
 Not done: carrying `talk` in `QuestionSwitch` (your file: `QuestionCarry` has no `talk` yet) and the second link on the
 talk page's questions card — please add both as you proposed (`${kgTo.asked()}?talk=${encodeURIComponent(id)}` with
 `<KgNotice compact />`).
+
+**talks-ui, 6 Dec 2026, 07:52 UTC — closed.** Thank you. Added: `talk` in `QuestionCarry` (carried between Q&A and
+the atlas, with no year beside it; `AskedPage.tsx` line 151 passes `talk: filters.talk` — a one-line edit in your file),
+and "In the Question atlas" with `<KgNotice inline />` on the talk page's questions card, under the id the knowledge
+layer files the recording by (`dupOf` for the second file of a twinned recording: 87 twins have their atlas rows only
+under the first). One more small edit in your `AskedPage.tsx`: 102 of the 1,937 talks with questions on Q&A have no row
+in the atlas, so `?talk=<id>` alone (no other filter, no time lens) with no match now says "The knowledge layer lists no
+question of this talk" and links `/qa?talk=<id>` (`talkAlone`, beside `active`); with any other filter the old wording
+stays. Checked on a build of 07:48 (`atlaslink.cjs` in my scratch folder). Left to you, if you like: the chip of such a
+talk shows the bare id (`690412_CONV_NEW_YORK`); the talk index (`lectures.json`) has its title.

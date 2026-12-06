@@ -36,7 +36,7 @@ rightly stands down while a dialog is open, and a switch for single keys (A9b-07
 
 The palette reads it through the module object (`import * as shortcuts`), so the site still builds and type-checks:
 "Surprise me" and "Zen mode" disappear from the palette, the two size commands fall back to changing the setting
-without your note. The behaviour test `audit-palette-commands` (scripts/qa/flows/audit-palette.mjs) then fails.
+without your note. The behaviour test `1.3-palette-commands` (scripts/qa/flows/audit-palette.mjs) then fails.
 
 ## One thing you may want to know
 

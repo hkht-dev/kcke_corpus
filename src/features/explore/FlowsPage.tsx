@@ -226,7 +226,8 @@ function Sankey({ model, pal, chosen, onChoose }: { model: Model; pal: Palette; 
   const nodeOn = (n: SN) => !hot || hot.node === n.id || graph.links.some((l, i) => linkOn(l, i) && (hot.link === i || hot.node != null) && (src(l).id === n.id || tgt(l).id === n.id));
   const isChosen = (l: SL) => !!chosen && src(l).id === `s:${chosen.from}` && tgt(l).id === `b:${chosen.book}`;
   const cols = [...new Set(graph.nodes.map((n) => Math.round(n.x0 ?? 0)))].sort((a, b) => a - b);
-  const heads = ["Who is citing", "Scripture cited", "Canto or līlā"];
+  // on a phone the three heads would run together ("…SCRIPTURE CITEDCANTO OR LĪLĀ"): the middle one is shortened there
+  const heads = ["Who is citing", W < 560 ? "Scripture" : "Scripture cited", "Canto or līlā"];
   return (
     <div ref={ref} className="w-full">
       {width > 0 && (
@@ -281,9 +282,9 @@ function Matrix({ model, pal, chosen, onChoose }: { model: Model; pal: Palette; 
         <caption className="sr-only">Citations by source kind (rows) and scripture cited (columns); each number is a button that lists the talks, letters, chapters or purports behind it</caption>
         <thead>
           <tr>
-            <th className="py-2 text-left text-xs font-medium uppercase tracking-wider text-faint">Who is citing</th>
+            <th className="label py-2 text-left">Who is citing</th>
             {model.books.map((b) => <th key={b} className="px-2 py-2 text-right text-xs font-medium"><Link to={to.book(b)} title={BOOK_TITLES[b]} className="text-muted hover:text-accent max-sm:inline-flex max-sm:min-h-11 max-sm:min-w-11 max-sm:items-center max-sm:justify-end">{BOOK_SHORT[b] ?? b}</Link></th>)}
-            <th className="px-2 py-2 text-right text-xs font-medium uppercase tracking-wider text-faint">All</th>
+            <th className="label px-2 py-2 text-right">All</th>
           </tr>
         </thead>
         <tbody>
@@ -312,7 +313,7 @@ function Matrix({ model, pal, chosen, onChoose }: { model: Model; pal: Palette; 
             );
           })}
           <tr>
-            <th scope="row" className="py-1.5 text-left text-xs font-medium uppercase tracking-wider text-faint">All sources</th>
+            <th scope="row" className="label py-1.5 text-left">All sources</th>
             {model.books.map((b) => <td key={b} className="px-2 py-1.5 text-right font-medium text-ink">{nf(colTotal(b))}</td>)}
             <td className="px-2 py-1.5 text-right font-semibold text-ink">{nf(model.books.reduce((a, b) => a + colTotal(b), 0))}</td>
           </tr>
@@ -422,7 +423,7 @@ function BehindPanel({ chosen, behind, waiting, error, files, lists, period, len
           {!dated && !period && <p className="mb-3 text-xs text-faint">{chosen.from === "book" ? "Book chapters" : "Purports"} carry no date: this list has no years.</p>}
           <div className="grid grid-cols-1 items-start gap-x-6 gap-y-4 lg:grid-cols-[minmax(0,1fr)_260px]">
             <div className="min-w-0">
-              <h3 className="mb-1 text-xs font-medium uppercase tracking-wider text-faint">{year ? `${places(chosen.from, shown.length)} of ${year}` : `The ${placesWord(chosen.from)}, ${dated ? "oldest first" : chosen.from === "purport" ? "scripture by scripture" : "book by book"}`}</h3>
+              <h3 className="label mb-1">{year ?`${places(chosen.from, shown.length)} of ${year}` : `The ${placesWord(chosen.from)}, ${dated ? "oldest first" : chosen.from === "purport" ? "scripture by scripture" : "book by book"}`}</h3>
               {shown.length === 0 ? <p className="py-4 text-sm text-muted">Nothing {year ? `from ${year}` : "here"}.</p> : (
                 <ul className="divide-y divide-line/70">
                   {shown.slice(0, limit).map((p) => {
@@ -454,7 +455,7 @@ function BehindPanel({ chosen, behind, waiting, error, files, lists, period, len
             </div>
             {verses.length > 0 && (
               <div className="min-w-0 rounded-xl border border-line bg-bg/40 p-3">
-                <h3 className="mb-1 text-xs font-medium uppercase tracking-wider text-faint">Most quoted here{year ? ` in ${year}` : ""}</h3>
+                <h3 className="label mb-1">Most quoted here{year ? ` in ${year}` : ""}</h3>
                 <ol className="space-y-0.5">
                   {verses.map(([id, n]) => (
                     <li key={id}>

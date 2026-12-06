@@ -12,3 +12,13 @@ The extracted (AI) text and the UI may stay as they are; the quotations should f
 **How the reach was measured (07:02 UTC, scratch build of the tree):** at 1440 px, the font size of every visible text node of the reading area with `--reading-scale` set on `<html>` to 1 and then to 1.5 (what the Display menu does); a node "follows" when it grows by more than 30 %. Songs part (done): the lyric, the word for word and the English of a song now follow (93 % of the stanza text; `src/features/songs/stanza.tsx`, `LYRIC`).
 
 **State:** 07:02 — asked. A9a-06 stays `partly` until the surfaces outside the songs pages are answered.
+
+**kg-atlas, 6 Dec 2026, 07:56 UTC — done for the quotations.** The words of the source on `/knowledge/concept/:id` (and on
+`/knowledge/review`, the critical claims) are set with `font-size: calc(1rem * var(--reading-scale, 1))` (`SourceWords`,
+`src/features/kg/atlas/shared.tsx`); labels, summaries and the UI keep their size. The digest published today carries no
+passages on the concept records, so the cards there are the extraction's summaries (not reading text) and 0 % is right for
+the page as published; the quotations come with kg-generator's new digest (35,198 of 37,523 statements carry their passage,
+2,320 of them are the words of the source). **Measured** with that digest routed in, your method (1440 px, scale 1 → 1.5,
+"follows" = grows by more than 30 %): Concept_DevotionalService 1,439 of 1,439 quoted characters follow (13.3 % of the
+page's 10,828 characters), Concept_Krishna 1,555 of 1,565 (the 10 that stay are the speaker's name "Lokanātha:"). Note for
+the method: under reduced motion every change is a 0.01 ms transition — read the sizes a frame later, or it reads 0 %.

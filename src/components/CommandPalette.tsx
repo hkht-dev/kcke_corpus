@@ -16,7 +16,7 @@
  * Nothing heavy is loaded until the palette is opened for the first time; the concept list waits for a word of three
  * letters (not a reference).
  */
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ComponentType, type KeyboardEvent, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ComponentProps, type ComponentType, type KeyboardEvent, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Command } from "cmdk";
@@ -552,12 +552,15 @@ function PaletteDialog() {
   const listRef = useRef<HTMLDivElement>(null);
   /** true once the reader has moved the selection (arrows, pointer) since the last keystroke */
   const moved = useRef(false);
+  /** what each row on screen does, by its value (see RowActions) */
+  const actions = useRef(new Map<string, () => void>());
 
   /** false once a row has been chosen: the reader is on their way somewhere, focus is not put back */
   const dismissed = useRef(true);
   useEffect(() => {
     if (open) { dismissed.current = true; moved.current = false; setRecent(readRecent()); loadPagefind().catch(() => {}); keptKindIndex().catch(() => {}); return; }
     setQ("");
+    actions.current.clear();
     // Closed without choosing (Esc, a click outside, ⌘K again): focus goes back to where it was. The dialog itself
     // only knows how to return focus to a trigger button of its own, which this palette does not have.
     const el = opener; opener = null;
@@ -677,6 +680,12 @@ function PaletteDialog() {
     // ⌘K / Ctrl+K toggles: close here and keep the Layout's window listener from re-opening
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); e.stopPropagation(); e.nativeEvent.stopImmediatePropagation(); setOpen(false); return; }
     if (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Home" || e.key === "End" || (e.ctrlKey && /^[njp]$/.test(e.key))) moved.current = true;
+    // Enter: the selected row's action, from the rows' own record (RowActions); cmdk then leaves the key alone
+    if (e.key === "Enter" && !e.nativeEvent.isComposing && e.keyCode !== 229) {
+      const v = rootRef.current?.querySelector('[cmdk-item][aria-selected="true"]')?.getAttribute("data-value");
+      const act = v == null ? undefined : actions.current.get(v);
+      if (act) { e.preventDefault(); act(); }
+    }
   };
   /** A real button inside the palette keeps its own Enter and Space: the palette would take Enter for the selected row. */
   const ownKeys = (e: KeyboardEvent<HTMLElement>) => { if (e.key === "Enter" || e.key === " ") e.stopPropagation(); };
@@ -703,14 +712,14 @@ function PaletteDialog() {
 
   const pageRow = (p: Page) => <PageRow key={p.href} p={p} sub={subOf(p)} onSelect={() => goPage(p)} />;
   const cmdRow = (c: Cmd) => (
-    <Command.Item key={c.id} value={c.id} onSelect={() => runCmd(c.id)} className={cn(ITEM, "items-center")}>
+    <Item key={c.id} value={c.id} onSelect={() => runCmd(c.id)} className={cn(ITEM, "items-center")}>
       <IconBox><c.Icon className="size-4" /></IconBox>
       <span className="shrink-0 text-ink">{c.label}</span>
       <span className="hidden min-w-0 flex-1 truncate text-xs text-faint sm:block">{c.sub}</span>
       <span className="flex-1 sm:hidden" />
       {c.on && <Check className="size-4 shrink-0 text-accent" aria-label="current theme" />}
       {c.hint && <kbd className="kbd hidden shrink-0 sm:inline-flex">{c.hint}</kbd>}
-    </Command.Item>
+    </Item>
   );
   const block = (b: Block) => (
     b.kind === "page" ? <Group key="page" heading="Go to">{b.pages.map(pageRow)}</Group>
@@ -739,6 +748,7 @@ function PaletteDialog() {
         {phone && !q && <p className="-mt-1 px-4 pb-2.5 text-xs text-faint">Try: bg 2.13 · 19 apr 1975 · a name · a song</p>}
       </div>
 
+      <RowActions.Provider value={actions.current}>
       <Command.List ref={listRef} label="Suggestions" onPointerMove={() => { moved.current = true; }}
         // a finger that scrolls the list puts the keyboard away, so that the rows under it can be seen
         onTouchMove={() => { if (document.activeElement === inputRef.current) listRef.current?.focus({ preventScroll: true }); }}
@@ -778,11 +788,11 @@ function PaletteDialog() {
         {(showAll || showHits) && (
           <Group heading={<span className="flex items-baseline justify-between gap-3"><span className="label">In the texts</span>{showHits && counted && <span className="text-xs tabular-nums text-faint">{plural(live.total, "result", "results")}{lensOn && ` · time lens ${lensLabel(lensFrom, lensTo, true)}`}</span>}</span>}>
             {showAll && (
-              <Command.Item value={`all:${query}`} onSelect={() => go({ label: `Search “${typed}”`, sub: "Full-text search", href: to.search(typed), icon: "search" })} className={cn(ITEM, "items-center")}>
+              <Item value={`all:${query}`} onSelect={() => go({ label: `Search “${typed}”`, sub: "Full-text search", href: to.search(typed), icon: "search" })} className={cn(ITEM, "items-center")}>
                 <IconBox><TextSearch className="size-4" /></IconBox>
                 <span className="min-w-0 flex-1 truncate">{counted ? (live.total === 1 ? "See the one result for " : `See all ${nf(live.total)} results for `) : "See all results for "}<b className="font-semibold text-ink">“{query}”</b>{plan.transliterated && <span className="text-faint"> · from Devanagari</span>}</span>
                 <CornerDownLeft className="size-3.5 shrink-0 text-faint" aria-hidden />
-              </Command.Item>
+              </Item>
             )}
             {live.status === "missing" && (
               // on the site this is a dropped connection or an expired pass, never a missing build (A4a-09)
@@ -792,16 +802,16 @@ function PaletteDialog() {
             )}
             {lensHidesAll && (
               // the palette stays open: the same words, all years
-              <Command.Item value="lens:clear:texts" onSelect={() => useTimeLens.getState().clearLens()} className={cn(ITEM, "items-center")}>
+              <Item value="lens:clear:texts" onSelect={() => useTimeLens.getState().clearLens()} className={cn(ITEM, "items-center")}>
                 <IconBox><CalendarX className="size-4" /></IconBox>
                 <span className="min-w-0 flex-1 truncate">Clear the time lens <span className="text-faint">· found in talks and letters of other years</span></span>
-              </Command.Item>
+              </Item>
             )}
             {showHits && live.docs.map((d, i) => {
               const kind = kindOf(d); const href = hitHref(d);
               const sub = [d.meta.date ? fmtDate(d.meta.date, { year: "numeric", month: "short", day: "numeric" }) : "", d.meta.place ?? "", kind === "Verse" || kind === "Book" ? d.meta.sub ?? "" : "", kind === "Song" ? songAuthor(d.meta.author) : ""].filter(Boolean).join(" · ");
               return (
-                <Command.Item key={`hit:${href}:${i}`} value={`hit:${href}:${i}`} onSelect={() => go({ label: d.meta.title || href, sub: sub || KIND_META[kind].label, href, icon: KIND_ICON[kind] })} className={ITEM}>
+                <Item key={`hit:${href}:${i}`} value={`hit:${href}:${i}`} onSelect={() => go({ label: d.meta.title || href, sub: sub || KIND_META[kind].label, href, icon: KIND_ICON[kind] })} className={ITEM}>
                   <span className={cn("mt-0.5 w-[4.25rem] shrink-0 rounded-full border px-1.5 py-0.5 text-center text-xs font-semibold uppercase tracking-wide sm:w-[3.6rem] sm:text-[10px] sm:tracking-wider", KIND_META[kind].badge)}>{KIND_META[kind].label}</span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-baseline gap-2">
@@ -811,7 +821,7 @@ function PaletteDialog() {
                     {/* the index holds the text without its source markup (scripts/build_search.mjs plain()), as the search page shows it */}
                     <span className="line-clamp-1 text-[13px] text-muted [&_mark]:rounded-sm [&_mark]:bg-accent-soft [&_mark]:px-0.5 [&_mark]:text-ink" dangerouslySetInnerHTML={{ __html: d.excerpt }} />
                   </span>
-                </Command.Item>
+                </Item>
               );
             })}
           </Group>
@@ -825,15 +835,15 @@ function PaletteDialog() {
         {found?.weak.map(block)}
         {elsewhere && (
           <Group heading="Search elsewhere">
-            <Command.Item value={`meaning:${query}`} onSelect={() => go({ label: `By meaning: “${typed}”`, sub: "Search by meaning", href: `/meaning?q=${encodeURIComponent(typed)}`, icon: "search" })} className={cn(ITEM, "items-center")}>
+            <Item value={`meaning:${query}`} onSelect={() => go({ label: `By meaning: “${typed}”`, sub: "Search by meaning", href: to.meaning(typed), icon: "search" })} className={cn(ITEM, "items-center")}>
               <IconBox><TextSearch className="size-4" /></IconBox>
               <span className="min-w-0 flex-1 truncate">Search by meaning: passages close to <b className="font-semibold text-ink">“{query}”</b></span>
-            </Command.Item>
+            </Item>
             {t && t.w.length <= 3 && !/\d/.test(query) && (
-              <Command.Item value={`dictionary:${query}`} onSelect={() => go({ label: `Dictionary: “${query}”`, sub: "Sanskrit dictionary", href: `${to.dictionary()}?q=${encodeURIComponent(query)}`, icon: "search" })} className={cn(ITEM, "items-center")}>
+              <Item value={`dictionary:${query}`} onSelect={() => go({ label: `Dictionary: “${query}”`, sub: "Sanskrit dictionary", href: `${to.dictionary()}?q=${encodeURIComponent(query)}`, icon: "search" })} className={cn(ITEM, "items-center")}>
                 <IconBox><Languages className="size-4" /></IconBox>
                 <span className="min-w-0 flex-1 truncate">Sanskrit dictionary: words like <b className="font-semibold text-ink">“{query}”</b></span>
-              </Command.Item>
+              </Item>
             )}
           </Group>
         )}
@@ -849,6 +859,7 @@ function PaletteDialog() {
           </>
         )}
       </Command.List>
+      </RowActions.Provider>
 
       <div className="hidden items-center gap-4 border-t border-line bg-bg/60 px-4 py-2 text-xs text-faint sm:flex">
         <span className="flex items-center gap-1"><kbd className="kbd">↑</kbd><kbd className="kbd">↓</kbd> navigate</span>
@@ -881,22 +892,33 @@ function Group({ heading, note, children }: { heading: ReactNode; note?: ReactNo
     </Command.Group>
   );
 }
+/**
+ * What each row does, by its value. Enter is answered from here (PaletteDialog's onKeyDown) before cmdk answers it: cmdk
+ * gives a row its listener in an effect, so a row drawn a moment before Enter — a list that arrived after the typing,
+ * on a slow device — could let the Enter go by and leave the palette open.
+ */
+const RowActions = createContext<Map<string, () => void> | null>(null);
+type ItemProps = Omit<ComponentProps<typeof Command.Item>, "value" | "onSelect"> & { value: string; onSelect: () => void };
+function Item({ value, onSelect, ...rest }: ItemProps) {
+  useContext(RowActions)?.set(value.trim(), onSelect);      // cmdk keeps the value trimmed in data-value
+  return <Command.Item value={value} onSelect={onSelect} {...rest} />;
+}
 function Row({ entry, onSelect, accent, Icon }: { entry: Entry; onSelect: () => void; accent?: boolean; Icon?: Icon }) {
   const I = Icon ?? ICONS[entry.icon] ?? ArrowRight;
   return (
-    <Command.Item value={entry.id} onSelect={onSelect} className={cn(ITEM, "items-center")}>
+    <Item value={entry.id} onSelect={onSelect} className={cn(ITEM, "items-center")}>
       <IconBox accent={accent}><I className="size-4" /></IconBox>
       <span className="min-w-0 flex-1">
         <span className={cn("block truncate text-ink", accent && "font-display text-base font-semibold")}>{entry.label}</span>
         {entry.sub && <span className="block truncate text-xs text-faint">{entry.sub}</span>}
       </span>
       {entry.hint && <span className="flex shrink-0 items-center gap-1 text-xs text-faint">{entry.hint}<CornerDownLeft className="size-3" aria-hidden /></span>}
-    </Command.Item>
+    </Item>
   );
 }
 function PageRow({ p, sub, onSelect }: { p: Page; sub?: string; onSelect: () => void }) {
   return (
-    <Command.Item value={`nav:${p.href}:${p.label}`} onSelect={onSelect} className={cn(ITEM, "items-center")}>
+    <Item value={`nav:${p.href}:${p.label}`} onSelect={onSelect} className={cn(ITEM, "items-center")}>
       <IconBox><p.Icon className="size-4" /></IconBox>
       <span className="truncate text-ink">{p.label}</span>
       {p.note && (
@@ -906,7 +928,7 @@ function PageRow({ p, sub, onSelect }: { p: Page; sub?: string; onSelect: () => 
         </>
       )}
       {sub && <span className="hidden min-w-0 flex-1 truncate text-xs text-faint sm:block">{sub}</span>}
-    </Command.Item>
+    </Item>
   );
 }
 

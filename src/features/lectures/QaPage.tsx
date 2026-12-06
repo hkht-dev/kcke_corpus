@@ -350,8 +350,9 @@ export default function QaPage() {
           </button>
         }
       />
-      {/* this list and its two sister lists: what each one is, and the way across (year, kind of talk, person and search words go along) */}
-      <QuestionSwitch here="qa" carry={{ y: y === "all" ? null : y, q: urlQ, cat, who: view.slug }} className="-mt-2 mb-5" />
+      {/* this list and its two sister lists: what each one is, and the way across (talk, year, kind of talk, person and search words go along) */}
+      {/* the atlas files a recording kept twice under its first file (`dupOf`): the talk goes across under that id */}
+      <QuestionSwitch here="qa" carry={{ y: y === "all" ? null : y, q: urlQ, cat, who: view.slug, talk: talkStub?.dupOf ?? talk }} className="-mt-2 mb-5" />
 
       {/* the site-wide time lens (already applied in `view`) is announced once, above the year picker and the wall; when
           the chosen year lies outside it, the same notice says so and offers to move or clear the lens */}

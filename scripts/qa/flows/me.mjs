@@ -39,6 +39,9 @@ export default [
       // takes would otherwise be counted too (the reader stays "active" on a text for minutes)
       await page.clock.pauseAt(await page.evaluate(() => Date.now() + 500));
       const s0 = await seconds(page);
+      // the letter's own figure already holds the seconds counted while the page loaded (before the pause): note them
+      // with s0, so that both figures are compared from the same moment (me-data, requests/qa-flows--me-data--A7b-17.md)
+      const i0 = (await storage(page, "vani-time"))?.state?.items?.[`/letters/${letter.id}`]?.seconds ?? 0;
       t.step("move the mouse, let 30 s pass");
       await activity(page);
       await page.clock.runFor(30_000);
@@ -63,7 +66,7 @@ export default [
       const st = await storage(page, "vani-time");
       const item = st?.state?.items?.[`/letters/${letter.id}`];
       const total = Object.values(st?.state?.days ?? {}).reduce((a, x) => a + (x.total ?? 0), 0) - s0;      // the same reading
-      t.expect(!!item && near(item.seconds, total, 6), `the time filed under this letter (${total} s)`, JSON.stringify(item), TRACKER);
+      t.expect(!!item && near(item.seconds - i0, total, 6), `the time filed under this letter (${total} s since the start, ${i0} s before it)`, JSON.stringify(item), TRACKER);
       t.expect((st?.state?.days?.[today()]?.bySection?.letters ?? 0) >= total - 1, "the time filed under the Letters section of today", JSON.stringify(st?.state?.days?.[today()]), TRACKER);
     },
   },

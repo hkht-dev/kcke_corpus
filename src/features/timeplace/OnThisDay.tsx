@@ -7,13 +7,14 @@ import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, CalendarDays } from "lucide-react";
-import { useDays, useLectureMap, useLetterMap, usePlaces } from "@/lib/data";
+import { usePlaces } from "@/lib/data";
 import type { LectureStub, LetterStub } from "@/lib/types";
 import { catLabel, to } from "@/lib/refs";
 import { nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { lensLabel, useLensFilter } from "@/features/shell/TimeLens";
-import { KeyDateNote, LANES, LAST_DAY, LaneIcon, MONTHS, dayTally, foldRecordings, isIso, keyDatesOn, laneOfCat, pad2, stayOn, useStays, useTranscriptNotes } from "./shared";
+import { KeyDateNote, LANES, LAST_DAY, LaneIcon, MONTHS, dayTally, foldRecordings, keyDatesOn, laneOfCat, pad2, stayOn, useStays, useTranscriptNotes } from "./shared";
+import { useMonthDayRecords } from "./dayData";
 
 export interface DayGroup {
   date: string; year: number;
@@ -32,22 +33,22 @@ export const mdLabel = (md: string) => `${+md.slice(3)} ${MONTHS[+md.slice(0, 2)
 /** Every year's records for a month-day ("MM-DD"), oldest first. `notes` names the recordings without a transcript
     (id → the source's note); `ready` once the day, talk and letter indexes are here and those few files have been looked at. */
 export function useOnThisDay(md: string) {
-  const days = useDays(); const lm = useLectureMap(); const tm = useLetterMap(); const places = usePlaces(); const stays = useStays();
+  const recs = useMonthDayRecords(md);      // index/onthisday/<mm-dd>.json, or the complete lists before it exists (dayData.ts, A9c-08)
+  const places = usePlaces(); const stays = useStays();
   const groups = useMemo<DayGroup[]>(() => {
-    if (!days.data) return [];
+    if (!recs.days) return [];
     const names = new Map((places.data ?? []).map((p) => [p.slug, p.name]));
-    return Object.keys(days.data).filter((d) => isIso(d) && d.slice(5) === md).sort().map((date) => {
-      const e = days.data![date];
-      const { talks, second } = foldRecordings((e.L ?? []).map((id) => lm.data?.get(id)).filter((x): x is LectureStub => !!x));
-      const letters = (e.T ?? []).map((id) => tm.data?.get(id)).filter((x): x is LetterStub => !!x);
+    return recs.days.map(([date, e]) => {
+      const { talks, second } = foldRecordings(e.L);
+      const letters = e.T;
       const place = stayOn(stays.data, date)?.place ?? e.place ?? talks[0]?.place ?? letters[0]?.place ?? null;
       const placeName = (place && names.get(place)) || talks.find((l) => l.place === place)?.loc || letters.find((l) => l.place === place)?.loc || talks[0]?.loc || letters[0]?.loc || null;
-      return { date, year: +date.slice(0, 4), talks, second, letters, nL: lm.data ? talks.length : e.L?.length ?? 0, nT: e.T?.length ?? 0, place, placeName, after: date > LAST_DAY };
+      return { date, year: +date.slice(0, 4), talks, second, letters, nL: talks.length, nT: letters.length, place, placeName, after: date > LAST_DAY };
     });
-  }, [days.data, lm.data, tm.data, places.data, stays.data, md]);
+  }, [recs.days, places.data, stays.data]);
   const { notes, pending } = useTranscriptNotes(useMemo(() => groups.flatMap((g) => g.talks), [groups]));
-  const error = days.error ?? lm.error ?? tm.error;
-  const ready = !!days.data && !!lm.data && !!tm.data && !pending;
+  const error = recs.error;
+  const ready = !!recs.days && !pending;
   return { groups, notes, isLoading: !ready && !error, error, ready };
 }
 /** How many of a day's recordings have a transcript (`talks`) and how many have none (`recordings`). */

@@ -23,3 +23,8 @@ export function fmtDate(d: string | null | undefined, opts: Intl.DateTimeFormatO
 ```
 
 Nothing to answer.
+
+**Applied (shared-text, 6 Dec 2026, 08:00 UTC):** `fmtDate` in `src/lib/refs.ts` now keeps one `Intl.DateTimeFormat` per
+set of options (your code, with a comment). Checked by program: every date of letters.json and lectures.json (3,503 day,
+month and year values, and empty ones) with the 16 option sets the code passes — 56,048 calls, 0 differences; formatting
+the 3,503 dates once takes 18 ms instead of 715 ms.

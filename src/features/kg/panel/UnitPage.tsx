@@ -7,7 +7,7 @@ import { ArrowRight, ArrowUpRight, BookOpenText, Braces, Copy, Download, FileChe
 import { kgTo, kgUrl, useKgUnit, type KgKind, type KgPart, type KgUnit } from "@/lib/kg";
 import { useBooks, useLectureMap, useLectures, useLetter, useLetterMap, useLetters, useVerse, divisionKey } from "@/lib/data";
 import { BOOK_TITLES, catLabel, divisionLabel, fmtDate, to, verseBook, verseLabel } from "@/lib/refs";
-import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
+import { Empty, ErrorState, Loading, Page, PageHeader, Stat, nf } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { cn } from "@/lib/cn";
 import { KgNotice } from "@/features/kg/KgNotice";
@@ -316,14 +316,10 @@ function Overview({ v, parts, noun, full }: { v: KgView; parts: number; noun: st
         <div className={LABEL}>At a glance</div>
         {parts > 1 && <div className="text-xs tabular-nums text-faint">{nf(parts)} {noun.toLowerCase()}s</div>}
       </div>
-      <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 lg:grid-cols-5 xl:flex xl:flex-wrap xl:gap-x-12">
-        {cells.map((c) => (
-          <div key={c.key}>
-            <dd className="font-display text-2xl font-semibold tabular-nums leading-none text-ink">{nf(c.n)}</dd>
-            <dt className="mt-1 text-xs text-muted">{c.n === 1 ? c.one : c.label}</dt>
-          </div>
-        ))}
-      </dl>
+      {/* the shared tile for figures inside a card (DESIGN_RULES R10; request A9d-11 of design-ui) */}
+      <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
+        {cells.map((c) => <Stat key={c.key} size="sm" label={c.n === 1 ? c.one : c.label} value={nf(c.n)} />)}
+      </div>
       <p className="mt-3 max-w-3xl text-xs leading-relaxed text-faint">
         A condensed selection: the counts are of what this page shows, not of everything the extraction recorded. The complete extraction is in the{" "}
         <Link to={full} className="font-medium text-accent hover:underline">knowledge file</Link>.

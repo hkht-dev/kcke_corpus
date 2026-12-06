@@ -12,7 +12,7 @@ import { ErrorState, Page, PageHeader, isNotFound } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { cn } from "@/lib/cn";
 import { AuthorityBadge, BodySkeleton, btn, CopyButton, iconBtn, MenuButton, menuItem, NavArrow, Ornament, PrevNext, Segmented, SizeControl, SourceLink, TextSkeleton } from "./bits";
-import { authorityOf, canonicalId, editionOf, fullLabel, isBengali, isTyping, isVerseStem, longLabel, shortLabel, stemKnown, textLabel, translatorOf, useDocTitle, useReaderMode, useResolvedVerse, verseQuery, VerseNotFound, type ReadMode } from "./lib";
+import { authorityOf, canonicalId, editionOf, fullLabel, isBengali, isTyping, isVerseStem, longLabel, shortLabel, stemKnown, textLabel, translatorOf, useDocTitle, useReaderMode, useResolvedVerse, useSourceNote, verseQuery, VerseNotFound, type ReadMode } from "./lib";
 import { PAGE_FILL, scriptOfBook, useReadingFonts } from "./skeleton";
 import { VerseLayers, type Layers } from "./VerseLayers";
 import { CitedFigure, VerseHub } from "./VerseHub";
@@ -63,6 +63,7 @@ function Verse({ id }: { id: string }) {
   const { mode, setMode } = useReaderMode();
   const [share, setShare] = useState(false);
   const fontsReady = useReadingFonts(scriptOfBook(book));      // the text is drawn once, in its own faces (Devanāgarī, or Bengali for the Caitanya-caritāmṛta)
+  const source = useSourceNote(inCorpus ? id : null);           // a known fault of the file (A6b-08): the text waits for the short list, so the note never pushes it down
 
   /* ---- which file? The chapter index lists every file of the chapter, so a verse that is not a file of its own
      (one of a grouped range, or a mistaken number) is never asked for — nothing is fetched that can fail. ---- */
@@ -72,7 +73,7 @@ function Verse({ id }: { id: string }) {
   const q = useVerse(isFile ? id : undefined);
   const inGroup = !isFile && !!verses;
   const group = useResolvedVerse(inGroup ? id : null);
-  const v = fontsReady ? q.data : undefined;
+  const v = fontsReady && source.ready ? q.data : undefined;
   const failed = !inCorpus || q.isError || (inGroup && group.isError) || (!isFile && ch.isError);
 
   /* ---- neighbours from the chapter index (crossing into adjacent chapters at the edges) ---- */
@@ -204,6 +205,12 @@ function Verse({ id }: { id: string }) {
     );
   }
 
+  /* the header waits for the chapter index (a few kB, asked first): the range of a grouped text ("Bg. 1.16–18"), the
+     chapter's title and the neighbours come from it, and a header drawn before it grows under the reader's eyes on a
+     phone — the title row, the breadcrumb or the chapter title a line longer, the page pushed down (A1a-03). Until then
+     the page is its skeleton alone, as tall as the page (the footer stays below the fold). */
+  if (inCorpus && ch.isPending) return <Page className={PAGE_FILL}><VerseSkeleton layers={layers} /></Page>;
+
   const nCites = cites.data?.[id] ?? (i >= 0 && verses ? verses[i].cites : 0);
   const scriptName = (v ? isBengali(v.verse_text_devanagari ?? "") : book === "CC") ? "Bengali" : "Devanāgarī";
   const asked = (loc.state as { asked?: unknown } | null)?.asked;
@@ -229,7 +236,7 @@ function Verse({ id }: { id: string }) {
         <motion.article key={id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} aria-label={label}>
           {typeof asked === "string" && asked !== id && <Note>{shortLabel(asked)} is translated together with its neighbours as <span className="text-ink">{label}</span>.</Note>}
           <Provenance verse={v} />
-          <VerseLayers verse={v} id={id} mode="study" layers={layers} anchors targetPara={targetPara} />
+          <VerseLayers verse={v} id={id} mode="study" layers={layers} anchors targetPara={targetPara} sourceNote={source.note} />
           {!Object.values(layers).some(Boolean) && <p className="py-10 text-center text-muted">All layers are hidden — switch one on above.</p>}
           {typeof v.invocation_note === "string" && v.invocation_note && <p className="mx-auto mt-8 max-w-3xl text-center text-sm italic text-muted">{v.invocation_note}</p>}
         </motion.article>

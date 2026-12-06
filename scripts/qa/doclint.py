@@ -29,6 +29,7 @@ DOCS = ["README.md", "CLAUDE.md", "HANDOFF.md"] + sorted(
 PATH_RE = re.compile(r"(?<![\w./@-])((?:scripts|src|docs|lovable|supabase|\.github|public|data)/[\w./{},@*<>+-]*[\w}/*>])")
 PLACEHOLDER = re.compile(r"(^|/)(id|ids|kind|x|n|name|slug|code|stem|file|folder|BOOK|CODE|ID|KIND|COL\w*|partIdsuffix)(\.\w+)?(/|$)")
 FUTURE = re.compile(r"\b(moves?|renames?|creates?|will|planned|to be (?:written|added|created))\b[^.]*$", re.I)   # a path that is to come
+SOURCE_STAGE = re.compile(r"data/stage(?!4(?:/|$))\d")   # only data/stage4 is mirrored here under data/
 OTHER_REPO = re.compile(r"\b(upstream|in the source|the source's|source repository|Lovable|clone|kkce-kg-poc)\b", re.I)
 NEW_BLOCK = re.compile(r"^\s{0,1}([-*+] |\d+\. |#|\||$)")
 NPM_RE = re.compile(r"npm run ([\w:.-]+)")
@@ -87,7 +88,8 @@ for doc in DOCS:
             if m.group(1).count("{") != m.group(1).count("}"):
                 continue                              # a brace list broken over two lines
             for p in expand(m.group(1)):
-                if not exists(p) and not other and not dated and not p.startswith("data/stage3") and not FUTURE.search(line[:m.start()]):
+                # data/stage<N> other than data/stage4 is the source repository's (stage 3 is mirrored under public/corpus)
+                if not exists(p) and not other and not dated and not SOURCE_STAGE.match(p) and not FUTURE.search(line[:m.start()]):
                     findings.append((doc, i, "path", f"{p} does not exist"))
         for m in NPM_RE.finditer(line):
             if m.group(1) not in scripts and not lovable_doc:

@@ -9,7 +9,7 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpRight, ChevronRight, Orbit, RotateCcw, Search, X } from "lucide-react";
-import { ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
+import { ErrorState, Loading, Page, PageHeader, Stat, nf } from "@/components/ui";
 import { usePlaces } from "@/lib/data";
 import { fmtDate, fold, to } from "@/lib/refs";
 import { useTimeLens } from "@/lib/store";
@@ -382,10 +382,10 @@ function NetworkView({ net, lectures, perFile }: { net: PeopleNet; lectures?: Le
                   </div>
                   <button type="button" aria-label="Close person panel" onClick={() => setAndShow({ p: null, with: null })} className="grid size-8 shrink-0 place-items-center rounded-full text-faint hover:bg-raised hover:text-ink max-sm:size-11"><X className="size-4" /></button>
                 </div>
-                <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
-                  <div className="rounded-xl bg-raised/50 p-3"><dt className="text-xs text-muted">Letters received</dt><dd className="mt-0.5 font-display text-2xl font-semibold leading-none tabular-nums text-ink">{nf(person.letters)}</dd></div>
-                  <div className="rounded-xl bg-raised/50 p-3"><dt className="text-xs text-muted">Talks spoken in</dt><dd className="mt-0.5 font-display text-2xl font-semibold leading-none tabular-nums text-ink">{nf(person.talks)}</dd></div>
-                </dl>
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                  <Stat size="sm" label="Letters received" value={nf(person.letters)} tone="letters" />
+                  <Stat size="sm" label="Talks spoken in" value={nf(person.talks)} tone="lectures" />
+                </div>
                 <p className="mt-2 text-xs text-muted">In the record from {fmtDate(person.first, { year: "numeric", month: "short" })} to {fmtDate(person.last, { year: "numeric", month: "short" })}.</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <Link to={to.person(person.id)} className="btn btn-primary btn-sm max-sm:h-11">Open page<ArrowUpRight className="size-4" /></Link>
@@ -535,7 +535,7 @@ function CorrespondenceStrip({ rows }: { rows: CorrRow[] }) {
           <caption className="sr-only">Letters per year to the {rows.length} most written-to people</caption>
           <thead>
             <tr className="text-xs text-faint">
-              <th scope="col" className="w-[36%] pb-1 text-left font-normal sm:w-56">Recipient</th>
+              <th scope="col" className="w-[40%] pb-1 text-left font-normal sm:w-56">Recipient</th>
               {/* a phone has room for every other year ('67 '69 …): two-digit years side by side ran together */}
               {years.map((y) => (
                 <th key={y} scope="col" className="pb-1 text-center font-normal tabular-nums">

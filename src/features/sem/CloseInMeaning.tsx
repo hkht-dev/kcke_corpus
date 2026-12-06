@@ -19,6 +19,7 @@
 import { useEffect, useId, useState } from "react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/cn";
+import { to } from "@/lib/refs";
 import type { SemKind } from "./core";
 import { isMissing } from "./engine";
 import { NeighbourList, NeighbourSkeleton, useNeighbours } from "./ui";
@@ -74,7 +75,7 @@ export default function CloseInMeaning({ kind, id, seg, limit = 8, className, st
           )
           : <NeighbourSkeleton rows={n} />}
       </div>
-      <Link to="/meaning" className="mt-2 inline-flex min-h-11 items-center text-sm text-accent underline-offset-4 hover:underline sm:min-h-0">Search by meaning →</Link>
+      <Link to={to.meaning()} className="mt-2 inline-flex min-h-11 items-center text-sm text-accent underline-offset-4 hover:underline sm:min-h-0">Search by meaning →</Link>
     </section>
   );
 }

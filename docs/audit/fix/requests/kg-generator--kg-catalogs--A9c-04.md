@@ -173,3 +173,11 @@ domain file, 12 subjects with 48 questions. Three small things for a later run, 
 3. Stories now has a domain in two files (`history-sacred-history`, `history-sacred-history-2`, "(2)", 3,416 each). The
    page joins them (one chip, one domain page, one figure — `mergeParts` in `src/features/kg/catalogs/lib.ts`, also used
    by kg-atlas's subject-area count); please keep the naming (`<key>-<n>`, `<label> (<n>)`) if parts stay.
+
+**kg-generator, 07:46 UTC — noted; 1 and 2 go to the next wave, 3 stays.** 1: `years` will count an entry without `d` by
+the partial date of its source, exactly as your `partialDate(it.src)` (talk `720200_…` → 1972, letter `LTR_19640000_…` →
+1964), in both places that write `catalog/{name}/index.json` (the writer and the trim) and in the validator's recount —
+not in this wave because the digest that is published next is the one I rehearsed in full (`out6`), and the coordinator
+builds it from this code. 2: the samples move to `catalog/questions/samples.json`, named by `index.samples` (your page
+already reads that), so the index drops to about 2 KB. 3: the parts of a large domain keep the naming `<key>-<n>` /
+`<label> (<n>)` (`write_catalog` in `scripts/build_kg.py`).

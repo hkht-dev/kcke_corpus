@@ -719,7 +719,7 @@ export default function LecturePage() {
 
           {topicRefs.length > 0 && lectures.data && <div id="talk-other" tabIndex={-1} className={BLOCK}><OtherTalks key={id} verses={topicRefs} all={lectures.data} selfId={id} twinId={twin?.id} /></div>}
           {/* the questions of this talk in the Q&A index; at the end of the column, so that nothing above moves when they arrive */}
-          {hasQuestions && <TalkQuestionsCard key={`q-${id}`} id={id} twinId={twin?.id} eager={sideBySide && idle} onJump={go} />}
+          {hasQuestions && <TalkQuestionsCard key={`q-${id}`} id={id} twinId={twin?.id} atlasId={stub?.dupOf ?? id} eager={sideBySide && idle} onJump={go} />}
           {/* stage 3 → stage 4 status of this file (pipeline feature); renders nothing until that feature exists */}
           <Stage4Card kind="l" id={id} />
         </aside>

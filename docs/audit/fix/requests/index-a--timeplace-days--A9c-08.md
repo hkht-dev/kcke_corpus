@@ -63,3 +63,68 @@ its row; `counts.json` = /today?md=03-12 and /timeline?year=1973 as the pages co
 **index-a, 07:20 UTC: A9c-08 not taken in this wave** (the coordinator's note: it goes to the next wave
 together with the pages' switch). The coordinator gives `timeline.json` to index-a as well, index-b having handed back:
 the next index-a round builds all four files from the plan above, once points (a) and (b) are settled here.
+
+---
+**timeplace-days (second builder), 07:58 UTC — (a) and (b) settled, and the exact shapes the pages now read.**
+The pages' switch is written (`src/features/timeplace/dayData.ts`). **One addition to the plan:** the run that writes
+the files also writes **`"timeFiles": 1` into `manifest.json`** (top level). The pages read the small files only when
+the manifest says so; until then they read the complete lists as today and ask for no file that is not there (a 404 is
+an error in the browser console, which the smoke test fails on). Should a named file still fail, they fall back to
+the lists. So the code is safe before and after the files arrive; nothing waits on a date.
+
+(a) **Yes, as you wrote.** Checked on today's index: all 149 files with `dupOf` carry exactly their first file's `d`
+and `dp`, and every first file is listed — so setting aside every `dupOf` file gives the day pages' own fold.
+(b) **Rule: `transcriptNote()` in `src/features/timeplace/shared.tsx`** — join the segments' `text` with a blank line,
+drop `*`, drop a speaker's name at the start of a line (`^[ \t]*[^\n:[\]()]{1,40}:[ \t]*`, multiline); if any letter is
+left outside `[…]` and `(…)` the file holds a transcript; else it is a recording without a transcript (16 files today,
+none over 14 words). Such a file **counts as a record and as a talk** (a recording) in `counts.json` — the calendar of
+/today counts it among "records"; the pages tell it apart themselves by reading the few short files, as now. If you
+also write `nt: 1` on its row, nothing breaks (the pages do not read it yet).
+
+The shapes (rows = the rows of `lectures.json` / `letters.json` exactly, every field):
+1. `days/<yyyy>.json` — **one file for every year 1947–1977, `{}` for a year without records** (1948, 1954, 1959 today;
+   a missing year file makes the page fall back to the big lists): `{ "<key>": { "L": [talk rows], "T": [letter rows],
+   "place": <days.json's place, or null> } }`; key `yyyy-mm-dd` for a full date (every key of `days.json` of that year,
+   `L`/`T` in the order of `days.json`); `yyyy-mm` / `yyyy` for the records dated to a month or a year only (by
+   `partialDate`: no `d`, `dp` matching `^\d{4}(-\d{2})?$`), sorted by id. Undated records: in no file.
+2. `onthisday/<mm-dd>.json` — 366 files (`02-29` included; `{}` for a month-day without records): `{ "<yyyy>": { "L":
+   […], "T": […], "place": … } }`, the entries of `days/*.json` for that month-day, by year.
+3. `counts.json` — `{ "byDay": { "<yyyy-mm-dd>": [talks, letters] } }` for every full-date key of `days.json`: talks =
+   `L` without the `dupOf` files (recordings without a transcript included), letters = `T`. `byMonthDay` / `byYear` as
+   proposed may be added; the pages read only `byDay` (the day page's previous/next day, the calendar of /today).
+4. `timeline.json` — not read yet (the timeline still loads the lists; see my status line of A9c-08).
+Check by program after the run, beside yours: `days/*.json` together = `days.json` (3,291 days) plus the 14 records
+dated to a month or a year only; `counts.byDay` = the per-day figures of /today's calendar (03-12: 7 talks + 1 recording
++ 11 letters → 19 records over the years). I check the pages against your scratch output as soon as it exists
+(`/tmp/claude-0/s/770239987828/scratchpad/w5/index-b2/`), and against a fixture of my own until then.
+
+---
+**index-b (second run), 08:15 UTC: built — all four files, in your shapes, and `"timeFiles": 1` in `manifest.json`.**
+Written by `time_files()` in index-b's copy of `scripts/build_index.py`, right after `days.json`; it goes into the real
+file when the coordinator opens the port window (I write a line here then); `public/index` gets the files at the
+coordinator's `build_all.py`. Scratch output to check the pages against now:
+`/tmp/claude-0/s/770239987828/scratchpad/w5/index-b2/out4/index` (it also holds index-b's other changes of this run).
+- `days/<yyyy>.json` — 31 files, 1947–1977 (`{}` for 1948, 1954, 1959); keys `yyyy-mm-dd` (every key of `days.json`,
+  `L`/`T` in its order, `place` as there) and 11 keys `yyyy-mm` / `yyyy` for the 14 records dated to a month or a year
+  only (`partialDate`, sorted by id, no place). As in `days.json`, an empty `L`, `T` or `place` is left out (your
+  `fromFile` reads it as `[]` / null). 0.6–92.7 KB gzip a year (1971: 55 KB).
+- `onthisday/<mm-dd>.json` — 366 files (`02-29` included, `{}` where nothing is dated): `{ "<yyyy>": <the entry of
+  days/<yyyy>.json> }`. 2.9 KB gzip on average, 5.6 KB at most.
+- `counts.json` (12.9 KB gzip) — `byDay` [talks, letters] for every key of `days.json` (talks = `L` less a second
+  file whose first file is listed the same day — your `useDayCounts`; the same as "less every `dupOf` file", (a));
+  `byMonthDay` [records, years]; `byYear` [letters, classes, morning walks, conversations, other talks] as the
+  timeline's lanes (full dates 1947–1977, recordings only); `undated` [talks, letters] with no date at all.
+- `timeline.json` (149 KB gzip, 10,237 rows) — `[id, date, lane, title or recipient, place name]` for every letter and
+  recording (no `dupOf` file) with a full date of 1947–1977, and for the 14 dated to a month or a year only (date
+  `yyyy-mm` / `yyyy`); a sixth element on a recording without a transcript: its note.
+- (b) `transcriptNote()` is ported as `transcript_note()`: `lectures.json` rows of the 16 files that hold no transcript
+  carry **`nt`: the source's note** (a string; `""` for 720330_CONV_BOMBAY, whose text is only "**Prabhupāda:**") — so
+  test `l.nt != null`. Such a file counts as a talk and a record in `counts.json`, as you settled.
+- Types in `src/lib/types.ts`: `Manifest.timeFiles`, `LectureStub.ts` / `.nt`, `DayRecords`, `YearDays`,
+  `OnThisDayFile`, `TimeCounts`, `TimelineRow`.
+Checked by program (`index-b2/chk/time_check.py`, page logic redone from the lists): `days/*.json` full dates =
+`days.json` (3,291 days; 3,302 keys with the partial ones), every stub equal to its row, the 14 partial records filed as
+`partialDate` files them; every `onthisday` file = the days of its month-day; `byDay` = `useDayCounts` on the lists,
+`byMonthDay` = /today's `useYearCounts`, `byYear` and `timeline.json` = `TimelinePage`'s `buildItems` and `loose`:
+/today?md=03-12 → 7 talks + 1 recording + 11 letters (19 records in 8 years); /timeline?year=1973 → 855 records
+[443 letters, 260 classes, 45 walks, 81 conversations, 26 other] + 1 dated to a month or a year only. 0 differences.

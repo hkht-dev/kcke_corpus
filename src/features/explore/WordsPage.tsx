@@ -71,13 +71,12 @@ export default function WordsPage() {
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
           <VizCard title={`The ${nf(words.length)} most frequent words${lean ? ", pronouns and particles left out" : ""}`} sub={<span className="tabular-nums">out of {nf(dict.data.total)} distinct words in the dictionary</span>}
             actions={<Seg label="Words shown" value={lean ? "lean" : "all"} onChange={(v) => write({ without: v === "lean" ? "particles" : null })} options={[{ value: "all", label: "Every word" }, { value: "lean", label: "No pronouns or particles" }]} />}
-            footer={<ViewFoot>Select a word to open its dictionary entry with every meaning and verse. The area of a circle is the number of occurrences; a circle too small for its word in readable letters stays bare — its word is named when the pointer or the keyboard reaches it.
-              {lean && left.length > 0 && (
+            footer={<ViewFoot more={lean && left.length > 0 && (
                 <details className="mt-2">
                   <summary className="cursor-pointer text-muted hover:text-ink max-sm:flex max-sm:min-h-11 max-sm:items-center">Left out: {nf(left.length)} pronouns and particles of Sanskrit and Bengali, of the {nf(all.length)} most frequent words — show them</summary>
                   <p className="mt-1 font-serif text-sm italic text-muted">{left.map(([w]) => w).join(" · ")}</p>
                 </details>
-              )}</ViewFoot>}>
+              )}>Select a word to open its dictionary entry with every meaning and verse. The area of a circle is the number of occurrences; a circle too small for its word in readable letters stays bare — its word is named when the pointer or the keyboard reaches it.</ViewFoot>}>
             <div ref={ref} className="w-full">
               {width > 0 && (
                 <svg width={width} height={H} role="group" onKeyDown={onKey}

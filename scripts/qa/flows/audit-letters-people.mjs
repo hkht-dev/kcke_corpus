@@ -364,6 +364,28 @@ export default [
     },
   },
   {
+    id: "audit-letters-anchor", rows: ["11.6"],
+    title: "A13-24 — a letter's paragraphs are places an address can name (#p1 …, numbered on through the postscript), and an address with one opens the letter there",
+    async run(t) {
+      const { page } = t; const l = t.need("letter");
+      let lib;
+      try { lib = await import(pathToFileURL(path.join(ROOT, TEXT)).href); }
+      catch (e) { throw new SkipFlow(`this Node cannot load ${TEXT} (it needs type stripping, Node 22.18 or later): ${String(e.message).split("\n")[0]}`); }
+      // as many places as the page draws blocks: the body's, then the postscript's
+      const p = lib.parseLetter(raw(l.id));
+      const total = lib.reflow(p.body).length + (p.postscript ? lib.reflow(p.postscript).length : 0);
+      if (total < 3) throw new SkipFlow(`${l.id} has fewer than three paragraphs`);
+      const n = Math.ceil(total / 2);
+      // arriving by a new tab on the address (nothing of this page remembered yet), as from a saved place
+      await t.go(`/letters/${l.id}#p${n}`, { wait: "main [data-letter-text] p[id]" });
+      const at = await until(async () => { const y = await page.evaluate((id) => document.getElementById(id)?.getBoundingClientRect().top ?? null, `p${n}`); return y !== null && y >= 0 && y < 280 ? { y } : null; }, `paragraph p${n} at the head of the window`, { timeout: 15_000 });
+      t.expect(!!at, `paragraph p${n} of ${total} shown at the head of the window (${Math.round(at?.y ?? -1)} px from the top)`, "not scrolled to", LETTER);
+      const ids = await page.evaluate(() => [...document.querySelectorAll("main [id]")].map((e) => e.id).filter((x) => /^p\d+$/.test(x)));
+      const want = Array.from({ length: total }, (_, i) => `p${i + 1}`).join(" ");
+      t.expect(ids.join(" ") === want, `the letter's ${total} paragraphs named p1 … p${total}, in order, each once on the page`, ids.slice(0, 12).join(" "), LETTER);
+    },
+  },
+  {
     id: "audit-people-few", rows: ["4.1"],
     title: "A9d-22 — no chart of fewer than five marks (R11): one letter is said in a sentence; a busy person keeps the chart",
     async run(t) {

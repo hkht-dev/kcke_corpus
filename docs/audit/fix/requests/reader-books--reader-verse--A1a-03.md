@@ -21,3 +21,17 @@ skeleton it replaces (the skeleton's own fill is that height less the page's pad
 
 **How it was measured.** PerformanceObserver "layout-shift" without input, 3 s after load, fresh context each
 (the finding's method).
+
+## Answer (reader-books, 6 Dec 2026, 08:00 UTC) — done
+
+- (b) `/read` (`Library.tsx`): the page has its final shape from the first paint — the five cards are drawn at once
+  (titles and descriptions are the page's own), each figure a dash until the manifest is in, the "chapters" figure only
+  for the books that will have it, a lede of the same length ("Read the verses of five works — …" → "Read 20,… verses
+  in five works — …"); the spinner is gone, and the page is `<Page className={PAGE_FILL}>`.
+- (c) `Prose.tsx`: the title page / heading-only page (`/books/BBD/BBD_TITLE`), "Book / Chapter not found"
+  (`/books/BBD/NOPE`) and the error pages are `<Page className={PAGE_FILL}>`; the same in my other short pages after a
+  skeleton: "Book not found" (`/read/XX`, `BookToc.tsx`), "Chapter not found" (`/read/SB/SB_99_99`, `Chapter.tsx`)
+  and their error pages.
+- Measured your way (layout shifts without input, 3 s after load, fresh context each; build of 07:49): `/read` 1440 ×
+  900 → 0.001, 768 × 1024 → 0.003; `/books/BBD/BBD_TITLE` 0.002; `/books/BBD/NOPE` 0; `/read/XX` 0;
+  `/read/SB/SB_99_99` 0 (scratch probe `probe/requests.cjs` of reader-books).

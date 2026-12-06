@@ -59,3 +59,32 @@ Scratch: `/tmp/claude-0/s/770239987828/scratchpad/w5/docs-records` (the QA serve
   meaning's data after the sync — sem's request), §10 (rows).
 - STATUS: §1 (A10d-06, A10d-16), §2 rows, §3, §4, §5, §6 = the owner's decision table (A10d-28), 18 rows.
 - README: run-locally order, guide tables, "Refresh the data" (A10d-20, A10d-19).
+
+## Second run (07:55 UTC – …)
+
+Second builder of this package: brings the tracker and the status report up to date with what the audit build has
+delivered, from the hand-backs, each statement checked against the code or the data. Scratch:
+`/tmp/claude-0/s/770239987828/scratchpad/w5/docs-records2`. Audit work is written "in the tree, not yet released"
+(release 14 is live; release 15 is being prepared). The coordinator's data run (source sync + rebuild) holds the lock
+from 07:49: figures from `public/index` / `public/kg` are counted after it, or the state counted is named.
+
+State at 07:58: started; 16 packages handed back (talks-text, language, timeplace-places, kg-catalogs, kg-generator,
+index-a, songs, me-data, pipeline, shared-build, qa-smoke, qa-flows, release-ops, docs-guides, upstream, fidelity).
+Register at 08:07: 23 handed back (also talks-ui, reader-books, home-journeys-network, palette, sem, kg-atlas, me-page,
+design-ui; timeplace-places' hand-back says done at 07:50, the register still lists it running).
+
+Folded into `docs/FEATURE_TRACKER.md` so far (each statement checked in the code or counted in the data; the time of
+each count is written beside it):
+- **songs** — rows 11.1, 13.1–13.6: the 916 stanzas that show Śrīla Prabhupāda's translation counted with the page's
+  own `src/features/songs/parse.ts` over all 1,566 songs (07:58); the song index is 9 files (07:59); the fidelity check
+  of the songs run again here (08:00: 1,566 files, 23,816 texts, 0 differences).
+- **talks-text** — row 11.5: faults live in release 14 (A12-01, A12-05, A12-08) and the fix in the tree; the talks
+  fidelity check run again here (08:04: 13,212,027 words, 0 missing, added or moved).
+- **language, index-a** — rows 1.2, 5.1–5.3 (whole word pages, plain meanings, Devanagari); row 5.2's known fault
+  still stands (śloka files unchanged since 18:56 on 5 Dec; 917 entries end in a speaker line, 08:03).
+- **reader-books** (A10c-03) — "402 sections of 18 books" (data bullet, rows 6.1, 10.5) and row 11.7: 334 numbered
+  chapters (343 files) and 59 other sections, counted in `public/index/books.json` (08:02).
+- **shared-build** — row 10.5 (the robots file in the tree; live in release 14 is the old one).
+- **timeplace-places, index-a (A3b-09)** — rows 3.3, 3.4 (112 places, 100 on the map, 12 country / state / district
+  entries without a point: `places.json` of 06:58).
+- Row 2.3: an unescaped `|` broke the table (now `\|`); both records' tables checked by program after each batch.

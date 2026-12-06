@@ -3,8 +3,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { CiteCounts, RawVerse, VerseChapter, VerseStub, VerseToc } from "@/lib/types";
-import { corpusUrl, getJSON, indexUrl } from "@/lib/data";
+import type { CiteCounts, RawVerse, SourceNotes, VerseChapter, VerseStub, VerseToc } from "@/lib/types";
+import { corpusUrl, getJSON, indexUrl, useManifest } from "@/lib/data";
+import { hasFiguresFile } from "@/features/provenance/figures";
 import { BOOK_TITLES, divisionKey, rawPath, verseLabel } from "@/lib/refs";
 import { authorityOf } from "@/components/AuthorityBadge";
 
@@ -210,6 +211,19 @@ export function useDocTitle(title?: string | null) {
     document.title = `${title} — Vāṇī Atlas`;
     return () => { document.title = prev; };
   }, [title]);
+}
+
+/** A known fault of a unit's source file (a scanning error, words of the purport run into the translation …):
+ *  index/source_notes.json, unit id → one plain sentence (A6b-08; the list: scripts/overrides/source_errata.json). Asked
+ *  for only when the index on the server was written by the generator that writes the file (hasFiguresFile, as the
+ *  prose page and the Data files page do): an older index has none, and a 404 counts as a fault. The same query as the
+ *  prose page's, so the list is read once. `ready` once the answer is in or is not to be had. */
+export function useSourceNote(id?: string | null): { note: string | null; ready: boolean } {
+  const m = useManifest();
+  const on = !!id && hasFiguresFile(m.data);
+  const q = useQuery({ queryKey: ["index", "source_notes.json"], queryFn: () => getJSON<SourceNotes>(indexUrl("source_notes.json")), enabled: on, staleTime: Infinity, gcTime: 30 * 60_000, retry: 1 });
+  const note = id ? q.data?.[id] : undefined;
+  return { note: typeof note === "string" && note.trim() ? note.trim() : null, ready: !id || (!m.isLoading && !(on && q.isLoading)) };
 }
 
 /* the authority profile is read in one place for the whole site: @/components/AuthorityBadge */

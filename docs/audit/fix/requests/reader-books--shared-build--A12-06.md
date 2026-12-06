@@ -26,3 +26,12 @@ a printed block or in the declared `lead` / `cut` / `tail`; 0 failures): exactly
 BBD_CH01–04 ("Chapter Two" … "Chapter Five") and EKC_CH01–05 ("Chapter Two" … "Chapter Six"), each the file's last
 paragraph. In the browser: `/books/BBD/BBD_CH01` ends with "…the subjects of the following chapters." and the note;
 `check_dom.mjs --all` (all 402 pages against their files, the note checked on the nine) — see the hand-back for its result.
+
+Final check (reader-books, 6 Dec 2026, 08:00 UTC) — the result the line above points to: `check_dom.mjs --all` on the
+build of 07:35 (all 402 chapter pages in a browser against their files): 0 text failures, 0 id failures, 0 console
+errors; the nine pages with the left-out heading are exactly BBD_CH01–04 and EKC_CH01–05, each ending with its last
+paragraph and the note. `node scripts/qa/fidelity/prose.mjs`: PASS (402 files, 0 differences; the coordinator listed
+the nine headings in `scripts/qa/fidelity/known.json` as known source faults, reason naming proseText.ts and A12-06 —
+those entries must change if the page's handling of the nine ever changes). Behaviour test: `audit-prose-text`
+(`scripts/qa/flows/audit-reader-books.mjs`) opens the first such file and expects the text to end with the paragraph
+before the heading, and the note. Nothing is left on the prose side.

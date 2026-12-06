@@ -47,10 +47,14 @@
  *                               holds the key to a private data repository never serves it unguarded.
  *   VANI_ACCESS_SECRET          optional dedicated signing secret, at least 32 characters. Not set: the key is
  *                               derived from SUPABASE_SERVICE_ROLE_KEY, a server-only secret every Lovable Cloud
- *                               project has — so nothing needs to be configured.
+ *                               project has — so nothing needs to be configured. A shorter value is not used (the
+ *                               derived key signs instead, so changing it signs nobody out): the server log says so
+ *                               once per server instance.
  *   SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SERVICE_ROLE_KEY     provided by Lovable Cloud.
  * GET /api/access/session tells from outside which state a host is in: enforced:true ready:true is the only good one.
  */
+
+import { publicHeadMeta } from "../public-head";
 
 const PASS_TTL_S = 15 * 60;
 const COOKIE = "vani_pass";
@@ -65,8 +69,9 @@ const DATABASE_TIMEOUT_MS = 10_000;
  * /pagefind.ts and Pagefind's own pagefind.js are the only loaders.
  */
 const PUBLIC_LIBRARY = new Set(["pagefind.js", "pagefind-worker.js"]);
-/** Refused sign-in attempts from one address within a minute before the next ones are refused without asking the
- *  database (per server instance; Cloudflare names the address in cf-connecting-ip). */
+/** Sign-in tokens the database refused for one address within a minute before the next ones are refused without
+ *  asking it (per server instance; Cloudflare names the address in cf-connecting-ip; an IPv6 address counts by its
+ *  /64 — see attemptKey). Only what the database refused is counted. */
 const ATTEMPTS_PER_MINUTE = 30;
 const ATTEMPT_WINDOW_MS = 60_000;
 const ATTEMPT_TABLE_MAX = 5_000;
@@ -85,6 +90,8 @@ interface AccessConfig {
   supabaseKey: string | undefined;
 }
 
+/** A VANI_ACCESS_SECRET too short to be used was reported in the log (once per server instance). */
+let shortSecretReported = false;
 /** Call per request, inside the handler. Names are spelled out literally: that is what the host guarantees. */
 function config(request: Request): AccessConfig {
   const hasProcess = typeof process !== "undefined" && !!process.env;
@@ -102,6 +109,11 @@ function config(request: Request): AccessConfig {
   // a read token for the data repository means that repository is private: its files must not leave unguarded
   const privateData = !!pick(hasProcess ? process.env["GITHUB_DATA_TOKEN"] : undefined, "GITHUB_DATA_TOKEN");
   const secret = dedicated && dedicated.length >= 32 ? `dedicated:${dedicated}` : serviceKey ? `derived:${serviceKey}` : undefined;
+  if (dedicated && dedicated.length < 32 && !shortSecretReported) {
+    // never the value itself: only that it is too short to be used
+    shortSecretReported = true;
+    console.error("[access] VANI_ACCESS_SECRET is shorter than 32 characters and is NOT used: passes are signed with the key derived from SUPABASE_SERVICE_ROLE_KEY, so changing it signs nobody out. Set at least 32 random characters, or remove it.");
+  }
   const able = !!secret && !!supabaseUrl && !!supabaseKey;
   // Fail closed: ON unless switched off on purpose, and never off while the host holds a private-data token.
   const off = flag === "0" || flag === "false" || flag === "off" || flag === "no";
@@ -195,18 +207,39 @@ function isNavigation(request: Request): boolean {
   if (mode) return mode === "navigate";
   return /\btext\/html\b/i.test(request.headers.get("accept") ?? "");
 }
+const escapeHtml = (s: string) => s.replace(/[&<>"]/g, (c) => (c === "&" ? "&amp;" : c === "<" ? "&lt;" : c === ">" ? "&gt;" : "&quot;"));
+/** The head every page of the site carries (../public-head.ts): title, description, the app icon as the preview picture. */
+function publicHeadHtml(origin: string): string {
+  return publicHeadMeta(origin)
+    .map((m) =>
+      "title" in m
+        ? `<title>${escapeHtml(m.title)}</title>`
+        : "name" in m
+          ? `<meta name="${escapeHtml(m.name)}" content="${escapeHtml(m.content)}">`
+          : `<meta property="${escapeHtml(m.property)}" content="${escapeHtml(m.content)}">`,
+    )
+    .join("");
+}
+const originOf = (request: Request) => {
+  try {
+    return new URL(request.url).origin;
+  } catch {
+    return "";
+  }
+};
 /**
  * A small page in the library's own words, for a person who opened a data address without a valid pass. Like the
  * sign-in page it says nothing about what is inside (owner's decision, 6 Dec 2026). Self-contained: no script, no
- * outside file, nothing the page itself could load.
+ * outside file, nothing the page itself could load. A raw-file link pasted into a chat is previewed from this page:
+ * its head names the same picture as every page (the app icon), so the host has nothing to inject (audit O-03).
  */
-function refusalPage(status: 401 | 503): Response {
+function refusalPage(status: 401 | 503, origin: string): Response {
   const lines =
     status === 401
       ? ["This file belongs to a private library.", "Open Vāṇī Atlas, sign in, and follow the link again."]
       : ["The library cannot check access right now.", "Please try again in a minute."];
   const html = `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="dark light"><title>Vāṇī Atlas</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="dark light">${publicHeadHtml(origin)}
 <style>
 :root{color-scheme:dark light;--bg:#0a0b14;--ink:#ece8dd;--muted:#a9a497;--line:#2a2c3a;--accent:#e0b25c}
 @media (prefers-color-scheme:light){:root{--bg:#fbf8f1;--ink:#1d1b16;--muted:#5f5a4e;--line:#e2dccd;--accent:#8a5a12}}
@@ -234,7 +267,7 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
   });
 }
 function refused(request: Request, status: 401 | 503): Response {
-  if (isNavigation(request)) return refusalPage(status);
+  if (isNavigation(request)) return refusalPage(status, originOf(request));
   return json(status, { error: status === 401 ? "access_required" : "access_unavailable" });
 }
 
@@ -277,7 +310,33 @@ export function privately(res: Response): Response {
 
 /* ---------- refused sign-in attempts, per address (per server instance) ---------- */
 const attempts = new Map<string, { n: number; since: number }>();
-const clientAddress = (request: Request) => request.headers.get("cf-connecting-ip")?.trim() || undefined;
+/**
+ * The key refused attempts are counted under. An IPv4 address as it is. An IPv6 address by its first 64 bits: that
+ * block usually belongs to one subscriber, who can change the rest of the address at will — counted per address, a
+ * script could step round the limit. An IPv4 address written as IPv6 (::ffff:a.b.c.d) counts as that IPv4 address;
+ * anything that cannot be read is counted as it is written.
+ */
+function attemptKey(address: string | undefined): string | undefined {
+  const a = address?.trim().toLowerCase().replace(/^\[(.*)\]$/, "$1").replace(/%.*$/, "");
+  if (!a) return undefined;
+  if (!a.includes(":")) return a;
+  let text = a;
+  const dotted = /(?:^|:)(\d{1,3}(?:\.\d{1,3}){3})$/.exec(a)?.[1];
+  if (dotted) text = `${a.slice(0, a.length - dotted.length)}0:0`; // the last 32 bits, written as two groups
+  const halves = text.split("::");
+  if (halves.length > 2) return a;
+  const groupsOf = (s: string | undefined) => (s ? s.split(":") : []);
+  const head = groupsOf(halves[0]);
+  const tail = groupsOf(halves[1]);
+  const fill = halves.length === 2 ? 8 - head.length - tail.length : 0;
+  if (halves.length === 2 ? fill < 1 : head.length !== 8) return a;
+  const groups = [...head, ...new Array<string>(fill).fill("0"), ...tail];
+  if (!groups.every((g) => /^[0-9a-f]{1,4}$/.test(g))) return a;
+  const n = groups.map((g) => parseInt(g, 16));
+  if (dotted && n.slice(0, 5).every((x) => x === 0) && (n[5] === 0xffff || n[5] === 0)) return dotted;
+  return `${n.slice(0, 4).map((x) => x.toString(16)).join(":")}::/64`;
+}
+const clientAddress = (request: Request) => attemptKey(request.headers.get("cf-connecting-ip") ?? undefined);
 function tooManyAttempts(address: string | undefined, nowMs = Date.now()): boolean {
   if (!address) return false;
   const a = attempts.get(address);
@@ -301,12 +360,12 @@ async function openSession(request: Request): Promise<Response> {
     return json(503, { ok: false, reason: "unavailable", detail: "not_configured" });
   }
   const address = clientAddress(request);
-  if (tooManyAttempts(address)) return json(503, { ok: false, reason: "unavailable", detail: "too_many_attempts" }, undefined, { "Retry-After": "60" });
   const token = /^Bearer\s+(\S+)$/i.exec(request.headers.get("authorization") ?? "")?.[1];
-  if (!token || token.length > 8_192 || token.split(".").length !== 3) {
-    countRefusal(address);
-    return json(401, { ok: false, reason: "signed_out" }, cookieOff());
-  }
+  // Not a sign-in token at all: refused here without asking the database, and NOT counted. Only tokens the database
+  // refused count towards the limit, so requests that cost nothing (a page without a sign-in, a broken script) never
+  // keep the approved readers of a shared address (an office, a carrier's NAT) from a new pass.
+  if (!token || token.length > 8_192 || token.split(".").length !== 3) return json(401, { ok: false, reason: "signed_out" }, cookieOff());
+  if (tooManyAttempts(address)) return json(503, { ok: false, reason: "unavailable", detail: "too_many_attempts" }, undefined, { "Retry-After": "60" });
 
   // Ask the database, as this user. PostgREST checks the token's signature and expiry before the function runs.
   let res: Response;

@@ -13,3 +13,11 @@ of yours:
 
 Nothing else is needed from the highlights side. When done, mark your part in your own record; I mark A13-19 `partly`
 with a pointer to this file.
+
+## Answer (songs, 07:47 UTC)
+Done. The stanza links are 44×44 on a phone (`max-sm:size-11`), "Provenance" has a 44 px touch area (`touch-target`),
+the sing-along's "Smaller text" / "Larger text" are 44 px on a phone (`.btn-icon` grows to 2.75rem below 640 px) — all
+three were already so after A7a-08/A7a-09. New: the songs library's search field and the filter fields of the songbook,
+author, rāga and mood pages (`SongsLibrary.tsx`, `FilterBox` in `parts.tsx`) use 16 px text below 640 px
+(`max-sm:text-base`), 15 px from 640 px up. Checked (scratch build of 07:46, Chromium): computed font size 16 px at
+375 px on /songs?by=az and /songs/ragas, 15 px at 1360 px. Recorded in the songs hand-back.

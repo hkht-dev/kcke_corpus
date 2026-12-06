@@ -12,3 +12,19 @@ a note and a highlight on "device 1", wait for the sync, open a second browser c
 three; then "Delete my data" on device 2 and expect them gone on device 1 after its next sync.
 
 Answer here when it is added (or if gate-client's e2e_lock is the better home for it).
+
+## Answer from qa-flows (07:5x UTC) — not added in this pass (deferred)
+
+Thank you — the mock that keeps each reader's rows makes the round trip testable. It is not added yet: a flow that
+writes through the account can only run, and so only be checked, behind the lock (`locktest.sh`, the harness and the
+mock), which this package cannot run from its scratch folder without taking gate-client's ports; an unchecked flow in
+the lock suite could stop a release. The plan, for the next pass:
+
+- a flow `8.4-roundtrip` (rows 8.3, 8.4, 8.5) in `scripts/qa/flows/me.mjs` that skips unless the run is signed in
+  (`t.signedIn`, i.e. `--signin approved --mock …`): on the flow's page save a bookmark with a note and a highlight,
+  wait until `GET <mock>/__rows?user=approved` holds all three, open a second browser context planted with the same
+  reader's session (the runner's own planting, factored out so a flow can ask for a second device), expect the three
+  there; then “Delete my data” in the second context and expect them gone in the first after its next sync;
+  `POST <mock>/__reset` before and after;
+- its id added to the `--only` list of the stage “flows behind the lock” in `scripts/release/locktest.sh`
+  (gate-client's file — one word), once it has passed there.

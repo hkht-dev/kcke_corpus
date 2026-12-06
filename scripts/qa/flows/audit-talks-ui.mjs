@@ -1,5 +1,5 @@
 /* Audit build, package talks-ui — what a reader of the talks would notice if a fault of the audit came back: the questions
- * of a talk on its page and on /qa (A2a-22, A10b-08, A10b-38), /qa for one talk, one place and one person (A10b-07,
+ * of a talk on its page, on /qa and in the Question atlas (A2a-22, A10b-08, A10b-38), /qa for one talk, one place and one person (A10b-07,
  * A3b-18), "More about this talk" from anywhere in a long talk (A13-09, A13-23), the sticky bar under the header with
  * every button inside it (A13-11, A9b-23), an unknown talk asked for once (A2a-06), the occasion journey and the scoped
  * search from the talks list (A3b-17, A4a-36), and the print-outs of a talk and a letter (A12-13). Every id comes from
@@ -8,6 +8,7 @@ import { SkipFlow, here, inView, nf, settledTally, tally, until } from "./lib.mj
 
 const TALK = "src/features/lectures/LecturePage.tsx", QUESTIONS = "src/features/lectures/TalkQuestions.tsx";
 const MORE = "src/features/lectures/TalkMore.tsx", QA = "src/features/lectures/QaPage.tsx", LIST = "src/features/lectures/LecturesPage.tsx";
+const ASKED = "src/features/kg/asked/AskedPage.tsx", SWITCH = "src/features/lectures/QuestionSwitch.tsx";
 
 const stubsOf = (t) => t.index("public/index/lectures.json") ?? [];
 /** The rows of the Q&A index of one year, every year when `year` is null. */
@@ -61,6 +62,33 @@ export default [
       const n = await settledTally(page, "question");
       t.expect(n === shown, `/qa?talk= to list the same ${nf(shown)} questions`, n, QA);
       t.expect(await page.locator("main").getByRole("button", { name: /\(remove\)/ }).count() > 0, "a chip naming the talk, to remove", "no chip", QA);
+    },
+  },
+  {
+    id: "audit-talk-atlas", rows: ["11.5", "4.2"], title: "A talk's questions in the Question atlas: the link with its AI notice, the atlas narrowed to the talk, the talk carried back to /qa",
+    async run(t) {
+      const { page } = t; const q = talkWithQuestions(t);
+      const atlas = (t.index("public/kg/asked/all.json")?.rows ?? []).filter((r) => r[3] === q.id).length;
+      await t.go(`/lectures/${q.id}`, { wait: "main section[data-seg]", state: "attached" });
+      const card = page.locator("#talk-questions");
+      await card.waitFor({ state: "attached", timeout: 15_000 });
+      await card.scrollIntoViewIfNeeded();
+      const link = card.getByRole("link", { name: "In the Question atlas" });
+      await link.waitFor({ timeout: 15_000 });
+      const note = (await card.locator('[role="note"]').first().textContent()) ?? "";
+      t.expect(/AI-extracted, pending review/.test(note), "the AI notice beside the atlas link", note || "none", QUESTIONS);
+      t.step("In the Question atlas");
+      await link.click();
+      await page.waitForURL((u) => new URL(u).pathname === "/knowledge/asked" && new URL(u).searchParams.get("talk") === q.id);
+      if (atlas > 0) {
+        const n = await settledTally(page, "question", { timeout: 60_000 });
+        t.expect(n === atlas, `the atlas to list the talk's ${nf(atlas)} questions (public/kg/asked/all.json)`, n, ASKED);
+      } else {
+        await page.getByText("The knowledge layer lists no question of this talk").waitFor({ timeout: 60_000 });
+      }
+      const back = page.getByRole("navigation", { name: "The three lists of questions" }).getByRole("link", { name: /Questions people asked/ });
+      const href = new URL((await back.getAttribute("href")) ?? "/", t.base);
+      t.expect(href.searchParams.get("talk") === q.id && !href.searchParams.has("y"), "the switch to carry the talk, and no year, back to /qa", href.pathname + href.search, SWITCH);
     },
   },
   {

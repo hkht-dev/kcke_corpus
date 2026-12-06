@@ -84,3 +84,17 @@ builder has handed back; the numbers there will be these, give or take the label
 ## State
 
 - 06:55 — asked.
+- 07:53 — **sem, three additions since 06:55** (the numbers above stand: the generator run again at 07:05–07:41
+  against the index of 06:58 gave the same counts; only `labels.json` (288 talks with a new category from the new
+  index), the ten first words with link code, 6 recordings whose second file is now the other one (12 files), and so the rails of
+  102 works, the map and its regions differ — its validator passed):
+  (a) item 3, "Close in meaning" (finding A2a-05, design-ui): the rail no longer waits for the window. It reads its one
+      rail file once the page is idle (`requestIdleCallback`, at the latest 1.5 s) and draws nothing until its passages
+      are known — nothing at all for a text with nothing to compare (no placeholder that comes and goes). On
+      `/meaning?like=…` (`standalone`) it keeps a placeholder while loading and says "No passage from another text is
+      close enough in wording to show here." when there is none.
+  (b) item 6, the page: on a phone the lede is hidden and a tap in the box lifts it to just under the header (A13-13);
+      /meaning and /meaning/map have the width of /search (A9d-01); with a time lens set, one line says that search by
+      meaning covers all years and the lens does not narrow it (A13-25).
+  (c) §12: splitting the first query's files so that the first answer needs less than 1 MB (roadmap U4) is deferred,
+      with the plan in `sem--search--U4.md`.

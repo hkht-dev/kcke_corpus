@@ -9,7 +9,7 @@ import { catLabel, fmtDate, to, verseLabel } from "@/lib/refs";
 import { useUi } from "@/lib/store";
 import { nf, TabPanel, Tabs } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import { TOP_VERSES } from "@/features/journeys/definitions";
+import { TOP_VERSES, verseJourneySlug } from "@/features/journeys/definitions";
 import { prefersReducedMotion } from "@/features/shell/dom";
 import { btn } from "./bits";
 
@@ -85,7 +85,7 @@ function useVerseJourney(id: string, talks: number) {
   const floor = useMemo(() => (cc.data ? Object.values(cc.data).sort((a, b) => b - a)[TOP_VERSES - 1] ?? Infinity : Infinity), [cc.data]);
   const mine = cc.data?.[id] ?? 0;
   const stats = useQuery({ queryKey: ["index", "stats.json"], queryFn: () => getJSON<Stats>(indexUrl("stats.json")), enabled: talks > 0 && mine > 0 && mine >= floor, staleTime: Infinity, gcTime: 30 * 60_000, retry: 1 });
-  return talks > 0 && !!stats.data?.topCited.slice(0, TOP_VERSES).some(([v]) => v === id) ? `verse-${id}` : null;
+  return talks > 0 ? verseJourneySlug(id, stats.data) : null;     // the journeys' own rule (A3b-17)
 }
 
 /** `cited`: how often the citation index counts this verse — only used to size the placeholder while the list loads. */

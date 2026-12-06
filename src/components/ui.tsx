@@ -12,7 +12,6 @@ import {
 import { createPortal } from "react-dom";
 import { Link, matchRoutes, type RouteObject } from "react-router-dom";
 import { QueryClientContext } from "@tanstack/react-query";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ChevronRight, RotateCw, Search, SearchX, TriangleAlert, WifiOff, X } from "lucide-react";
 import { useUi } from "@/lib/store";
 import { cn } from "@/lib/cn";
@@ -39,11 +38,13 @@ export function PageHeader({ eyebrow, title, lede, actions, crumbs, gradient, cl
           {crumbs.map((c, i) => {
             const here = i === crumbs.length - 1 && !c.to;     // only the last step can be the page itself
             return (
-              <span key={i} className="flex items-center gap-1">
-                {i > 0 && <ChevronRight aria-hidden className="size-3.5 text-faint" />}
+              // the chevron sits on the first line when a long step wraps (a headword of 130 signs); on a phone each link
+              // has a 44 px touch area (index.css, R12)
+              <span key={i} className="flex min-w-0 items-start gap-1">
+                {i > 0 && <ChevronRight aria-hidden className="mt-[3px] size-3.5 shrink-0 text-faint" />}
                 {c.to
                   ? <Link to={c.to} className="rounded-sm underline-offset-4 transition-colors hover:text-accent hover:underline">{c.label}</Link>
-                  : <span aria-current={here ? "page" : undefined} className={here ? "text-ink" : undefined}>{c.label}</span>}
+                  : <span aria-current={here ? "page" : undefined} className={cn("min-w-0 [overflow-wrap:anywhere]", here && "text-ink")}>{c.label}</span>}
               </span>
             );
           })}
@@ -350,14 +351,12 @@ export function Tooltip({ label, children, side = "top", delay = 320, className 
       onFocus={(e) => { if ((e.target as HTMLElement).matches(":focus-visible")) show(0); }} onBlur={hide}
       onKeyDown={(e) => { if (e.key === "Escape") hide(); }}>
       {cloneElement(children as ReactElement<Record<string, unknown>>, { "aria-describedby": open ? id : undefined })}
-      <AnimatePresence>
-        {open && (
-          <motion.span key="tip" role="tooltip" id={id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}
-            className={cn("pointer-events-none absolute z-[80] w-max max-w-[16rem] rounded-lg bg-ink px-2.5 py-1.5 text-xs font-medium leading-snug text-bg shadow-e2", TIP_POS[side])}>
-            {label}
-          </motion.span>
-        )}
-      </AnimatePresence>
+      {open && (
+        <span role="tooltip" id={id}
+          className={cn("pointer-events-none absolute z-[80] w-max max-w-[16rem] rounded-lg bg-ink px-2.5 py-1.5 text-xs font-medium leading-snug text-bg shadow-e2 transition-opacity duration-150 starting:opacity-0", TIP_POS[side])}>
+          {label}
+        </span>
+      )}
     </span>
   );
 }
@@ -382,7 +381,6 @@ export function Tabs<T extends string>({ tabs, value, onChange, className, varia
   tabs: TabItem<T>[]; value: T; onChange: (id: T) => void; className?: string; variant?: "pill" | "underline"; idBase?: string; "aria-label"?: string;
 }) {
   const auto = useId(); const base = idBase ?? auto;
-  const reduce = useReducedMotion();
   return (
     <div role="tablist" aria-label={ariaLabel} onKeyDown={(e) => rove(e, (el) => onChange(el.dataset.rove as T))}
       className={cn("scrollbar-thin flex max-w-full items-center overflow-x-auto", variant === "pill" ? "gap-1 rounded-full border border-line bg-surface p-1 shadow-e1 w-fit" : "gap-5 border-b border-line", className)}>
@@ -395,8 +393,8 @@ export function Tabs<T extends string>({ tabs, value, onChange, className, varia
               variant === "pill" ? "rounded-full px-3.5 py-1.5" : "-mb-px px-0.5 pb-2.5 pt-1", "max-sm:min-h-11",   // R12: 44 px on phones
               on ? "text-accent" : "text-muted hover:text-ink")}>
             {on && (variant === "pill"
-              ? <motion.span layoutId={`${base}-thumb`} transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 40 }} className="absolute inset-0 rounded-full bg-accent-soft" />
-              : <motion.span layoutId={`${base}-thumb`} transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 40 }} className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-[image:var(--grad-accent)]" />)}
+              ? <span aria-hidden className="absolute inset-0 rounded-full bg-accent-soft transition-opacity duration-200 starting:opacity-0" />
+              : <span aria-hidden className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-[image:var(--grad-accent)] transition-opacity duration-200 starting:opacity-0" />)}
             <span className="relative inline-flex items-center gap-1.5 [&>svg]:size-4">{t.icon}{t.label}
               {/* the count of the selected tab in ink: the accent on its own tint over --accent-soft is 3.7:1 in light (A9b-11) */}
               {t.count != null && <span className={cn("rounded-full px-1.5 text-[0.6875rem] tabular-nums", on ? "bg-accent/15 text-ink" : "bg-raised text-faint")}>{t.count}</span>}
@@ -417,8 +415,6 @@ export interface SegmentedOption<T extends string = string> { value: T; label: R
 export function Segmented<T extends string>({ options, value, onChange, size = "md", className, full, "aria-label": ariaLabel }: {
   options: SegmentedOption<T>[]; value: T; onChange: (v: T) => void; size?: "sm" | "md"; className?: string; full?: boolean; "aria-label": string;
 }) {
-  const id = useId();
-  const reduce = useReducedMotion();
   return (
     <div role="radiogroup" aria-label={ariaLabel} onKeyDown={(e) => rove(e, (el) => onChange(el.dataset.rove as T))}
       className={cn("items-center gap-0.5 rounded-full border border-line bg-raised/70 p-0.5", full ? "flex w-full" : "inline-flex", className)}>
@@ -428,7 +424,7 @@ export function Segmented<T extends string>({ options, value, onChange, size = "
           <button key={o.value} type="button" role="radio" data-rove={o.value} aria-checked={on} title={o.title} tabIndex={on ? 0 : -1} onClick={() => onChange(o.value)}
             className={cn("relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full font-medium transition-colors",
               size === "sm" ? "h-7 px-2.5 text-xs" : "h-8 px-3 text-[0.8125rem]", full && "flex-1", on ? "text-accent [&_.text-faint]:text-muted" : "text-muted hover:text-ink")}>
-            {on && <motion.span layoutId={`${id}-seg`} transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 560, damping: 42 }} className="absolute inset-0 rounded-full bg-accent-soft" />}
+            {on && <span aria-hidden className="absolute inset-0 rounded-full bg-accent-soft transition-opacity duration-200 starting:opacity-0" />}
             <span className="relative inline-flex items-center gap-1.5 [&>svg]:size-3.5">{o.icon}{o.label}</span>
           </button>
         );
@@ -648,66 +644,78 @@ function OverlayHeader({ title, description, onClose, hideClose, ids }: Pick<Ove
   );
 }
 
+/** An overlay stays on screen for `ms` after it closes, so that its way out (CSS, `data-state="closed"`) can be seen;
+ *  its way in is CSS too (`starting:`, i.e. @starting-style). No animation library in the frame (A9c-09); the site-wide
+ *  reduced-motion rule (index.css) makes both instant. */
+function usePresence(open: boolean, ms: number) {
+  const [shown, setShown] = useState(open);
+  useEffect(() => {
+    if (open) { setShown(true); return; }
+    const timer = window.setTimeout(() => setShown(false), ms);
+    return () => window.clearTimeout(timer);
+  }, [open, ms]);
+  return open || shown;
+}
+
 const DIALOG_SIZE = { sm: "max-w-sm", md: "max-w-lg", lg: "max-w-2xl", xl: "max-w-4xl" } as const;
 /** Centred modal dialog (portal, scrim, focus trap, Escape, scroll lock). Mark the element to focus first with `data-autofocus`. */
 export function Dialog({ open, onClose, title, description, children, footer, size = "md", className, bodyClassName, hideClose, ...aria }: OverlayProps & { size?: keyof typeof DIALOG_SIZE }) {
   const panel = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
   const t = useId(), d = useId();
   useModal(open, onClose, panel);
+  const present = usePresence(open, 240);
   if (typeof document === "undefined") return null;
   return createPortal(
-    <AnimatePresence>
-      {open && (
-        <div key="dialog" className="fixed inset-0 z-[60] grid place-items-center p-4 sm:p-6">
-          <motion.div aria-hidden onClick={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}
-            className="absolute inset-0 bg-[var(--scrim)] backdrop-blur-[3px]" />
-          <motion.div ref={panel} role="dialog" aria-modal="true" aria-label={aria["aria-label"]} aria-labelledby={title ? t : undefined} aria-describedby={description ? d : undefined} tabIndex={-1}
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={reduce ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.98 }}
-            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className={cn("relative flex max-h-[min(86dvh,48rem)] w-full flex-col overflow-hidden rounded-3xl border border-line bg-surface text-ink shadow-e3 outline-none", DIALOG_SIZE[size], className)}>
+    <>
+      {present && (
+        <div data-state={open ? "open" : "closed"} className="group/ov fixed inset-0 z-[60] grid place-items-center p-4 data-[state=closed]:pointer-events-none sm:p-6">
+          <div aria-hidden onClick={onClose}
+            className="absolute inset-0 bg-[var(--scrim)] backdrop-blur-[3px] transition-opacity duration-200 starting:opacity-0 group-data-[state=closed]/ov:opacity-0" />
+          <div ref={panel} role="dialog" aria-modal="true" aria-label={aria["aria-label"]} aria-labelledby={title ? t : undefined} aria-describedby={description ? d : undefined} tabIndex={-1}
+            className={cn("relative flex max-h-[min(86dvh,48rem)] w-full flex-col overflow-hidden rounded-3xl border border-line bg-surface text-ink shadow-e3 outline-none",
+              "transition-[opacity,translate,scale] duration-[240ms] ease-[cubic-bezier(0.16,1,0.3,1)] starting:translate-y-3.5 starting:scale-[0.97] starting:opacity-0",
+              "group-data-[state=closed]/ov:translate-y-2 group-data-[state=closed]/ov:scale-[0.98] group-data-[state=closed]/ov:opacity-0", DIALOG_SIZE[size], className)}>
             <OverlayHeader title={title} description={description} onClose={onClose} hideClose={hideClose} ids={{ t, d }} />
             <div className={cn("scrollbar-thin min-h-0 flex-1 overflow-y-auto px-5 py-4", bodyClassName)}>{children}</div>
             {footer && <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-line bg-raised/40 px-5 py-3">{footer}</div>}
-          </motion.div>
+          </div>
         </div>
       )}
-    </AnimatePresence>,
+    </>,
     document.body,
   );
 }
 
 const SHEET_SIDE = {
-  right: { box: "inset-y-0 right-0 h-full w-[min(92vw,26rem)] border-l sm:rounded-l-3xl", from: { x: "100%" } },
-  left: { box: "inset-y-0 left-0 h-full w-[min(92vw,26rem)] border-r sm:rounded-r-3xl", from: { x: "-100%" } },
-  bottom: { box: "inset-x-0 bottom-0 max-h-[88dvh] w-full rounded-t-3xl border-t", from: { y: "100%" } },
-  full: { box: "inset-0 h-dvh w-full", from: { y: "4%" } },
+  right: { box: "inset-y-0 right-0 h-full w-[min(92vw,26rem)] border-l sm:rounded-l-3xl", from: "starting:translate-x-full group-data-[state=closed]/ov:translate-x-full" },
+  left: { box: "inset-y-0 left-0 h-full w-[min(92vw,26rem)] border-r sm:rounded-r-3xl", from: "starting:-translate-x-full group-data-[state=closed]/ov:-translate-x-full" },
+  bottom: { box: "inset-x-0 bottom-0 max-h-[88dvh] w-full rounded-t-3xl border-t", from: "starting:translate-y-full group-data-[state=closed]/ov:translate-y-full" },
+  full: { box: "inset-0 h-dvh w-full", from: "starting:translate-y-[4%] starting:opacity-0 group-data-[state=closed]/ov:translate-y-[4%] group-data-[state=closed]/ov:opacity-0" },
 } as const;
 /** Edge-anchored modal panel: side drawer, bottom sheet, or full-screen sheet. Same behaviour as Dialog. */
 export function Sheet({ open, onClose, title, description, children, footer, side = "right", className, bodyClassName, hideClose, ...aria }: OverlayProps & { side?: keyof typeof SHEET_SIDE }) {
   const panel = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
   const t = useId(), d = useId();
   useModal(open, onClose, panel);
+  const present = usePresence(open, 320);
   if (typeof document === "undefined") return null;
   const s = SHEET_SIDE[side];
   return createPortal(
-    <AnimatePresence>
-      {open && (
-        <div key="sheet" className="fixed inset-0 z-[60]">
-          <motion.div aria-hidden onClick={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}
-            className="absolute inset-0 bg-[var(--scrim)] backdrop-blur-[3px]" />
-          <motion.div ref={panel} role="dialog" aria-modal="true" aria-label={aria["aria-label"]} aria-labelledby={title ? t : undefined} aria-describedby={description ? d : undefined} tabIndex={-1}
-            initial={reduce ? { opacity: 0 } : { opacity: side === "full" ? 0 : 1, ...s.from }} animate={{ opacity: 1, x: 0, y: 0 }} exit={reduce ? { opacity: 0 } : { opacity: side === "full" ? 0 : 1, ...s.from }}
-            transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-            className={cn("absolute flex flex-col overflow-hidden border-line bg-surface text-ink shadow-e3 outline-none", s.box, className)}>
+    <>
+      {present && (
+        <div data-state={open ? "open" : "closed"} className="group/ov fixed inset-0 z-[60] data-[state=closed]:pointer-events-none">
+          <div aria-hidden onClick={onClose}
+            className="absolute inset-0 bg-[var(--scrim)] backdrop-blur-[3px] transition-opacity duration-200 starting:opacity-0 group-data-[state=closed]/ov:opacity-0" />
+          <div ref={panel} role="dialog" aria-modal="true" aria-label={aria["aria-label"]} aria-labelledby={title ? t : undefined} aria-describedby={description ? d : undefined} tabIndex={-1}
+            className={cn("absolute flex flex-col overflow-hidden border-line bg-surface text-ink shadow-e3 outline-none",
+              "transition-[opacity,translate] duration-[320ms] ease-[cubic-bezier(0.16,1,0.3,1)]", s.from, s.box, className)}>
             <OverlayHeader title={title} description={description} onClose={onClose} hideClose={hideClose} ids={{ t, d }} />
             <div className={cn("scrollbar-thin min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4", bodyClassName)}>{children}</div>
             {footer && <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-line bg-raised/40 px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">{footer}</div>}
-          </motion.div>
+          </div>
         </div>
       )}
-    </AnimatePresence>,
+    </>,
     document.body,
   );
 }

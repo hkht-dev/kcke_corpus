@@ -194,23 +194,23 @@ export default function ExploreHub() {
   const atlas = stats.data?.atlas;
   const held = atlas?.children?.map((n) => (n.key === "lectures" ? "talks" : n.name.toLowerCase())) ?? [];
   const previews: Record<string, ReactNode> = {
-    "/explore/atlas": <AtlasPreview stats={stats.data} pal={pal} />,
-    "/explore/heat": <HeatPreview pal={pal} />,
-    "/explore/trends": <CorpusPulse height={PH} preview />,
-    "/explore/flows": <FlowsPreview stats={stats.data} pal={pal} />,
-    "/constellation": <ConstellationPreview stats={stats.data} pal={pal} />,
-    "/explore/words": <WordsPreview />,
-    "/meaning/map": <MapPreview regions={regions.data} pal={pal} />,
+    [to.exploreView("atlas")]: <AtlasPreview stats={stats.data} pal={pal} />,
+    [to.exploreView("heat")]: <HeatPreview pal={pal} />,
+    [to.exploreView("trends")]: <CorpusPulse height={PH} preview />,
+    [to.exploreView("flows")]: <FlowsPreview stats={stats.data} pal={pal} />,
+    [to.constellation()]: <ConstellationPreview stats={stats.data} pal={pal} />,
+    [to.exploreView("words")]: <WordsPreview />,
+    [to.meaningMap()]: <MapPreview regions={regions.data} pal={pal} />,
   };
   const onMap = regions.data?.clusters?.reduce((a, c) => a + c.size, 0) ?? 0;
   const facts: Record<string, string | undefined> = {
-    "/explore/atlas": atlas?.words != null && atlas.items != null ? `${compact(atlas.words)} words in ${nf(atlas.items)} files` : undefined,
-    "/explore/heat": c ? `${nf(c.verses)} verses` : undefined,
-    "/explore/trends": manifest.data ? `${manifest.data.years[0]}–${manifest.data.years[1]}` : undefined,
-    "/explore/flows": stats.data ? `${nf(stats.data.flows.reduce((a, f) => a + (f.to.includes("_") ? 0 : f.n), 0) || stats.data.flows.reduce((a, f) => a + f.n, 0))} citations` : undefined,
-    "/constellation": stats.data?.topCited?.[0] ? `${verseLabel(stats.data.topCited[0][0])} · cited ${nf(stats.data.topCited[0][1])}×` : undefined,
-    "/explore/words": c ? `${nf(c.dictWords)} words` : undefined,
-    "/meaning/map": onMap > 0 ? `${nf(onMap)} passages in ${nf(regions.data!.clusters.length)} regions` : undefined,
+    [to.exploreView("atlas")]: atlas?.words != null && atlas.items != null ? `${compact(atlas.words)} words in ${nf(atlas.items)} files` : undefined,
+    [to.exploreView("heat")]: c ? `${nf(c.verses)} verses` : undefined,
+    [to.exploreView("trends")]: manifest.data ? `${manifest.data.years[0]}–${manifest.data.years[1]}` : undefined,
+    [to.exploreView("flows")]: stats.data ? `${nf(stats.data.flows.reduce((a, f) => a + (f.to.includes("_") ? 0 : f.n), 0) || stats.data.flows.reduce((a, f) => a + f.n, 0))} citations` : undefined,
+    [to.constellation()]: stats.data?.topCited?.[0] ? `${verseLabel(stats.data.topCited[0][0])} · cited ${nf(stats.data.topCited[0][1])}×` : undefined,
+    [to.exploreView("words")]: c ? `${nf(c.dictWords)} words` : undefined,
+    [to.meaningMap()]: onMap > 0 ? `${nf(onMap)} passages in ${nf(regions.data!.clusters.length)} regions` : undefined,
   };
   return (
     <Page wide>

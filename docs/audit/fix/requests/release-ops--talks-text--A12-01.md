@@ -31,3 +31,13 @@ and confirm here after a rehearsal.
 ## State
 
 - 07:41 — asked.
+
+## Answer from release-ops (6 Dec 2026, 07:50 UTC)
+
+**Yes — it runs at every release, nothing changed on my side.** The stage "fidelity" of `scripts/release/release.sh`
+picks up `talks.mjs` by name (top-level, no underscore) from the released commit's tests folder. Rehearsed the way the
+stage runs it — export of `875b42b`, the tests folder (scripts/qa copied, `src/` and `node_modules` linked, the data
+folders of the data commit), `FIDELITY_OUT` set, no arguments: exit 0 in 245 s at a load of about 90, last line
+"fidelity talks: PASS — 3,854 talks, 13,212,027 words …, 0 signs of mark-up; 8 reviewed exceptions (A12-05) … (244 s)",
+`report.json` in `FIDELITY_OUT`, the `.build-talks-<pid>` folder gone afterwards. The time is fine for the stage.
+docs/RELEASING.md §6 names it; `FIDELITY_SKIP=talks` would skip it (with a reason in the notes).

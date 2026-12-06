@@ -25,8 +25,9 @@ import { ShortcutKey } from "@/components/shell/keys";
 
 /* ------------------------------------------------------------------ helpers */
 
-/** The five collections the home page shows, and accent for everything else (design rule R2: the menus use the same). */
-type Tone = "verses" | "lectures" | "letters" | "books" | "songs" | "accent";
+/** The five collections the home page shows, and a neutral tone for what is no collection (design rule R2: the amber
+ *  marks only the verses and UI state — finding A9a-34). */
+type Tone = "verses" | "lectures" | "letters" | "books" | "songs" | "neutral";
 /** Literal class names so Tailwind can see them. */
 const TONE: Record<Tone, { text: string; soft: string; ring: string; bar: string; dot: string }> = {
   verses: { text: "text-verses", soft: "bg-verses/12", ring: "hover:border-verses/60", bar: "bg-verses", dot: "bg-verses" },
@@ -34,7 +35,7 @@ const TONE: Record<Tone, { text: string; soft: string; ring: string; bar: string
   letters: { text: "text-letters", soft: "bg-letters/12", ring: "hover:border-letters/60", bar: "bg-letters", dot: "bg-letters" },
   books: { text: "text-books", soft: "bg-books/12", ring: "hover:border-books/60", bar: "bg-books", dot: "bg-books" },
   songs: { text: "text-songs", soft: "bg-songs/12", ring: "hover:border-songs/60", bar: "bg-songs", dot: "bg-songs" },
-  accent: { text: "text-accent", soft: "bg-accent-soft", ring: "hover:border-accent/60", bar: "bg-accent", dot: "bg-accent" },
+  neutral: { text: "text-muted", soft: "bg-raised", ring: "hover:border-line-strong", bar: "bg-faint", dot: "bg-faint" },
 };
 
 /** Counts up to `value` once it is known; jumps straight to the value under reduced motion. */
@@ -113,8 +114,8 @@ function Hero({ manifest, talks, quick, failed, onRetry }: { manifest: T.Manifes
 
       <div className="mx-auto max-w-5xl px-4 pb-12 pt-14 text-center sm:px-6 sm:pb-16 sm:pt-24">
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-line bg-surface/70 px-3 py-1 text-xs font-medium uppercase tracking-[0.06em] text-muted backdrop-blur max-[359px]:whitespace-normal sm:tracking-[0.16em]">
-          <Sparkles className="size-3.5 text-accent" />
+          className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-line bg-surface/70 px-3 py-1 eyebrow font-medium tracking-[0.06em] text-muted backdrop-blur max-[359px]:whitespace-normal sm:tracking-[0.16em]">
+          <Sparkles aria-hidden className="size-3.5 text-muted" />
           The complete teachings{years ? <span className="tabular-nums"> · {years[0]}–{years[1]}</span> : null}
         </motion.div>
 
@@ -155,7 +156,7 @@ function Hero({ manifest, talks, quick, failed, onRetry }: { manifest: T.Manifes
           {counters.map((k) => (
             <div key={k.label} className="flex flex-col items-center">
               <dd className="font-display text-3xl font-semibold text-ink sm:text-4xl"><Counter value={k.value} format={k.format} /></dd>
-              <dt className="mt-1 flex items-center justify-center gap-1.5 text-center text-xs uppercase tracking-wider text-muted">
+              <dt className="label mt-1 flex items-center justify-center gap-1.5 text-center">
                 {k.tone && <span className={cn("size-1.5 shrink-0 rounded-full", TONE[k.tone].dot)} />}{k.label}
               </dt>
             </div>
@@ -194,7 +195,7 @@ function VerseOfTheDay({ source, failed, onRetry }: { source: VerseSource | unde
     <motion.article {...fadeUp} className="card relative overflow-hidden p-4 sm:p-9">
       <div aria-hidden className="pointer-events-none absolute -right-16 -top-20 size-64 rounded-full bg-verses/10 blur-3xl" />
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-xs font-semibold uppercase tracking-[0.18em] text-verses">Verse of the day</div>
+        <div className="eyebrow text-verses">Verse of the day</div>
         <div className="text-xs text-faint">{today}</div>
       </div>
       {!id ? (
@@ -346,7 +347,7 @@ const PARTS: Record<string, { label: string; tone: Tone; href: string }> = {
 /** Where the words are: one proportional bar from stats.wordsByCollection. */
 function Composition({ words, failed }: { words: Record<string, number> | undefined; failed: boolean }) {
   const parts = useMemo(() => Object.entries(words ?? {}).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1])
-    .map(([key, n]) => ({ key, n, ...(PARTS[key] ?? { label: key, tone: "accent" as Tone, href: to.explore() }) })), [words]);
+    .map(([key, n]) => ({ key, n, ...(PARTS[key] ?? { label: key, tone: "neutral" as Tone, href: to.explore() }) })), [words]);
   const total = parts.reduce((s, p) => s + p.n, 0);
   if (!words) return failed ? null : <div aria-hidden className="card h-40 animate-pulse bg-raised/40" />;
   if (!total) return null;
@@ -354,7 +355,7 @@ function Composition({ words, failed }: { words: Record<string, number> | undefi
   return (
     <motion.div {...fadeUp} className="card p-6 sm:p-7">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <div className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.18em] text-accent">Where the words are</div>
+        <div className="label whitespace-nowrap">Where the words are</div>
         <div className="whitespace-nowrap text-sm text-muted"><span className="font-display text-lg font-semibold tabular-nums text-ink">{compact(total)}</span> words</div>
       </div>
       <div className="mt-4 flex h-3 gap-0.5 overflow-hidden rounded-full" role="img" aria-label={parts.map((p) => `${p.label} ${pct(p.n)}%`).join(", ")}>
@@ -382,7 +383,7 @@ interface Area { title: string; href: string; tone: Tone; Icon: LucideIcon; figu
 /** The ways in that have no tile, as a line of links under the tiles: the menu's other main entries. */
 const MORE_WAYS: { label: string; href: string }[] = [
   { label: "Places", href: to.places() }, { label: "Network", href: to.network() }, { label: "Constellation", href: to.constellation() },
-  { label: "Śloka index", href: to.slokas() }, { label: "Search page", href: to.search() }, { label: "Search by meaning", href: "/meaning" },
+  { label: "Śloka index", href: to.slokas() }, { label: "Search page", href: to.search() }, { label: "Search by meaning", href: to.meaning() },
   { label: "My Atlas", href: to.me() },
 ];
 
@@ -400,21 +401,21 @@ function Areas({ manifest, talks }: { manifest: T.Manifest | undefined; talks: T
       blurb: "Songs of the ācāryas: the words of each song and its translation, by author and by songbook." },
     { title: "Talks", href: to.lectures(), tone: "lectures", Icon: Mic, figure: n(talks.value), unit: talks.files ? "transcript files" : "lectures & conversations",
       blurb: "Classes, morning walks, room conversations and interviews — filter by year, place and kind." },
-    { title: "Questions people asked", href: to.qa(), tone: "accent", Icon: MessageCircleQuestion, figure: n(c?.qa), unit: "questions answered",
+    { title: "Questions people asked", href: to.qa(), tone: "lectures", Icon: MessageCircleQuestion, figure: n(c?.qa), unit: "questions answered",
       blurb: "Questions put to Śrīla Prabhupāda, each with the opening of his answer." },
     { title: "Letters", href: to.letters(), tone: "letters", Icon: Mail, figure: n(c?.letters), unit: "letters",
       blurb: "Three decades of correspondence, by recipient, place and date." },
-    { title: "People", href: to.people(), tone: "accent", Icon: Users, figure: n(c?.people), unit: "people",
+    { title: "People", href: to.people(), tone: "neutral", Icon: Users, figure: n(c?.people), unit: "people",
       blurb: "Recipients of letters and voices in conversations, each with their own page." },
-    { title: "Timeline", href: to.timeline(), tone: "accent", Icon: History, figure: span, unit: "day by day",
+    { title: "Timeline", href: to.timeline(), tone: "neutral", Icon: History, figure: span, unit: "day by day",
       blurb: "Every dated talk and letter laid out along the years." },
-    { title: "Globe", href: to.globe(), tone: "accent", Icon: Globe, figure: n(c?.places), unit: "places",
+    { title: "Globe", href: to.globe(), tone: "neutral", Icon: Globe, figure: n(c?.places), unit: "places",
       blurb: "Follow the journey around the world and see what was spoken and written where." },
-    { title: "Journeys", href: to.journeys(), tone: "accent", Icon: Route, figure: nf(JOURNEY_GROUPS.length), unit: "kinds of guided path",
+    { title: "Journeys", href: to.journeys(), tone: "neutral", Icon: Route, figure: nf(JOURNEY_GROUPS.length), unit: "kinds of guided path",
       blurb: "Read in order, stop by stop — a year, a city, a book, a reading plan or one kind of talk — with your progress kept in this browser." },
-    { title: "Sanskrit dictionary", href: to.dictionary(), tone: "accent", Icon: Languages, figure: n(c?.dictWords), unit: "words",
+    { title: "Sanskrit dictionary", href: to.dictionary(), tone: "neutral", Icon: Languages, figure: n(c?.dictWords), unit: "words",
       blurb: "Every word of the word-for-word synonyms, with its meanings and the verses it appears in." },
-    { title: "Explore", href: to.explore(), tone: "accent", Icon: Compass, figure: n(c?.words, compact), unit: "words, visualised",
+    { title: "Explore", href: to.explore(), tone: "neutral", Icon: Compass, figure: n(c?.words, compact), unit: "words, visualised",
       blurb: "Maps of the whole corpus: what cites what, what was taught when, and how much." },
   ];
   return (
@@ -499,7 +500,7 @@ function KnowledgeTile() {
   const c = useKgManifest().data?.counts;
   return (
     <motion.section {...fadeUp} aria-labelledby="home-knowledge-title" className="card flex min-w-0 flex-1 flex-col p-5 sm:p-6 lg:basis-2/5">
-      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent"><Sparkles aria-hidden className="size-3.5" /> Knowledge layer</div>
+      <div className="eyebrow flex items-center gap-2"><Sparkles aria-hidden className="size-3.5" /> Knowledge layer</div>
       <h2 id="home-knowledge-title" className="mt-1 h-section">Concepts, key points and questions</h2>
       <p className="mt-2 text-sm leading-relaxed text-muted">
         A study map drawn from the texts{c ? <> — <span className="tabular-nums text-ink">{nf(c.concepts)}</span> concepts, <span className="tabular-nums text-ink">{nf(c.claims)}</span> key points and <span className="tabular-nums text-ink">{nf(c.questions)}</span> questions</> : null}, each one linked back to the verse, talk, letter or chapter it came from.
@@ -520,7 +521,7 @@ function TrustStrip({ manifest }: { manifest: T.Manifest | undefined }) {
   return (
     <motion.div {...fadeUp}>
       <Link to={to.whatsNew()} className="card group flex flex-wrap items-center gap-x-4 gap-y-2 p-4 text-sm text-muted transition hover:border-accent/60 sm:p-5">
-        <ShieldCheck aria-hidden className="size-5 shrink-0 text-accent" />
+        <ShieldCheck aria-hidden className="size-5 shrink-0 text-muted" />
         <span className="font-medium text-ink">Source files shown unaltered</span>
         <span aria-hidden className="hidden text-faint sm:inline">·</span>
         <span>
@@ -590,7 +591,7 @@ export default function Home() {
             <section aria-label="The corpus through the years" className="card flex min-w-0 flex-1 flex-col p-5 sm:p-6 lg:basis-3/5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Three decades</div>
+                  <div className="eyebrow">Three decades</div>
                   <h2 className="mt-1 h-section">The pulse of the corpus</h2>
                 </div>
                 <Link to={to.timeline()} className="inline-flex items-center gap-1 text-sm text-muted hover:text-accent max-sm:min-h-11">Open the timeline <ArrowRight className="size-4" /></Link>

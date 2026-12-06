@@ -81,6 +81,12 @@ PACKAGES = {
     "upstream": ("What has to be corrected in the source repository: one report with exact file lists", ["docs/UPSTREAM_REPORT.md", "scripts/overrides/** (reviewed lists read by the generators)"]),
     "fidelity": ("Roadmap U16: every text on the page exactly as in the source, checked by a program at every release (no findings of its own)",
                  ["scripts/qa/fidelity/** except talks*"]),
+    # The next wave (started 6 Dec, 08:06 UTC, while the last findings were closing): roadmap items in new folders of
+    # their own, no findings; hooks into other packages' files go by request (or by the coordinator once those handed back)
+    "ask": ("Roadmap U3, next wave: an Ask page that answers only with passages of the texts (retrieval, never composition)",
+            ["src/features/ask/**", "scripts/qa/flows/audit-ask.mjs"]),
+    "plans": ("Roadmap U9 parts 2-3, next wave: continue where you stopped on every device; reading plans",
+              ["src/features/plans/**", "scripts/qa/flows/audit-plans.mjs"]),
 }
 
 # ordered rules: (regex on a path named in probable_file, package)

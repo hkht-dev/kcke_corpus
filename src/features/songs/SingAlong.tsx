@@ -8,6 +8,7 @@ import { cn } from "@/lib/cn";
 import { SING_SCALE, SING_TEMPO, lyricLinkOf, trLinkOf, useSongPrefs, type SongCanon, type Stanza, type VerseAuthority } from "./lib";
 import { Lotus } from "./parts";
 import { SingStanza, type SingRefrain } from "./stanza";
+import { songLang } from "./lang";
 
 interface WakeLockLike { release: () => Promise<void> }
 type WakeLockNavigator = Navigator & { wakeLock?: { request: (t: "screen") => Promise<WakeLockLike> } };
@@ -39,6 +40,7 @@ export function SingAlong({ title, author, stanzas, canon, authority, sourceUrl,
   const [cur, setCur] = useState(0);
   const [playing, setPlaying] = useState(false);
   const refrain = useMemo(() => refrainOf(stanzas), [stanzas]);
+  const lang = useMemo(() => songLang(stanzas), [stanzas]);
   const hasEnglish = useMemo(() => stanzas.some((s) => s.translation.length > 0 || s.extended.length > 0 || !!trLinkOf(s)), [stanzas]);
   const anyVerseLyric = useMemo(() => stanzas.some((s) => !!lyricLinkOf(s)), [stanzas]);
 
@@ -166,7 +168,7 @@ export function SingAlong({ title, author, stanzas, canon, authority, sourceUrl,
 
       <div className="mx-auto max-w-5xl px-3 pb-[72vh] pt-8 text-center sm:px-8" style={{ fontSize: `calc(clamp(1.45rem, 4.4vw, 2.75rem) * ${singScale})` }}>
         {stanzas.map((s, i) => (
-          <SingStanza key={s.n} s={s} canon={canon} authority={authority} sourceUrl={sourceUrl} english={singEnglish} current={i === cur} onPick={() => go(i, !playing)}
+          <SingStanza key={s.n} s={s} canon={canon} authority={authority} sourceUrl={sourceUrl} english={singEnglish} current={i === cur} onPick={() => go(i, !playing)} lang={lang}
             refrain={singRepeat && refrain && s.n !== refrain.of && s.repeatOf == null && !s.lyric.some((l) => l.kind === "refrain") ? refrain : null} />
         ))}
         <div className="mt-6 flex justify-center text-songs"><Lotus className="h-[1em] w-[1.8em]" /></div>

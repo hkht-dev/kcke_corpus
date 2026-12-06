@@ -11,12 +11,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-
-// Plain on purpose: anyone can read a page's head without signing in, and link previews (chat apps, search results)
-// show it. By the owner's decision (6 Dec 2026) it says nothing about what is inside the library; members see that
-// once they are let in. Keep index.tsx, kcke_corpus/index.html and public/manifest.webmanifest the same.
-const SITE_TITLE = "Vāṇī Atlas";
-const SITE_DESCRIPTION = "A private library, by invitation.";
+import { pageHeadMeta } from "../vani/public-head";
 
 // Runs before the stylesheet paints (mirrors the inline script in kcke_corpus/index.html):
 //  1. puts the reader's saved theme on <html> so a light / sepia reader never sees a dark flash on a hard load, and
@@ -97,28 +92,25 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
   }),
   head: () => ({
-    // Site-wide defaults for Vāṇī Atlas (mirrors kcke_corpus/index.html). Each content route, / included, must
-    // still set its own head(). Never add og:image or twitter:image here: every page without its own would
-    // inherit the root's preview image.
+    // Site-wide head for Vāṇī Atlas (mirrors kcke_corpus/index.html). Plain on purpose: anyone can read a page's
+    // head without signing in, and link previews show it — members paste deep links (/verse/BG_2_13), not only the
+    // home page. By the owner's decision (6 Dec 2026) it says nothing about what is inside the library. The title,
+    // the description and the link-preview tags come from ../vani/public-head.ts for EVERY page, the preview picture
+    // included (the app icon, at an absolute address): a page without og:image gets the hosting's own picture
+    // injected (audit O-03). A route that sets its own head() must use the same tags (index.tsx does).
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "color-scheme", content: "dark light" },
       // The library is private (sign-in + approval): keep search engines away from the door as well.
       { name: "robots", content: "noindex, nofollow" },
-      { title: SITE_TITLE },
-      { name: "description", content: SITE_DESCRIPTION },
       // src/components/shell/theme.ts keeps this in step with the reader's theme
       { name: "theme-color", content: "#0a0b14" },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
       { name: "apple-mobile-web-app-title", content: "Vāṇī Atlas" },
-      { property: "og:site_name", content: "Vāṇī Atlas" },
-      { property: "og:title", content: SITE_TITLE },
-      { property: "og:description", content: SITE_DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      ...pageHeadMeta(),
     ],
     links: [
       {

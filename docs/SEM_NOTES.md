@@ -4,13 +4,21 @@ Everything needed to rebuild, check and continue the meaning search lives in the
 tests in `scripts/sem/`, the browser code in `src/features/sem/`, the generated files in `public/index/sem/` (made only
 by the generator), and this file. Scratch folders are not needed for anything.
 
-**Status (6 December 2026).** Done and checked in a real browser: generator, validator, tests, tokenizer twin test,
-the data in `public/index/sem/` (written by the generator through `build_all.py`), the browser engine, the `/meaning`
-page (route registered in `src/components/Site.tsx`; in the menu under **Explore** — `src/components/shell/nav.ts` —
-and on phones under the Search tab), the `<CloseInMeaning/>` rail at the end of verse pages, prose chapters, talks and
-letters, and the behaviour flow `6.4-meaning`. Live since release 11 (6 Dec, 00:14 UTC; the rail on talks and letters
-since release 13). The audit build (from 6 Dec, 05:00 UTC) is changing this feature — a map page at `/meaning/map`
-among other things; its record is `docs/audit/fix/handback/sem.md` until it hands back. What is left: §12.
+**Status (6 December 2026, 08:08 UTC).** Done and checked in a real browser: generator, validator, tests, tokenizer
+twin test, the data in `public/index/sem/` (written by the generator through `build_all.py`), the browser engine, the
+`/meaning` page (route registered in `src/components/Site.tsx`; in the menu under **Explore** —
+`src/components/shell/nav.ts` — and on phones under the Search tab), the `<CloseInMeaning/>` rail at the end of verse
+pages, prose chapters, talks and letters, and the behaviour flow `6.4-meaning`. Live since release 11 (6 Dec, 00:14
+UTC; the rail on talks and letters since release 13).
+
+The audit build of 6 Dec (package `sem`, handed back 07:58 UTC, 14 findings fixed; record
+`docs/audit/fix/handback/sem.md`) changed the feature in the tree — **not yet in a release**; its data is written by the
+coordinator's run for release 15: the trained model is kept in the repository (§3.3); talks without a transcript, title
+pages and the compiled letter digest are nobody's neighbour, and the two files of one recording are one work (§4.6);
+every reading page gets its "Close in meaning" from one small rail file, read once the page is idle (§4.6, §8, §11);
+links carry the passage's words and the reading page opens at them, marked (`?hl=`, §11); `/meaning` shows one card
+per work, says "No close passage" when nothing holds half of the thought, and shows one continuous excerpt (§11); the
+map page `/meaning/map` (§4.7, §11); the behaviour flows `audit-sem-*` (§9). What is left: §12.
 
 ---------------------------------------------------------------------------------------------------------------------
 
@@ -33,15 +41,18 @@ on the question test, interval +0.7 to +2.9; MRR level).** It is weaker than wor
 
 | Path | What |
 |---|---|
-| `scripts/sem/build_sem.py` | The generator: stage 3 mirror → `public/index/sem/`. Reads only the mirror, the generated lists in `public/index` and the question lists in `public/kg`. Runs the evaluation and the validator before it swaps the new files into place. |
-| `scripts/sem/eval_sem.py` | The tests. Scores the shipped files exactly the way the browser does (numpy twin of `core.ts`). Modes: `shipped`, `candidates`, `read`, `twin`, `testset`. |
-| `scripts/sem/validate_sem.py` | Structural check of a built set (standard library only). `--current` also checks that the set belongs to the mirror on disk. |
+| `scripts/sem/build_sem.py` | The generator: stage 3 mirror → `public/index/sem/`. Reads only the mirror, the generated lists in `public/index`, the question lists in `public/kg` and the kept model in `scripts/sem/model/`. Runs the evaluation and the validator before it swaps the new files into place. |
+| `scripts/sem/model/` | The kept word vectors (§3.3): `w2v.words.txt` (31,735 words), `w2v.f32` (their float32 rows, 64 dims, 8.1 MB), `w2v.json` (how and on what they were trained, SHA-256 of both files). Rewritten only when the generator trains anew. |
+| `scripts/sem/eval_sem.py` | The tests. Scores the shipped files exactly the way the browser does (numpy twin of `core.ts`). Modes: `shipped`, `candidates`, `read`, `twin`, `testset`, `page` (what the page does with the ranking: the "No close passage" floor and one card per work, on the two tests). |
+| `scripts/sem/validate_sem.py` | Structural check of a built set (standard library only); builds every rail file again from the other files and compares. `--current` also checks that the set belongs to the mirror on disk. |
 | `scripts/sem/paraphrase_test.json` | The paraphrase test: 60 thoughts, their rules and their 14,535 resolved relevant passages. |
 | `scripts/sem/twin_test.mjs` | Checks that the browser tokenizer (`src/features/sem/tokenize.ts`) gives exactly the Python tokens. |
 | `src/features/sem/tokenize.ts` | Browser twin of the rule set (§4.2). Change both or neither. |
-| `src/features/sem/core.ts` | Pure functions: parse the files, score, rank, neighbours, closest sentences. No fetching. |
-| `src/features/sem/engine.ts` | Lazy loading (`indexUrl("sem/…")`), caching, `search`, `embed`, `neighbours`, `loadMap`, `loadClusters`, `describe`. |
-| `src/features/sem/SemPage.tsx`, `CloseInMeaning.tsx`, `routes.tsx`, `index.ts` | The `/meaning` page, the rail, the route, the public exports (§11). |
+| `src/features/sem/core.ts` | Pure functions: parse the files, score, rank, one card per work (`arrange`), neighbours, the excerpt (`closestSentences`). No fetching. |
+| `src/features/sem/engine.ts` | Lazy loading (`indexUrl("sem/…")`), caching, `search`, `embed`, `neighbours` (from a rail file, else a neighbour file), `loadLeads`, `loadMap`, `loadClusters`, `describe`, `textOf`. |
+| `src/features/sem/SemPage.tsx`, `MapPage.tsx`, `CloseInMeaning.tsx`, `ui.tsx`, `routes.tsx`, `index.ts` | The `/meaning` page, the map page `/meaning/map`, the rail, the pieces they share (collection colours, the second line of a passage, the list of passages), the two routes, the public exports (§11). |
+| `src/features/sem/arrive.ts`, `arriveRun.ts`, `ArriveMark.tsx` | Arriving on a passage (§11): a link carries the passage's words (`?hl=`); the reading page scrolls to them and marks them. `<ArriveMark/>` is mounted once in `src/components/Layout.tsx`. |
+| `scripts/qa/flows/audit-sem.mjs` | The behaviour flows of the audit build (§9); `6.4-meaning` is in `scripts/qa/flows/discover.mjs`. |
 | `public/index/sem/` | The generated files (§10). Never edit by hand; rebuild. |
 
 ## 3. How to rebuild
@@ -51,9 +62,10 @@ on the question test, interval +0.7 to +2.9; MRR level).** It is weaker than wor
     pip install --user numpy scipy gensim scikit-learn umap-learn snowballstemmer
 
 Versions used for the shipped set: numpy 2.5.3, scipy 1.18.1, gensim 4.4.0, scikit-learn 1.9.1, umap-learn 0.6.0
-(numba 0.68.1, pynndescent 0.8.0), snowballstemmer 3.0.1, Python 3.13. The manifest records the versions it was built
-with. When a package is missing the generator says which, writes nothing and exits 0 (so a machine without them, such
-as the scheduled sync, is not blocked; see §3.5).
+(numba 0.68.1, pynndescent 0.8.0), snowballstemmer 3.0.1, Python 3.13 (the sync workflow installs exactly these, §3.5).
+The manifest records the versions of snowballstemmer, umap-learn and scikit-learn it was built with, and the gensim
+version the kept model was trained with. When a package is missing the generator says which, writes nothing and exits
+**3** ("skipped"): `build_all.py` then records nothing and keeps `sem` stale (§3.5).
 
 ### 3.2 Build
 
@@ -61,12 +73,16 @@ as the scheduled sync, is not blocked; see §3.5).
     python3 scripts/sem/build_sem.py --out /scratch/sem           # anywhere else, e.g. to look before replacing
     python3 scripts/sem/build_sem.py --work /scratch/semwork      # keep the intermediate files between runs (§3.3)
     python3 scripts/sem/build_sem.py --threads 3 --no-eval        # thread cap (default 3); skip the tests
-    SEM_WORK=/scratch/semwork python3 scripts/build_all.py --only sem   # the same through build_all (records its state)
+    python3 scripts/sem/build_sem.py --retrain                    # train the word vectors anew, replace the kept model (§3.3)
+    python3 scripts/sem/build_sem.py --model-dir /scratch/m       # read and write the model elsewhere (or SEM_MODEL_DIR)
+    python3 scripts/build_all.py --only sem                       # the same through build_all (records its state; §3.5)
+    SEM_WORK=/scratch/semwork python3 scripts/build_all.py --only sem   # … keeping the intermediate files
 
 The generator writes into `<out>.tmp`, runs the tests and the validator there, and only then swaps the folder into
 place; a failed run leaves the old files untouched. **While it runs, `public/index/sem.tmp/` exists: do not commit it**
-(a save of the tree during the build of 5 Dec 2026 caught it once; `public/index/sem.tmp/` belongs in `.gitignore`). It re-runs itself with `PYTHONHASHSEED=0` and caps the numeric
-libraries at `--threads`. Peak memory 3.1 GB (measured).
+(a save of the tree during the build of 5 Dec 2026 caught it once; since then `.gitignore` lists `public/index/sem.tmp/`;
+the next build clears a leftover one before it writes). It re-runs itself with `PYTHONHASHSEED=0` and caps the numeric
+libraries at `--threads`. Peak memory 3.1 GB (measured on 5 Dec, on a build that trained the model).
 
 Times on this machine (4 cores, 3 threads used, 15 GB), measured on a build from nothing (empty `--work`, 5 Dec 2026):
 
@@ -74,32 +90,50 @@ Times on this machine (4 cores, 3 threads used, 15 GB), measured on a build from
 |---|---|
 | Reading the mirror into units | 7 s (cached in `--work`) |
 | Tokens | 10 s (cached) |
-| **Training the word vectors** (word2vec, 18.2 M tokens, 8 epochs) | **468 s ≈ 8 min** (earlier runs: 384–838 s, depending on the load of the machine). Cached in `--work` as `w2v.kv` (8.7 MB). |
+| **Training the word vectors** (word2vec, 18.2 M tokens, 8 epochs) | Only with `--retrain`, or when the kept model no longer fits the texts (§3.3): **468 s ≈ 8 min** (earlier runs: 384–838 s, depending on the load of the machine). Otherwise the kept model is read and checked in well under a second. |
 | Stems, BM25, meaning vectors | 5 s |
 | Neighbours (exact tf-idf, 52,821 units) | 65–95 s |
 | Postings files | 3 s |
 | Map (UMAP) + 100 regions | 40–46 s |
+| Rail files, `leads.json` (6 Dec) | 3 s |
 | Tests (question + paraphrase + citation) | 11–14 s |
-| **Whole build** | **629 s ≈ 10.5 min from nothing; ≈ 3 min with a cached model** |
+| **Whole build** | **629 s ≈ 10.5 min with training (`--retrain`); with the kept model about 3–5 min** — measured on 6 Dec: 4.2 min (05:04) and 5.0 min (05:09); 22 min (06:09) and 35 min (07:05) under the load of the audit build |
 
 ### 3.3 The intermediate files and the model
 
-`--work DIR` keeps `units.pkl` (113 MB, the passage texts), `tokens.pkl` (72 MB), `w2v.kv` (8.7 MB, the word vectors:
-31,735 words × 64), `tests.pkl` (the question test), `xref.pkl` (the citation test) and `stage3.txt` (the mirror id they
-belong to; when the mirror changes, the folder is cleared and everything is rebuilt). Without `--work` a temporary
-folder is used and deleted.
+`--work DIR` keeps `units.pkl` (118 MB, the passage texts), `tokens.pkl` (75 MB), `tests.pkl` (the question test),
+`xref.pkl` (the citation test) and `stage3.txt` (the mirror and the state of the generated lists they belong to: when
+the mirror **or the generated lists** — `lectures.json`, `letters.json`, `books.json`, `verses/` — change, the folder
+is cleared and everything is read again). Without `--work` a temporary folder is used and deleted. The work folder
+holds no model any more (until 6 Dec it held `w2v.kv`).
 
-**The trained model is not kept in git** (it is rebuilt from the corpus in the time above). The browser does not need
-it: `wvec.bin` carries the 16,000 most frequent of its words, quantised, and `uvec.bin` the passage vectors. To retrain,
-delete `w2v.kv` from the work folder (or use a new folder) and run the build. Training uses 3 worker threads; gensim is
-then not bit-for-bit repeatable (thread scheduling), so a retrained model gives slightly different vectors. Measured: the
-build from nothing above (a second, independent training) gave question R@10 38.5 (shipped 38.6), paraphrase P@10 21.0
-(21.3); against word search +1.7 [+0.6, +2.8] (won 225 / lost 165) and +2.5 [+0.8, +4.3] P@10 (won 17 / lost 4) — the
-same conclusions. Every build measures itself again and writes the numbers into `manifest.json` (`eval`). gensim
-documents that only a single worker thread makes training repeatable (`--threads 1`; slower, not tried here).
+**The trained model is kept in the repository**, in `scripts/sem/model/`:
 
-The shipped set was built with the model trained on 5 December 2026 (kept in a scratch work folder, which does not
-outlive the session): the next build trains a new one.
+| File | What |
+|---|---|
+| `w2v.words.txt` | the 31,735 words that have a vector, one per line, in the model's order |
+| `w2v.f32` | their rows: little-endian float32, 31,735 × 64 (8.1 MB) |
+| `w2v.json` | the parameters, the gensim version (4.4.0), the threads, the mirror it was trained on (`93e699cb29cb011f91bf`, trained 5 Dec 2026, 23:02 UTC), the number of tokens (18,249,880), the share of the corpus tokens it covered (99.57 %) and the SHA-256 of both files |
+
+A build reuses it when its parameters are the generator's (`W2V` in `build_sem.py`) and it still fits the texts: the
+same mirror, or a share of covered tokens at most 0.4 points (`MODEL_MIN_COVER`) below what it covered when it was
+trained. Otherwise — or with `--retrain` — the build trains anew (≈ 8 min, peak 3.1 GB) and replaces the three files
+(not in a sample build with `--limit`). Files that do not match their SHA-256, or do not belong together, are not used:
+the build then trains anew. `--model-dir DIR` (or `SEM_MODEL_DIR`) reads and writes the model elsewhere, for
+experiments. So every machine starts from the same word vectors, and a build takes minutes instead of a quarter of an
+hour. The manifest names the model a set was built with (`model.dense.word2vec`: `trained`, `trained_on`,
+`token_cover`, the SHA-256 of `w2v.f32`).
+
+The shipped set of release 11 and every build since use this model: `words.txt`, `wvec.bin` and `uvec.bin` are byte
+for byte the same in the sets of 5 Dec 23:57 and 6 Dec 05:23 and 07:30 (compared by the SHA-256 in their manifests).
+
+The browser does not need the model: `wvec.bin` carries the 16,000 most frequent of its words, quantised, and
+`uvec.bin` the passage vectors. Training uses 3 worker threads; gensim is then not bit-for-bit repeatable (thread
+scheduling), so a retrained model gives slightly different vectors. Measured: the build from nothing above (a second,
+independent training) gave question R@10 38.5 (shipped 38.6), paraphrase P@10 21.0 (21.3); against word search +1.7
+[+0.6, +2.8] (won 225 / lost 165) and +2.5 [+0.8, +4.3] P@10 (won 17 / lost 4) — the same conclusions. Every build
+measures itself again and writes the numbers into `manifest.json` (`eval`). gensim documents that only a single worker
+thread makes training repeatable (`--threads 1`; slower, not tried here).
 
 ### 3.4 Checks
 
@@ -110,6 +144,7 @@ outlive the session): the next build trains a new one.
     python3 scripts/sem/eval_sem.py --work DIR shipped --dir public/index/sem   # the three tests on a built set
     python3 scripts/sem/eval_sem.py --work DIR candidates                       # §7: the method comparison again
     python3 scripts/sem/eval_sem.py --work DIR read --dir public/index/sem      # print the top 10 of each thought
+    python3 scripts/sem/eval_sem.py --work DIR page --dir public/index/sem      # the page: "No close passage" floor, cards per work
     python3 scripts/sem/eval_sem.py --work DIR twin --out /scratch/twin.json    # 500 random passages + hard strings
     node scripts/sem/twin_test.mjs /scratch/twin.json                           # browser tokenizer = Python tokenizer
 
@@ -117,16 +152,25 @@ outlive the session): the next build trains a new one.
 
 ### 3.5 In `scripts/build_all.py` and in the scheduled sync
 
-`build_all.py` has a `sem` entry (input: the stage 3 id; after `index`; output `public/index/sem`). **Caveat for the
-coordinator:** the scheduled sync workflow installs no Python packages, so there the generator prints "missing …",
-writes nothing and exits 0 — the old meaning files stay while the mirror moves on. The site keeps working (every file
-it fetches is checked by length), but the meaning search then lags behind new texts until someone runs the build by hand
-(`validate_sem.py --current` fails when that is needed). The old files keep pointing at the passages they were built
-from; a passage whose stage 3 file was renamed or removed shows "could not load" on its card. Options: add the `pip install` line to the workflow (adds
-≈ 1 min install + 10–17 min training per sync), or rebuild by hand after each sync. **By hand, force it**: the no-op run
-exits 0, so `build_state.json` already counts `sem` as built for the new mirror and a plain `build_all.py --only sem`
-answers "up to date"; use `python3 scripts/build_all.py --only sem --force` (or run `scripts/sem/build_sem.py` and then
-`python3 scripts/build_all.py --mark sem`).
+`build_all.py` has a `sem` entry (inputs: the stage 3 id and the reviewed lists that `build_sem.py` and
+`build_index.py` read; after `index`; output `public/index/sem`). It checks the six packages before it starts the
+generator (`SEM_NEEDS` in `build_all.py` = `NEEDS` in `build_sem.py`), and the generator itself exits **3** when one is
+missing (finding A10c-06). Either way `sem` is "skipped — still stale": nothing is recorded in `build_state.json`, and
+`--check` / `--list` keep showing it stale ("cannot be built here"). So nothing has to be forced: a plain
+`python3 scripts/build_all.py --only sem` runs it on a machine with the packages. A builder whose input builder is stale
+and not part of the run (for `sem`: `index`) still runs, but is not recorded as up to date — so run `sem` after
+`index`; a plain `python3 scripts/build_all.py` does, in dependency order. (Until 6 Dec the generator exited 0 without
+the packages and `build_state.json` then counted `sem` as built; the advice to force it with `--force` or `--mark sem`
+no longer applies.)
+
+**The scheduled sync** (`.github/workflows/sync-stage3.yml`) installs the packages, pinned to the versions of §3.1
+(Python 3.13), since the save of 6 Dec 06:40 UTC, and runs `validate_sem.py --current` after the build: a sync
+rebuilds `sem` with the rest (about a minute of installing, then a build with the kept model, no training). It has not
+run with these steps yet (on GitHub so far: the scheduled run of 00:12 on 6 Dec failed at "Has the source changed?"
+for want of `SOURCE_REPO_TOKEN`, the one of 07:43 was skipped because the schedule is off). Where `sem` cannot be built
+(a machine without the packages), the old meaning files stay while the mirror moves on: the site keeps working (every
+file it fetches is checked by length), `validate_sem.py --current` fails, and a passage whose stage 3 file was renamed
+or removed shows "This passage could not be loaded." on its card.
 
 ## 4. Method
 
@@ -140,8 +184,9 @@ answers "up to date"; use `python3 scripts/build_all.py --only sem --force` (or 
 | book | prose chapters cut on paragraph boundaries into chunks of ≤ 600 words (hard limit 900) | 2,165 | `/books/{code}/{stem}` (+ offsets) |
 
 52,821 units, 18,249,880 tokens, 78,648 distinct words. 890 talk units belong to talks that duplicate another talk
-(same recording under two ids); they are never ranked and never shown as neighbours. 157 units have fewer than 4 words
-with a vector and get no meaning vector (title pages etc.); they are never ranked either.
+(same recording under two ids — the second file, `dupOf` in `lectures.json`); they are never ranked and never shown as
+neighbours, and the two files of one recording count as one work (§4.6). 157 units have fewer than 4 words with a
+vector and get no meaning vector (title pages etc.); they are never ranked either.
 
 **Songs are not included**: their lyrics are Bengali and Sanskrit in transliteration and the translations are short; the
 word search finds a song by its title and first line much better. (Adding them later: a fifth kind in `KINDS`, units
@@ -184,23 +229,62 @@ vector (flag 1 unset) and units of duplicate talks (flag 2) are never ranked. Th
 Exact tf-idf cosine over stems (1 + ln tf, smooth idf, dropped stems weigh 0); products split into a dense part (stems
 in more than 1,000 units) and a sparse part; 64 candidates per unit, then the rules:
 
-- a candidate with cosine ≥ 0.95 is the same text elsewhere (a repeated verse, a duplicate file): skipped (1,821 skips);
-- at most 1 neighbour from the unit's own work (talk, letter, prose chapter; for a verse, its chapter);
+- a candidate with cosine ≥ 0.95 is the same text elsewhere (a repeated verse, a duplicate file): skipped (1,606 skips
+  in the build of 6 Dec 07:05–07:41; 1,821 in that of 5 Dec, before the rules below);
+- at most 1 neighbour from the unit's own work (a talk — **the two transcript files of one recording are one work**,
+  `labels.json` talks' 8th field, duplicate-of, so the rail never offers the other file (finding A10b-11) —, a letter,
+  a prose chapter; for a verse, its chapter);
 - 12 nearest, then the best 2 of each **other** collection when their cosine is ≥ 0.10 (so a rail can show other
   collections; before this, letters had 96% letter neighbours and talks 91% talk neighbours).
 
-Width 18 per unit. The neighbour files cut the units into ranges of about 2,500 units, never inside a work, so the rail
-loads exactly one file (≤ 160 kB, checked by the validator).
+**Who is nobody's neighbour** (since 6 Dec; besides the passages without a meaning vector and the second file of a
+recording):
 
-### 4.7 Map and regions (data for a corpus map; no page yet)
+- a talk segment with fewer than 16 transcribed tokens (`min_spoken`; counted outside [notes], (notes), tags and
+  speaker marks), and every segment of a talk with fewer than 20 in all (`min_talk`), has no neighbours and is nobody's
+  neighbour: 205 segments in 57 talks — "[Audio only …]", "[Transcript pending.]", announcements of a recording,
+  transcripts in Devanagari (finding A2a-27);
+- a prose section with fewer than 20 tokens in all (`min_book`) holds only a heading: the 17 title pages and
+  `KRSNA_INTRODUCTION` (the one word "Introduction") — 18 sections with no neighbours, nobody's neighbour. In the set
+  of 6 Dec 05:23 they stood in 766 rail rows, `KRSNA_TITLE` alone in 331;
+- a letter file that is a compilation (`source_subtype` `letter_digest`, `not_target`; 1 file) is never a neighbour; it
+  keeps neighbours of its own (finding A2b-39).
+
+`manifest.json → model.neighbours` names each rule and its numbers (`min_spoken`, `min_talk`, `not_target`,
+`min_book`, `apart`). Width 18 per unit. The neighbour files cut the units into ranges of about 2,500 units, never
+inside a work (21 files, each ≤ 160 kB, checked by the validator).
+
+**Rail files** (finding A4b-35). The generator also writes the rail of every text — what "Close in meaning" shows for
+it, exactly as the browser would choose it from the neighbours (`rail_pick` in `build_sem.py`, twin of
+`neighboursOfUnits` in `engine.ts`): the best passage of each other work; the nearest 5 (the limit 8 less 3) of them;
+then one of each collection not yet among them whose best reaches 0.6 of the nearest; filled up to 8; nearest first.
+The rails are grouped into files, named from the text's kind and id alone:
+
+| Files | Group |
+|---|---|
+| `rail/v/<chapter>-<n>.json` | verses: one file per chapter and block of 50 verse numbers (n = (verse number − 1) div 50) |
+| `rail/t/<yymm>.json` | talks: the first four characters of the talk id |
+| `rail/l/<yyyymm>.json` | letters: the first six characters of the second part of the id (`LTR_19680612_…` → `196806`) |
+| `rail/b/<n>.json` | prose chapters: FNV-1a (32 bit) of the chapter stem, modulo 8 |
+
+Characters other than A–Z a–z 0–9 _ become _. At the run of 07:05–07:41 on 6 Dec: 880 files (verses 554, talks 130,
+letters 188, books 8) for 31,085 works; median 18 kB (7 kB gzip), largest 89 kB (26 kB gzip). `manifest.json → rail`
+holds the layout, the numbers, the bytes and one SHA-256 over all rail files (they are not listed one by one under
+`files`). Every work a page can open has its rail file; a text with nothing to compare has no record in it, and the
+page then shows no block (§11).
+
+### 4.7 Map and regions (shown on `/meaning/map`, §11)
 
 UMAP (umap-learn 0.6.0) on the precomputed 15-nearest tf-idf graph, random_state 42, n_jobs 1, compatibility layout.
-Coordinates scaled to 0…65534 on both axes by one factor (65535 = not on the map: units without neighbours, duplicates).
-Regions: k-means, k = 100, seed 0, on the map coordinates; each region is named by its three most distinctive word
-forms (score p·ln(p/p0) over stems in ≥ 5% of the region's units, p0 = the share expected from the region's mix of
-collections; transcript notes, fillers and initials skipped; at most one Sanskrit word), in their original spelling
-from the texts. The labels are statistical and some read oddly; they are AI-free but still not curated, so a map page
-should present them as "frequent words", not as titles.
+Coordinates scaled to 0…65534 on both axes by one factor (65535 = not on the map). On the map is every passage that
+may be a neighbour (flag 4 of `umeta.bin`): not the passages without a meaning vector, the second file of a recording,
+a talk segment without a transcript, a heading-only section or the compiled letter digest (§4.6) — `counts.on_map` =
+51,706 of 52,821 at the run of 07:05–07:41 on 6 Dec. Regions: k-means, k = 100, seed 0, on the map coordinates; each
+region is named by its three most distinctive word forms (score p·ln(p/p0) over stems in ≥ 5% of the region's units,
+p0 = the share expected from the region's mix of collections; transcript notes, fillers and initials skipped; at most
+one Sanskrit word), in their original spelling from the texts. The labels are statistical and some read oddly; they
+are AI-free but still not curated, so the map page presents them as names made by a program from frequent words, not
+as headings of the texts.
 
 ## 5. The tests
 
@@ -315,35 +399,64 @@ Decisions:
 
 ## 8. Sizes
 
+Figures of the run of 07:05–07:41 on 6 Dec (its manifest); the coordinator's run for release 15 writes the shipped
+set, whose `manifest.json` has the exact numbers (`first_query`, `rail`, `files`).
+
 | What | Raw | gzip |
 |---|---|---|
-| First query: `words.txt` 758 kB, `wvec.bin` 1,088 kB, `uvec.bin` 1,690 kB, `umeta.bin` 106 kB, `labels.json` 1,298 kB, `manifest.json` 47 kB | **4.94 MB** | **3.01 MB** |
+| Opening `/meaning`: `manifest.json` only | 49 kB | 18 kB |
+| First query (from the first keystroke, or at once with `?q=`): `words.txt` 758 kB, `wvec.bin` 1,088 kB, `uvec.bin` 1,690 kB, `umeta.bin` 106 kB, `labels.json` 1,299 kB | **4.94 MB** | **3.01 MB** |
 | + per distinct query stem, one postings file | 36–107 kB (median 55 kB) | |
-| Rail for a whole work (reading pages): one `rail/…json` file — count and sizes in `manifest.json → rail` | | |
-| Rail for one talk part or another number of passages: `manifest.json` + `labels.json` + one neighbour file | 1.3 MB + ≤ 150 kB | ≈ 17 + 218 + ≤ 128 kB |
-| Map data: `map.bin` 211 kB, `cluster.bin` 53 kB, `clusters.json` 34 kB | | |
-| Whole folder: 256 postings files (15.4 MB), 21 neighbour files (2.9 MB), the rest | 23.5 MB, 286 files | |
+| Rail of a whole work (every reading page): one `rail/…json` file, nothing else | median 18 kB, at most 89 kB | median 7 kB, at most 26 kB |
+| Rail of one talk part, or of another number of passages: `manifest.json` + `labels.json` + one neighbour file (+ `leads.json` when a book passage is among them) | 49 kB + 1.3 MB + ≤ 150 kB (+ 201 kB) | ≈ 18 + 215 + ≤ 128 kB (+ 70 kB) |
+| Map (`/meaning/map`): `map.bin` 211 kB, `cluster.bin` 53 kB, `clusters.json` 34 kB; `labels.json` only when a region is opened | 0.30 MB | 0.24 MB |
+| `leads.json`: the first words of the 2,165 book passages (§10) | 201 kB | 70 kB |
+| Whole folder: 1,167 files, **39.8 MB** — the manifest's own list (`files`: 256 postings files 15.4 MB, 21 neighbour files 2.9 MB, nine more) 286 files, 23.7 MB; `manifest.json` 49 kB; 880 rail files 16.1 MB | 39.8 MB | |
 
-**The first query downloads about 3 MB (gzip)**; the page starts the download when it opens (usually done before a
-thought is typed) and shows a short loading state ("Loading the meaning index — about 3.0 MB, once per visit") while it
-arrives. Later queries fetch only the postings files of new stems. Browsers cache the files (`?v=` + checksum in the
-URL; the manifest is fetched with `no-cache`). `.bin` files hardly compress (int8 / 4-bit data); JSON and text do.
-Code: `engine` chunk 12.5 kB (5.5 kB gzip), `SemPage` chunk 20.5 kB (7.3 kB gzip; it holds the rail too), loaded only
-on `/meaning` (and the rail's code only where `<CloseInMeaning/>` is mounted).
+**The first query downloads about 3 MB (gzip).** Opening `/meaning` fetches only the manifest; the index is fetched
+from the reader's first keystroke in the box, or at once when the address carries a thought (`?q=`: the page's code and
+the index then load together), and "How this works" says so (finding A4b-25). While it arrives the page shows "Loading
+the meaning index — about 3.0 MB, once per visit." Later queries fetch only the postings files of new stems. Browsers
+cache the files (`?v=` + checksum in the URL; the manifest is fetched with `no-cache`; a rail file is fetched without
+`?v=` and with `no-cache`, so it is revalidated once per visit). `.bin` files hardly compress (int8 / 4-bit data); JSON
+and text do.
+
+Code (a production build of the tree, 6 Dec 08:08): `SemPage` 21.9 kB (7.9 kB gzip), `MapPage` 10.9 kB (4.6 kB),
+`engine` 9.3 kB (4.0 kB), `core` 9.2 kB (4.2 kB), `ui` 3.7 kB (1.6 kB), `CloseInMeaning` 2.0 kB (1.0 kB), `arriveRun`
+3.5 kB (1.7 kB). Each arrives only where it is needed: the rail's code (`CloseInMeaning`, `ui`, `engine`, `core`: 24 kB,
+11 kB gzip) where `<CloseInMeaning/>` is mounted, `SemPage` on `/meaning`, `MapPage` on `/meaning/map`, `arriveRun`
+only when an address carries `?hl=`.
 
 ## 9. Browser contract (the engine)
 
 - `loadManifest()` (no-cache) → every other file by its manifest name with `?v=<sha256 first 12>`; the byte length is
-  checked against the manifest (a stale cache or a cut-off download is an error, not a wrong answer).
+  checked against the manifest (a stale cache or a cut-off download is an error, not a wrong answer). The rail files
+  are the exception: a reading page fetches its rail file by name (`railFile(kind, id)`, twin of `rail_file` in the
+  generator), with `no-cache`, without the manifest.
 - All fetches go through the app's `fetch` (which carries the access pass) on the main thread; no worker.
-- `search(text, {kinds, years, k})` → hits `{i, score, lex, cos}` + the parsed query (known / unknown words) + time.
-- `neighbours(kind, id, {seg, limit})` → the rail's passages: best passage per work, own work excluded, the nearest
-  first and at least one other collection when one scores ≥ 0.6 × the nearest.
+- `search(text, {kinds, years, k})` → hits `{i, score, lex, cos}` + the parsed query (known / unknown words) + time;
+  also which of the thought's words each hit contains (`terms`, `found`), how much of the thought it covers (`cover`)
+  and `close` — false when none of the first three passages covers half of the thought's weight (`COVER_FLOOR` = 0.5
+  in `engine.ts`; the words that occur nowhere in the texts count as missing).
+- `neighbours(kind, id, {seg, limit})` → the rail's passages. For a whole work and 8 passages: the work's record in its
+  rail file (§4.6), one request. Otherwise (one talk segment, another limit, an index without rail files, a rail file that could not be read):
+  `neighboursOfUnits` over the manifest, `labels.json` and one neighbour file — the best passage of each other work,
+  the nearest limit − 3 of them, one of each collection not yet among them whose best reaches 0.6 of the nearest, then
+  filled up to the limit, nearest first. A book passage's link carries its first words (`?hl=`, from `leads.json` or
+  the rail file).
 - `describe(table, i)` → title, sub-line, date, place, link, stage 3 file and the text span to show.
-- `closestSentences(...)` (core) → the 2–3 sentences of a passage closest to the query, exactly as written.
+- `arrange(hits, …)` (core) → one card per work: a talk or a prose chapter is one card (its closest passage), its other
+  passages fold under it; the collections are dealt in turn while their best remaining cards are within 0.9 of the
+  best remaining one, otherwise simply closest first.
+- `closestSentences(...)` (core) → one continuous piece of the passage, exactly as written: the sentence closest to the
+  query with the sentences just before and after it, added in turn while the piece stays within 5 sentences and about
+  520 characters (only the closest sentence itself is ever cut, at 360); never sentences from different places joined
+  by "…". For talks it also names the speaker mark the piece stands under.
 - A missing index (manifest 404, or a host that answers with the app's HTML page) raises `SemMissing`: the page shows
   "Search by meaning is being prepared." with a link to word search, the rail hides itself, and the manifest is never
   asked for again in that visit (one request; Chrome itself logs that one 404 line, the page logs nothing).
+- A file that cannot be fetched raises `SemLoadError`: the reader sees a plain sentence and "Try again"; which file and
+  which answer of the server go to the console only (finding A4b-38).
 
 Measured in Chrome (Playwright, local QA server, this machine, 5 Dec 2026):
 
@@ -353,13 +466,27 @@ Measured in Chrome (Playwright, local QA server, this machine, 5 Dec 2026):
 | Enter → results on screen, index already loaded (incl. fetching new postings files locally) | 70–190 ms |
 | A link with `?q=` on a fresh profile → results on screen (download of 5.4 MB from a local server, decoding, first search) | 0.5–1.0 s; first excerpt 20–50 ms later |
 | Opening `/meaning` → all first-query files in | 0.8–1.3 s (local server; on a real network add ≈ 3 MB of transfer) |
-| The rail alone (`?like=`), measured before the rail files existed | requested exactly `manifest.json`, `labels.json` and one `nb/NN.bin`; a whole work now needs one `rail/…json` instead (§11) |
+| The rail alone (`?like=`), measured before the rail files existed | requested exactly `manifest.json`, `labels.json` and one `nb/NN.bin` |
+| The rail of a reading page, with rail files (flow `audit-sem-rail`, 6 Dec) | exactly one request under `/index/sem/`: the page's rail file (on `?like=` also `manifest.json` and `labels.json`, for the heading) |
 
 The behaviour flow `6.4-meaning` (`scripts/qa/flows/discover.mjs`; `node scripts/qa/flows.mjs --only 6.4 [--mobile]`)
 checks the main path on desktop and phone: a thought that never names Jagāi and Mādhāi finds them among the first five
-passages, the ranking time, ten passages with one marked sentence, the Letters chip, "More like this", back. It skips
-itself when `public/index/sem/manifest.json` is missing. The full browser check of 5 Dec 2026 (a scratch script)
-passed: heading;
+passages, the ranking time, ten passages with one marked sentence, the Letters chip, "More like this", back; on desktop
+also ↓ from the box. The flows of the audit build (`scripts/qa/flows/audit-sem.mjs`, `--only audit-sem-far,…`) check
+what a reader would notice coming back:
+
+| Flow | Checks |
+|---|---|
+| `audit-sem-far` | a thought the texts do not hold: "No close passage", not "closest first"; the unknown word named; the first card names the reader's words it has; a thought the texts hold: "closest first · n ms" (A4b-21) |
+| `audit-sem-excerpt` | one marked sentence in each of the first five cards, no "…" between the sentences of an excerpt (A4b-22) |
+| `audit-sem-arrive` | a book passage and a purport open at the passage, marked, not at the top of the page; Back returns to the list (A4b-23, A4b-31) |
+| `audit-sem-works` | every talk once among the first ten cards, at least two collections, "n more parts of this talk" linked to the parts (A4b-26) |
+| `audit-sem-rail` | 6–8 passages under a verse from one request (its rail file, under 120 kB); the second file of a recording never offers the first; a talk without a transcript: no block, never drawn and taken away, no failed request; "Undated" for a letter without a date (A4b-35, A10b-11, A2a-27, A2a-05, A2b-39) |
+| `audit-sem-error` | a postings file answered with 500: a plain sentence without file name or status, then "Try again" works (A4b-38) |
+| `audit-sem-map` | the map drawn with dots, the 100 regions listed as text, the largest region opened (its name, "Named by a program", its passages, `?region=` in the address), back to all regions (A10b-01) |
+
+All of them skip themselves when `public/index/sem/manifest.json` is missing. The full browser check of 5 Dec 2026 (a
+scratch script) passed: heading;
 focus in the box; six example thoughts; the honest line; "How this works" with the manifest's numbers; `?q=` in the
 address; 10 cards, then "Show 10 more"; closest sentences with exactly one marked; ↓ from the box to the first card,
 ↓/↑ between cards, Esc back; back/forward restore the thought and its results; the Letters chip keeps letters only;
@@ -373,14 +500,16 @@ test: 508 passages (500 random + 8 hard strings), 175,073 tokens, identical.
 
 | File | Format |
 |---|---|
-| `manifest.json` | format, built, stage3 id, dims, kinds, unit ranges per kind, counts, model parameters, chunking, eval (the numbers above), files `{name: {bytes, sha256}}`, first_query sizes. |
+| `manifest.json` | format, built, stage3 id, dims, kinds, unit ranges per kind, counts (also `thin_units`, `heading_units`, `not_target_units`, `rail_works`, `rail_files`, `on_map`), model parameters (`model.dense.word2vec`: the kept model used; `model.neighbours`: the rules of §4.6), chunking, eval (the numbers above), files `{name: {bytes, sha256}}` (every file but the manifest and the rail files), first_query sizes, `rail` (layout, limit, share, verse block, book shards, works, files, bytes, largest, one SHA-256 over the lines `<path> <sha256>` of all rail files in path order). |
 | `words.txt` | one line per stem, in stem-id order: the words with a vector, then `|`, then the words without one. Dense row order = the order of the vector words in the file. |
 | `wvec.bin` | float32 scale × DV, then int8 × DV × 64 (DV = 16,000). |
 | `uvec.bin` | N × 32 bytes: 64 4-bit values, two per byte, value + 8, high nibble first. |
-| `umeta.bin` | uint8 year − 1900 × N (0 = unknown), then uint8 flags × N: 1 = has a vector, 2 = duplicate talk, 4 = neighbour source / on the map. |
-| `labels.json` | verse ids (+ end of a joined verse), talks `[id, collection, title, date, place, category, segments, duplicate-of]`, letters `[id, to, date, place]`, books `{titles, rows: [stem, code, chapter title, chunks, offsets…]}` — the unit order is verses, talks (segments), letters, book chunks. |
+| `umeta.bin` | uint8 year − 1900 × N (0 = unknown), then uint8 flags × N: 1 = has a vector, 2 = duplicate talk, 4 = may be a neighbour and is on the map (§4.6, §4.7; the manifest counts these as `neighbour_sources`). |
+| `labels.json` | verse ids (+ end of a joined verse), talks `[id, collection, title, date, place, category, segments, duplicate-of]` (segments: a count n for segments 1…n, else the list), letters `[id, to, date, place]`, books `{titles, rows: [stem, code, chapter title, chapter number, [start, end, start, end, …] of the chunks in UTF-16]}` — the unit order is verses, talks (segments), letters, book chunks. |
+| `leads.json` | `{format, first, lead}`: `lead[j]` = the first words of book unit `first + j` — on one line, at most 90 characters, cut at a word, link code read as its label; what a link to the passage carries (`?hl=`, §11). |
 | `post/NNN.bin` | uint32 n; n × (uint32 stem, uint32 offset, uint32 count, float32 scale); then per stem the varint gaps, then the uint8 impacts. |
-| `nb/NN.bin` | per unit of the file's range: width × uint16 unit index (65535 = none), then width × uint8 score (cosine × 255). Slots 0–11 nearest; then 2 per other collection in the order verse, talk, letter, book, skipping the unit's own. |
+| `nb/NN.bin` | per unit of the file's range: width × uint16 unit index (65535 = none), then width × uint8 score (cosine × 255). Slots 0–11 nearest; then 2 per other collection in the order verse, talk, letter, book, skipping the unit's own. The rows of a talk segment without a transcript and of a heading-only section are empty. |
+| `rail/<v\|t\|l\|b>/<group>.json` | `{format, u, bt?, r}`: `u` = each passage once per file — `[0, unit, verse id (, last verse of a range)]`, `[1, unit, talk id, collection, segment, segments of the talk, title, date, place, category]`, `[2, unit, letter id, recipient, date, place]`, `[3, unit, chapter stem, book code, chapter title, passage number from 0, passages of the chapter, first words]`; `bt` = `{book code: book title}` when a book passage is in the file; `r` = `{work id: [n, score, n, score, …]}` (n = index into `u`, score = cosine × 255, nearest first). A work without neighbours has no entry; the file of every group is written, so a page never asks for one that is not there. |
 | `map.bin` | uint16 x, y × N (65535 = not on the map). |
 | `cluster.bin` | uint8 × N (255 = none). |
 | `clusters.json` | `{k, width, height, clusters: [{id, label, terms, size, x, y, kinds, dominant, share}]}`. |

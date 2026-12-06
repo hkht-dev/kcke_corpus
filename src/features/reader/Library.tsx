@@ -5,10 +5,11 @@ import { motion } from "framer-motion";
 import { ArrowRight, BookText, History } from "lucide-react";
 import { useBooks, useManifest } from "@/lib/data";
 import type { Manifest, VerseBook } from "@/lib/types";
-import { BOOK_TITLES, divisionLabel, to, verseLabel } from "@/lib/refs";
-import { Loading, Page, PageHeader, compact, nf } from "@/components/ui";
+import { BOOK_TITLES, divisionLabel, to } from "@/lib/refs";
+import { Page, PageHeader, Stat, compact, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import { loadPositions, useDocTitle } from "./lib";
+import { loadPositions, shortLabel, useDocTitle } from "./lib";
+import { PAGE_FILL } from "./skeleton";
 import { censusOf, followedBy } from "./proseText";
 
 /** A chapter of the verse books as the position store keys it ("BG_2", "SB_1_02", "CC_ADI_01", "ISO"); the prose
@@ -41,13 +42,17 @@ export default function Library() {
   /* four books by length, named as examples (the texts before the Gītā's chapters are not a book of their own) */
   const named = [...prose].filter((p) => !followedBy(p.code)).sort((a, b) => b.words - a.words).slice(0, 4).map((p) => p.title);
   const totalVerses = books.reduce((s, b) => s + b.verses, 0);
+  /* while the manifest loads, the page already has its final shape: the five cards with a dash for each figure, a lede
+     of the same length — nothing moves when the figures come in, and the footer stays below the window (A1a-03) */
+  const loading = m.isLoading;
+  const fig = (v: number, f: (n: number) => string = nf) => (loading ? "—" : f(v));
 
   return (
-    <Page>
+    <Page className={PAGE_FILL}>
       <PageHeader
         eyebrow="The verse books"
         title="Scriptures"
-        lede={totalVerses ? <>Read <span className="tabular-nums text-ink">{nf(totalVerses)}</span> verses in five works — every one with its original script, transliteration, word-for-word meanings, translation and purport, and every place it is quoted elsewhere in the corpus.</> : "Five works, verse by verse — original script, transliteration, word-for-word meanings, translation and purport."}
+        lede={<>Read {totalVerses ? <><span className="tabular-nums text-ink">{nf(totalVerses)}</span> verses in</> : "the verses of"} five works — every one with its original script, transliteration, word-for-word meanings, translation and purport, and every place it is quoted elsewhere in the corpus.</>}
       />
 
       {recent.length > 0 && (
@@ -55,15 +60,14 @@ export default function Library() {
           <span className="label flex items-center gap-1.5"><History className="size-3.5" />Continue reading</span>
           {recent.map(([key, p]) => (
             <Link key={key} to={`${to.chapter(key)}#v-${p.id}`} className="chip max-w-full py-1 hover:border-accent/60 hover:text-ink">
-              <span className="shrink-0 font-medium tabular-nums text-accent">{verseLabel(p.id)}</span>
+              <span className="shrink-0 font-medium tabular-nums text-accent">{shortLabel(p.id)}</span>
               <span className="truncate">{p.title || divisionLabel(key)}</span>
             </Link>
           ))}
         </div>
       )}
 
-      {m.isLoading ? <Loading /> : (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-6">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-6" aria-busy={loading || undefined}>
           {books.map((b, i) => {
             const art = BOOK_ART[b.book];
             return (
@@ -79,18 +83,18 @@ export default function Library() {
                     <div className="eyebrow">{b.book}</div>
                     <h2 className="h-section mt-1.5 leading-tight">{b.title || BOOK_TITLES[b.book]}</h2>
                     <p className="mt-2 max-w-md font-serif text-[0.98rem] leading-relaxed text-muted">{art?.blurb}</p>
-                    <dl className="mt-5 flex flex-wrap items-end gap-x-6 gap-y-2 border-t border-line pt-4">
-                      {b.verses > 0 && <div><dd className="font-display text-2xl font-semibold tabular-nums text-ink">{nf(b.verses)}</dd><dt className="label">verses</dt></div>}
-                      {b.divisions > 1 && <div><dd className="font-display text-2xl font-semibold tabular-nums text-ink">{nf(b.divisions)}</dd><dt className="label">{art?.unit ?? "chapters"}</dt></div>}
-                      {b.words > 0 && <div><dd className="font-display text-2xl font-semibold tabular-nums text-ink">{compact(b.words)}</dd><dt className="label">words</dt></div>}
-                    </dl>
+                    {/* the book's figures: the shared compact tiles for numbers inside a card (R10; review finding A9d-11) */}
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {(loading || b.verses > 0) && <Stat size="sm" tone="verses" label="Verses" value={fig(b.verses)} className="flex-1" />}
+                      {(loading ? art?.unit !== "book" : b.divisions > 1) && <Stat size="sm" tone="verses" label={art?.unit === "chapters" ? "Chapters" : "Divisions"} value={fig(b.divisions)} className="flex-1" />}
+                      {(loading || b.words > 0) && <Stat size="sm" tone="verses" label="Words" value={fig(b.words, compact)} className="flex-1" />}
+                    </div>
                   </div>
                 </Link>
               </motion.div>
             );
           })}
-        </div>
-      )}
+      </div>
       {m.isError && <p className="mt-4 text-sm text-faint">Counts are unavailable until the index has been generated.</p>}
 
       <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.35 }} className="mt-4">

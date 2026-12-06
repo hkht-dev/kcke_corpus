@@ -31,6 +31,22 @@ function groupedVerse(t) {
   }
   throw new SkipFlow("no grouped text in the Gītā's chapter indexes");
 }
+/** A verse with a note on its source file (index/source_notes.json), one without, and the first verse of the Gītā whose
+ *  purport ends in the source file with the next chapter's heading as a paragraph of its own ("## Chapter 2"). */
+function sourceCases(t) {
+  const notes = t.index("public/index/source_notes.json");
+  if (!notes) throw new SkipFlow("public/index/source_notes.json is not there (an index written before it)");
+  const noted = Object.keys(notes).find((id) => /^(BG|SB|CC|ISO|NOI)_/.test(id) && /\btranslation\b/.test(notes[id]));
+  const plain = t.need("verse").id;
+  let stray = null;
+  const dir = path.join(ROOT, "public/corpus/stage3/verses/BG");
+  for (const f of fs.readdirSync(dir).filter((n) => n.endsWith(".json")).sort()) {
+    const paras = (JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")).purport_paragraphs ?? []).map((p) => p.text ?? "");
+    if (paras.length > 1 && /^\s*#{1,6}\s*Chapter\s+\d+\s*$/.test(paras[paras.length - 1])) { stray = { id: f.slice(0, -5), heading: paras[paras.length - 1].replace(/^\s*#+\s*/, "").trim(), n: paras.length }; break; }
+  }
+  if (!noted || notes[plain]) throw new SkipFlow("no verse with a note on its translation, or the sample verse has a note");
+  return { noted, note: notes[noted], plain, stray };
+}
 const focusInfo = (page) => page.evaluate(() => {
   const a = document.activeElement;
   return { label: a?.getAttribute("aria-label") ?? (a?.textContent ?? "").trim().slice(0, 40), inSheet: !!a?.closest("[data-reading-sheet]"), inModes: !!a?.closest("[data-reading-modes]") };
@@ -128,6 +144,29 @@ export default [
         await page.keyboard.press("Escape");
         await dlg.waitFor({ state: "detached" });
         await until(async () => (await page.evaluate(() => document.activeElement?.getAttribute("aria-label"))) === "Verse actions: copy, share card, embed", "the focus back on “Verse actions”");
+      }
+    },
+  },
+  {
+    id: "audit-verse-source-notes", rows: ["1.1"], title: "A6b-08, A12-06 — a known fault of the source file is said quietly under the text; a purport's stray chapter heading is left out, and said",
+    async run(t) {
+      const { page } = t; const c = sourceCases(t);
+      const notes = () => page.evaluate(() => [...document.querySelectorAll("main p")].map((p) => p.textContent.trim()).filter((s) => /^Source file:/.test(s)));
+      t.step(`a verse with a note (${c.noted})`);
+      await t.go(`/verse/${c.noted}`, { wait: 'main section[aria-label="Translation"]', timeout: 30_000 });
+      await until(async () => (await notes()).some((s) => s.includes(c.note)), `the note “${c.note.slice(0, 60)}…” on /verse/${c.noted}`, { timeout: 15_000 });
+      const inside = await page.evaluate(() => /^Source file:/m.test(document.querySelector('main section[aria-label="Translation"]')?.innerText ?? ""));
+      t.expect(!inside, "the note stands outside the translation's own block", "inside", VERSE);
+      t.step(`a verse without one (${c.plain})`);
+      await t.go(`/verse/${c.plain}`, { wait: 'main section[aria-label="Translation"]', timeout: 30_000 });
+      t.expect((await notes()).length === 0, `no note on /verse/${c.plain}`, (await notes()).join(" | "), VERSE);
+      if (c.stray) {
+        t.step(`a purport that ends with the next chapter's heading in the file (${c.stray.id})`);
+        await t.go(`/verse/${c.stray.id}`, { wait: 'main section[aria-label="Purport"]', timeout: 30_000 });
+        await until(async () => (await notes()).some((s) => s.includes(`“${c.stray.heading}”`)), `the note on the left-out heading “${c.stray.heading}”`, { timeout: 15_000 });
+        const text = await page.locator('main section[aria-label="Purport"]').innerText();
+        t.expect(!/#{1,6}\s*Chapter/.test(text), "no raw “## Chapter …” in the purport", text.slice(-80), "src/features/reader/VerseLayers.tsx");
+        t.expect(await page.locator(`main section[aria-label="Purport"] [id="p${c.stray.n}"]`).count() === 0, `no paragraph ${c.stray.n} (the heading) in the purport`, "there", "src/features/reader/VerseLayers.tsx");
       }
     },
   },

@@ -1,15 +1,17 @@
 {
  "talks-text": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 05:52",
   "runs": 2,
-  "note": "stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5"
+  "note": "5 fixed (A12-01, A12-05, A12-08, A2a-20, A12-17), 1 partly (A9b-19: lang on song lyrics and Devanagari in search excerpts); scripts/qa/fidelity/talks.mjs passes on all 3,854 talks; 45,482 references link",
+  "ended": "06 Dec 07:45"
  },
  "talks-ui": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 05:52",
   "runs": 2,
-  "note": "stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5"
+  "note": "18 fixed, 1 deferred (A9c-13: talks-text + talks-ui together); /qa?place=, question switch carries talk; kg-catalogs' AskedPage small edit; A10b-02 menu label: coordinator's decision 'Talks & Letters' (HANDOFF §6 list item 7)",
+  "ended": "06 Dec 08:02"
  },
  "letters-people": {
   "state": "running",
@@ -24,10 +26,11 @@
   "note": "stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5"
  },
  "reader-books": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 05:52",
   "runs": 2,
-  "note": "stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5"
+  "note": "6 fixed, 2 partly (A1a-22 waits on reader-verse; A10c-03: 18 books, 402 sections — HANDOFF/tracker wording); all 8 requests answered, also design-ui's A9d-11/A9d-06 (Stat tiles on /read, .label verse labels); prose fidelity 0 differences; flows 13/13, smoke 28/28",
+  "ended": "06 Dec 07:59"
  },
  "language": {
   "state": "handed-back",
@@ -37,23 +40,23 @@
   "ended": "06 Dec 07:26"
  },
  "timeplace-days": {
-  "state": "handed-back",
-  "started": "06 Dec 05:52",
-  "runs": 2,
-  "note": "20 fixed, 3 partly (A3b-18, A3b-28, A3b-31), 2 deferred (A9c-08, A3a-24); 7 new flows pass; foreign edits: src/lib/store.ts, Globe3D.tsx, PlacePage.tsx, flows/timeplace.mjs; request to index-a A9c-08; owner decision A3b-31",
-  "ended": "06 Dec 07:18"
+  "state": "running",
+  "started": "06 Dec 07:46",
+  "runs": 3,
+  "note": "20 fixed, 3 partly (A3b-18, A3b-28, A3b-31), 2 deferred (A9c-08, A3a-24); 7 new flows pass; foreign edits: src/lib/store.ts, Globe3D.tsx, PlacePage.tsx, flows/timeplace.mjs; request to index-a A9c-08; owner decision A3b-31"
  },
  "timeplace-places": {
   "state": "running",
-  "started": "06 Dec 05:52",
-  "runs": 2,
-  "note": "stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5"
+  "started": "06 Dec 08:07",
+  "runs": 3,
+  "note": "11 fixed, 1 partly (A3b-30, waits home-journeys-network ?at=); /globe now loads committed vendor/globe-gl.js (scripts/vendor/globe_gl.mjs --check in release); phone flows 12/12, desktop 13/13 after keyboard fix"
  },
  "home-journeys-network": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 05:52",
   "runs": 2,
-  "note": "stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5"
+  "note": "17 fixed, 2 partly (A3b-29, A9a-33), 1 deferred (A10a-23); release notes: home 'Talks' figure 3,705 recordings; 'Surprise me' opens chapters and songs; verse of the day from all 2,313 cited verses; journey pages link to their subject; person pages list the people most often in the same talks; foreign: nav.ts, discover.mjs, PersonPage.tsx, WhatsNew.tsx, About.tsx, Globe3D.tsx; ?at= on journey pages not built (timeplace-places second run builds it)",
+  "ended": "06 Dec 08:06"
  },
  "search": {
   "state": "running",
@@ -62,22 +65,25 @@
   "note": "stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5"
  },
  "palette": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 05:52",
   "runs": 2,
-  "note": "stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5"
+  "note": "5 fixed, 1 partly (A1b-28: rest in build_search.mjs — after the search build ⌘K 'dharmaksetre' reads the song's first line); palette-x1..x7 fixed; flows audit-palette.mjs (desktop 9/9, phone 10/10); foreign: runShortcut in shell/Shortcuts.tsx (notice to shell-features)",
+  "ended": "06 Dec 08:05"
  },
  "sem": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 05:52",
   "runs": 2,
-  "note": "stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5"
+  "note": "14 fixed (A4b-20…A4b-38, A10b-01/-11, A9d-09, A2a-27, A2b-39, A4b-35); also A2a-05, A13-13, A9d-01, A13-25 for others; the map /meaning/map, rail files (one request per page), ?hl= arrival on the passage, 'No close passage'; U4 meaning part deferred (sem--search--U4.md); data: run sem after index, then validate_sem.py --current, flows audit-sem-* and 6.4-meaning",
+  "ended": "06 Dec 07:59"
  },
  "explore": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 05:52",
   "runs": 2,
-  "note": "stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5"
+  "note": "all 22 fixed (0 partly); flows audit-explore 12/12 desktop, 11/11 phone; page test /explore 32/32; design-ui A9d-11/06 and design-css A9b-16 done in explore's files (A9b-16's status line still lists /explore/trends as left: now 0); GlobePage small caps left to timeplace-places (its second run)",
+  "ended": "06 Dec 08:11"
  },
  "kg-panel": {
   "state": "running",
@@ -86,10 +92,11 @@
   "note": "stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5"
  },
  "kg-atlas": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 05:52",
   "runs": 2,
-  "note": "stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5"
+  "note": "24 fixed, 1 needs-owner (A10e-02); concept pages: verbatim statements as quotations with their place, others as Summary with Rests on; after public/kg is regenerated: open a concept page and /knowledge/review; foreign: nav.ts, CalendarHeatmap.tsx, VerseHub.tsx, catalogs/Explorer.tsx, CommandPalette.tsx",
+  "ended": "06 Dec 07:56"
  },
  "kg-catalogs": {
   "state": "handed-back",
@@ -99,10 +106,11 @@
   "ended": "06 Dec 07:41"
  },
  "kg-generator": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 05:52",
   "runs": 2,
-  "note": "stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5"
+  "note": "8 fixed, 11 partly, 1 needs-owner, 1 upstream, 6 deferred; U2-step1 fixed (data side); no real run — full scratch build passes (0 of 8,685 kg/asked person links broken); public/kg 241 → 396 MiB; owner: concept merges A5a-28, stage 8 review record A10e-02",
+  "ended": "06 Dec 07:48"
  },
  "index-a": {
   "state": "handed-back",
@@ -118,20 +126,25 @@
   "note": "30 marked (10 fixed, 6 partly, 10 deferred, 2 upstream, 2 needs-owner); its generator changes are in public/index (index-a's real run 06:58); generator fixes held back for the next index run are listed in its hand-back; after the last index run kg, sem and the search index must be rebuilt"
  },
  "songs": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 05:52",
   "runs": 2,
-  "note": "stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5"
+  "note": "28 fixed, 1 partly (A9a-06, kg-atlas request), 1 needs-owner (A7a-17), 1 deferred (A7a-30); fidelity songs pass; audit-songs flows 8/8 desktop 7/7 phone; foreign: VersePage.tsx, LecturePage.tsx",
+  "ended": "06 Dec 07:53"
  },
  "me-page": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 05:53",
-  "runs": 1
+  "runs": 1,
+  "ended": "06 Dec 08:01",
+  "note": "15 fixed, 2 deferred (A7b-39 /me/year plan, A9a-30 offline plan); flows audit-me (11; A15-05 needs --signin at release); if the hosting's visitor statistics are turned off, drop 'The hosting' bullet in MePage.tsx"
  },
  "me-data": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 05:53",
-  "runs": 1
+  "runs": 1,
+  "ended": "06 Dec 07:53",
+  "note": "14 fixed, 2 partly (A7b-08, A13-24), 1 needs-owner (A7b-03), 1 deferred (A7b-09); My Atlas flows 27/27"
  },
  "gate-client": {
   "state": "running",
@@ -139,10 +152,9 @@
   "runs": 1
  },
  "lock-server": {
-  "state": "handed-back",
-  "started": "06 Dec 05:52",
-  "runs": 1,
-  "ended": "06 Dec 07:26",
+  "state": "running",
+  "started": "06 Dec 07:50",
+  "runs": 2,
   "note": "4 fixed, 6 partly, 10 needs-owner, 6 deferred; server lock fails closed (A8a-01); server suite 162/162, browser lock suite to run at release; owner steps docs/OWNER_STEPS_LOCK_SERVER.md"
  },
  "highlights": {
@@ -178,9 +190,11 @@
   "runs": 1
  },
  "design-ui": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 05:53",
-  "runs": 1
+  "runs": 1,
+  "ended": "06 Dec 08:01",
+  "note": "6 fixed, 8 partly (rest in other packages' files, requested), 3 deferred; ui.tsx without framer-motion, sheets/dialogs close on Back (also AdminAccessPage's dialog — lock suites at release); recheck CLS and overlay animations on the release copy"
  },
  "shared-text": {
   "state": "running",
@@ -188,24 +202,32 @@
   "runs": 1
  },
  "shared-build": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 05:53",
-  "runs": 1
+  "runs": 1,
+  "ended": "06 Dec 07:54",
+  "note": "9 fixed, 4 partly, 2 upstream, 1 needs-owner; sw.js: check at release — no vani-* cache after sign-out, signed-out /kg or /pagefind gets 401 not a kept copy; owner: A15-01, decision 7, A9c-21"
  },
  "qa-smoke": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 05:53",
-  "runs": 1
+  "runs": 1,
+  "ended": "06 Dec 07:54",
+  "note": "12 fixed, 3 partly (A11-14, A15-06, A9b-30), 1 deferred (A12-16); U14 fixed; page test 90 route patterns, 129 addresses; after the build: rebuild baselines, EXTRA_CHECKS on, noUnusedLocals, axe-core decision"
  },
  "qa-flows": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 05:53",
-  "runs": 1
+  "runs": 1,
+  "ended": "06 Dec 07:54",
+  "note": "11 fixed, 2 partly (A11-11, A11-24); stricter flows: console errors and 4xx/5xx fail a flow (FLOWS_CONSOLE=note); 6.1-search FLAKY until search fixes A11-10"
  },
  "release-ops": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 05:53",
-  "runs": 1
+  "runs": 1,
+  "ended": "06 Dec 07:53",
+  "note": "13 fixed, 9 partly; release.sh: data check (build_all --check) stops a stale release; tests and lock suites of the released commit; verify_live checks lock-server's headers; way back to release 14 rehearsed"
  },
  "sync": {
   "state": "running",
@@ -213,22 +235,22 @@
   "runs": 1
  },
  "docs-records": {
-  "state": "handed-back",
-  "started": "06 Dec 05:53",
-  "runs": 1,
-  "ended": "06 Dec 07:40",
+  "state": "running",
+  "started": "06 Dec 07:55",
+  "runs": 2,
   "note": "37 fixed, 3 partly, 1 deferred (A10d-29), 1 needs-owner (A8b-16); all 9 requests answered; to coordinator: sync due (44 letter extractions upstream at 04:43), HANDOFF §5/§6 corrections A10d-14, A10d-15, A10e-13"
  },
  "docs-guides": {
-  "state": "running",
-  "started": "06 Dec 05:53",
-  "runs": 1
- },
- "upstream": {
   "state": "handed-back",
   "started": "06 Dec 05:53",
   "runs": 1,
-  "ended": "06 Dec 06:38",
+  "ended": "06 Dec 07:54",
+  "note": "16 fixed, 2 partly (A4b-13, A6b-16), 1 needs-owner (A8b-08); guides read against code and data"
+ },
+ "upstream": {
+  "state": "running",
+  "started": "06 Dec 08:10",
+  "runs": 2,
   "note": "done: docs/UPSTREAM_REPORT.md (exact file lists; no personal data), scripts/overrides/source_errata.json (92 files, 61 reader notes) and its checker; run once more at the end to fold in later 'upstream' marks and the 4 source faults the fidelity checks list"
  },
  "fidelity": {
@@ -237,5 +259,15 @@
   "runs": 1,
   "ended": "06 Dec 06:37",
   "note": "U16 partly: four source-fidelity checks in scripts/qa/fidelity/ (verses, prose pass; letters fail — 680 'P.S.' labels run into the next word, request to letters-people; songs fail — 1 stanza, request to songs); release-ops to run them as a release stage; 4 source faults for docs/UPSTREAM_REPORT.md"
+ },
+ "ask": {
+  "state": "running",
+  "started": "06 Dec 08:05",
+  "runs": 1
+ },
+ "plans": {
+  "state": "running",
+  "started": "06 Dec 08:05",
+  "runs": 1
  }
 }

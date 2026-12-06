@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
 import { Sheet } from "@/components/ui";
 import { Brand } from "./Brand";
 import { ReadingSize, ThemeSwitch } from "./DisplayMenu";
-import { useBackCloses } from "./history";
+import { handOver } from "./handover";
 import { NAV_GROUPS, TABS, TONE, activeChild, activeNav, tabOf } from "./nav";
 import { NoteChip } from "./NoteChip";
 
@@ -13,7 +13,7 @@ export function TabBar({ pathname }: { pathname: string }) {
   const here = tabOf(pathname);
   const at = TABS.findIndex((t) => t.id === here);
   return (
-    <nav data-shell="tabbar" aria-label="Quick navigation"
+    <nav data-shell="tabbar" aria-label="Quick navigation" onClickCapture={handOver}
       className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--glass-border)] bg-[var(--glass-dense)] pb-[env(safe-area-inset-bottom)] backdrop-blur-xl backdrop-saturate-150 transition-[translate] duration-300 ease-[var(--ease)] [view-transition-name:site-tabbar] lg:hidden [.chrome-away_&]:translate-y-full [.tabbar-off_&]:hidden">
       <ul className="relative mx-auto grid h-[3.75rem] max-w-lg grid-cols-5">
         {/* one mark, which slides to the tab of the page (a CSS transition: still for readers who asked for less motion) */}
@@ -39,18 +39,17 @@ export function TabBar({ pathname }: { pathname: string }) {
   );
 }
 
-/** Full-screen menu (below lg): the whole site map, search, and display settings. Back closes it (shell/history). */
+/** Full-screen menu (below lg): the whole site map, search, and display settings. Back closes it, and a link followed
+ *  from it replaces its history entry: both are the Sheet's own (ui.tsx useBackCloses, for every layer). */
 export function MenuSheet({ open, onClose, pathname, onSearch }: { open: boolean; onClose: () => void; pathname: string; onSearch: () => void }) {
   const current = activeNav(pathname);
   const child = activeChild(pathname);
-  // while the sheet has its own history entry, a link replaces it (Back from the new page returns to the page below)
-  const replace = useBackCloses(open, onClose);
   return (
     <Sheet open={open} onClose={onClose} side="full" aria-label="Site menu" hideClose className="bg-bg" bodyClassName="p-0">
       <div className="aurora relative min-h-full">
         <div aria-hidden className="grid-bg grid-fade pointer-events-none absolute inset-x-0 top-0 -z-10 h-96" />
         <div className="sticky top-0 z-10 flex h-14 items-center justify-between border-b border-[var(--glass-border)] bg-[var(--glass)] px-4 backdrop-blur-xl sm:px-6">
-          <span onClick={onClose}><Brand replace={replace} /></span>
+          <span onClick={onClose}><Brand /></span>
           <button type="button" data-autofocus onClick={onClose} aria-label="Close menu" className="grid size-11 place-items-center rounded-full border border-line bg-surface text-muted hover:text-ink"><X aria-hidden className="size-4" /></button>
         </div>
         <div className="mx-auto max-w-2xl px-4 pb-10 pt-5 sm:px-6">
@@ -75,7 +74,7 @@ export function MenuSheet({ open, onClose, pathname, onSearch }: { open: boolean
                     return (
                       <li key={it.to} className="col-span-2">
                         <div className={cn("rounded-2xl border transition-colors", on ? "border-accent/50 bg-accent-soft/70" : "border-line bg-surface")}>
-                          <Link to={it.to} viewTransition replace={replace} onClick={onClose} aria-current={on && !kid ? "page" : undefined}
+                          <Link to={it.to} viewTransition onClick={onClose} aria-current={on && !kid ? "page" : undefined}
                             className="flex items-center gap-2.5 rounded-2xl p-2.5 text-sm font-medium text-ink -outline-offset-2 active:bg-raised">
                             {tile}
                             <span className="min-w-0 flex-1 leading-tight">{it.label}<span className="mt-0.5 block text-xs font-normal leading-snug text-muted">{it.desc}</span></span>
@@ -84,7 +83,7 @@ export function MenuSheet({ open, onClose, pathname, onSearch }: { open: boolean
                           <ul aria-label={it.label} className="grid grid-cols-2 gap-1.5 px-2.5 pb-2.5 sm:grid-cols-3">
                             {it.children.map((c) => (
                               <li key={c.to}>
-                                <Link to={c.to} viewTransition replace={replace} onClick={onClose} aria-current={kid === c.to ? "page" : undefined}
+                                <Link to={c.to} viewTransition onClick={onClose} aria-current={kid === c.to ? "page" : undefined}
                                   className={cn("flex min-h-11 items-center rounded-xl border px-3 text-[0.8125rem] font-medium transition-colors",
                                     kid === c.to ? "border-accent/60 bg-accent-soft text-ink" : "border-line bg-bg/70 text-muted active:bg-raised")}>
                                   {c.label}
@@ -98,7 +97,7 @@ export function MenuSheet({ open, onClose, pathname, onSearch }: { open: boolean
                   }
                   return (
                     <li key={it.to}>
-                      <Link to={it.to} viewTransition replace={replace} onClick={onClose} aria-current={on ? "page" : undefined}
+                      <Link to={it.to} viewTransition onClick={onClose} aria-current={on ? "page" : undefined}
                         className={cn("flex h-full items-center gap-2.5 rounded-2xl border p-2.5 text-sm font-medium transition-colors",
                           on ? "border-accent/50 bg-accent-soft/70 text-ink" : "border-line bg-surface text-ink active:bg-raised")}>
                         {tile}

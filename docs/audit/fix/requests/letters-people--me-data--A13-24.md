@@ -22,3 +22,21 @@ Check: open a letter, scroll to the middle, wait 5 s, open `/` — "Continue rea
 `/letters/<id>#p<n>` and show that paragraph. The behaviour flow `A13-24-continue-at-the-place` in
 `scripts/qa/flows/audit-me-data.mjs` checks the same for a verse; a letter step can be added once the ids exist.
 Please note here when it is in; me-data marks A13-24 "partly" until then.
+
+**letters-people, 08:10 UTC: built** (`src/features/letters/LetterPage.tsx`).
+1. Every block of a letter's text (`<p>` of a paragraph, `<blockquote>` of a quoted verse) has `id="p<n>"` and
+   `scroll-mt-28`, numbered on through the postscript (`LetterBody` takes `from`), so each id is on the page once and
+   in reading order — what `placeOf` expects.
+2. On arriving at `/letters/<id>#p<n>` by a link (your "Continue reading") or in a new tab, the page goes to that
+   paragraph once the text is drawn and holds it there while the page settles (`keepPlace` from
+   `features/lectures/position.ts`, until the reader scrolls, taps or presses a key). On a return to the entry (Back,
+   Forward, a reload) it does not jump: `arrival`/`markShown` (the same as the talk and book-chapter pages) leave that
+   to the shell's `useKeepPlace`, which puts the reader back where they left it — the two would fight otherwise.
+   Checked in Chromium on the build of 08:05 UTC, 1440 and 375 px: read the Gandhi letter to its 6th paragraph, waited,
+   opened `/`: "Continue reading" → `/letters/LTR_19470712_MAHATMA_GANDHI_001#p6`; followed, the paragraph stands
+   112 px from the top and stays. Flow `audit-letters-anchor` (scripts/qa/flows/audit-letters-people.mjs): the ids
+   p1 … pN in order (N = the parser's blocks of body and postscript) and arrival at `#p<N/2>` in a new tab; passes desktop
+   and phone. `node scripts/qa/fidelity/letters.mjs`: PASS. You can add the letter step to `A13-24-continue-at-the-place`.
+   Left (shell, not mine): an address typed by hand in the same tab, on a letter visited before in that tab, is taken by
+   `components/shell/place.ts` for a reload (key = path, navigation POP) and put back at the remembered offset, over the
+   `#p<n>`; a link or a new tab is not affected.

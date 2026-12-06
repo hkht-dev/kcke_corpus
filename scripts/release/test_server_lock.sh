@@ -99,7 +99,41 @@ t "GET /verse/BG_2_13" 200 "$(code $B/verse/BG_2_13)"
 t "pages ask not to be indexed (header)" "x-robots-tag: noindex, nofollow" "$(hdr $B/ | grep -i '^x-robots-tag')"
 t "pages may be framed only by the site and the Lovable editor" "content-security-policy: frame-ancestors 'self' https://lovable.dev https://*.lovable.dev" "$(hdr $B/verse/BG_2_13 | grep -i '^content-security-policy')"
 t "pages switch off camera, microphone and location" "permissions-policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()" "$(hdr $B/ | grep -i '^permissions-policy')"
-t "the home page names its own preview picture: the app icon, nothing else" 'og:image=/icons/icon-512.png twitter:image=/icons/icon-512.png' "$(body $B/ | grep -oE '(property|name)="(og|twitter):image" content="[^"]*"' | sed -E 's/^(property|name)="([^"]*)" content="([^"]*)"$/\2=\3/' | sort -u | tr '\n' ' ' | sed 's/ $//')"
+# What anyone reads in a page's head, and what a link preview shows when a member pastes an address — a deep link as
+# much as the home page (lovable/overlay/src/vani/public-head.ts): the name, one sentence, and the app icon as the
+# picture at an ABSOLUTE address of this site, twitter:card summary; each tag exactly once, no other og:/twitter: tag
+# (a page without its own og:image gets the hosting's screenshot injected — audit O-03). Owner's decision, 6 Dec 2026.
+# head_tags <html file> [origin] — "<tag>=<content>" for the title, description, og:* and twitter:*, sorted, one per line
+# (a tag that appears twice is listed twice); "the picture's address" is written as {origin} when it starts with [origin].
+head_tags() { node -e '
+const html=require("fs").readFileSync(process.argv[1],"utf8"), origin=process.argv[2]||"";
+const dec=(s)=>s.replace(/&quot;/g,"\"").replace(/&#x27;|&#39;/g,"\x27").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");
+const out=[];
+for (const m of html.matchAll(/<title[^>]*>([^<]*)<\/title>/gi)) out.push("title="+dec(m[1]));
+for (const m of html.matchAll(/<meta\s([^>]*?)\/?>/gi)) {
+  const a={}; for (const x of m[1].matchAll(/([a-zA-Z:-]+)="([^"]*)"/g)) a[x[1].toLowerCase()]=dec(x[2]);
+  const k=a.property??a.name; if (!k||!(k==="description"||/^(og|twitter):/.test(k))) continue;
+  let v=a.content??""; if (origin && v.startsWith(origin+"/")) v="{origin}"+v.slice(origin.length);
+  out.push(k+"="+v);
+}
+console.log(out.sort().join("\n"));' "$@"; }
+WANT_HEAD='description=A private library, by invitation.
+og:description=A private library, by invitation.
+og:image:alt=Vāṇī Atlas
+og:image={origin}/icons/icon-512.png
+og:site_name=Vāṇī Atlas
+og:title=Vāṇī Atlas
+og:type=website
+title=Vāṇī Atlas
+twitter:card=summary
+twitter:image={origin}/icons/icon-512.png'
+for p in / /verse/BG_2_13 /letters/zz-no-such-letter /zz-no-such-page; do
+  body "$B$p" > "$TMP/head.html" || true
+  t "the head of $p: the name, one sentence, the app icon at this site's address (link previews), nothing more" "$WANT_HEAD" "$(head_tags "$TMP/head.html" "$B")"
+done
+body -H 'Host: vani-atlas.example.invalid' "$B/verse/BG_2_13" > "$TMP/head.html" || true
+t "the picture's address is the one the page was asked for (not a fixed host)" "og:image=http://vani-atlas.example.invalid/icons/icon-512.png" "$(head_tags "$TMP/head.html" | grep '^og:image=')"
+t "the picture is served to anyone, without a pass" "200 image/png" "$(lcurl -o /dev/null -w '%{http_code} %{content_type}' $B/icons/icon-512.png | cut -d';' -f1)"
 t "home HTML carries no verse text" 0 "$(body $B/verse/BG_2_13 | grep -c 'dehino')"
 
 echo "--- data is refused without a pass"
@@ -120,6 +154,7 @@ t "a person who opens a data address gets a page (401, HTML)" "401 text/html" "$
 body "${NAV[@]}" $B/corpus/stage3/verses/BG/BG_2_13.json > "$TMP/refusal.html" || true
 t "the page says what to do" yes "$(grep -q 'This file belongs to a private library' "$TMP/refusal.html" && grep -q 'sign in, and follow the link again' "$TMP/refusal.html" && grep -q 'href="/"' "$TMP/refusal.html" && echo yes || echo no)"
 t "the page holds no text of the library and loads nothing" yes "$(! grep -q 'dehino' "$TMP/refusal.html" && ! grep -qi '<script\|src=' "$TMP/refusal.html" && echo yes || echo no)"
+t "the page's head is every page's head (a raw-file link pasted into a chat): the name, one sentence, the app icon" "$WANT_HEAD" "$(head_tags "$TMP/refusal.html" "$B")"
 t "the page is not cacheable" "cache-control: no-store" "$(hdr "${NAV[@]}" $B/index/manifest.json | grep -i '^cache-control')"
 t "the page's own fetches still get JSON" '{"error":"access_required"}' "$(body -H 'Sec-Fetch-Mode: cors' -H 'Accept: text/html' $B/index/manifest.json)"
 
@@ -154,6 +189,17 @@ t "30 refused attempts from one address all reach the database" 30 "$((CALLS1-CA
 t "the 31st is refused without asking the database" '503 {"ok":false,"reason":"unavailable","detail":"too_many_attempts"}' "$(code_body -X POST -H 'cf-connecting-ip: 203.0.113.7' -H 'Authorization: Bearer aaa.nobody31.zzz' $B/api/access/session)"
 t "…the database was not asked" "$CALLS1" "$(body $MOCK/__calls | json 'd.calls')"
 t "another address is not slowed down" 401 "$(code -X POST -H 'cf-connecting-ip: 203.0.113.8' -H 'Authorization: Bearer aaa.nobody32.zzz' $B/api/access/session)"
+# Only tokens the database refused count: requests that cost nothing (no sign-in token at all) never keep the approved
+# readers of a shared address from a pass. An IPv6 address counts by its /64 (one subscriber's block, inside which the
+# rest of the address can be changed at will); an IPv4 address written as IPv6 counts as that IPv4 address.
+CALLS2=$(body $MOCK/__calls | json 'd.calls')
+for i in $(seq 1 40); do code -X POST -H 'cf-connecting-ip: 203.0.113.9' -H "Authorization: Bearer junk$i" $B/api/access/session > /dev/null; done
+t "40 requests without a sign-in token from one address: refused, the database not asked" "$CALLS2" "$(body $MOCK/__calls | json 'd.calls')"
+t "…and not counted: an approved reader at that address still gets a pass" true "$(body -X POST -H 'cf-connecting-ip: 203.0.113.9' -H 'Authorization: Bearer aaa.approved.zzz' $B/api/access/session | json 'd.ok === true && /^v1\./.test(d.pass)')"
+for i in $(seq 1 30); do code -X POST -H "cf-connecting-ip: 2001:db8:1:2:$(printf '%x' "$i")::1" -H "Authorization: Bearer aaa.nobodysix$i.zzz" $B/api/access/session > /dev/null; done
+t "30 refusals from 30 addresses of one IPv6 /64: another address in it is refused without asking the database" '503 {"ok":false,"reason":"unavailable","detail":"too_many_attempts"}' "$(code_body -X POST -H 'cf-connecting-ip: 2001:0db8:0001:0002:ffff:ffff:ffff:ffff' -H 'Authorization: Bearer aaa.nobodysix31.zzz' $B/api/access/session)"
+t "…the next /64 is not slowed down" 401 "$(code -X POST -H 'cf-connecting-ip: 2001:db8:1:3::1' -H 'Authorization: Bearer aaa.nobodysix32.zzz' $B/api/access/session)"
+t "an IPv4 address written as IPv6 counts as that address (::ffff:203.0.113.7 is over its limit)" '503 {"ok":false,"reason":"unavailable","detail":"too_many_attempts"}' "$(code_body -X POST -H 'cf-connecting-ip: ::ffff:203.0.113.7' -H 'Authorization: Bearer aaa.nobody33.zzz' $B/api/access/session)"
 
 echo "--- data with a pass"
 for p in /index/manifest.json /corpus/stage3/verses/BG/BG_2_13.json /kg/manifest.json /pagefind/pagefind-entry.json /corpus/stage4/kg_extracted_v8/BG_2_13_kg_v8_claude.json; do
@@ -276,6 +322,22 @@ if [ -z "$OUT" ]; then skip "with BASE: needs the .output folder to start the bu
   t "off switch: the health check says so (verify_live.sh and /admin/access show it)" '{"ok":true,"enforced":false,"ready":true,"valid":false}' "$(body $B/api/access/session)"
   variant "all three settings (the normal case)" "$U" "$K" "$S"
   t "all three settings: on and ready" '{"ok":true,"enforced":true,"ready":true,"valid":false}' "$(body $B/api/access/session)"
+fi
+
+echo "--- the signing secret: VANI_ACCESS_SECRET (at least 32 characters) replaces the derived key; a shorter one is not used, and the log says so"
+if [ -z "$OUT" ]; then skip "with BASE: needs the .output folder to start the bundle again" 6; else
+  # craft <signing secret with its prefix> — a pass for the approved reader, valid for ten minutes, made here by a second
+  # implementation of the documented format (key = HMAC-SHA256(secret, label); "dedicated:" or "derived:" + the value)
+  craft() { SECRET="$1" node -e 'const c=require("crypto");const key=c.createHmac("sha256",process.env.SECRET).update("vani-atlas/access-pass/v1").digest();const body=`v1.11111111-1111-4111-8111-111111111111.${Math.floor(Date.now()/1000)+600}`;console.log(body+"."+c.createHmac("sha256",key).update(body).digest("base64url"));'; }
+  DEDICATED="test-dedicated-signing-secret-0123456789abcdef"   # TEST VALUE ONLY — made up, 46 characters
+  variant "a dedicated signing secret" "$U" "$K" "$S" "VANI_ACCESS_SECRET=$DEDICATED"
+  t "a pass signed with the dedicated secret opens the data" 200 "$(code -H "X-Vani-Pass: $(craft "dedicated:$DEDICATED")" $B/index/manifest.json)"
+  t "…a pass signed with the key derived from the service-role key does not (setting the secret signs everyone out)" 401 "$(code -H "X-Vani-Pass: $(craft "derived:$TEST_SERVICE_KEY")" $B/index/manifest.json)"
+  t "…and a pass the server hands out now works" 200 "$(code -H "X-Vani-Pass: $(open_pass)" $B/index/manifest.json)"
+  variant "a signing secret shorter than 32 characters" "$U" "$K" "$S" "VANI_ACCESS_SECRET=too-short-secret"
+  t "a short secret is not used: passes are signed with the derived key" 200 "$(code -H "X-Vani-Pass: $(craft "derived:$TEST_SERVICE_KEY")" $B/index/manifest.json)"
+  t "…the server log says so" yes "$(grep -q 'VANI_ACCESS_SECRET is shorter than 32 characters and is NOT used' "$VLOG" && echo yes || echo no)"
+  t "…once per server instance, and never the value itself" "1 0" "$(grep -c 'VANI_ACCESS_SECRET is shorter' "$VLOG" || true) $(grep -c 'too-short-secret' "$VLOG" || true)"
 fi
 
 echo "--- the data source: what a visitor without a pass can make the server fetch, and a source that refuses"

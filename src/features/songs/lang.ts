@@ -44,3 +44,7 @@ export function lyricLang(lines: string[]): LyricLang | undefined {
   if (hi >= 2) return "hi-Latn";
   return "sa-Latn";
 }
+
+/** The language of a song's own lyric, all its stanzas together (a short stanza alone holds too little to tell). */
+export const songLang = (stanzas: { lyric: { kind: string; parts: string[] }[] }[]): LyricLang | undefined =>
+  lyricLang(stanzas.flatMap((s) => s.lyric.filter((l) => l.kind === "line" || l.kind === "refrain").flatMap((l) => l.parts)));

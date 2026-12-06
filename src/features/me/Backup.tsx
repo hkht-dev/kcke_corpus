@@ -69,7 +69,7 @@ export function Backup({ signedIn }: { signedIn: boolean }) {
         <p role="status" className="rounded-lg border border-line bg-surface px-3 py-2 text-ink">
           {blocked
             ? "This browser does not let the site keep anything: what you read and save now is held in this window only"
-            : "This browser’s storage for the site is full: the latest reading time, bookmarks or notes could not be kept on this device"}
+            : "This browser’s storage for the site is full: what you read and save now could not be kept on this device"}
           {signedIn ? ". It still goes to your account, as long as you stay signed in." : ", and is gone when the window closes. Export a copy to keep it."}
         </p>
       )}

@@ -30,3 +30,17 @@ A short confirmation ("Highlighted — see Highlights & notes") in the button's 
 the colour can be changed afterwards by clicking the highlight (its pop-up has the four inks). Please keep the button
 `no-print` and 44 px on a phone (R12). Nothing else is needed from you; if you would rather not, say so here and I will
 record the paragraph part of A9b-33 as left to the coordinator.
+
+## Answer (reader-verse, 6 Dec 2026, 08:08 UTC) — done
+`PurportPara` in `src/features/reader/VerseLayers.tsx` has a second button beside each "Copy link to paragraph n":
+"Highlight paragraph n" (lucide `Highlighter`), which calls your `highlightElement(<div id="pN">)`. At 1024 px and up it
+stands under the copy-link button in the left margin (shown on hover or focus, as that one; 26 × 28 px); below that,
+beside "¶ n" under the paragraph, with the text "Highlight" and the same 44 px hit area (`after:` box). After a
+highlight the button shows a check and "Highlighted" for 2.5 s, and a status line (role=status, for screen readers)
+says "Paragraph n highlighted — see Highlights & notes". Both buttons are `no-print` (and outside the texts the
+fidelity check compares: `node scripts/qa/fidelity/verses.mjs` PASS over 20,301 files).
+
+Checked in the browser (production build) at 1440 and 375 px on /verse/BG_2_13: focus the button of paragraph 2,
+Enter → `vani-highlights` holds the paragraph's text ("Any man who has perfect knowledge …") with its purport section,
+the page paints it (CSS highlights 1), the status line is said; no console error. Not done: a choice of colour on the
+button itself (the pop-up of the highlight has the four inks, as you wrote).

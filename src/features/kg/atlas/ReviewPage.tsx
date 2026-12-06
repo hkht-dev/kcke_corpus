@@ -360,7 +360,7 @@ function CriticalList({ file, total }: { file: string; total: number }) {
                 {[[null, all.length] as [KgKind | null, number], ...byKind].map(([k, n]) => (
                   <button key={k ?? "all"} type="button" aria-pressed={kind === k} onClick={() => { setKind(k); setShown(CRITICAL_PAGE); }}
                     className={cn("rounded-full border px-3 py-1 text-xs max-sm:min-h-11", kind === k ? "border-accent bg-accent-soft text-ink" : "border-line text-muted hover:border-accent")}>
-                    {k ? KIND[k].many : "All"} <span className="tabular-nums text-faint">{nf(n)}</span>
+                    {k ? KIND[k].many : "All"} <span className={cn("tabular-nums", kind !== k && "text-faint")}>{nf(n)}</span>
                   </button>
                 ))}
               </div>

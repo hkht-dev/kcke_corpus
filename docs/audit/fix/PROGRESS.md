@@ -1,18 +1,18 @@
 # Audit build — progress
 
-Written by `scripts/audit/progress.py` at 2026-12-06 07:35 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
+Written by `scripts/audit/progress.py` at 2026-12-06 08:11 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
 
-**730 findings: 428 fixed, 89 partly, 22 need the owner, 13 upstream, 36 deferred, 0 left as they are, 0 not reproduced, 142 open (499 closed, 68 %).**
+**730 findings: 539 fixed, 104 partly, 25 need the owner, 13 upstream, 47 deferred, 0 left as they are, 0 not reproduced, 2 open (624 closed, 85 %).**
 
 ## By severity
 
 | Severity | All | fixed | partly | not-reproduced | wontfix | needs-owner | upstream | deferred | open |
 |---|---|---|---|---|---|---|---|---|---|
-| critical | 6 | 1 | 0 | 0 | 0 | 1 | 2 | 0 | 2 |
-| high | 19 | 14 | 1 | 0 | 0 | 0 | 3 | 0 | 1 |
-| medium | 243 | 154 | 31 | 0 | 0 | 7 | 3 | 2 | 46 |
-| low | 318 | 213 | 26 | 0 | 0 | 7 | 4 | 8 | 60 |
-| upgrade ideas | 144 | 46 | 31 | 0 | 0 | 7 | 1 | 26 | 33 |
+| critical | 6 | 3 | 0 | 0 | 0 | 1 | 2 | 0 | 0 |
+| high | 19 | 15 | 1 | 0 | 0 | 0 | 3 | 0 | 0 |
+| medium | 243 | 189 | 38 | 0 | 0 | 8 | 3 | 4 | 1 |
+| low | 318 | 267 | 30 | 0 | 0 | 9 | 4 | 8 | 0 |
+| upgrade ideas | 144 | 65 | 35 | 0 | 0 | 7 | 1 | 35 | 1 |
 
 ## By package
 
@@ -20,72 +20,83 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 
 | Package | All | fixed | partly | not-reproduced | wontfix | needs-owner | upstream | deferred | open | Builder |
 |---|---|---|---|---|---|---|---|---|---|---|
-| talks-text | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 05:52 |
-| talks-ui | 19 | 17 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | at work since 06 Dec 05:52 |
-| letters-people | 14 | 11 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
-| reader-verse | 25 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | at work since 06 Dec 05:52 |
-| reader-books | 8 | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
+| talks-text | 6 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:45 |
+| talks-ui | 19 | 18 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 08:02 |
+| letters-people | 14 | 13 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
+| reader-verse | 25 | 19 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
+| reader-books | 8 | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:59 |
 | language | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:26 |
-| timeplace-days | 25 | 20 | 3 | 0 | 0 | 0 | 0 | 2 | 0 | handed back 06 Dec 07:18 |
-| timeplace-places | 12 | 10 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
-| home-journeys-network | 20 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 11 | at work since 06 Dec 05:52 |
-| search | 28 | 14 | 4 | 0 | 0 | 0 | 0 | 0 | 10 | at work since 06 Dec 05:52 |
-| palette | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 05:52 |
-| sem | 14 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | at work since 06 Dec 05:52 |
-| explore | 22 | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
+| timeplace-days | 25 | 20 | 3 | 0 | 0 | 0 | 0 | 2 | 0 | at work since 06 Dec 07:46 |
+| timeplace-places | 12 | 11 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 08:07 |
+| home-journeys-network | 20 | 17 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 08:06 |
+| search | 28 | 23 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
+| palette | 6 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 08:05 |
+| sem | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:59 |
+| explore | 22 | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 08:11 |
 | kg-panel | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
-| kg-atlas | 25 | 21 | 3 | 0 | 0 | 1 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
-| kg-catalogs | 12 | 11 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:52 |
-| kg-generator | 27 | 8 | 11 | 0 | 0 | 1 | 1 | 6 | 0 | at work since 06 Dec 05:52 |
+| kg-atlas | 25 | 24 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | handed back 06 Dec 07:56 |
+| kg-catalogs | 12 | 11 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:41 |
+| kg-generator | 27 | 8 | 11 | 0 | 0 | 1 | 1 | 6 | 0 | handed back 06 Dec 07:48 |
 | index-a | 15 | 7 | 4 | 0 | 0 | 0 | 2 | 2 | 0 | handed back 06 Dec 07:25 |
 | index-b | 30 | 10 | 6 | 0 | 0 | 2 | 2 | 10 | 0 | at work since 06 Dec 07:29 |
-| songs | 31 | 26 | 3 | 0 | 0 | 1 | 0 | 1 | 0 | at work since 06 Dec 05:52 |
-| me-page | 17 | 15 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | at work since 06 Dec 05:53 |
-| me-data | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | at work since 06 Dec 05:53 |
-| gate-client | 31 | 25 | 1 | 0 | 0 | 3 | 0 | 0 | 2 | at work since 06 Dec 05:53 |
-| lock-server | 26 | 4 | 6 | 0 | 0 | 10 | 0 | 6 | 0 | handed back 06 Dec 07:26 |
-| highlights | 17 | 15 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:53 |
+| songs | 31 | 28 | 1 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 07:53 |
+| me-page | 17 | 15 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | handed back 06 Dec 08:01 |
+| me-data | 18 | 14 | 2 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 07:53 |
+| gate-client | 31 | 27 | 1 | 0 | 0 | 3 | 0 | 0 | 0 | at work since 06 Dec 05:53 |
+| lock-server | 26 | 4 | 6 | 0 | 0 | 10 | 0 | 6 | 0 | at work since 06 Dec 07:50 |
+| highlights | 17 | 16 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 05:53 |
 | pipeline | 24 | 16 | 5 | 0 | 0 | 0 | 2 | 1 | 0 | handed back 06 Dec 07:26 |
 | provenance | 21 | 18 | 0 | 0 | 0 | 2 | 0 | 1 | 0 | at work since 06 Dec 05:53 |
-| shell-header | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | at work since 06 Dec 05:53 |
+| shell-header | 24 | 19 | 3 | 0 | 0 | 0 | 0 | 2 | 0 | at work since 06 Dec 05:53 |
 | shell-features | 22 | 20 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | at work since 06 Dec 05:53 |
-| design-css | 16 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 12 | at work since 06 Dec 05:53 |
-| design-ui | 17 | 5 | 3 | 0 | 0 | 0 | 0 | 0 | 9 | at work since 06 Dec 05:53 |
-| shared-text | 16 | 3 | 2 | 0 | 0 | 0 | 1 | 0 | 10 | at work since 06 Dec 05:53 |
-| shared-build | 16 | 9 | 4 | 0 | 0 | 1 | 2 | 0 | 0 | at work since 06 Dec 05:53 |
-| qa-smoke | 16 | 11 | 3 | 0 | 0 | 0 | 0 | 1 | 1 | at work since 06 Dec 05:53 |
-| qa-flows | 13 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | at work since 06 Dec 05:53 |
-| release-ops | 19 | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 1 | at work since 06 Dec 05:53 |
+| design-css | 16 | 8 | 6 | 0 | 0 | 0 | 0 | 0 | 2 | at work since 06 Dec 05:53 |
+| design-ui | 17 | 6 | 8 | 0 | 0 | 0 | 0 | 3 | 0 | handed back 06 Dec 08:01 |
+| shared-text | 16 | 9 | 0 | 0 | 0 | 1 | 2 | 4 | 0 | at work since 06 Dec 05:53 |
+| shared-build | 16 | 9 | 5 | 0 | 0 | 1 | 1 | 0 | 0 | handed back 06 Dec 07:54 |
+| qa-smoke | 16 | 12 | 3 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 07:54 |
+| qa-flows | 13 | 11 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:54 |
+| release-ops | 19 | 12 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:53 |
 | sync | 12 | 7 | 4 | 0 | 0 | 0 | 0 | 1 | 0 | at work since 06 Dec 05:53 |
-| docs-records | 41 | 35 | 3 | 0 | 0 | 0 | 0 | 1 | 2 | at work since 06 Dec 05:53 |
-| docs-guides | 9 | 6 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | at work since 06 Dec 05:53 |
-| upstream | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | handed back 06 Dec 06:38 |
+| docs-records | 41 | 36 | 3 | 0 | 0 | 1 | 0 | 1 | 0 | at work since 06 Dec 07:55 |
+| docs-guides | 9 | 6 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | handed back 06 Dec 07:54 |
+| upstream | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | at work since 06 Dec 08:10 |
 | fidelity | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 06:37 |
+| ask | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 08:05 |
+| plans | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | at work since 06 Dec 08:05 |
 
 ## What the builders left for the coordinator
 
-- **talks-text** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
-- **talks-ui** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
+- **talks-text** — 5 fixed (A12-01, A12-05, A12-08, A2a-20, A12-17), 1 partly (A9b-19: lang on song lyrics and Devanagari in search excerpts); scripts/qa/fidelity/talks.mjs passes on all 3,854 talks; 45,482 references link
+- **talks-ui** — 18 fixed, 1 deferred (A9c-13: talks-text + talks-ui together); /qa?place=, question switch carries talk; kg-catalogs' AskedPage small edit; A10b-02 menu label: coordinator's decision 'Talks & Letters' (HANDOFF §6 list item 7)
 - **letters-people** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
 - **reader-verse** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
-- **reader-books** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
+- **reader-books** — 6 fixed, 2 partly (A1a-22 waits on reader-verse; A10c-03: 18 books, 402 sections — HANDOFF/tracker wording); all 8 requests answered, also design-ui's A9d-11/A9d-06 (Stat tiles on /read, .label verse labels); prose fidelity 0 differences; flows 13/13, smoke 28/28
 - **language** — all 10 fixed (A1b-04, A1b-10, A1b-12, A1b-15, A1b-23 + x1–x5); dictionary/slokas pages 18/18, flows 12/12 desktop 9/9 phone; notes: ui.tsx breadcrumb 20 px on phones (A4b-01 owner), provenance OpenData row for dict/w
 - **timeplace-days** — 20 fixed, 3 partly (A3b-18, A3b-28, A3b-31), 2 deferred (A9c-08, A3a-24); 7 new flows pass; foreign edits: src/lib/store.ts, Globe3D.tsx, PlacePage.tsx, flows/timeplace.mjs; request to index-a A9c-08; owner decision A3b-31
-- **timeplace-places** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
-- **home-journeys-network** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
+- **timeplace-places** — 11 fixed, 1 partly (A3b-30, waits home-journeys-network ?at=); /globe now loads committed vendor/globe-gl.js (scripts/vendor/globe_gl.mjs --check in release); phone flows 12/12, desktop 13/13 after keyboard fix
+- **home-journeys-network** — 17 fixed, 2 partly (A3b-29, A9a-33), 1 deferred (A10a-23); release notes: home 'Talks' figure 3,705 recordings; 'Surprise me' opens chapters and songs; verse of the day from all 2,313 cited verses; journey pages link to their subject; person pages list the people most often in the same talks; foreign: nav.ts, discover.mjs, PersonPage.tsx, WhatsNew.tsx, About.tsx, Globe3D.tsx; ?at= on journey pages not built (timeplace-places second run builds it)
 - **search** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
-- **palette** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
-- **sem** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
-- **explore** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
+- **palette** — 5 fixed, 1 partly (A1b-28: rest in build_search.mjs — after the search build ⌘K 'dharmaksetre' reads the song's first line); palette-x1..x7 fixed; flows audit-palette.mjs (desktop 9/9, phone 10/10); foreign: runShortcut in shell/Shortcuts.tsx (notice to shell-features)
+- **sem** — 14 fixed (A4b-20…A4b-38, A10b-01/-11, A9d-09, A2a-27, A2b-39, A4b-35); also A2a-05, A13-13, A9d-01, A13-25 for others; the map /meaning/map, rail files (one request per page), ?hl= arrival on the passage, 'No close passage'; U4 meaning part deferred (sem--search--U4.md); data: run sem after index, then validate_sem.py --current, flows audit-sem-* and 6.4-meaning
+- **explore** — all 22 fixed (0 partly); flows audit-explore 12/12 desktop, 11/11 phone; page test /explore 32/32; design-ui A9d-11/06 and design-css A9b-16 done in explore's files (A9b-16's status line still lists /explore/trends as left: now 0); GlobePage small caps left to timeplace-places (its second run)
 - **kg-panel** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
-- **kg-atlas** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
-- **kg-catalogs** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
-- **kg-generator** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
+- **kg-atlas** — 24 fixed, 1 needs-owner (A10e-02); concept pages: verbatim statements as quotations with their place, others as Summary with Rests on; after public/kg is regenerated: open a concept page and /knowledge/review; foreign: nav.ts, CalendarHeatmap.tsx, VerseHub.tsx, catalogs/Explorer.tsx, CommandPalette.tsx
+- **kg-catalogs** — 11 fixed, 1 partly (A9b-22, waits kg-panel); 11 routes 0 axe failures at 1440/375; after the kg real run: py/asked_cols.py --check public/kg (0) and py/cat_index2.py --check public/kg in its scratch
+- **kg-generator** — 8 fixed, 11 partly, 1 needs-owner, 1 upstream, 6 deferred; U2-step1 fixed (data side); no real run — full scratch build passes (0 of 8,685 kg/asked person links broken); public/kg 241 → 396 MiB; owner: concept merges A5a-28, stage 8 review record A10e-02
 - **index-a** — 7 fixed, 4 partly, 2 upstream (A10e-01, A5a-34), 2 deferred (A10e-17, A10c-24); real index run 06:58; build_index.py since holds reader-verse A1a-05/A10b-29 (scratch-checked, no real run): index+graph stale; A9c-08 not taken; owner: rights decision A10e-17
 - **index-b** — 30 marked (10 fixed, 6 partly, 10 deferred, 2 upstream, 2 needs-owner); its generator changes are in public/index (index-a's real run 06:58); generator fixes held back for the next index run are listed in its hand-back; after the last index run kg, sem and the search index must be rebuilt
-- **songs** — stopped 05:36 UTC by the model usage limit (Fable, weekly) in the middle of its work; continued on Opus 5.5
+- **songs** — 28 fixed, 1 partly (A9a-06, kg-atlas request), 1 needs-owner (A7a-17), 1 deferred (A7a-30); fidelity songs pass; audit-songs flows 8/8 desktop 7/7 phone; foreign: VersePage.tsx, LecturePage.tsx
+- **me-page** — 15 fixed, 2 deferred (A7b-39 /me/year plan, A9a-30 offline plan); flows audit-me (11; A15-05 needs --signin at release); if the hosting's visitor statistics are turned off, drop 'The hosting' bullet in MePage.tsx
+- **me-data** — 14 fixed, 2 partly (A7b-08, A13-24), 1 needs-owner (A7b-03), 1 deferred (A7b-09); My Atlas flows 27/27
 - **lock-server** — 4 fixed, 6 partly, 10 needs-owner, 6 deferred; server lock fails closed (A8a-01); server suite 162/162, browser lock suite to run at release; owner steps docs/OWNER_STEPS_LOCK_SERVER.md
 - **pipeline** — 16 fixed, 5 partly, 2 upstream (A8b-02, A10e-07), 1 deferred (A6b-17); coverage re-run via build_all: 0 changed; tracker 15.2 correction; owner A8b-02/A8b-01
+- **design-ui** — 6 fixed, 8 partly (rest in other packages' files, requested), 3 deferred; ui.tsx without framer-motion, sheets/dialogs close on Back (also AdminAccessPage's dialog — lock suites at release); recheck CLS and overlay animations on the release copy
+- **shared-build** — 9 fixed, 4 partly, 2 upstream, 1 needs-owner; sw.js: check at release — no vani-* cache after sign-out, signed-out /kg or /pagefind gets 401 not a kept copy; owner: A15-01, decision 7, A9c-21
+- **qa-smoke** — 12 fixed, 3 partly (A11-14, A15-06, A9b-30), 1 deferred (A12-16); U14 fixed; page test 90 route patterns, 129 addresses; after the build: rebuild baselines, EXTRA_CHECKS on, noUnusedLocals, axe-core decision
+- **qa-flows** — 11 fixed, 2 partly (A11-11, A11-24); stricter flows: console errors and 4xx/5xx fail a flow (FLOWS_CONSOLE=note); 6.1-search FLAKY until search fixes A11-10
+- **release-ops** — 13 fixed, 9 partly; release.sh: data check (build_all --check) stops a stale release; tests and lock suites of the released commit; verify_live checks lock-server's headers; way back to release 14 rehearsed
+- **docs-records** — 37 fixed, 3 partly, 1 deferred (A10d-29), 1 needs-owner (A8b-16); all 9 requests answered; to coordinator: sync due (44 letter extractions upstream at 04:43), HANDOFF §5/§6 corrections A10d-14, A10d-15, A10e-13
+- **docs-guides** — 16 fixed, 2 partly (A4b-13, A6b-16), 1 needs-owner (A8b-08); guides read against code and data
 - **upstream** — done: docs/UPSTREAM_REPORT.md (exact file lists; no personal data), scripts/overrides/source_errata.json (92 files, 61 reader notes) and its checker; run once more at the end to fold in later 'upstream' marks and the 4 source faults the fidelity checks list
 - **fidelity** — U16 partly: four source-fidelity checks in scripts/qa/fidelity/ (verses, prose pass; letters fail — 680 'P.S.' labels run into the next word, request to letters-people; songs fail — 1 stanza, request to songs); release-ops to run them as a release stage; 4 source faults for docs/UPSTREAM_REPORT.md
 
@@ -94,8 +105,8 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | Id | Severity | Package | Status | Title / what was done |
 |---|---|---|---|---|
 | A8b-01 | critical | lock-server | needs-owner | Owner decision 1 — only the owner can do it. WHAT THE OWNER DOES, in this order (also in docs/OWNER_STEPS_LOCK_SERVER.md, section 1): (1) GitHub → Settings → Developer settings → Fine-grained personal access token: resource owner hkht-dev, repository access ONLY hkht-dev/kcke_corpus, permission Cont |
-| A12-01 | critical | talks-text | open | Talk pages leave out 1,158,346 words (8.8 %) of the transcripts: 2,515 of 3,854 talks are shown incomplete because the page prints speaker_turns, which in the stage 3 files hold less than the segment text |
-| A12-05 | critical | talks-text | open | Talks: words of other speakers are printed under "Śrīla Prabhupāda" (77 to 94 talks and about 23,000 to 25,600 words, by two independent counts) and his own words under names that are not persons ("Tapasya", "Always", "Frog" …; 72 to 86 talks, about 12,600 to 17,200 words) |
+| A12-01 | critical | talks-text | fixed | The talk page is built from segments[].text and the transcript's own speaker marks (parseTalk in lib.ts); speaker_turns is no longer read. Words without a mark are shown (without a name) instead of dropped, also on the compare page; a part that opens without a mark continues the speaker of the part  |
+| A12-05 | critical | talks-text | fixed | Who speaks is read from the transcript's own marks: a mark holds until the next one (also across parts); a crowd's mark holds for its paragraph; reading words and sentence openings ('Tapasya:', 'Always:', 'Frog:') are never speakers; the heading of a Hindi rendering starts anew; 5 places read by han |
 | A7b-01 | critical | highlights | fixed | Every highlight now knows what its words are: kind text (a passage of the source) or kg (AI-extracted study notes: on /knowledge or /stage4 pages, or a selection touching [data-kg-panel]/[data-kg]; older entries are marked when read back or when found in the box). Study notes: the toolbar says 'AI s |
 | A10e-01 | critical | index-a | upstream | The source files are wrong: 18 prose units are filed P0A (Śrīla Prabhupāda's own words) though somebody else wrote them — the ten of the finding and eight more found by reading all 402 units (14,683 words): KRSNA_WORDS_FROM_APPLE (George Harrison, A1); SSR_DEDICATION (the editors), SSR_FOREWORD (Mic |
 | A8b-02 | critical | pipeline | upstream | The source still holds the addresses: 378 of the 50,933 stage 4 files carry the e-mail address of the person who supplied the input file (2 distinct addresses), always and only in source_record.input_file_trace.input_file_supplied_by (letters 18, prose 30, verses 31, talks 299; list them with: rg -l |
@@ -117,7 +128,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | A1b-03 | high | index-a | fixed | The dictionary now counts every verse of a word instead of the first 60: each entry carries its verses per book (b), the times it is given (u) and its number of renderings (mn); the 60 verses listed are chosen across the books; a word with more than 60 verses names its own file (f → dict/w/<f>.json, |
 | A3b-03 | high | home-journeys-network | fixed | Every path now holds a recording once. definitions.ts: a talk stop that is the second file of a recording (dupOf) is left out wherever the first file is on the same path (oncePerRecording: the rule of the day and person pages); it stays only where the first file is filed under another kind or series |
 | A10c-02 | high | provenance | fixed | Every figure on /about, /whats-new, /source and /open-data is drawn from the data through <Fig> (data-fig + data-value; dates, times and commits data-fig-text; names data-id). Letters now as the letters page counts them: 6,582 letters to 1,807 people from 87 places (people.json / places.json, letter |
-| A1b-02 | high | reader-verse | open | Verse share card: the text is not fitted to the card - the attribution line is pushed out of the image: clipped for 6 of 18 sampled verses at the default settings (12 of 18 in the square shape), gone on long verses |
+| A1b-02 | high | reader-verse | fixed | The share card is fitted to its text after layout, never guessed: the type starts at its largest and shrinks until everything stands inside the frame; where even the smallest readable type is too large, the script and then the transliteration are left out (the panel says so), and a translation still |
 
 ## Roadmap items and other work recorded
 
@@ -135,6 +146,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | U2-step1-panel | kg-panel | fixed | Built in the knowledge panel and the knowledge view: each statement (key point, instruction, process, analogy, view answered, story) that rests on a passage of the source has a toggle 'In the text' (aria-expanded, 44 px on phones) that opens, under the AI summary (plain face, unchanged), the passage |
 | U2-steps-2-3 | coordinator | needs-owner | Roadmap U2 steps 2 and 3 (show the reviewers' decisions that exist upstream; a reviewers' queue). Step 1 (item ids and the source sentence in the digest, opened from the panel) is in this build (kg-generator, kg-panel). Step 2 needs the source team to publish its decision ledger (227 decisions, 216  |
 | U3 | coordinator | deferred | Roadmap U3 (an ask box that answers only with passages of the texts, never with generated sentences). For the wave after the findings: it rests on the corrected talk text (A12-01, talks-text), the one search for words and meaning (U4, search) and the source sentences in the digest (U2 step 1, kg-gen |
+| U4 | search | partly | Built on the search page: one box with the switch 'Exact words · Both · Close in meaning' (?mode=both/meaning); 'Both' merges the word list and the meaning list (reciprocal rank, k = 60, the first 30 of each) and each row says why it is there; the input is folded (diacritics, Devanagari as IAST, eve |
 | U5 | coordinator | deferred | Roadmap U5 (what the app must be ready for when the source pipeline moves on). The four rows that need nothing from upstream are findings of this build: replaced ids said plainly instead of a silent miss (A10e-04, sync), a list of known folders that stops the sync on an unknown one (A10e-05 kg-gener |
 | U6 | coordinator | deferred | Roadmap U6 (songs in the knowledge layer). What needs no upstream data is with the songs and reader-verse builders as findings of this build: the talks in which Śrīla Prabhupāda explains a song joined to their songs (A7a-26), from a verse to the songs that sing it (A7a-28), search inside the lyrics  |
 | U7 | coordinator | needs-owner | Roadmap U7 (audio). 3,842 of the 3,854 talk files name a recording, but no recording is in the source and nothing may be linked from another site: the owner settles where the recordings come from and under which permission, and where 40 to 100 GB are kept (U1 step 2). Prepared in this build: a recor |
@@ -156,10 +168,18 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | language-x3 | language | fixed | Page side of A1b-03 (index-a's finding): the word page and the dictionary read the new dictionary contract that src/lib/types.ts declares (DictEntry b, u, mn, f; DictWordFile), so that their figures stay exact when index-a's generator lands, and say honestly what they are based on until then. With b |
 | language-x4 | language | fixed | A word typed or addressed exactly now finds exactly that word. (1) In the dictionary box, of the words that match once diacritics, hyphens and spaces are dropped, the word typed exactly now comes first, then the same letters in another case, then the same letters with other punctuation: 'nṝṇām' list |
 | language-x5 | language | fixed | Page side of A1b-19 (search's idea, request answered): an everyday spelling finds the word or the line as the texts spell it, with search's looseKey (src/features/search/deva.ts) on both sides. Dictionary box: when nothing under the letter is written as typed, the list compares the forgiving keys —  |
+| palette-x1 | palette | fixed | Single journeys in ⌘K (request palette--timeplace-places--A3b-17): listed by title (blurb as the second line, to.journey) when the typed text asks for them — a word beginning with 'journ' ('journey london', 'journeys 1976', 'journey sb 1.2.6') — and then for any text in that visit; 'Working out the  |
+| palette-x2 | palette | fixed | 'In the texts' finds and counts as the search page does (request palette--search--A4a-07): searchWords (the texts' spelling too: Krishna → krsna), one row and one count per talk (bestOfEachKind, resultCount), records the table does not know left out, and the time lens applied (the heading then says  |
+| palette-x3 | palette | fixed | References the parser (features/search/refparse) leaves out are read by the palette: a canto or a līlā as a whole ('sb 10', 'canto 10', 'srimad bhagavatam canto 3', 'cc madhya', 'madhya lila', 'antya-lila') → its tab of the book's contents (/read/SB?g=SB_10, only cantos the index holds: 'sb 11' give |
+| palette-x4 | palette | fixed | Less work per keystroke and per first ⌘K: name matching keeps a cache of word keys and tests a cheap substring before ranking (2–5× less work over people, places, books, songs and concepts; the pre-test proved to drop no match), and the concept list (1.16 MB) is fetched only for a word of three lett |
+| palette-x5 | palette | fixed | Text hits show the excerpt as the index holds it, as the search page does. The first builder's clean-up of excerpts (for '[[target/label]]' markup) is out: the markup is now removed where the index is built (search, A4a-31), and the clean-up also took out bracketed words that belong to the transcrip |
+| palette-x6 | palette | fixed | Words a reader uses for pages and commands that led nowhere or to the wrong place: 'notes' / 'my notes' lead to Highlights & notes; the Access row (administrators only, as in the menu) takes its address from to.admin(); 'normal size' / 'reset font size' list the command 'Reading text at its normal s |
+| palette-x7 | palette | fixed | Enter on the selected row is answered from the rows' own record before cmdk: each row registers its action as it renders, and the palette's key handler runs the action of the row marked selected (not while an input method is composing). cmdk attaches a row's select listener in an effect, so on a bus |
 
 ## Needs the owner
 
 - **A8b-08** (medium) — Only the owner can decide the policy. Written: docs/LETTERS_AND_PEOPLE.md, a draft marked 'nothing decided' with the facts checked against the data and code (6,582 letters, 2,316 people; every letter marked very_high / requires_context_check / requires_senior_review by the source and only the first shown, in one line on the letter page; plain word counts with their exact word lists; former legal n
+- **A8b-16** (low) — Rests on the owner's decision 1 (make hkht-dev/kcke_corpus private again + GITHUB_DATA_TOKEN): HANDOFF §8 item 1 and the tracker's decision 1 now say that this would also hide the working details the public repository shows. Not changed here, on purpose: the Lovable project id stays in HANDOFF §2/§4.2 (a new session needs it to publish; it is an identifier, not a secret; the editor address opens o
 - **A8b-07** (medium) — Done here: a privacy statement on the sign-in page and on the waiting screens ('What is kept about you', closed by default, naming nothing inside). The owner must give what only the owner can: who runs the site (a name or group) and one contact address to publish, and decide whether conditions of use are wanted. With those, one more bullet goes into PrivacyNote (src/features/me/Landing.tsx) and pu
 - **A8b-27** (low) — A public 'Privacy and conditions' page, self-service removal, a retention rule and a policy for people named in the letters are decisions for the owner (and the page must not describe the inside). Meanwhile the sign-in page says plainly: 'Nothing is deleted automatically. To have your account and its history removed, ask the person who invited you.'
 - **A14-22** (low) — Needs a database change only the owner can apply: docs/audit/fix/owner/gate-client--A14-22.sql adds user_access.message (≤200 characters), set_my_access_message() (once, only while waiting) and the column in admin_list_users(); the app works the same before and after. Once applied, the waiting screen gets a one-line field and the Requests tab shows the line (gate-client, about an hour). Meanwhile 
@@ -177,9 +197,11 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 - **O-04** (low) — Part done: /pagefind/pagefind-ui.js, pagefind-ui.css, pagefind-highlight.js, pagefind-modular-ui.js and any other name under /pagefind now answer 401 without a pass (A8a-03); only pagefind.js and pagefind-worker.js stay public, as the page loads them with import() and new Worker(). LEFT for the owner (docs/OWNER_STEPS_LOCK_SERVER.md section 6): /package.json, /package-lock.json and /nitro.json are
 - **A15-15** (low) — Reproduced on a local build of the current overlay under the harness: /verse/%E0%A4%A and /letters/%ZZ -> 400 application/json {"error":true,"status":400,"message":"Bad Request"}; /verse/BG_2_13 and /no-such-page -> 200 the application. The 400 is produced before any route of the overlay runs, and the place to catch it is the Lovable project's own src/server.ts, a file Lovable generates (not in lo
 - **A10e-20** (medium) — Owner decision 10 (the data host), with decision 1 first. What is already prepared: the data proxy can read the site layout from any static host - DATA_ORIGIN (index/, corpus/stage3/, kg/, pagefind/) and DATA_ORIGIN_STAGE4 (data/stage4/) - behind the same pass, tested by the server suite's data-source group (nothing reaches the source without a pass; breaker per source). A move to an object store 
+- **A7b-03** (medium) — Songs and knowledge-layer pages have their own sections (Songs, Knowledge); a song counts as read after ten seconds (progress set 'songs'), comes back under Recently read and in Continue reading. The account takes the two sections only once the owner applies docs/owner/0005_lock_rules.sql section 3 (prepared by lock-server): until then that time waits on the device (heldDays) and is offered again 
 - **A10e-16** (medium) — Not built, and nothing here writes a review record: the provenance pages only show the upstream files. A reviewer's tool needs, from the owner: (1) agreement with the source team on one shape — (a) the library as a reading surface for their review queue, writing rows in the ledger's own columns (queue_item_id, object_id, file, decision, decided_by, comment) with their decision words (APPROVE, APPR
 - **A12-18** (low) — (1) 'Report a difference with the source': where a report goes is the owner's decision — an e-mail address may not be written into the code (rule 4), and a table needs supabase/** with both lock suites. Once decided: a small component here that prepares the note (item id, source file, the selected text, page address), placed beside 'View source JSON' by the reading pages' owners. (2) 'Checked agai
 - **A15-01** (medium) — The published bundle is cut by hkht-dev/v-atlas's vite.config.ts, a file of Lovable's template: CLAUDE.md rule 5 forbids editing files Lovable generates, and lovable/apply_overlay.mjs protects it (PROTECTED). Needed from the owner: a yes or no to adding build options to that file (its defineConfig accepts extra vite settings). If yes, measure before choosing: on this repository's build the obvious
+- **A9a-04** (low) — Reproduced in the code: with nothing stored the theme is 'dark' (src/lib/store.ts theme: 'dark'; index.html <html class="dark">, its boot script reads only a saved theme; lovable/overlay/src/routes/__root.tsx className 'dark' and THEME_BOOT the same). docs/BUILD_BRIEF.md says 'light, sepia and dark themes (default dark)', and the finding itself leaves it to the owner. The owner decides: should a f
 - **A7a-17** (low) — Two things only the owner can settle. (1) Whether these six pairs of author ids are one person each, and if so under which name: Govinda dāsa (23 songs, all 'attributed') / Govinda Dasa Kaviraja (84); Rāmānanda (4) / Ramananda Raya (1); Jagannātha dāsa (2) / Jagannatha Dasa Babaji (1); Kṛṣṇa dāsa (11) / Krsnadasa Kaviraja Goswami (16); Narahari dāsa (57) / Narahari Sarakara (2); Kānu dāsa (2) / Ka
 
 ## To be corrected upstream
@@ -191,9 +213,9 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 - **A10e-15** (medium) — The concept registry and merge decisions of the source (data/stage7/concept_registry.json) are not in the mirror, so they cannot be read here; the source team has to expose them. Meanwhile the digest has the place to put them: the reviewed table scripts/overrides/concept_merges.json, applied only when a group is approved, with concepts/redirects.json (member id -> merged id) and `same` on every re
 - **A8b-02** (critical) — The source still holds the addresses: 378 of the 50,933 stage 4 files carry the e-mail address of the person who supplied the input file (2 distinct addresses), always and only in source_record.input_file_trace.input_file_supplied_by (letters 18, prose 30, verses 31, talks 299; list them with: rg -l 'input_file_supplied_by.*@' data/stage4). Upstream must replace the value at the source and re-sync
 - **A10e-07** (medium) — The source must stamp what produced each file: the letters (6,538) and prose (1,145) files carry no prompt name at all, and the prompts write version strings that are not their own (03_PROSE_CHAPTER_COMPLETE_PROMPT_v2_0 and 04_LETTERS_COMPLETE_PROMPT_v2_0 write …Prompt_v1_0; 06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0 writes KCKE_Lecture_Audio_Complete_Prompt_v9_4; 07 will write KCKE_Prose_Chapt
-- **A12-06** (medium) — Source fault, confirmed read-only on the mirror: the last purport paragraph of BG_1_46, BG_2_72, BG_3_43, BG_4_42, BG_5_29, BG_6_47, BG_7_30, BG_8_28, BG_9_34, BG_10_42, BG_11_55, BG_12_20, BG_13_35, BG_14_27, BG_15_20, BG_16_24, BG_17_28 is the next chapter's heading alone ('## Chapter 11'; purport_full ends with it too), and full_chapter_text of BBD_CH01–CH04 and EKC_CH01–CH05 ends with 'Chapter
 - **A7a-16** (medium) — Source fault: the same song stands under two or more ids, unmarked (content_duplicate_of is set on 2 other songs only). The pairs: SONG_GAURA_GOVINDA_GANA_SUNA_HE_RASIKA_JANA = SONG_SAHASRA_SAHASRA_KANE_LOLIYA_LOLIYA_PADE_MUKHE; SONG_PRALAYA_PAYODHI_JALE = SONG_SRI_DASAVTAR_STOTRA; SONG_SRI_SACITANAYASTAKA = SONG_UJJVALA_VARANA; SONG_BIRALE_BASIYA_EKECWARA = SONG_BIRALE_BASIYA_EKESWARA (+ SONG_BIR
 - **A1a-10** (low) — Done here: the verse drawer tells the cases apart (NotFound in VerseDrawer.tsx; no word of 'transcript' any more): a canto or chapter the library does not hold yet ('Canto 11 is not in the library — The library's Śrīmad-Bhāgavatam ends with Canto 10, Chapter 13 (“The Stealing of the Boys and Calves by Brahmā”). SB 11.5.41 comes after it.'), a number beyond the chapter's last verse (says its last T
+- **A12-10** (medium) — What the page does now (both parts): (a) a letter's asterisks are the signs of its notes, never emphasis — Inline 'notes' (RichText.tsx) prints each '*' raised as the sign of a note, '**…**' stays bold, a run of three or more stands as written; LetterPage.tsx passes it, and the fidelity check reads letters the same way (scripts/qa/fidelity stars 'notes'). (b) done by letters-people on request (src
 - **A1a-15** (high) — Source file wrong: data/stage3/other_texts/BBD/BBD_CH01.json has 'of' for 'as' in 15 words (14 lines) of the quoted Sanskrit verses in full_chapter_text — lines 9 sarvofya, 11 tofmāt, 13 arhofi (Bg. 2.30), 35 and 107 titikṣofva (Bg. 2.14), 51 ofya, 53 ivāmbhofi (Bg. 2.67), 59 bhogaiśvarya-profaktānāṁ, 61 tayāpahṛta-cetofām, 63 vyavofāyātmikā (Bg. 2.44), 87 yajña-tapofāṁ (Bg. 5.29), 115 nityofyoktā
 - **A6b-08** (high) — Source files wrong (data/stage3/verses/<BOOK>/<id>.json; the mirror is faithful). (a) Field translation holds more than the translation, 21 files: purport or another passage run in CC_MADHYA_23_051 (2,711 characters), CC_MADHYA_23_052, CC_ADI_07_102; translation split into the purport CC_ANTYA_05_124, CC_ANTYA_19_044; chapter colophon inside SB_1_07_058, SB_1_12_036, SB_1_16_036, SB_1_19_040, SB_4
 - **A8b-03** (low) — Source files carry internal locations (values never written anywhere here). (1) A cloud-storage bucket address (gs://...) in every file of data/stage4/kg_extracted_v8/ (20,301 files; no other folder), 101,083 times under 76 key paths: source_record.source_path_or_reference (20,301 files), source_record.raw_text_ref (20,289), source_record.input_file_trace.input_file_supplied_by (15,499), evidence_

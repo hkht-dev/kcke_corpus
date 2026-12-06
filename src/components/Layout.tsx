@@ -1,7 +1,8 @@
 import { Suspense, useEffect, useState } from "react";
 import { Outlet, ScrollRestoration, useLocation } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
-import { Menu, Search } from "lucide-react";
+import { Menu, Search, WifiOff } from "lucide-react";
+import { cn } from "@/lib/cn";
 import { usePrefs, useUi } from "@/lib/store";
 import { VerseDrawer } from "./VerseDrawer";
 import { Loading } from "./ui";
@@ -22,7 +23,12 @@ import { Footer } from "./shell/Footer";
 import { applyTheme } from "./shell/theme";
 import { ShortcutKey } from "./shell/keys";
 import { useKeepPlace } from "./shell/place";
+import { handOver } from "./shell/handover";
 import { useChromeAway } from "./shell/away";
+import { useOnline } from "./shell/online";
+
+/** Said (and shown as a tooltip) while the device is offline. Nothing about what the library holds (CLAUDE.md rule 3). */
+const OFFLINE = "Offline — showing what is kept on this device";
 
 // The stored theme is applied, and stale-chunk recovery switched on, when the app starts (src/App.tsx): this layout is
 // part of the site that loads only once the access gate has let the reader in (components/Site.tsx).
@@ -32,6 +38,7 @@ export function Layout() {
   const setPalette = useUi((s) => s.setPaletteOpen);
   const [open, setOpen] = useState(false);
   const loc = useLocation();
+  const online = useOnline();
   useEffect(() => { const c = document.documentElement.classList; c.remove("light", "sepia", "dark"); c.add(theme); applyTheme(theme); }, [theme]);
   useEffect(() => { document.documentElement.style.setProperty("--reading-scale", String(readingScale)); }, [readingScale]);
   useEffect(() => setOpen(false), [loc.pathname]);
@@ -63,12 +70,12 @@ export function Layout() {
         Skip to content
       </a>
       <TopProgress />
-      <header data-shell="header"
+      <header data-shell="header" onClickCapture={handOver}
         className="sticky top-0 z-40 border-b border-[var(--glass-border)] bg-[var(--glass)] backdrop-blur-xl backdrop-saturate-150 [view-transition-name:site-header] max-lg:transition-[translate] max-lg:duration-300 max-lg:ease-[var(--ease)] max-lg:[.chrome-away_&]:-translate-y-full">
         <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-1.5 px-4 sm:gap-3 sm:px-6">
           <Brand compact />
           <MegaNav pathname={loc.pathname} className="ml-3 hidden lg:flex xl:ml-5" />
-          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className={cn("ml-auto flex shrink-0 items-center sm:gap-2", online ? "gap-1.5" : "gap-1 min-[22.5rem]:gap-1.5")}>
             {/* its name is the words it shows, at every width (WCAG 2.5.3 Label in Name, finding A9b-12): where only the icon
                 and the key show, "Search or jump" is there for screen readers alone */}
             <button type="button" onClick={search} aria-keyshortcuts="Meta+K Control+K"
@@ -83,15 +90,24 @@ export function Layout() {
             <TimeLensChip />
             {/* the account widgets belong to features/me; below lg every header control is a 44 px target */}
             <div className="contents max-lg:[&>a]:h-11 max-lg:[&>a]:min-w-11 max-lg:[&>a]:justify-center"><HeaderMe /></div>
-            {/* theme and reading size: one tap from 360 px up, the page staying in view below the panel (narrower phones
-                have no room for a sixth 44 px control: there they stay in the menu sheet) */}
-            <DisplayMenu className="max-[22.5rem]:hidden" />
+            {/* offline (A9a-19): a sign, not a control; the full sentence is the status line below and the tooltip */}
+            {!online && (
+              <span aria-hidden title={OFFLINE} data-shell="offline"
+                className="flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-line bg-surface px-1.5 text-xs font-medium text-muted min-[23.4375rem]:px-2.5">
+                <WifiOff className="size-4 shrink-0 text-accent" />
+                <span className="max-[23.4375rem]:hidden">Offline</span>
+              </span>
+            )}
+            {/* theme and reading size: one tap from 360 px up (432 px while the offline sign takes room), the page staying in
+                view below the panel; narrower phones have no room for another 44 px control: there it is in the menu sheet */}
+            <DisplayMenu className={online ? "max-[22.5rem]:hidden" : "max-[27rem]:hidden"} />
             <button type="button" aria-label="Open menu" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}
               className="grid size-11 shrink-0 place-items-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-ink lg:hidden">
               <Menu aria-hidden className="size-4" />
             </button>
           </div>
         </div>
+        <p role="status" className="sr-only" data-shell="online-status">{online ? "" : OFFLINE}</p>
       </header>
       {/* relative + overflow-x-clip: nothing inside a page (not even a visually-hidden table) can widen the document, which on
           phones would expand the layout viewport and push the fixed tab bar off screen.

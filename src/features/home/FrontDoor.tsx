@@ -52,9 +52,9 @@ function ContinueReading({ last }: { last: Last }) {
   return (
     <motion.div {...fadeUp}>
       <Link to={last.href} className="card group flex h-full items-center gap-4 p-4 transition hover:border-accent/60 sm:p-5">
-        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent"><BookOpen aria-hidden className="size-5" /></span>
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-raised text-muted"><BookOpen aria-hidden className="size-5" /></span>
         <span className="min-w-0 flex-1">
-          <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-accent">Continue reading</span>
+          <span className="label block">Continue reading</span>
           <span className="mt-0.5 block truncate font-display text-lg text-ink">{last.title}</span>
         </span>
         <ArrowRight aria-hidden className="size-5 shrink-0 text-faint transition group-hover:translate-x-1 group-hover:text-accent" />
@@ -79,9 +79,9 @@ function NextStop({ slug }: { slug: string }) {
     <motion.div {...fadeUp}>
       <Link to={withJourney(stop.href, j.slug, p.next + 1)} className="card group flex h-full items-center gap-4 p-4 transition hover:border-accent/60 sm:p-5"
         aria-label={`Continue the journey ${j.title} at stop ${p.next + 1} of ${p.total}: ${stop.title}`}>
-        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent"><Route aria-hidden className="size-5" /></span>
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-raised text-muted"><Route aria-hidden className="size-5" /></span>
         <span className="min-w-0 flex-1">
-          <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-accent">Your journey · stop {nf(p.next + 1)} of {nf(p.total)}</span>
+          <span className="label block">Your journey · stop {nf(p.next + 1)} of {nf(p.total)}</span>
           <span className="mt-0.5 block truncate font-display text-lg text-ink">{j.title}</span>
           <span className="block truncate text-sm text-muted">Next: {stop.title}</span>
         </span>
@@ -118,7 +118,7 @@ function StartHere({ manifest }: { manifest: T.Manifest | undefined }) {
         {paths.map((x) => (
           <li key={x.href}>
             <Link to={x.href} className="group flex h-full items-start gap-3 rounded-xl border border-line bg-raised/40 p-4 transition hover:border-accent/60">
-              <Route aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" />
+              <Route aria-hidden className="mt-0.5 size-5 shrink-0 text-muted" />
               <span className="min-w-0">
                 <span className="block h-card group-hover:text-accent">{x.title}</span>
                 <span className="mt-1 block text-sm text-muted">{x.sub}</span>

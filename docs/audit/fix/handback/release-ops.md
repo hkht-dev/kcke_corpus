@@ -2,25 +2,26 @@
 
 Builder of work package **release-ops** (release script, day-to-day scripts, GitHub workflows, RELEASING.md).
 Scratch: `/tmp/claude-0/s/770239987828/scratchpad/w5/release-ops`; ports 5370, 5371 (rehearsals on PORT_BASE 5870 and
-5880, outside every assigned range). Worked 6 Dec 2026, 06:05–07:45 UTC. No git command that writes; nothing under the
+5880, outside every assigned range). Worked 6 Dec 2026, 06:05–07:55 UTC. No git command that writes; nothing under the
 mirrors touched; nothing written into /home/user/v-atlas (rehearsals on copies), nothing pushed.
 
-## Findings (status recorded with scripts/audit/mark.py) — 22: 11 fixed, 11 partly
+## Findings (status recorded with scripts/audit/mark.py) — 22: 13 fixed, 9 partly
 
 | Status | Findings |
 | --- | --- |
-| fixed (11) | A10d-10, A10d-12, A10d-23, A10a-20, A10d-30, A10d-25, A10d-26, A8a-22, A11-06, A10d-11, U17 |
-| partly (11) | A10a-02 (rendered links not followed), A10d-05 (HANDOFF/tracker lines: docs-records), A11-07 + A11-22 + U12 (workflow written, not yet run on GitHub; unit tests/lint need dependencies), A12-14 + A12-15 (stage runs every fidelity check; talks/mark-up checks not in yet), A15-17 (console script; must be run signed in), A8b-23 (live watch; more checks listed), A6b-15 (watch done; /pipeline display not mine), U13 (watch + way back done; database back-ups: owner) |
+| fixed (13) | A10d-10, A10d-12, A10d-23, A10a-20, A10d-30, A10d-25, A10d-26, A8a-22, A11-06, A10d-11, A12-14, A12-15, U17 |
+| partly (9) | A10a-02 (rendered links not followed), A10d-05 (HANDOFF/tracker lines: docs-records), A11-07 + A11-22 + U12 (workflow written, not yet run on GitHub; unit tests/lint need dependencies), A15-17 (console script; must be run signed in), A8b-23 (live watch; more checks listed), A6b-15 (watch done; /pipeline display not mine), U13 (watch + way back done; database back-ups: owner) |
 
 ## What the coordinator must do
 1. **New stop: the data check.** `release.sh` now runs `scripts/build_all.py --check` (index-a, A10c-23) and stops
    when shipped data is older than its generators — at 07:20 index, graph, coverage, kg, search and sem were stale.
    Regenerate first (`LOCK_DIR=… bash scripts/ops/with_data_lock.sh python3 scripts/build_all.py`, save, push), or
    release with `DATA_CHECK=0` and say why. `DATA_VERIFY=1` (about 10 min) for a release that carries regenerated data.
+   Regenerating also clears the links stage (docs-records, 07:19: 111 broken person links in `public/kg/asked/`).
 2. **Fidelity stops releases**: `prose` fails on the working tree (9 differences), letters and songs report faults
    until letters-people and songs fix their pages: `FIDELITY_SKIP="letters songs prose"` with the reason, or wait.
-3. **Expect long releases**: 129 smoke addresses, the looks pass, 245 flows at desktop **and** phone size (70 phone
-   flows took 14 min at load 90). `FLOWS_MOBILE=0` halves the flows (say why).
+3. **Expect long releases**: 129 smoke addresses, the looks pass, about 270 flows at desktop **and** phone size (70
+   phone flows took 14 min at load 90), the fidelity checks (talks 4 min). `FLOWS_MOBILE=0` halves the flows (say why).
 4. **Push the saves**, then Actions → App checks → Run workflow, and Actions → Live watch → Run workflow; look at both.
 5. **After the next release**: `verify_live.sh <deployment>` now also requires lock-server's headers (`EXPECT_HEADERS`
    is 1 when a deployment id is given): `pagefind-ui.js` 401, frame-ancestors, permissions-policy, the fixed preview
@@ -71,10 +72,13 @@ mirrors touched; nothing written into /home/user/v-atlas (rehearsals on copies),
 6. 07:20 the same: index and pagefind exported from the data commit, smoke 82/82, the commit's server lock 56/56;
    its browser suite ran and failed only on its own fixed waits at load 90 (first search 20.5 s > 20 s, a screenshot
    > 30 s — later suites wait 90 s for this). 18½ minutes; nothing pushed. Written into RELEASING §5a.
+7. 07:44 talks-text's `talks.mjs` run the way the fidelity stage runs it (export of `875b42b`, tests folder,
+   `FIDELITY_OUT`): PASS, 3,854 talks, 245 s at load 90.
 
 ## Answers to requests (written into each request file)
 docs-records A10d-08, A10d-13, A10c-16; provenance A6a-34; qa-flows A11-20; timeplace-places A9c-07; sync A10e-21,
-A10c-08, A10d-09; coordinator savepoint-add; qa-smoke A9c-16; fidelity U16; lock-server A8b-01; index-a A10c-23.
+A10c-08, A10d-09; coordinator savepoint-add; qa-smoke A9c-16; fidelity U16; lock-server A8b-01; index-a A10c-23;
+talks-text A12-01 (talks.mjs runs in the fidelity stage).
 
 ## Requests written
 docs-records (HANDOFF/tracker lines, items 1–16), lock-server (A15-17 header checks, A8a-22 database stage — both done
@@ -84,7 +88,6 @@ fidelity and talks-text (the stage's contract).
 ## Left
 - A10a-02: follow the links the app renders (a crawl in the smoke test — qa-smoke).
 - A11-07/A11-22/U12: the first run on GitHub; unit tests and lint (dependencies: owner).
-- A12-14/A12-15: talks-text's talks check and a mark-up check join scripts/qa/fidelity/.
 - A15-17: run scripts/ops/edge_check.js signed in on the live site and record the table.
 - A8b-23: the further checks in its status line; A6b-15: /pipeline display; U13: database back-ups (owner).
 - Going back end to end (A10d-11 is fixed): its browser stage still has to be seen passing at a normal load.

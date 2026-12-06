@@ -50,7 +50,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { to: to.explore(), label: "Explore hub", desc: "Atlases, flows and trends", icon: Compass, tone: "accent" },
       { to: to.constellation(), label: "Constellation", desc: "The corpus as a night sky", icon: Orbit, tone: "accent" },
       // not under Knowledge: the results are the texts themselves, not AI-extracted items (src/features/sem)
-      { to: "/meaning", label: "Search by meaning", desc: "A thought in your own words; passages close in meaning", icon: TextSearch, tone: "accent" },
+      { to: to.meaning(), label: "Search by meaning", desc: "A thought in your own words; passages close in meaning", icon: TextSearch, tone: "accent" },
     ],
   },
   {
@@ -67,8 +67,8 @@ export const NAV_GROUPS: NavGroup[] = [
           { to: kgTo.catalog("chains"), label: "Processes" }, { to: kgTo.catalog("instructions"), label: "Instructions" }, { to: kgTo.catalog("stories"), label: "Stories" },
         ],
       },
-      { to: "/knowledge/asked", label: "Question atlas", desc: "The questions of the talks, mapped by year, kind, theme and asker", icon: MessageCircleQuestion, tone: "accent" },
-      { to: "/knowledge/time", label: "Themes over time", desc: "How subject areas and concepts rise and fall across the years", icon: TrendingUp, tone: "accent" },
+      { to: kgTo.asked(), label: "Question atlas", desc: "The questions of the talks, mapped by year, kind, theme and asker", icon: MessageCircleQuestion, tone: "accent" },
+      { to: kgTo.time(), label: "Themes over time", desc: "How subject areas and concepts rise and fall across the years", icon: TrendingUp, tone: "accent" },
       { to: kgTo.review(), label: "Review status", desc: "How far the extraction has got and what awaits review", icon: ClipboardCheck, tone: "accent" },
     ],
   },

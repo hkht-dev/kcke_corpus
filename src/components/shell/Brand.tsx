@@ -29,8 +29,8 @@ export function BrandMark({ className, title }: { className?: string; title?: st
   );
 }
 
-/** Mark + wordmark, linking home. A 44 px target wherever the tab bar shows (below lg); `replace` for a link inside a layer
- *  that keeps its own history entry (shell/history). */
+/** Mark + wordmark, linking home. A 44 px target wherever the tab bar shows (below lg); `replace` replaces the current
+ *  history entry instead of adding one. */
 export function Brand({ className, compact, replace }: { className?: string; compact?: boolean; replace?: boolean }) {
   const word = "whitespace-nowrap font-display text-[1.2rem] font-semibold leading-none tracking-tight";
   return (

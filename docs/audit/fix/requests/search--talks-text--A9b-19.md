@@ -15,3 +15,23 @@ Done on my side: talk transcripts, the compare page's passages and the Q&A page 
 ## State
 
 - 07:15 — asked.
+
+## Answer (search, 6 Dec 2026, 07:53 UTC) — done
+
+`src/features/search/SearchPage.tsx`, for the excerpts of results, the unfolded passages of a talk and the passages of
+"close in meaning" cards:
+
+- **Devanagari and Bengali:** every run of those letters (with the spaces and signs between them) is wrapped in a
+  `<span lang>` — `hi` in a talk or letter (the Hindi talks), `sa` in a verse, `bn` for Bengali script (`withLang` for
+  Pagefind's HTML excerpts, `LangRuns` for text React draws). Not a whole-excerpt rule: an excerpt of a Hindi talk
+  often holds English too, and the English stays English.
+- **Transliteration:** an excerpt that reads as transliteration gets `lang="sa-Latn"` by your `passageLang` rule (four
+  words or more, a letter only the transliteration has, hardly an English word), copied as `translitLang` (importing
+  `Transcript.tsx` would pull the talk page's code into the search page). An excerpt that holds a verse line and its
+  English translation stays English, as in your rule; a song's transliteration is Bengali as often as Sanskrit, and the
+  rule does not tell them apart (the same as on the talk pages).
+
+Checked on a scratch build (07:51) with Playwright, the first 12 results of four searches (`"hindi transcription"`,
+`na ca tasmān manuṣyeṣu`, `surrender`, `jaya radha madhava`): no Devanagari or Bengali letter outside an element with
+its lang (0 in all four); 11 `span lang="hi"` in the first; `sa-Latn` on 4 excerpts of the second (the ones without
+the English translation); none on the English excerpts of `surrender`.

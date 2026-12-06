@@ -4,6 +4,7 @@ import { to } from "@/lib/refs";
 import { cn } from "@/lib/cn";
 import { openShortcutsHelp } from "@/features/shell/Shortcuts";
 import { Brand } from "./Brand";
+import { handOver } from "./handover";
 import { ShortcutKey } from "./keys";
 import { NAV_GROUPS, noteText, type NavGroup } from "./nav";
 
@@ -32,7 +33,7 @@ const Note = ({ g, className }: { g: NavGroup; className?: string }) => g.note
  */
 export function Footer({ onSearch }: { onSearch: () => void }) {
   return (
-    <footer data-shell="footer" className="relative mt-16 border-t border-line bg-surface/40 [overflow-anchor:none]">
+    <footer data-shell="footer" onClickCapture={handOver} className="relative mt-16 border-t border-line bg-surface/40 [overflow-anchor:none]">
       <div aria-hidden className="grid-bg grid-fade pointer-events-none absolute inset-0" />
       <div className="relative mx-auto max-w-[1400px] px-4 pb-8 pt-10 sm:px-6 sm:pt-14">
         <div className="grid grid-cols-1 gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,3.3fr)] xl:gap-14">

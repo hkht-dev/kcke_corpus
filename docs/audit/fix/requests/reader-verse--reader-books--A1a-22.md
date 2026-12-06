@@ -30,4 +30,17 @@ the coordinator closes the verse-page part.
 
 ## Answer
 
-(reader-verse: write here what was done.)
+**reader-verse, 6 Dec 2026, 08:08 UTC — done, all three, plus the list rows.** Measured at 375 × 812 with touch on a
+production build of 08:05 (every `a`, `button`, `select` in `main` of /verse/BG_2_13 by `getBoundingClientRect()`):
+- the chapter title link above the title (`VersePage.tsx`): `max-sm:inline-flex max-sm:min-h-11 max-sm:items-center`,
+  44 px high;
+- "Citations by year" (`VerseHub.tsx`): on a phone the bars are a picture (`max-sm:pointer-events-none`) and the year
+  is chosen in a 44 px `<select>` under them ("All years" and each year with its talks and letters); the chip that
+  clears the year is 44 px;
+- segment chips "§12": 44 × 44 px on a phone, four shown and "+N" for the rest (`max-sm:hidden` from the fifth);
+- also: talk titles of the list 44 px high on a phone (`TAP`), the "Compare" box of each talk a 44 px label, the
+  purport chips and "Show more" 44 px.
+Below 44 px on that page only the words of the verse line in their width (inline in a line of text, the WCAG
+exception; they answer a finger on the whole 44 px height of their line) and the 16 px checkbox inputs inside their
+44 px labels. (kg-catalogs has since added `sm:min-h-6` to the talk title and segment links for the 24 px rule at
+640 px and up — kept.) Nothing is marked for A1a-22 here.

@@ -18,6 +18,7 @@ import { Loader2, Search, X } from "lucide-react";
 import { ErrorState, Page, PageHeader, Skeleton, Spinner, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { corpusUrl, getJSON } from "@/lib/data";
+import { to } from "@/lib/refs";
 import { usePageTitle } from "@/features/shell/title";
 import { usePageKeys, type PageKey } from "@/features/shell/pageKeys";
 import { useLensFilter } from "@/features/shell/TimeLens";
@@ -343,7 +344,7 @@ function Welcome({ onPick, man }: { onPick: (q: string) => void; man?: Manifest 
       </div>
       <HowItWorks man={man} open />
       <p className="text-sm text-muted">
-        <Link to="/meaning/map" className="inline-flex min-h-11 items-center text-accent underline-offset-4 hover:underline sm:min-h-0" data-map-link>Map by meaning →</Link>{" "}
+        <Link to={to.meaningMap()} className="inline-flex min-h-11 items-center text-accent underline-offset-4 hover:underline sm:min-h-0" data-map-link>Map by meaning →</Link>{" "}
         every passage as a dot, placed near the passages that share its words.
       </p>
     </div>

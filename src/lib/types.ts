@@ -35,6 +35,8 @@ export interface Manifest {
    *  (useChapterTitle in src/lib/data.ts); the contents and chapter files of the index already carry these titles. */
   chapterTitles?: Record<string, string>;
   years: [number, number];
+  /** 1 when the time pages' small files are written (days/, onthisday/, counts.json, timeline.json — A9c-08) */
+  timeFiles?: 1;
 }
 
 /** index/figures.json — every headline number of the library with one line saying exactly what it counts
@@ -101,6 +103,11 @@ export interface LectureStub {
   dupOf?: string;        // id of the canonical file of the same recording (the canonical file has no dupOf)
   qa: boolean;           // this talk has at least one item in qa/*.json
   sp: string[];          // person slugs of other speakers (not Prabhupāda)
+  ts?: string;           // the title as the source has it, only where `t` gives it the form of the other titles
+                         // ("Lecture BG 02.07-11 - New York" → t "Bhagavad-gītā 2.7–11")
+  nt?: string;           // only on a file that holds no transcript (a recording): the source's note, e.g. "[Audio only.
+                         // This recording is in Hindi and has no written transcript.]" — "" when only a speaker's name
+                         // stands there; test with `l.nt != null` (transcriptNote in features/timeplace/shared.tsx)
 }
 
 /** index/letters.json */
@@ -159,6 +166,32 @@ export type SourceNotes = Record<string, string>;
 
 /** index/days.json — date -> ids on that day */
 export type Days = Record<string, { L?: string[]; T?: string[]; place?: string }>;
+
+/** The time pages' small files (A9c-08; written when manifest.json says timeFiles: 1; read by
+ *  src/features/timeplace/dayData.ts). Every stub is the record's row of lectures.json / letters.json exactly. */
+export interface DayRecords { L?: LectureStub[]; T?: LetterStub[]; place?: string }
+/** index/days/{yyyy}.json (1947–1977, `{}` for a year without records) — key "yyyy-mm-dd" (place as days.json), or
+ *  "yyyy-mm" / "yyyy" for the records dated to a month or a year only (partialDate; no place) */
+export type YearDays = Record<string, DayRecords>;
+/** index/onthisday/{mm-dd}.json (366 files) — year "yyyy" -> the records of that date */
+export type OnThisDayFile = Record<string, DayRecords>;
+/** index/counts.json */
+export interface TimeCounts {
+  /** full date -> [talks — a second file of a recording listed the same day is not counted again —, letters] */
+  byDay: Record<string, [number, number]>;
+  /** "mm-dd" -> [records (talks + letters), years with records], all years together */
+  byMonthDay: Record<string, [number, number]>;
+  /** "yyyy" -> [letters, classes, morning walks, conversations, other talks] with a full date — the timeline's lanes
+   *  (laneOfCat); talks are recordings (a file with dupOf is not counted) */
+  byYear: Record<string, [number, number, number, number, number]>;
+  /** [talks, letters] with no date at all (talks as recordings) */
+  undated: [number, number];
+}
+/** index/timeline.json — one row per letter and recording (a file with dupOf is left out) with a full date of
+ *  1947–1977 or a date of a month or a year only: [id, date ("yyyy-mm-dd" | "yyyy-mm" | "yyyy"), lane (0 letters,
+ *  1 classes, 2 morning walks, 3 conversations, 4 other talks), title (talk) or recipient (letter), place name]; a
+ *  sixth element on a talk file that holds no transcript: the source's note (LectureStub.nt) */
+export type TimelineRow = [id: string, date: string, lane: 0 | 1 | 2 | 3 | 4, title: string, place: string | null, note?: string];
 
 /** index/journey.json — consecutive stays, in order */
 export interface Stay { from: string; to: string; place: string; n: number; days?: number } // days = days with records in the stay

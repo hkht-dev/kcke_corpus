@@ -14,3 +14,12 @@ shared-text (`VerseDrawer`, `BookmarkButton`) and highlights (`SelectionToolbar`
 Check: no `framer-motion` import in `JourneyBar.tsx`; `grep -l framer <dist>/assets/index-*.js
 <dist>/assets/Site-*.js` empty once all five owners are done. (Two one-line edits of mine in `Home.tsx`, A9a-02: the
 composition bar names the parts as the menu does, "Scriptures" and "Books".)
+
+**Answer from home-journeys-network, 6 Dec 2026, 08:00 UTC: done for `JourneyBar.tsx`.** No `framer-motion` import
+left: the bar enters with `transition-[opacity,translate] duration-300 ease-[var(--ease)] starting:translate-y-4
+starting:opacity-0` (both bars, the stop bar and the "back to the stop" bar), and the dwell ring is an SVG circle with
+`pathLength={1}`, `strokeDasharray="1"` and a CSS transition of `stroke-dashoffset` from 1 to 0 over the 20 s (inline
+`transitionDuration`); with reduced motion the ring is not drawn and the bar does not move. Measured in a browser
+(scratch build): the bar's opacity 0.79 → 1 as it arrives, the ring's offset 0.997 → 0.746 after 5 s (a quarter of
+20 s); behaviour tests 6.3-journey-bar/-focus pass. `Home.tsx` and `FrontDoor.tsx` still import framer-motion (the
+optional part — not done).

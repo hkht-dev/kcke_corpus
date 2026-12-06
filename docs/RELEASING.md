@@ -55,7 +55,7 @@ was made with (section 5a).
 | `python3` | the sync guard, the links check, the run's record (standard library only) |
 | Playwright with Chromium | for the smoke test and the browser suites. It is not a dependency of the site: Node must be able to find the package `playwright` from this repository, and Playwright's Chromium must be installed. On the build machine it is installed once for all projects and found through `NODE_PATH`. One way to get the same (not tried on this machine): `npm install -g playwright`, `npx playwright install chromium`, `export NODE_PATH="$(npm root -g)"` |
 | five free local ports | `PORT_BASE` to `PORT_BASE + 4`, by default 4850–4854 |
-| time and space | each stage prints its time. Measured on 6 Dec 2026 under the audit build's load (load average about 90 on four processors), going back to release 14: export to build 1½ minutes, smoke test (82 addresses) 4, Lovable build and type check 4½, server lock 12 seconds (its 56 checks; today's 162 take about a minute), browser lock 8½ — 18½ minutes without the looks pass and the behaviour tests. A full run of today's tree (the fidelity checks — talks alone 5 to 10 minutes —, 129 addresses, the looks pass, 245 flows at two sizes) has not been timed end to end: 70 flows at phone size took 14 minutes at that load, so allow well over an hour. The work folder holds about 50 MB, plus the data folders exported for the tests when the working folder's differ from the data commit (section 3: 190 MB going back to release 14) |
+| time and space | each stage prints its time. Measured on 6 Dec 2026 under the audit build's load (load average about 90 on four processors), going back to release 14: export to build 1½ minutes, smoke test (82 addresses) 4, Lovable build and type check 4½, server lock 12 seconds (its 56 checks; today's 162 take about a minute), browser lock 8½ — 18½ minutes without the looks pass and the behaviour tests. A full run of today's tree (the fidelity checks — talks alone 4 to 10 minutes —, every address, the looks pass, every flow at two sizes) has not been timed end to end: 70 flows at phone size took 14 minutes at that load, so allow well over an hour. The work folder holds about 50 MB, plus the data folders exported for the tests when the working folder's differ from the data commit (section 3: 190 MB going back to release 14) |
 
 `bash scripts/ops/doctor.sh` checks all of this — and the network, the live deployment and the hand-over —
 without changing anything, and prints the repair for each item that is not ready.
@@ -187,7 +187,7 @@ The release stops at the first stage that fails.
 | lovable build | the tree that will be pushed builds with `bunx vite build`, with the clone's own `.env` | Lovable's own build: Lovable builds the pushed commit again when you publish |
 | lovable typecheck | `bunx tsc --noEmit` passes in the clone (Lovable's build does not run it) | — |
 | server lock | on the server bundle of that build, the checks of `test_server_lock.sh` with `curl` (162 on 6 Dec, about a minute): pages stay reachable, data is refused without a pass, a session is opened only for an approved person, data is served with a pass, forged passes are refused (section 6) | see the limits below |
-| browser lock | in Chromium, 67 checks with the pass cookie and 7 in a browser that drops it: what a signed-out, waiting, blocked, approved and administrator reader sees and can load (section 6); and ten core behaviour flows as an approved reader behind the lock | see the limits below |
+| browser lock | in Chromium, 67 checks with the pass cookie and 7 in a browser that drops it: what a signed-out, waiting, blocked, approved and administrator reader sees and can load (section 6); and ten core behaviour flows and every address of the smoke test as an approved reader behind the lock | see the limits below |
 | commit + push | the Lovable repository has the release | that the site changed: publish, then check from outside (section 5) |
 
 **Why the browser stage builds a second time.** The address of the login backend is built into the pages. A browser
@@ -321,8 +321,8 @@ known and does not stop the release. `scripts/ops/sync_source.sh` runs it after 
 aside), 1 = a new difference, 2 = could not run; its last line is its summary and goes into the RESULT line. The
 checks draw the app's own page components and compare their text with the stage 3 files, word for word (letters,
 prose chapters, songs, verses, and talks — `talks.mjs`: every word and bracket of all 3,854 talks once and in order,
-no word of another speaker under Śrīla Prabhupāda, no mark-up of the source; the longest, 5 to 10 minutes at a load
-of 70 to 100). `FIDELITY_SKIP` names checks not to run (say why).
+no word of another speaker under Śrīla Prabhupāda, no mark-up of the source; the longest: 4 minutes at a load of 90
+on 6 Dec, up to 10). `FIDELITY_SKIP` names checks not to run (say why).
 
 **Server lock** — `scripts/release/test_server_lock.sh`: 162 checks on 6 Dec, about a minute. It starts the bundle
 again in 17 settings (fail closed, data source, GitHub token); with `--base` (a bundle started by hand) the 71 checks
@@ -375,6 +375,12 @@ runs ten core behaviour flows of `scripts/qa/flows.mjs` as the approved reader (
 segment, a letter, a book chapter, a song, a knowledge page and the catalogues, the time lens, word search and search
 by meaning — finding A11-12), all through the pass-protected data route. A failed flow fails the lock suite. It adds
 two to six minutes, depending on how busy the machine is.
+
+**Smoke behind the lock** — right after the flows, on the same harness and mock, `scripts/qa/smoke.mjs --locked`
+opens every address of the smoke test (129 addresses, all route patterns) as the approved reader (finding A15-06,
+runner by qa-smoke): besides its usual checks it fails a page that the sign-in page or an access screen stands in for.
+A failure fails the lock suite. It adds eight to fifteen minutes on a busy machine; `SMOKE_ONLY=<prefixes>` shortens
+it for a trial run (never for a release).
 
 **The published build's own settings** — before any browser starts, `locktest.sh` stops when the Lovable clone's own
 `.env` (the one Lovable builds the published site with, not the test values of the copy) lacks `VITE_SUPABASE_URL` or

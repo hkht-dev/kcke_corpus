@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { Page, PageHeader, Segmented, Sheet, Skeleton, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import { catLabel, unwiki } from "@/lib/refs";
+import { catLabel, to, unwiki } from "@/lib/refs";
 import { useVerse } from "@/lib/data";
 import { useTimeLens } from "@/lib/store";
 import { useNamedMatches, type NameGroup } from "@/components/CommandPalette";
@@ -618,7 +618,7 @@ export default function SearchPage() {
   const onOpenResult = () => { if (urlQ) keepRecent(urlQ); };
 
   const plan = useMemo(() => planQuery(urlQ), [urlQ]);
-  const meaningLink = `/meaning${urlQ ? `?q=${encodeURIComponent(urlQ)}` : ""}`;
+  const meaningLink = to.meaning(urlQ);
   const countLine = (() => {
     if (!listed || unavailable) return null;
     if (searching) return <span data-searching>Searching…</span>;
@@ -892,6 +892,18 @@ function withLang(html: string | undefined, kind?: string): string {
   return h.replace(/(<[^>]*>)|([^<]+)/g, (_m, tag: string | undefined, text: string | undefined) =>
     tag ?? (text ?? "").replace(SCRIPT_RUN, (run) => `<span lang="${runLang(run, kind)}">${run}</span>`));
 }
+/** "sa-Latn" for an excerpt in transliteration — the rule of `passageLang` in lectures/Transcript.tsx (talks-text): four
+ *  words or more, a letter only the transliteration has, and hardly an English word ("na ca tasmān manuṣyeṣu kaścin me
+ *  priya-kṛttamaḥ…"). An English excerpt with a few Sanskrit names stays English. */
+const IAST_LETTER = /[āīūṛṝḷṅñṭḍṇśṣḥṁ]/i;
+const ENGLISH_WORD = /\b(?:the|and|of|is|are|in|that|this|you|it|we|for|not|with|was|have|there|by|on|they|his|be|as|at|or|from|what|all|will|my|your|means?|because|but|if|so)\b/gi;
+function translitLang(html: string | undefined): "sa-Latn" | undefined {
+  const plain = (html ?? "").replace(/<[^>]*>/g, "").replace(/[\u0900-\u09FF]+/g, " ").replace(/\[[^\]]*\]/g, " ").replace(/[*_"“”]/g, "");
+  const words = plain.match(/[\p{L}\p{M}'’-]+/gu) ?? [];
+  if (words.length < 4 || !IAST_LETTER.test(plain)) return undefined;
+  const english = plain.match(ENGLISH_WORD)?.length ?? 0;
+  return english >= 2 && english * 7 > words.length ? undefined : "sa-Latn";
+}
 /** The same for plain text drawn by React. */
 function LangRuns({ text, kind }: { text: string; kind?: string }) {
   if (!/[\u0900-\u09FF]/.test(text)) return <>{text}</>;
@@ -937,7 +949,7 @@ function ResultCard({ doc, why, passages, scope, open, onToggle, onOpen }: {
           </div>
         )}
         {doc.excerpt && (
-          <p className="measure mt-2.5 font-serif text-[calc(1.02rem*var(--reading-scale,1))] leading-relaxed text-muted [&_mark]:rounded [&_mark]:bg-accent-soft [&_mark]:px-0.5 [&_mark]:font-medium [&_mark]:text-ink"
+          <p lang={translitLang(doc.excerpt)} className="measure mt-2.5 font-serif text-[calc(1.02rem*var(--reading-scale,1))] leading-relaxed text-muted [&_mark]:rounded [&_mark]:bg-accent-soft [&_mark]:px-0.5 [&_mark]:font-medium [&_mark]:text-ink"
             dangerouslySetInnerHTML={{ __html: `…${withLang(doc.excerpt, kind)}…` }} />
         )}
       </Link>
@@ -973,7 +985,7 @@ function TalkPassages({ passages, scope, open, onToggle, onOpen }: { passages: P
             <li key={d.url}>
               <Link to={hitHref(d)} data-hit onClick={onOpen} className="group block rounded-lg py-1 outline-none focus-visible:ring-2 focus-visible:ring-accent">
                 <span className="label group-hover:text-accent">Part {d.meta.seg ?? "?"}{d.meta.segs ? ` of ${d.meta.segs}` : ""}</span>
-                <span className="measure mt-0.5 block font-serif text-[calc(0.98rem*var(--reading-scale,1))] leading-relaxed text-muted [&_mark]:rounded [&_mark]:bg-accent-soft [&_mark]:px-0.5 [&_mark]:text-ink"
+                <span lang={translitLang(d.excerpt)} className="measure mt-0.5 block font-serif text-[calc(0.98rem*var(--reading-scale,1))] leading-relaxed text-muted [&_mark]:rounded [&_mark]:bg-accent-soft [&_mark]:px-0.5 [&_mark]:text-ink"
                   dangerouslySetInnerHTML={{ __html: `…${withLang(d.excerpt, "Talk")}…` }} />
               </Link>
             </li>
@@ -1010,8 +1022,8 @@ function MeaningCardView({ card, data, why, onOpen }: { card: MeaningCard; data:
         {raw.isError ? <p className="mt-3 text-sm text-faint">This passage could not be loaded.</p>
           : !ex ? <Skeleton lines={3} className="mt-3.5" />
             : ex.parts.length > 0 && (
-              <blockquote className="measure mt-2.5 font-serif text-[calc(1.02rem*var(--reading-scale,1))] leading-relaxed text-muted" data-excerpt>
-                {ex.speaker && <span className="label mr-1.5 font-sans">{ex.speaker}</span>}
+              <blockquote lang={translitLang(ex.parts.map((p) => p.text).join(" "))} className="measure mt-2.5 font-serif text-[calc(1.02rem*var(--reading-scale,1))] leading-relaxed text-muted" data-excerpt>
+                {ex.speaker && <span lang="en" className="label mr-1.5 font-sans">{ex.speaker}</span>}
                 {ex.gapBefore[0] && <span aria-hidden className="text-faint">… </span>}
                 {ex.parts.map((p, k) => (
                   <Fragment key={k}>

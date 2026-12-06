@@ -15,8 +15,8 @@ import { catGroup } from "./lib";
      /knowledge/asked      the questions of the same talks as the knowledge layer mapped them
      /knowledge/questions  questions that passages of every collection answer — nobody asked them
    The two knowledge-layer lists carry the one AI notice of the site and no other wording about it (design rule R8).
-   What the reader has chosen travels with the link where the other page can take it: the year, the kind of talk and
-   the person between Q&A and the atlas, the search words to all three.
+   What the reader has chosen travels with the link where the other page can take it: one talk, the year, the kind of
+   talk and the person between Q&A and the atlas, the search words to all three.
    Nothing in it changes size after the first paint: the totals of the other two lists arrive a moment later and take
    the room a placeholder kept for them.
    ===================================================================================== */
@@ -26,6 +26,7 @@ export interface QuestionCarry {
   /** search words */ q?: string | null;
   /** kind of talk: a category of the talk index (Q&A) or one of the named kinds (atlas) */ cat?: string | null;
   /** the asker's person slug, when the asker has a person page — the form both other pages take; anything else is dropped */ who?: string | null;
+  /** one talk's id: only its questions (`?talk=`, review finding A10b-08). Its year goes with it, so no year is carried beside it. */ talk?: string | null;
 }
 
 const query = (pairs: [string, string | null | undefined][]) => {
@@ -39,7 +40,8 @@ const isSlug = (s: string | null | undefined): s is string => !!s && /^[a-z0-9]+
 export function QuestionSwitch({ here, carry, className }: { here: QuestionList; carry?: QuestionCarry; className?: string }) {
   // three files of a few hundred bytes to 3 KB; each page has already read its own
   const qa = useQaIndex(), atlas = useKgAskedIndex(), answered = useCatalogIndex("questions");
-  const y = carry?.y != null && /^\d{4}$/.test(String(carry.y)) ? String(carry.y) : null;
+  const talk = carry?.talk?.trim() || null;
+  const y = !talk && carry?.y != null && /^\d{4}$/.test(String(carry.y)) ? String(carry.y) : null;
   const q = carry?.q?.trim() || null;
   const slug = isSlug(carry?.who) ? carry.who : null;
   // both pages know the five named kinds of talk; the smaller occasions are one group in the atlas and several on Q&A
@@ -47,11 +49,11 @@ export function QuestionSwitch({ here, carry, className }: { here: QuestionList;
   const lists: { key: QuestionList; name: string; what: string; href: string; total: number | undefined; ai: boolean }[] = [
     {
       key: "qa", name: "Questions people asked Śrīla Prabhupāda", what: "Each question and his answer, in the exact words of the talks.",
-      href: `${to.qa()}${query([["y", y], ["cat", kind], ["who", slug], ["q", q]])}`, total: qa.data?.total, ai: false,
+      href: `${to.qa()}${query([["talk", talk], ["y", y], ["cat", kind], ["who", slug], ["q", q]])}`, total: qa.data?.total, ai: false,
     },
     {
       key: "atlas", name: "Question atlas", what: "The questions of the talks, mapped by year, kind, theme and asker.",
-      href: `${kgTo.asked()}${query([["y", y], ["cat", kind], ["who", slug], ["q", q]])}`, total: atlas.data?.total, ai: true,
+      href: `${kgTo.asked()}${query([["talk", talk], ["y", y], ["cat", kind], ["who", slug], ["q", q]])}`, total: atlas.data?.total, ai: true,
     },
     {
       key: "answered", name: "Questions the teachings answer", what: "Questions that passages of every collection answer. Nobody asked them: they are written from the texts.",

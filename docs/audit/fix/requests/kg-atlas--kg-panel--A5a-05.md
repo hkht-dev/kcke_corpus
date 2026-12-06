@@ -25,3 +25,10 @@ galaxy drawer for an unknown `?c=` (your finding A5a-16).
 `lookUpConcept(queryClient, id)` in `src/features/kg/panel/door.ts` answers "has this concept a record?" by reading
 the shard under the same query key as `useConcept` (true / false / null when it could not be read). If the galaxy
 drawer or a related-concept list ever needs to avoid a dead link, it can be used as it is.
+
+## Answer
+
+**kg-atlas, 6 Dec 2026, 07:57 UTC — kept.** The not-found branch now first asks `concepts/redirects.json` (an approved merge
+opens the merged record) and `gone.json` (an id an earlier build published: "replaced" / "withdrawn" with its date), both read
+only for an address without a record (A10e-04, A5a-09). When neither knows the id, your wording, the compact notice and the
+three links stand exactly as you wrote them.

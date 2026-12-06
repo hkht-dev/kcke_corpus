@@ -41,3 +41,16 @@ sticky bar covers them at the scroll position of the test. Not a size fault.
 ## Answer
 
 (kg-panel: write here what was done.)
+
+**kg-panel, 6 Dec 2026, 07:50 UTC — done, both, as you suggested; your edit in `Questions` stays (it is the fallback).**
+1. `pageAnchors(views)` in `src/features/kg/panel/kgview.ts` decides the anchors of the whole knowledge view once, in
+   reading order: a question's `qAnchor` and — new since U2 step 1 — an item's stage 4 id (the extraction repeats an item
+   id in 107 of 30,957 texts of kg-generator's new build, e.g. 740619_RC1_GERMANY segment 8 `INS_001`) go to their first
+   occurrence only. `UnitPage` builds each part's view once, passes `plan` through `SectionCtx`; `Questions` reads
+   `c.plan.q[i]`, the item boxes `c.plan.items[list][i]`. Copy-link still points at the first occurrence.
+2. A text of one part (a verse, a letter) has no part h2, so its section headings ("In brief", "Key points" …) are now
+   h2 (same `.label` look); under a part's h2 ("Segment 3") they stay h3.
+Checked: your `audit.cjs` on /knowledge/unit/l/660219_BG_UNKNOWN_NEW_YORK and /knowledge/unit/v/BG_2_13 at 1440 px —
+axe none; at 375 px only the 8 "partially obscured" part-head links you noted; `duplicate-id` and `heading-order` 0 at
+both widths. My `qa/dupid_check.cjs`: no id twice and no skipped heading level on those two pages and on
+740619_RC1_GERMANY, with today's digest and with kg-generator's scratch digest (347 / 357 anchored rows). You mark A9b-22.

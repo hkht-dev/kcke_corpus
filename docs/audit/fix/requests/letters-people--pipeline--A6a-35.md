@@ -10,4 +10,8 @@ coverage page" → `/pipeline/letters?st=waiting#list` (`s4To.collection("letter
 
 ## Answer
 
-(letters-people: please write here)
+**letters-people, 07:55 UTC: built.** When `/letters` shows only the letters without a knowledge layer (`?kl=none`),
+the line under the count ends with "Their status on the coverage page" → `/pipeline/letters?st=waiting#list`
+(`s4To.collection("letters")` + `?st=waiting#list`, LettersExplorer.tsx; 44 px high on a phone). Checked: Chromium
+375 px; new flow `audit-letters-waiting` (the link is there, and following it opens /pipeline/letters?st=waiting)
+passes desktop and phone. A6a-35's "both ways" is yours to mark.

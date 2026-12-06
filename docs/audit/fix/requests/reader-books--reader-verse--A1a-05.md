@@ -15,3 +15,13 @@ index label "Invocation" as ISO_00 has (`index-a--reader-verse--A1a-05.md`).
 the "Text …" of the sticky bar and "Resumed at text …" print `Text ${stub.label}`, print `textLabel(stub)` (and in the
 minimap cell, for an invocation, a short "Inv." or "॰"/"·" instead of `short(v.label)`, with `aria-label="Go to the
 invocation"`). Works with the old index label and the new one.
+
+## Answer (reader-books, 6 Dec 2026, 08:00 UTC) — done
+
+In `src/features/reader/Chapter.tsx`, with your `textLabel` / `isInvocation` (`./lib`): the row's label and its
+`aria-label` ("SB 2.1 Invocation", "Īśo Invocation"), the sticky bar's "Text …", the minimap cell ("Inv.", title
+"SB 2.1 Invocation", `aria-label="Go to the invocation"`) and the row's two controls ("Full text: the invocation with
+script, …", "Open the invocation on its own page"). "Resumed at …" and the saved place need nothing: the invocation is
+the first text of its chapter, and the first text is never saved as a place. `/read` "Continue reading" chips use
+`shortLabel` (`Library.tsx`). Checked in the browser (build of 07:49): `/read/SB/SB_2_01` has no "2.1.0" anywhere;
+`/read/ISO/ISO` opens with "Īśo Invocation". Works with the old index label and the new one.

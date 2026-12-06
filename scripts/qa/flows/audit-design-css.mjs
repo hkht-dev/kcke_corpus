@@ -58,8 +58,14 @@ export default [
       t.step("scroll to the foot of the Talks page, footer link Letters");
       const H = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
       await scrollWindow(page, H);
-      const link = page.locator('footer a[href="/letters"]').first();
-      if (!(await link.isVisible())) throw new SkipFlow("the footer shows no Letters link on this screen");
+      // the footer has columns from sm and folded groups on a phone (the first match may be the hidden one)
+      let link = page.locator('footer a[href="/letters"]:visible').first();
+      if (!(await link.count())) {
+        const fold = page.locator('footer details:has(a[href="/letters"]) > summary').first();
+        if (await fold.count()) { await fold.click(); link = page.locator('footer a[href="/letters"]:visible').first(); }
+      }
+      if (!(await link.count())) throw new SkipFlow("the footer shows no Letters link on this screen");
+      await link.scrollIntoViewIfNeeded();
       await link.click();
       await heading(page, /^Letters$/, "the Letters page");
       await staysAtTop(t, "Letters");

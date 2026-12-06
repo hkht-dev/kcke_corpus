@@ -3,18 +3,21 @@ import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight } from "lucide-react";
 import { getJSON, indexUrl } from "@/lib/data";
+import { kgTo } from "@/lib/kg";
 import { to } from "@/lib/refs";
 import type { QaItem } from "@/lib/types";
 import { nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { RailCard } from "@/features/letters/parts";
+import { KgNotice } from "@/features/kg/KgNotice";
 import { askerLabel, segAnchor } from "./lib";
 import { questionsOfTalk, yearOfTalkId } from "./questions";
 
 /* =====================================================================================
    "Questions asked in this talk" on the talk page (review findings A2a-22, A10b-08): the questions of the Q&A index
    that belong to this talk, in the order they were asked, each a step to its segment, and the way to the Q&A page
-   with only this talk's questions (/qa?talk=<id>). The questions come from the Q&A index's year file of the talk —
+   with only this talk's questions (/qa?talk=<id>) and to the Question atlas with them (/knowledge/asked?talk=<id>, under
+   the id the knowledge layer files the recording by). The questions come from the Q&A index's year file of the talk —
    the same file, and the same cache entry, as on the Q&A page. The file is read when the card comes near the window,
    or at once when `eager` is set (the side column stands beside the text, or the reader asked for the list).
    ===================================================================================== */
@@ -54,9 +57,10 @@ const MOST = 60;
 /** The id of the card on the page: the "More about this talk" sheet jumps to it. */
 export const QUESTIONS_ANCHOR = "talk-questions";
 
-/** The card in the talk's side column. Renders nothing once it is known that the index has no question of this talk. */
-export function TalkQuestionsCard({ id, twinId, eager, onJump, className }: {
-  id: string; twinId?: string; eager: boolean; onJump: (seg: number) => void; className?: string;
+/** The card in the talk's side column. Renders nothing once it is known that the index has no question of this talk.
+    `atlasId`: the id the Question atlas files the talk under — of two files of one recording, the first (`dupOf`). */
+export function TalkQuestionsCard({ id, twinId, atlasId, eager, onJump, className }: {
+  id: string; twinId?: string; atlasId?: string; eager: boolean; onJump: (seg: number) => void; className?: string;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const near = useNear(box, "1200px", eager);
@@ -66,6 +70,7 @@ export function TalkQuestionsCard({ id, twinId, eager, onJump, className }: {
   if (ready && rows.length === 0) return null;
   const shown = all ? rows.slice(0, MOST) : rows.slice(0, FIRST);
   const qaHref = `${to.qa()}?${new URLSearchParams({ talk: id }).toString()}`;
+  const atlasHref = `${kgTo.asked()}?${new URLSearchParams({ talk: atlasId ?? id }).toString()}`;
   return (
     <div ref={box} id={QUESTIONS_ANCHOR} tabIndex={-1} className={cn("scroll-mt-32 rounded-2xl", className)}>
       <RailCard title="Questions asked in this talk" aside={ready ? <span className="tabular-nums">{nf(rows.length)}</span> : undefined}>
@@ -99,6 +104,11 @@ export function TalkQuestionsCard({ id, twinId, eager, onJump, className }: {
               <Link to={qaHref} className="inline-flex items-center gap-1 text-muted hover:text-accent max-sm:min-h-11">
                 {rows.length === 1 ? "Read it with his answer" : `Read ${all && rows.length > MOST ? `all ${nf(rows.length)}` : "them"} with his answers`}<ArrowRight className="size-3.5" aria-hidden />
               </Link>
+              {/* the same questions as the knowledge layer maps them: the AI notice goes with the link (design rule R8) */}
+              <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
+                <Link to={atlasHref} className="inline-flex items-center gap-1 text-muted hover:text-accent max-sm:min-h-11">In the Question atlas<ArrowRight className="size-3.5" aria-hidden /></Link>
+                <KgNotice inline />
+              </span>
             </div>
           </>
         )}

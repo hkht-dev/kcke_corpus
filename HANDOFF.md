@@ -10,8 +10,8 @@ Last updated: **6 December 2026, 05:54 UTC** (release 14 live; the audit build i
 
 ## 0. In one paragraph
 
-Vāṇī Atlas presents the complete teachings of Śrīla Prabhupāda — 20,301 verses, 3,854 talks, 6,582 letters, 402 book
-chapters, 1,566 songs — as one connected, searchable, visualised library, with an AI-extracted knowledge layer
+Vāṇī Atlas presents the complete teachings of Śrīla Prabhupāda — 20,301 verses, 3,854 talks, 6,582 letters, 18 books
+(402 sections), 1,566 songs — as one connected, searchable, visualised library, with an AI-extracted knowledge layer
 (stage 4: concepts, claims, questions answered, analogies, stories …) beside the texts. The texts come unchanged from
 the source repository `zelarhq/kkce-kg-poc`. The app (React 19 + TypeScript + Vite + Tailwind v4) lives in this
 repository; it is published on **Lovable** at <https://vani-atlas.lovable.app> through a second repository,
@@ -302,9 +302,65 @@ in `docs/audit/fix/PROGRESS.md` under "Roadmap items"): U1 (texts out of public 
 11 (its first part, the privacy sentence made true, is in the build); U2 steps 2–3 (reviewers' decisions, a
 reviewers' queue) — the source team's ledger and decision 5; U7 (audio) — the owner settles where the recordings come
 from; U5, U6, U8 — the parts that need nothing from outside are findings of this build, the rest waits for the source
-pipeline, rights or an owner decision. **For the next wave:** U3 (an "ask" box that answers only with passages), U9
-parts 2–3 (the same place on every device, reading plans), U11 (the page's own title from the server, for members
-only — the lock-suite check first).
+pipeline, rights or an owner decision. **The next wave** (started 08:06, while the last findings close; two packages
+with new folders of their own, added to `scripts/audit/assign.py`): `ask` — U3, an Ask page (`/ask`) that answers
+only with passages of the texts and with the questions people put to him, never with a written answer; `plans` —
+U9 parts 2–3, "continue where you stopped" on every device and reading plans (a database change, if one is needed,
+as SQL for the owner under `docs/owner/`). U11 (the page's own title from the server, for members only) starts
+when lock-server's second run has handed back (same folder; the lock-suite check first).
+
+**Second runs (started, or due once their inputs exist)** — a package that handed back with work only possible later:
+- *index-b, second run* (started 07:30): the generator changes the first index builders held back (titles, talk kinds,
+  recipient lists, one name per person in the questions, talks-text's four `clean()` rules) and the small files for
+  the time pages (A9c-08); private copy until the coordinator's "port window open" after release 15's data run.
+- *timeplace-days, second run* (started 07:47): A12-05 on the day page (its talk card quoted the source's inferred
+  speakers), the period page (A3a-24), the time pages reading the small files with a fallback (A9c-08).
+- *timeplace-places, second run* (started 08:07): builds `?at=<date>` on journey pages itself (home-journeys-network
+  handed back without it) and closes A3b-30 — one line in the stay panel of `PlacePage.tsx`; with it the two hand-written uppercase strings of
+  `GlobePage.tsx` → `.label` (A9d-06, design-ui's note in `explore--design-ui--A9d-11.md`). The "Questions asked
+  here" button (A3b-18) is built: talks-ui put it on the place page at 07:28 (`/qa?place=<slug>`).
+- *docs-guides, second run* (started 08:02): `docs/SEM_NOTES.md` after sem's request, and `docs/KG_PIPELINE.md:50`
+  (A10c-16) from `data/SOURCE_stage4.json` once release 15's data run is saved.
+- *lock-server, second run* (started 07:50): an independent read-only security review of the first run's change
+  (07:50) found no way through the server for data to reach a visitor without a pass; outside the server the data
+  repository is public until the owner's decision 1. Its improvements: our own neutral link-preview picture on every
+  address, not only `/` (the host injects its own otherwise); the order rule of the database files; a version salt in
+  the edge-cache key so pre-redaction copies are not served; a warning for a too-short dedicated secret; loud
+  headers on test-only SQL; the service worker's kept copies (request to shared-build). Both lock suites at the end.
+- *docs-records, second run* (started 07:55): folds every hand-back into `docs/FEATURE_TRACKER.md` and
+  `docs/STATUS_REPORT.md` (each figure checked against the code or the data), package by package as they hand back.
+- *upstream, final run* (started 08:10; it looks again for new marks before it hands back): fold in every `upstream` mark made since 07:05 (talks-text's transcript
+  faults, index-a's A10e-01 and A5a-34, the pastime figures of §6 of the report).
+
+**After the audit build — the coordinator's list** (from the builders' hand-backs; tick off here):
+1. Data: release 15's run (source sync to `3026e50e4` + every stale step) → `build_all.py --check` exit 0; kg-catalogs'
+   checks (`asked_cols.py --check public/kg` → 0, `cat_index2.py --check public/kg`: only `years` differs; its scratch
+   folder) and a look at /knowledge/asked, /knowledge/questions, /knowledge/stories, one concept page and
+   /knowledge/review (kg-atlas: quotations only where the statement stands word for word in its text).
+2. At the release carrying `public/sw.js` (shared-build): both lock suites, and in a browser behind the mock login — no
+   `vani-index`, `vani-corpus`, `vani-kg`, `vani-stage4`, `vani-search` cache after sign-out; a signed-out `/kg` or
+   `/pagefind` request gets the server's 401, not a kept copy; the code caches hold no data address. Then
+   `verify_live.sh` (it now checks lock-server's headers; once they pass, `EXPECT_HEADERS: "1"` in
+   `.github/workflows/live-watch.yml`). A15-06: read `smoke-locked.log` of gate-client's first locktest run.
+3. On a quiet machine (qa-smoke): rebuild the baselines — `design_rules.mjs --update`, `tsc_strict.mjs --update`,
+   `a11y.mjs --update`, `budgets.mjs --write` — then release with `EXTRA_CHECKS="doclint design strict phone budgets
+   a11y"`; `noUnusedLocals` in tsconfig (A11-14); axe-core as a dev dependency (A9b-30, A11-24 — coordinator's
+   decision: yes, dev only). Firefox and WebKit cannot be installed for Playwright here (this machine's browser setup
+   must not be changed): another machine, or the owner's.
+4. Run the GitHub workflows "App checks" and "Live watch" once by hand (release-ops).
+5. Records (a docs-records second run): tracker rows 4.2 (15,661 questions; "19 answers" → 0), 10.5 (robots), 13.1–13.6
+   (songs: 9 index files, 916 stanzas with Śrīla Prabhupāda's translation), 15.2 ("63 talk segments (64 files with one
+   stray copy)"), every other row a hand-back names; the status report; SEM_NOTES figures announced by sem.
+6. Follow-ups between packages, still open at their hand-back: me-page — a "Songs" progress row and "Clear" for kept
+   texts; shell-features — "Reset settings" on the error screen (A7b-08); letters-people — paragraph ids in letters
+   (A13-24); design-ui — `useModal(…, { back: false })` (A9b-31); kg-atlas — `kg-atlas--songs--A9a-06.md`; search —
+   the same address gives 176 results after typing and 97 after a reload (A11-10, flow 6.1 FLAKY) and `lang` on
+   excerpts (A9b-19); qa-flows — why `8.1-time` is flaky; a flow for the 32 tracker rows without one (A11-11).
+7. Coordinator's decision on talks-ui's A10b-02: the menu group "Listen & Letters" becomes "Talks & Letters" (short
+   "Talks") — nothing on the site plays a recording (the talk page names the recording in the archive). Change
+   `src/components/shell/nav.ts:33` (shell-header) and the flow `scripts/qa/flows/audit-design-css.mjs:52–53`
+   (`/Listen/`) together, once shell-header and design-css have handed back; the owner may reverse it when the
+   recordings come to the site (roadmap U7).
 
 The builders of the wave before (wave 4, 22:20–01:02 on 5–6 Dec: meaning, time, perf, reader, knowledge,
 talks-time-me, flows) are recorded in §11 (entries 22:20 to 00:45); the open ends they left are in §7.
@@ -415,6 +471,19 @@ The tracker's "Open decisions" section has the details; the short list:
     stops on a new top folder until it is listed (`KNOWN_FOLDERS`, `scripts/mirror_tool.py`), and the index takes only
     the five folders it knows and holds back any other, with a warning. If yes: a separate collection, clearly labelled
     as devotees' memories; words they attribute to Śrīla Prabhupāda are never shown as his quotation.
+19. **Human review of the knowledge layer** (findings A5a-28, A10e-02; with decision 5): (a) who may approve merging
+    concept records that name the same person, place or idea (today "Kṛṣṇa" is several points): the reviewed table
+    `scripts/overrides/concept_merges.json` holds two proposals that nobody has approved; the named person fills
+    `approved` (name, date) per group, and the next build merges them. (b) How the source team's review record comes in:
+    its decisions (`data/stage8/review_decisions.csv`, 227 rows, and the devotee-review item map) lie outside the two
+    mirrored folders — a third read-only mirror of those two files, or a small export under `data/stage4`, agreed with
+    the source team. Until then the review page says that no review is shown here yet.
+20. **Song authors that may be one person** (finding A7a-17): six pairs of author names in the songbooks may name the
+    same person, and some names are written without diacritics. Who checks and decides (the songs builder's list:
+    `docs/audit/fix/handback/songs.md`); the app shows the names as the source writes them until then.
+21. **Three build questions** (shared-build): may build options be added to Lovable's own `vite.config.ts`
+    (A15-01 — measure first: chunk groups made this repository's build worse); may the service worker keep search-index
+    files it fetched with only the pass cookie, on the locked site (A9c-21); and decision 7 (may any embed be public).
 
 ## 9. Known faults and traps
 
@@ -561,3 +630,16 @@ The tracker's "Open decisions" section has the details; the short list:
   Release 12 brought the layout-shift fix and the rest of the time lens. (Checked in the Lovable clone:
   `56829aa..e901cfc` and `e901cfc..ea28535`.) The tracker and the status report were corrected by docs-records; §6
   no longer carries the old wave's table (its facts are in this log, 22:20–01:02).
+- **07:41–08:09** — Handed back: kg-catalogs 07:41, talks-text 07:45, kg-generator 07:48, me-data, release-ops and
+  songs 07:53, docs-guides, qa-flows, qa-smoke and shared-build 07:54, kg-atlas 07:56, reader-books and sem 07:59,
+  design-ui and me-page 08:01, talks-ui 08:02, palette 08:05, home-journeys-network 08:06 — 25 of 41 packages (the
+  register: `python3 scripts/audit/builders.py`). Release 15's data run took the repository lock at 07:48: the source
+  sync mirrored the source's 44 new letter extractions (stage 4 now 50,977 files, source `3026e50e4`, verified
+  byte-identical; the privacy check found only the case already accepted — a local path in
+  `extraction_metadata.extraction_cli_version`, the same single value as in 7,727 earlier files), then every stale
+  step but search and sem (index, songs, graph and coverage from 08:03, the knowledge layer from 08:07); search and
+  sem follow (both builders say their generators are final). Second runs started: docs-guides 08:02 (SEM_NOTES,
+  KG_PIPELINE line 50), timeplace-places 08:07 (`?at=` on journey pages, A3b-30). **The next wave started at 08:06:**
+  `ask` (U3) and `plans` (U9 parts 2–3), two new packages in `scripts/audit/assign.py` (§6). Coordinator's decision on
+  talks-ui's A10b-02: the menu group "Listen & Letters" becomes "Talks & Letters" (§6, list item 7). The save loop
+  was paused at 08:08 so that the data run is saved first, as a commit of its own.

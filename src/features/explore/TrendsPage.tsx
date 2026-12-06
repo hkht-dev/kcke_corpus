@@ -6,7 +6,7 @@ import * as d3 from "d3";
 import { useLetters, useManifest, useStats } from "@/lib/data";
 import { to } from "@/lib/refs";
 import { useTimeLens } from "@/lib/store";
-import { ErrorState, Loading, Page, PageHeader, compact, nf } from "@/components/ui";
+import { ErrorState, Loading, Page, PageHeader, Stat, compact, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import type { LectureStub, LetterStub, Manifest, Stats } from "@/lib/types";
 import { CAT_GROUPS, TALK_KIND_COLOR, type CatGroup } from "@/features/lectures/lib";
@@ -203,22 +203,20 @@ function Open({ stats, manifest, series }: { stats: Stats; manifest?: Manifest; 
   ];
   return (
     <VizCard title="What the sources leave open" sub="Nothing is hidden or patched: these gaps are counted straight from the source files."
-      footer={<>How the files are weighed and checked is described on the <Link to={to.about()} className="text-accent hover:underline">About</Link> page; the files themselves are on the <Link to={to.openData()} className="text-accent hover:underline">Data files</Link> page.</>}>
+      footer={<p>How the files are weighed and checked is described on the <Link to={to.about()} className="text-accent">About</Link> page; the files themselves are on the <Link to={to.openData()} className="text-accent">Data files</Link> page.</p>}>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {tiles.map((q) => (
-          <div key={q.label} className="rounded-xl border border-line bg-bg/40 p-4">
-            <div className="label">{q.label}</div>
-            <div className="mt-1.5 font-display text-2xl font-semibold tabular-nums text-ink">{nf(q.n)}</div>
+          <Stat key={q.label} size="sm" label={q.label} value={nf(q.n)} sub={<>
             {q.share != null && (
               <>
-                <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-raised" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(q.share * 100)} aria-label={`${q.label} ${q.ofLabel}`}>
+                <div className="mt-0.5 h-1 w-full overflow-hidden rounded-full bg-raised" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(q.share * 100)} aria-label={`${q.label} ${q.ofLabel}`}>
                   <div className="h-full rounded-full bg-faint" style={{ width: `${Math.max(q.share * 100, q.n > 0 ? 1.5 : 0)}%` }} />
                 </div>
-                <div className="mt-1 text-xs tabular-nums text-faint">{(q.share * 100).toFixed(q.share < 0.1 ? 1 : 0)}% {q.ofLabel}</div>
+                <div className="mt-1 tabular-nums text-faint">{(q.share * 100).toFixed(q.share < 0.1 ? 1 : 0)}% {q.ofLabel}</div>
               </>
             )}
-            <div className="mt-1.5 text-xs leading-snug text-muted">{q.hint}</div>
-          </div>
+            <div className={cn("leading-snug", q.share != null && "mt-1.5")}>{q.hint}</div>
+          </>} />
         ))}
       </div>
     </VizCard>

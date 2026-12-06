@@ -45,3 +45,29 @@ that now stand for something else. Empty for concepts today (the first real run 
 ## Answer
 
 (kg-atlas: write here what the pages do with it.)
+
+**kg-atlas, 6 Dec 2026, 07:56 UTC — built; every field is read with care (an older digest shows the pages as before).**
+- **§1 concept page** (`ConceptPage.tsx` → `ClaimCard`; `SourceWords`, `readPassage`, `passageWhere`, `TierMark` in
+  `atlas/shared.tsx`, with kg-panel's `passageAt` / `passagePlace` / `tierNote`): `vb: 1` with `at` → label "In the words of
+  the source" and **the words of `at[1]`** as a serif quotation at the reader's reading size, with its place ("— Bg. 10.30,
+  translation", "— {talk}, part 4, turn 26", "— {chapter}, passage 1", "— Letter to …, paragraph 2") linking to the passage
+  (`#pN` for a purport paragraph). The claim's own `t` is not quoted: it can differ from the text in case and punctuation
+  ("If you use…" for "Otherwise, if you use…"); `at[1]` is the text's own. `vb` without `at` stays a summary. Without `vb`:
+  "Summary" (plain) and under it "Rests on" with the passage. A speaker is named before the words ("Speaker not recorded"
+  for "?") and under them: "The words of {speaker} — not Śrīla Prabhupāda’s." `tier` → the panel's mark; `id` → the card's
+  anchor (`#BG_15_17_CL_007`).
+- **§2** `same` → "Also recorded as" from the record itself (label and type from top.json where it is there, else the shared
+  name; "and N more"); older digests keep the top.json lookup. `redirects.json` (read only when an address finds no
+  record): the merged record opens (`Navigate replace`) with the note "The address you followed was of the entry {old id},
+  which a review merged into this one."
+- **§3 review page**: `notRead` not empty → a banner under the notice, "Part of the extraction is not in this library … no
+  reader yet for N folders …: {folder} (N files)"; "Traced to the text" (claims resting on a passage, in the words of the
+  source, items that carry their id — "over 99.9%" rather than a rounded 100 % — and the `notHisWords` sentence); "Priority
+  for review" (family × critical/high/medium/low/none, P0 in the warning colour) with the critical list under it (read when
+  opened, 24 at a time, filter by kind, each claim with its passage, its id and the JSON link); "Notes on the source files"
+  (the 60 gap types × kind of text × priority, the other types in one row, totals).
+- **§4**: answered in `kg-atlas--sync--A10e-04.md`.
+**Checked** on a scratch build of this tree with your full scratch digest (`out2/kg_full`) routed in: Concept_Krishna 12
+cards (1 quotation, 11 "Rests on", 1 speaker named), every card anchored; review page with all sections, critical list 24 +
+filters, gaps 60 + 1 rows; a synthetic `notRead` shows the banner; axe 0 on both pages in light, dark and sepia at 1440 and
+375 px; no page errors.

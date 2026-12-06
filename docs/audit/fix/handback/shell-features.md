@@ -2,11 +2,12 @@
 
 Owner of: `src/features/shell/**`, `src/components/{RouteError,NotFound,Guarded}.tsx`, `src/App.tsx`, `src/main.tsx`.
 Scratch: `/tmp/claude-0/s/770239987828/scratchpad/w5/shell-features` (probes `probe_lens.cjs`, `probe_touch.cjs`,
-`probe_keys.cjs`, `probe_focus.cjs`, `probe_stays.cjs`; `snapbuild.sh`). Ports 5356 / 5357.
+`probe_keys.cjs`, `probe_focus.cjs`, `probe_stays.cjs`, `shots_nf*.cjs`; `snapbuild.sh`). Ports 5356 / 5357.
 
-## State
-All 22 findings marked: **20 fixed, 1 partly (A13-25), 1 deferred (A9c-12)**. Behaviour tests written
-(`scripts/qa/flows/audit-shell-features.mjs`, 9 flows). Requests answered and written (below).
+## State (07:47 UTC, finished)
+All 22 findings marked: **20 fixed, 1 partly (A13-25), 1 deferred (A9c-12)**. Behaviour tests:
+`scripts/qa/flows/audit-shell-features.mjs`, 11 flows, all pass. Six requests to this package answered (below); two
+written to others. My test server is stopped.
 
 ## Done
 - **Time lens** (`src/features/shell/TimeLens.tsx`), all fixed:
@@ -16,7 +17,8 @@ All 22 findings marked: **20 fixed, 1 partly (A13-25), 1 deferred (A9c-12)**. Be
   - A3a-09: on touch, a new span starts only after a sideways move of more than 6 px; a vertical swipe scrolls the
     panel; `pointercancel` puts the earlier choice back.
   - A3a-10 / A3a-22 / A13-16: 44 px controls on phones and touch screens (presets in one sideways row, year grid
-    6 × 44 px, chip's × its own 44 px target, banner buttons); 12 px text, ticks 11 px.
+    6 × 44 px, chip's × its own 44 px target, banner buttons); 12 px text, ticks 11 px. The header chip fits at 320 and
+    375 px with every kind of label (its calendar icon is hidden on phones while a lens is on).
   - A3a-11: From / To date fields (typed or picked); whole months stay months.
   - A13-16: two taps on two years make a span, with a hint after the first.
   - A3a-33: plurals ("no talks", "1 letter").
@@ -24,9 +26,9 @@ All 22 findings marked: **20 fixed, 1 partly (A13-25), 1 deferred (A9c-12)**. Be
   - A3a-25 (idea, built): "Choose a stay: place and dates" — the 370 stays of `index/journey.json`, named from
     `places.json`, narrowed by place or year (no diacritics needed); choosing one sets the period to its days.
 - **Shortcuts** (`src/features/shell/Shortcuts.tsx`, new `pageKeys.ts`), all fixed:
-  - A9b-07: switch "Single-key shortcuts" (role=switch, `vani-shortcuts` in localStorage) in the ? list and in the
-    header's Display menu. While off, no letter, figure or sign does anything outside a text field: global keys and
-    every page's own (a document-level guard). Esc, the arrows and Ctrl K / ⌘K still work.
+  - A9b-07: switch "Single-key shortcuts" (role=switch, `vani-shortcuts` in localStorage, read back with care) in the
+    ? list and in the header's Display menu. While off, no letter, figure or sign does anything outside a text field:
+    global keys and every page's own (a document-level guard). Esc, the arrows and Ctrl K / ⌘K still work.
   - A4a-06: Go-to names come from the menu (NAV_GROUPS).
   - A4a-18: r draws from the whole library, weighted by the manifest's counts (verse, talk, letter, prose chapter,
     song); inside the time lens: talks and letters.
@@ -45,6 +47,13 @@ All 22 findings marked: **20 fixed, 1 partly (A13-25), 1 deferred (A9c-12)**. Be
   - A9a-17: an offline screen ("This page is not on this device yet", Go back, Try again) instead of "site updated";
     it loads by itself when the connection returns.
   - A9a-18: the heading takes focus; the technical words sit in a closed "Technical details" without the site's address.
+  - For me-data's A7b-08: "Reset settings" (quiet, "Unexpected error" screen only) → confirm → `resetSiteStorage()` →
+    reload. The standalone screen's question names nothing inside (it can stand in front of the gate).
+  - For songs' A9d-04: the h1 has PageHeader's classes written out (the screen stays without components/ui.tsx).
+- **Not-found page** (`src/components/NotFound.tsx`), for A9d-04 and A10a-22: h1 through `PageHeader` (NotFoundState's
+  eyebrow and heading), "Did you mean Bg. 2.13?" for an address that reads as a reference (search's `parseRef` /
+  `resolveRef` against `vani-refs.json`), Go home, Search the corpus (⌘K hint kept), four ways to start from. The
+  unused `ComingUp` is gone.
 - **A13-25 partly**: two taps and stays done here; `/search` already honours the lens (A3a-05, search). Left: the
   address (A3a-19, shared-text) and `/meaning` (request to sem).
 - **A9c-12 deferred**: nothing in this package's files. Plan: fonts → A9c-03 (design-css); chunk group and a sign-in
@@ -61,28 +70,39 @@ All 22 findings marked: **20 fixed, 1 partly (A13-25), 1 deferred (A9c-12)**. Be
 - `scripts/qa/flows/audit-shell-features.mjs` (new).
 
 ## Requests
-- Answered: `shell-features--palette--A4a-15.md` (`runShortcut` kept); `shell-features--design-css--A9a-01.md`
-  (`preventScroll`, nothing on POP, no smooth scroll) → reply `design-css--shell-features--A9a-01.md`: their flow
-  11.3-verse-from-chapter fails "0 of 0 frames" on a slow machine because it waits for `main article`, which the
-  chapter itself satisfies (the verse page came 2.25 s after the click); suggested wait included. The other four pass.
+- To this package, all answered in their files:
+  - `shell-features--palette--A4a-15.md` (`runShortcut` kept).
+  - `shell-features--design-css--A9a-01.md` (`preventScroll`, nothing on POP, no smooth scroll) → reply
+    `design-css--shell-features--A9a-01.md`: their flow 11.3-verse-from-chapter fails "0 of 0 frames" on a slow machine
+    because it waits for `main article`, which the chapter itself satisfies; a better wait is suggested there.
+  - `shell-features--me-data--A7b-08.md`: in (Reset settings).
+  - `shell-features--songs--A9d-04.md`: done (see above).
+  - `shell-features--shell-header--A10a-22.md`: point 1 in ("Did you mean"); point 2 (the palette opening with the
+    address's words) waits for a setter in the palette package.
+  - `shell-features--design-ui--A9c-22.md`: **measured, not taken.** Starting VersePage / Chapter / LecturePage /
+    LetterPage from `App.tsx` grows the chunk list 221 → 242 (21 shared chunks split off `Site.js`, 625 → 390 KB; all
+    JS +15 KB), which fails the request's own check. `App.tsx` is unchanged. It can go in as written with A15-01's chunk
+    groups (owner's yes), or start the page from the top of `src/components/Site.tsx` without a chunk change.
 - Written: `sem--shell-features--A13-25.md` (/meaning and the time lens).
 - Used by others already: `SelectionToolbar.tsx` (highlights) imports `usePageKeys` and `useShortcutPrefs`.
 
 ## Checks
-- Shared type check: whole tree 0 errors (07:00 UTC, after the last edit to my files).
-- Builds: the tree did not build for a while (others' half-written `me/sync.ts` claimDevice and `search/pagefind.ts`
-  firstOfKind), so every check ran on a copy of the tree in the scratch folder with stubs only for missing exports
-  (`snapbuild.sh`; nothing in the repository touched).
-- Playwright probes on that build (desktop 1440×900; phone 375×812 touch): all results as in the marks.
-- Behaviour tests: see the last line of "In progress / left".
+- Shared type check: whole tree 0 errors (07:43 UTC, after the last edit to my files).
+- Builds: others' half-written files (`me/sync.ts` claimDevice, `search/pagefind.ts` firstOfKind) stopped the tree from
+  building for a while, so every check ran on a copy of the tree in the scratch folder with stubs only for missing
+  exports (`snapbuild.sh`; nothing in the repository touched). By 07:48 both were resolved in the tree (`claimDevice` exported, `firstOfKind` no longer imported).
+- Behaviour tests on that build: the 11 flows of `audit-shell-features.mjs` pass (9 at 07:25, the reset, error-details
+  and offline flows again at 07:33, the reset and not-found flows at 07:45).
+- Smoke: 12/12 desktop on the touched routes, 4/4 mobile; the not-found page 4/4 (light, dark × desktop, mobile) at 07:45.
+- Playwright probes (desktop 1440×900; phone 375×812 touch): results as in the marks.
 
 ## Not checked
 - A real screen reader (A9b-08 announcements and focus); Safari / Firefox; the locked build (the sign-in page's
-  title is untouched by design: `title.ts` writes nothing while no site layout is mounted).
+  title is untouched by design: `title.ts` writes nothing while no site layout is mounted). The lock suites were not
+  run: `App.tsx` and the gate are unchanged; `RouteError.tsx` (error element next to the gate) gained one button whose
+  question names nothing inside on the standalone screen.
 
 ## Ideas for later
 - Carry the lens in the address once A3a-19 settles the store; a "Copy link with this period" in the lens banner.
-- The design-css flow 11.3-verse-from-chapter wait (see the reply).
-
-## In progress / left
-- Running my behaviour tests and the smoke of the touched routes; then stop my server on 5356.
+- The palette opening with words (A10a-22 point 2), and the same "Did you mean" on the verse page's own not-found.
+- A9c-22 together with A15-01's chunk groups.

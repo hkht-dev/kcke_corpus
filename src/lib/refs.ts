@@ -52,7 +52,9 @@ export const rawPath = {
   prose: (code: string, stem: string) => `other_texts/${code}/${stem}.json`,
 };
 
-/* ---------- app routes (single source of truth for links) ---------- */
+/* ---------- app routes (single source of truth for links) ----------
+ * Every link of the site is built here or by a feature's own builder: kgTo (lib/kg.ts, the knowledge pages), songTo
+ * (features/songs/lib.ts), s4To (lib/stage4.ts). A page's address is not written by hand (finding A10a-08). */
 export const to = {
   home: () => "/",
   library: () => "/read",
@@ -79,7 +81,12 @@ export const to = {
   word: (w: string) => `/dictionary/${encodeURIComponent(w)}`,
   slokas: () => "/slokas",
   search: (q?: string) => `/search${q ? `?q=${encodeURIComponent(q)}` : ""}`,
+  /** search by meaning (features/sem), with a thought already asked; its map of every passage */
+  meaning: (q?: string) => `/meaning${q ? `?q=${encodeURIComponent(q)}` : ""}`,
+  meaningMap: () => "/meaning/map",
   explore: () => "/explore",
+  /** one of the pictures of Explore (features/explore/routes.tsx) */
+  exploreView: (view: "atlas" | "heat" | "trends" | "flows" | "words") => `/explore/${view}`,
   /** a file or folder of the stage 3 mirror in the source browser; without a path, the browser's root */
   source: (relPath = "") => (relPath ? `/source/${relPath}` : "/source"),
   /** the source-file browser itself (no trailing slash, unlike source("")) */
@@ -119,10 +126,16 @@ export const CAT_LABEL: Record<string, string> = {
 };
 export const catLabel = (c: string) => CAT_LABEL[c] ?? c.replace(/_/g, " ").replace(/^\w/, (m) => m.toUpperCase());
 
+/** One formatter per set of options, made once: toLocaleDateString builds a new one on every call (0.3–0.5 ms each;
+ *  letters-people's note for A9c-06). The same options give the same formatter, so every output is as before. */
+const DATE_FMT = new Map<string, Intl.DateTimeFormat>();
 export function fmtDate(d: string | null | undefined, opts: Intl.DateTimeFormatOptions = { year: "numeric", month: "long", day: "numeric" }) {
   if (!d) return "Undated";
   const [y, m, day] = d.split("-").map(Number);
-  return new Date(Date.UTC(y, (m || 1) - 1, day || 1)).toLocaleDateString("en-GB", { ...opts, timeZone: "UTC" });
+  const key = JSON.stringify(opts);
+  let f = DATE_FMT.get(key);
+  if (!f) DATE_FMT.set(key, (f = new Intl.DateTimeFormat("en-GB", { ...opts, timeZone: "UTC" })));
+  return f.format(new Date(Date.UTC(y, (m || 1) - 1, day || 1)));
 }
 
 /* ---------- citation detection in running text (best-effort; the drawer handles misses) ---------- */

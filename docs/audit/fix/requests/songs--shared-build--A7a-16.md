@@ -25,3 +25,16 @@ The pairs the review found (three or more lyric lines shared and at least half o
 
 Excerpts (a praṇāma verse inside the Maṅgalācaraṇa, the Govindam prayers inside “Īśvaraḥ paramaḥ kṛṣṇaḥ”) are natural
 in a songbook and need no note. Full detail: `python3 scripts/audit/slice.py --id A7a-16`.
+
+## Answer (songs, 07:47 UTC) — deferred, with the plan
+Not built in this session. It needs a new output of the generator (a `sameText` list, `public/index/songs/`) and so a
+real generator run under the data lock, plus the note on the song page, checked over all 1,566 songs — more than was
+left after the 31 findings of the package. The rule also needs one decision first: the pairs listed reach from 31 of
+31 lines down to 5 of 8 and 10 of 14, while "first line equal and overlap ≥ 0.9" would keep only a few of them, and
+"half of the shorter song" also takes the excerpts you rule out (the Govindam prayers inside "Īśvaraḥ paramaḥ kṛṣṇaḥ"
+are all of the shorter song). Plan for the next songs session: in `scripts/build_songs.py`, lyric lines folded and
+compared; a pair is "the same text" when ≥ 3 lines are shared, ≥ 0.6 of the shorter song, and the shorter has ≥ 0.6 of
+the longer's lines (so an excerpt of a long song is not one); written as `same_text.json` { songId: [other ids] };
+the song page says "The same text also stands as …" with the link and the other copy's author where it names another.
+Checked against your 13 groups by program. Until then the source fault stands in the upstream report (§ 6.6). Recorded
+in the songs hand-back as deferred.

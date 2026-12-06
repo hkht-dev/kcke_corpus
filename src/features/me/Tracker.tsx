@@ -20,6 +20,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { ShieldCheck } from "lucide-react";
 import { useUi } from "@/lib/store";
+import { to } from "@/lib/refs";
 import { accessRequired, useAccess } from "./access";
 import { ADMIN_KEYS, countWaiting } from "./accessAdmin";
 import { Ring } from "./Ring";
@@ -217,7 +218,7 @@ function AdminLink() {
   const { data: waiting = 0 } = useQuery({ queryKey: ADMIN_KEYS.waiting, queryFn: countWaiting, refetchInterval: 60_000, staleTime: 30_000, retry: false });
   const label = waiting > 0 ? `Access: ${waiting} ${waiting === 1 ? "request is" : "requests are"} waiting` : "Access: decide who may read the atlas";
   return (
-    <Link to="/admin/access" aria-label={label} title={label}
+    <Link to={to.admin()} aria-label={label} title={label}
       className="relative flex h-9 min-w-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-line bg-surface px-2 text-sm text-muted transition-colors hover:border-line-strong hover:text-ink max-sm:size-11 xl:px-3">
       <ShieldCheck aria-hidden className="size-4 shrink-0" />
       <span className="hidden xl:inline">Access</span>
@@ -245,18 +246,18 @@ export function HeaderMe() {
   return (
     <>
       {accessRequired && isAdmin && <AdminLink />}
-      <Link to="/me" aria-label={label} title={label}
+      <Link to={to.me()} aria-label={label} title={label}
         className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-line bg-surface px-1.5 text-sm tabular-nums text-muted transition-colors hover:text-ink min-[420px]:pr-3">
         <Ring value={today / (goal * 60)} size={24} stroke={3} />
         <span className="hidden min-[420px]:inline">{fmtDur(today)}</span>
       </Link>
       {configured && (user ? (
-        <Link to="/me" aria-label={`Signed in as ${name}. Open My Atlas`} title={name}
+        <Link to={to.me()} aria-label={`Signed in as ${name}. Open My Atlas`} title={name}
           className="hidden size-9 shrink-0 place-items-center overflow-hidden rounded-full border border-line bg-accent-soft text-sm font-semibold text-accent sm:grid">
           <span aria-hidden>{initial(name)}</span>
         </Link>
       ) : (
-        <Link to="/login" className="hidden h-9 shrink-0 items-center rounded-full border border-line bg-surface px-3 text-sm text-muted transition-colors hover:text-ink sm:flex">Sign in</Link>
+        <Link to={to.login()} className="hidden h-9 shrink-0 items-center rounded-full border border-line bg-surface px-3 text-sm text-muted transition-colors hover:text-ink sm:flex">Sign in</Link>
       ))}
     </>
   );

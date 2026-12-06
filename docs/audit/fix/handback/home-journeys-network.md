@@ -1,6 +1,6 @@
 # Hand-back — home-journeys-network (home page, guided journeys, people network)
 
-**State: done — 6 Dec 2026, 07:50 UTC** (second builder, from ~05:50 UTC; the first builder was stopped at 05:36 UTC by
+**State: done — 6 Dec 2026, 08:10 UTC** (second builder, from ~05:50 UTC; the first builder was stopped at 05:36 UTC by
 a usage limit, its edits are in commit 22a5f58 and were judged and finished here). The status lines
 (`python3 scripts/audit/slice.py home-journeys-network`) are the truth for each finding; this file says how.
 
@@ -17,12 +17,12 @@ a usage limit, its edits are in commit 22a5f58 and were judged and finished here
 | A2b-15, A2b-16, A2b-27, A2b-29 | network: one name "Network"; the view in the address (`?p=&w=&from=&to=&sort=`); every person reachable by keyboard (list under the graph, focus kept in the panel); names on a phone wrap, never cut (also with wider text spacing) | browser 1360/375 px, keyboard walk; flows 4.3-network-address/-list/-tie/-names; talks-ui's `trunc.cjs` (0 cut with the WCAG 1.4.12 spacing) |
 | A4b-32 | constellation labels tell items apart and do not overlap | screenshots before/after |
 | A2b-36 | person page ↔ network: `/people/network?p=<slug>` ("See in the network" on the person page); the person page lists the people most often in the same talks (`network/Partners.tsx`, each recording once), each count opening the network on the two of them, with the talks behind the tie | flow 4.3-person-partners (count on the person page = talks listed in the network's tie panel, e.g. Hari-śauri/Satsvarūpa 59) |
-| A4a-03 | "Surprise me" draws from all five collections — a verse, a talk, a letter, a book chapter, a song — each text as likely as any other (kind in proportion to its files; a second file of a recording, a heading-only page, a song printed twice are drawn again); five "one of a kind" buttons | `draw.cjs` (30 draws: every kind reached, every page opened has its h1); flow 6.2-home-surprise |
+| A4a-03 | "Surprise me" draws from all five collections — a verse, a talk, a letter, a book chapter, a song — each text as likely as any other (kind in proportion to its files; a second file of a recording, a heading-only page, a song printed twice are drawn again); five "one of a kind" buttons | `draw.cjs` (12 draws of "Surprise me": verses 6, letters 4, a song, a chapter; each of the five buttons opened a text of its kind, none "not found"); flow 6.2-home-surprise |
 | A9a-16 | index failing: one alert line under the hero with "Try again" (figures come back), the verse of the day says it could not be chosen (ErrorState with retry) | flow 11.8-home-index-fails (index requests made to fail, then allowed) |
 | A9a-21 | twelve tiles incl. Songs and Journeys; an "Also" row: Places, Network, Constellation, Śloka index, Search page, Search by meaning, My Atlas; heading without a number | flow 11.8-home-ways-in |
 | A9b-26 | the hero constellation comes to rest after ~5.7 s (drift 4.5 s + 1.2 s ease); the globe's turning stops after 5 s (`Globe3D.tsx`, timer, owner told) | flow 10.3-home-rest (0 % pixel change in 1.5 s, 8 s after opening, motion allowed); globe: rotation seen to decay and stop (software WebGL), 0 % with reduced motion |
-| A9d-03 | collection colours only for collections: Surprise error line `text-danger`, provenance shield `text-accent` (Home); What's new: the strike-through of removed files `decoration-danger/50` ×2; About D1 tier `text-muted` (ShareCard was fixed by its owner) | grep; browser |
-| A9d-08 | one primary button on the home page ("Surprise me"; "Read with purport" a plain `btn`); every home h2 `.h-section`, "Start here" with `.eyebrow`/`.h-card`, "Also" a `.label`; the figures of the tiles and of "Most discussed" in ink (R10), the collection shown by the icon/bar | flow 6.2-home-verse-of-the-day (one `btn-primary`); browser measurement of h2 sizes |
+| A9d-03 | collection colours only for collections, and no amber for what is no collection (design-css's ruling, A9a-34): Surprise error line `text-danger`, provenance shield `text-muted`, six non-collection tiles and the words bar's fallback a neutral tone, Q&A in the talks colour, front-door icons neutral (Home, FrontDoor); What's new: the strike-through of removed files `decoration-danger/50` ×2; About D1 tier `text-muted` (ShareCard was fixed by its owner) | grep; browser |
+| A9d-08 | one primary button on the home page ("Surprise me"; "Read with purport" a plain `btn`); every home h2 `.h-section`, "Start here" with `.eyebrow`/`.h-card`, "Also" a `.label`; the figures of the tiles and of "Most discussed" in ink (R10), the collection shown by the icon/bar | flow 6.2-home-verse-of-the-day; browser: 10 h2 on `/`, all `.h-section` at 24 px; one `btn-primary` ("Surprise me"); the 12 tile figures in the ink colour |
 | A4a-19 | verse of the day from every verse cited at least once (citecounts.json: 2,313 — BG 551, SB 977, CC 764, ISO 16, NOI 5), each once in a scattered cycle (step coprime with the count); the card says how it is chosen; its text follows the reading size | flow 6.2-home-verse-of-the-day; browser: reading size 1 → 1.4 gives 24→33.6 / 16→22.4 / 20→28 px |
 
 Also done for other packages' findings (their requests): A10c-13 (index-b) — "Talks" on the home page is
@@ -32,7 +32,11 @@ bars that differ, unit and highest value on screen, colour key (67 strips of 70 
 honours `/journeys#<group>` on arrival; A3b-17 (timeplace-places) — exported lookups `yearJourneySlug`,
 `verseJourneySlug`, `bookJourneySlug`, `scripturePlanSlug` next to `placeJourneys`; A9b-23 (talks-ui, WCAG 1.4.12) —
 names, titles and blurbs on /journeys, /people/network and /constellation wrap instead of being cut, the strips' axis
-ends of a reading plan read "Day 1 … Day 18", the home hero's search line wraps (0 cut texts with the spacing).
+ends of a reading plan read "Day 1 … Day 18", the home hero's search line wraps (0 cut texts with the spacing);
+A9d-05/A9d-06 (design-ui) — journey page h3 `.h-card`, stop titles the list-item class, no hand-written uppercase
+label left on the home page (`.eyebrow`/`.label`); A9d-11 (design-ui, partly) — numbers in ink, the network panel's two
+figures `<Stat size="sm">` (home link cards and the journey page's facts kept); A9c-09 (shell-header) — `JourneyBar.tsx`
+without framer-motion (CSS `starting:` entry, CSS dwell ring); A9a-34 (design-css) — the neutral tone above.
 
 ## What is not done, and why
 
@@ -74,6 +78,8 @@ A9b-13).
 - Written: `index-b--home-journeys-network--A3b-03.md` (built by index-b, 07:01); `provenance--home-journeys-network--A9d-03.md`
   and `timeplace-places--home-journeys-network--A9b-26.md` (notes; both answered "kept").
 - Answered (to me): index-b A10c-13; kg-atlas A9d-25; songs A9a-06; talks-ui A3b-17 ("built", option 1) and A9b-23 (done);
+  design-ui A9d-11/A9d-05/A9d-06 (05 and 06 done, 11 partly); shell-header A9c-09 (JourneyBar done; Home/FrontDoor optional, not done);
+  design-css A9a-34 (in);
   timeplace-places A3b-17 (lookups; `?at=` not built) and A3b-24 (kept); letters-people A10b-06 (kept).
 
 ## How it was checked
@@ -82,7 +88,15 @@ Scratch copy of the working tree built with vite into my scratch folder (no prer
 `scripts/qa/serve.mjs` with today's `public/index` (index-a's run of 06:58 UTC); `npx tsc --noEmit` (no error in these
 files); Chromium through Playwright scripts (figures read from the page, font sizes and positions measured, pixel change
 of the hero canvas, keyboard focus, screenshots at 1360/375/320 px, dark and light); behaviour tests in
-`scripts/qa/flows/audit-home-journeys-network.mjs` — 17 flows: RESULTS_HERE.
+`scripts/qa/flows/audit-home-journeys-network.mjs` — 17 flows, final run 07:37–07:52 UTC on the scratch build:
+desktop 17/17 pass (one check of 4.3-network-names raced the page and passed on the retry; it now waits for the
+button, re-run: pass), phone 15/15 pass (2 are desktop-only); talks-ui's `trunc.cjs` with the WCAG 1.4.12 spacing at
+375 px: 0 cut texts on `/`, `/journeys`, `/people/network`, `/constellation`. After the last edits (labels, journey
+headings, CSS journey bar, network Stat tiles; build of 07:59): home and journey flows 9/9 desktop and 8/8 phone,
+network flows 5/5 desktop (the field-ring check of 4.3-network-list now waits for the ring's short transition); after
+the neutral tone (build of 08:03): home flows 6/6 desktop and 6/6 phone — one desktop retry because
+`/index/onthisday/12-06.json` answered 404 while the index generator was rewriting `public/index` (08:05; the
+On-this-day block is timeplace-days'; the retry passed).
 
 ## Not checked
 

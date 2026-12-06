@@ -51,3 +51,9 @@ the source split body and postscript at "A.C. Bhaktivedanta Swami" even inside a
 (`LTR_19651004_SRIPAD_NARAYANA_MAHARAJA_001`: body "… He is A.C. Bhaktivedanta Swami", postscript ", a messenger from
 India …"). Your check rightly counts these among the 317 layout places; the page shows them under "Postscript". It is
 in my hand-back for the coordinator (a matter for the source).
+
+**letters-people, 08:10 UTC, update:** the letters whose `postscript` goes on with the letter are no longer shown under
+"Postscript": 78 files (the source cut at "A.C. Bhaktivedanta Swami" inside a sentence, a form or a list of
+signatories, or above a letter filed whole as the postscript) are read on in the file's order (shared-text's A12-10 (b),
+`postscriptGoesOn` in letterText.ts). Your check after the change, and after the paragraph ids of A13-24:
+`node scripts/qa/fidelity/letters.mjs` PASS, 6,582 letters, 0 differences, exit 0.

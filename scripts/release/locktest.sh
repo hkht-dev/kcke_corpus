@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# The lock in a real browser: 67 checks with the pass cookie, 7 in a browser that drops it, and ten core behaviour
-# flows as an approved reader behind the lock (scripts/qa/flows.mjs --signin approved).
+# The lock in a real browser: 67 checks with the pass cookie, 7 in a browser that drops it, ten core behaviour
+# flows as an approved reader behind the lock (scripts/qa/flows.mjs --signin approved) and every address of the
+# smoke test behind the lock (scripts/qa/smoke.mjs --locked; SMOKE_ONLY=<prefixes> shortens it for a trial run).
 #
 #   LOVABLE_DIR=<clone of the Lovable repository> scripts/release/locktest.sh
 #   LOVABLE_DIR=<clone> npm run test:lock                       the same through package.json
@@ -130,6 +131,16 @@ C_LINE=$(grep -E '^[0-9]+/[0-9]+ flows passed' "$LOGS/flows-locked.log" | tail -
 C_LINE="${C_LINE:-no result (exit $rc)}"
 if [ "$rc" = 0 ]; then C_OK=1; else C_OK=0; { sed -n '/^Failures:/,$p' "$LOGS/flows-locked.log" | head -n 14 | sed 's/^/    /'; } || true; fi
 say "flows behind the lock — $C_LINE"
+# Every address as the approved reader (finding A15-06, runner by qa-smoke): smoke.mjs --locked plants the made-up
+# reader's session before each page and fails a page that the sign-in page or an access screen stands in for.
+stage "smoke behind the lock" "every address as the approved reader (scripts/qa/smoke.mjs --locked)"
+rc=0
+run_fg "$LOGS/smoke-locked.log" node "$REPO/scripts/qa/smoke.mjs" --base "http://127.0.0.1:$PORT_HARNESS" \
+  --locked "$MOCK_URL" --out "$WORK_DIR/smoke-locked" --concurrency 2 ${SMOKE_ONLY:+--only "$SMOKE_ONLY"} || rc=$?
+D_LINE=$(grep -E '^[0-9]+/[0-9]+ passed' "$LOGS/smoke-locked.log" | tail -n 1 || true)
+D_LINE="${D_LINE:-no result (exit $rc)}"
+if [ "$rc" = 0 ]; then D_OK=1; else D_OK=0; { grep -v '^ok ' "$LOGS/smoke-locked.log" | head -n 14 | sed 's/^/    /'; } || true; fi
+say "smoke behind the lock — $D_LINE"
 # Each suite gets a mock login backend that nothing has touched: the first suite changes people in it (it approves
 # the waiting reader), and what it leaves behind must never decide the second one.
 stop_pid "$MOCK_PID"
@@ -142,9 +153,9 @@ suite "browser suite without the pass cookie" "$LOGS/e2e_lock_nocookie.log" "$HE
 B_OK=$SUITE_OK; B_LINE=$SUITE_LINE
 
 STAGE="result"
-if [ "$A_OK" = 1 ] && [ "$B_OK" = 1 ] && [ "$C_OK" = 1 ]; then
+if [ "$A_OK" = 1 ] && [ "$B_OK" = 1 ] && [ "$C_OK" = 1 ] && [ "$D_OK" = 1 ]; then
   a=$(count "$A_LINE"); b=$(count "$B_LINE")
-  result "$((a + b)) passed, 0 failed — browser suite $a, without the pass cookie $b; flows behind the lock: $C_LINE (screenshots: $SHOTS)"
+  result "$((a + b)) passed, 0 failed — browser suite $a, without the pass cookie $b; flows behind the lock: $C_LINE; smoke behind the lock: $D_LINE (screenshots: $SHOTS)"
 else
-  die "browser suite: $A_LINE; without the pass cookie: $B_LINE; flows behind the lock: $C_LINE (logs: $LOGS/e2e_lock.log, $LOGS/e2e_lock_nocookie.log, $LOGS/flows-locked.log; screenshots: $SHOTS)"
+  die "browser suite: $A_LINE; without the pass cookie: $B_LINE; flows behind the lock: $C_LINE; smoke behind the lock: $D_LINE (logs: $LOGS/e2e_lock.log, $LOGS/e2e_lock_nocookie.log, $LOGS/flows-locked.log, $LOGS/smoke-locked.log; screenshots: $SHOTS)"
 fi

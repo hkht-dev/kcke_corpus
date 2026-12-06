@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, BookOpen, SearchX, X } from "lucide-react";
 import { useChapterTitle, useCiteCounts, useVerseChapter, useVerseToc } from "@/lib/data";
 import { BOOK_TITLES, divisionKey, divisionLabel, to, verseBook } from "@/lib/refs";
@@ -18,20 +17,33 @@ export function VerseDrawer() {
   const close = useUi((s) => s.closeVerse);
   const openVerse = useUi((s) => s.openVerse);
   const loc = useLocation();
-  const reduce = useReducedMotion();
   const [trail, setTrail] = useState<string[]>([]);
   const last = useRef<string | null>(null);
   const popping = useRef(false);
   const panel = useRef<HTMLDivElement>(null);
 
-  // following a reference inside the drawer keeps a trail, so "back" returns to the verse you came from
+  // following a reference inside the drawer keeps a trail, so "back" returns to the verse you came from; a panel opened
+  // afresh starts a new one (the old one stays drawn while the panel slides out)
   useEffect(() => {
-    if (!id) { setTrail([]); last.current = null; return; }
     const prev = last.current;
-    if (prev && prev !== id && !popping.current) setTrail((t) => [...t, prev]);
-    popping.current = false;
     last.current = id;
+    if (!id) return;
+    if (!prev) setTrail([]);
+    else if (prev !== id && !popping.current) setTrail((t) => [...t, prev]);
+    popping.current = false;
   }, [id]);
+  // the panel slides in and out with CSS, as the frame's Sheet does (@/components/ui): its way in is `starting:` (i.e.
+  // @starting-style), and when it closes the last verse stays drawn for the length of its way out (data-state="closed"),
+  // inert. No animation library in the frame (finding A9c-09); the site-wide reduced-motion rule (index.css) makes both
+  // instant.
+  const [lastId, setLastId] = useState(id);
+  const [present, setPresent] = useState(!!id);   // true from the first open until the way out has run
+  useEffect(() => {
+    if (id) { setLastId(id); setPresent(true); return; }
+    const timer = window.setTimeout(() => setPresent(false), 320);
+    return () => window.clearTimeout(timer);
+  }, [id]);
+  const shown = id ?? (present ? lastId : null);
   // navigating anywhere closes it
   useEffect(() => { close(); }, [loc.pathname, close]);
   // a modal like every other overlay of the site (useModal, @/components/ui): focus moves in and stays in it — Tab and
@@ -50,19 +62,18 @@ export function VerseDrawer() {
 
   if (typeof document === "undefined") return null;
   return createPortal(
-    <AnimatePresence>
-      {id && (
-        <div key="verse-drawer" className="fixed inset-0 z-[60]">
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} onClick={close} aria-hidden className="absolute inset-0 bg-black/45 backdrop-blur-[2px]" />
-          <motion.aside ref={panel} tabIndex={-1} role="dialog" aria-modal="true" aria-label={`Verse ${shortLabel(id)}`}
-            initial={reduce ? { opacity: 0 } : { x: "100%" }} animate={reduce ? { opacity: 1 } : { x: 0 }} exit={reduce ? { opacity: 0 } : { x: "100%" }}
-            transition={{ type: "spring", damping: 34, stiffness: 330, mass: 0.9 }}
-            className="absolute inset-y-0 right-0 flex w-full flex-col border-l border-line bg-surface shadow-2xl outline-none sm:w-[30rem] sm:max-w-[92vw]">
-            <DrawerBody key={id} id={id} canBack={trail.length > 0} onBack={back} onClose={close} />
-          </motion.aside>
+    <>
+      {shown && (
+        <div data-state={id ? "open" : "closed"} inert={!id} className="group/vd fixed inset-0 z-[60] data-[state=closed]:pointer-events-none">
+          <div onClick={close} aria-hidden
+            className="absolute inset-0 bg-black/45 backdrop-blur-[2px] transition-opacity duration-200 starting:opacity-0 group-data-[state=closed]/vd:opacity-0" />
+          <aside ref={panel} tabIndex={-1} role="dialog" aria-modal="true" aria-label={`Verse ${shortLabel(shown)}`}
+            className="absolute inset-y-0 right-0 flex w-full flex-col border-l border-line bg-surface shadow-2xl outline-none transition-[translate] duration-[320ms] ease-[var(--ease)] starting:translate-x-full group-data-[state=closed]/vd:translate-x-full sm:w-[30rem] sm:max-w-[92vw]">
+            <DrawerBody key={shown} id={shown} canBack={trail.length > 0} onBack={back} onClose={close} />
+          </aside>
         </div>
       )}
-    </AnimatePresence>,
+    </>,
     document.body,
   );
 }
@@ -105,7 +116,7 @@ function DrawerBody({ id, canBack, onBack, onClose }: { id: string; canBack: boo
         {q.isLoading || !fontsReady ? <Loading label="Opening the verse…" /> : !v ? (
           <NotFound id={id} chapterKey={missKey} onClose={onClose} />
         ) : (
-          <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
+          <div className="transition-[opacity,translate] duration-[250ms] ease-[var(--ease)] starting:translate-y-1.5 starting:opacity-0">
             {r && r.via === "range" && <p className="mb-5 rounded-xl bg-accent-soft/60 px-3 py-2 text-center text-xs text-muted">{shortLabel(id)} is translated together with its neighbours as <span className="text-ink">{label}</span>.</p>}
             {/* the verse, its translation and the purport follow the reader's reading size (Display menu → --reading-scale),
                 as on the reading pages; the purport's lead stays a little smaller than the page's purport (92 % of it) */}
@@ -126,7 +137,7 @@ function DrawerBody({ id, canBack, onBack, onClose }: { id: string; canBack: boo
                 )}
               </section>
             )}
-          </motion.div>
+          </div>
         )}
       </div>
 

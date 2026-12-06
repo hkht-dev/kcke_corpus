@@ -12,6 +12,7 @@ import {
   englishLabel, lyricLinkOf, songTo, stanzaEnglish, trLinkOf, verseByOfFamily, wfwParts,
   type LyricLine, type SongCanon, type SongView, type Stanza, type StanzaEnglish, type VerseAuthority, type VerseBy,
 } from "./lib";
+import { lyricLang } from "./lang";
 
 /** Text of a song file, every character kept. The shared <Inline> reads *…* as emphasis and drops the asterisks; in a
  *  song file an asterisk is always a character of the text (the source writes it "\*": 37 places in 10 songs), so the
@@ -28,14 +29,16 @@ const LYRIC = { className: "[--lyric:1.3rem] sm:[--lyric:1.5rem]", style: { font
 /** The lines of a lyric. A line the file marks as a refrain carries the refrain mark; the file's own "(Refrain)" line
  *  and its own reference line "(ŚB 12.3.51)" are shown as the file writes them (the reference opens the verse when
  *  this library has it). In the sing-along view (`sing`) every size is relative to the chosen text size. */
-export function Lines({ lines, canon, sing }: { lines: LyricLine[]; canon?: SongCanon; sing?: boolean }) {
+export function Lines({ lines, canon, sing, lang }: { lines: LyricLine[]; canon?: SongCanon; sing?: boolean; lang?: string }) {
+  // the language for screen readers (A9b-19): the song's, else told from these lines (src/features/songs/lang.ts)
+  const tongue = lang ?? lyricLang(lines.filter((l) => l.kind === "line" || l.kind === "refrain").flatMap((l) => l.parts));
   return (
-    <div className={cn("font-serif italic text-ink [overflow-wrap:anywhere]", sing ? "leading-[1.55]" : cn("leading-[1.7]", LYRIC.className))} style={sing ? undefined : LYRIC.style}>
+    <div lang={tongue} className={cn("font-serif italic text-ink [overflow-wrap:anywhere]", sing ? "leading-[1.55]" : cn("leading-[1.7]", LYRIC.className))} style={sing ? undefined : LYRIC.style}>
       {lines.map((l, i) => {
-        if (l.kind === "label") return <div key={i} className={cn("mb-1 mt-4 flex items-center gap-1.5 font-sans font-semibold not-italic text-songs", sing ? "justify-center text-[max(0.5em,0.75rem)]" : "text-sm")}><Repeat className="size-[1em] shrink-0" aria-hidden="true" />{l.parts[0]}</div>;
+        if (l.kind === "label") return <div key={i} lang="en" className={cn("mb-1 mt-4 flex items-center gap-1.5 font-sans font-semibold not-italic text-songs", sing ? "justify-center text-[max(0.5em,0.75rem)]" : "text-sm")}><Repeat className="size-[1em] shrink-0" aria-hidden="true" />{l.parts[0]}</div>;
         if (l.kind === "cite") {
           const verse = l.ref ? canon?.[l.ref] ?? null : null;
-          return <div key={i} className={cn("mt-1 font-sans not-italic text-faint", sing ? "text-[max(0.45em,0.75rem)]" : "text-sm")}>{verse ? <VerseRef id={verse}>{l.parts[0]}</VerseRef> : l.parts[0]}</div>;
+          return <div key={i} lang="en" className={cn("mt-1 font-sans not-italic text-faint", sing ? "text-[max(0.45em,0.75rem)]" : "text-sm")}>{verse ? <VerseRef id={verse}>{l.parts[0]}</VerseRef> : l.parts[0]}</div>;
         }
         const refrain = l.kind === "refrain";
         return (
@@ -78,7 +81,8 @@ export interface StanzaSource {
 }
 
 /** One stanza is one verse: the link that gives the lyric and the one that gives the translation are the same link in
- *  every stanza of the collection that has both (363 stanzas; counted with scripts/qa/flows/audit-songs.mjs). */
+ *  every stanza of the collection that has both (363 stanzas, counted over all the song files with parse.ts at the
+ *  audit build; docs/audit/fix/handback/songs.md). */
 export function useStanzaSource(s: Stanza, canon: SongCanon | undefined, authority: VerseAuthority | undefined): StanzaSource {
   const english = stanzaEnglish(s, canon);
   const lyricLink = lyricLinkOf(s);
@@ -171,7 +175,7 @@ function CopyStanzaLink({ songId, n }: { songId: string; n: number }) {
  *  chose both and the song has both); every stanza then keeps the same two columns, so the lyric and the English
  *  stand in the same place from stanza to stanza. One column keeps the measure of running text (R9, about 71
  *  characters a line), centred like the verse page. */
-export function StanzaBlock({ s, songId, view, columns, wfw, canon, authority, sourceUrl }: { s: Stanza; songId: string; view: SongView; columns: boolean; wfw: boolean; canon: SongCanon | undefined; authority: VerseAuthority | undefined; sourceUrl: string | null }) {
+export function StanzaBlock({ s, songId, view, columns, wfw, canon, authority, sourceUrl, lang }: { s: Stanza; songId: string; view: SongView; columns: boolean; wfw: boolean; canon: SongCanon | undefined; authority: VerseAuthority | undefined; sourceUrl: string | null; lang?: string }) {
   const src = useStanzaSource(s, canon, authority);
   const kind = src.english.kind;
   // a lyric written in English by its author is the English of the stanza: it stays in the "Translation" view
@@ -191,7 +195,7 @@ export function StanzaBlock({ s, songId, view, columns, wfw, canon, authority, s
       <div className={cn("grid grid-cols-1 gap-6", two && "lg:grid-cols-2 lg:gap-12")}>
         {lyricSide && (
           <div className="min-w-0">
-            {src.lyric.length > 0 ? <Lines lines={src.lyric} canon={canon} /> : (
+            {src.lyric.length > 0 ? <Lines lines={src.lyric} canon={canon} lang={src.ownLyric ? lang : undefined} /> : (
               <p className="rounded-xl border border-dashed border-line p-4 text-sm text-muted">{src.missing}
                 {sourceUrl && !s.sameAs && !src.loading && <> <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-accent underline decoration-dotted underline-offset-4">Original page <ExternalLink aria-hidden className="size-3" /></a></>}
                 {s.sameAs && <> <Link to={songTo.song(s.sameAs, null, s.n)} className="text-accent underline decoration-dotted underline-offset-4">Open it there</Link></>}
@@ -240,8 +244,10 @@ export function StanzaBlock({ s, songId, view, columns, wfw, canon, authority, s
 export interface SingRefrain { lines: LyricLine[]; of: number; marked: boolean }
 
 /** One stanza in the sing-along view: the lyric large; on request the English in small print under it, with its label. */
-export function SingStanza({ s, canon, authority, sourceUrl, english, current, onPick, refrain }: {
+export function SingStanza({ s, canon, authority, sourceUrl, english, current, onPick, refrain, lang }: {
   s: Stanza; canon: SongCanon | undefined; authority: VerseAuthority | undefined; sourceUrl: string | null;
+  /** the language of the song's own lyric (lyricLang, src/features/songs/lang.ts) */
+  lang?: string;
   english: boolean; current: boolean; onPick: () => void;
   /** written out again after this stanza (null: not asked for, or this stanza is the one repeated) */
   refrain: SingRefrain | null;
@@ -255,13 +261,13 @@ export function SingStanza({ s, canon, authority, sourceUrl, english, current, o
       <div className={cn("mb-[0.5em] flex items-center justify-center gap-3 font-display text-[max(0.5em,0.75rem)] not-italic tabular-nums", current ? "text-accent" : "text-songs")}>
         <span className="h-px w-8 bg-line" />{s.n}{s.repeatOf != null && <Repeat className="size-[1em]" role="img" aria-label={`Refrain, as stanza ${s.repeatOf}`} />}<span className="h-px w-8 bg-line" />
       </div>
-      {src.lyric.length ? <Lines lines={src.lyric} canon={canon} sing /> : (
+      {src.lyric.length ? <Lines lines={src.lyric} canon={canon} sing lang={src.ownLyric ? lang : undefined} /> : (
         <p className={cn(small, "text-faint")}>{src.missing ?? "No lyric for this stanza."}{sourceUrl && !src.loading && <> <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="text-accent underline">Original page</a></>}</p>
       )}
       {refrain && src.lyric.length > 0 && (
         <div className="mt-[0.7em] text-songs" role="group" aria-label={refrain.marked ? `Refrain, repeated from stanza ${refrain.of}` : `Stanza ${refrain.of}, repeated`}>
           <div className={cn(small, "mb-[0.2em] flex items-center justify-center gap-1.5 font-semibold")}><Repeat className="size-[1em]" aria-hidden="true" />{refrain.marked ? "Refrain" : `Stanza ${refrain.of} again`}</div>
-          <div className="font-serif italic leading-[1.55] [overflow-wrap:anywhere]">
+          <div lang={lang} className="font-serif italic leading-[1.55] [overflow-wrap:anywhere]">
             {refrain.lines.filter((l) => l.kind === "line" || l.kind === "refrain").map((l, i) => <div key={i} className="flex flex-wrap justify-center gap-x-8">{l.parts.map((part, j) => <span key={j}>{part}</span>)}</div>)}
           </div>
         </div>

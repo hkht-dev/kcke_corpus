@@ -7,6 +7,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, Plus, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useStats } from "@/lib/data";
+import { to } from "@/lib/refs";
 import { useTimeLens } from "@/lib/store";
 import { lensLabel, useLensFilter } from "@/features/shell/TimeLens";
 import { kgTo, useKgTimeline, type ConceptSearchRow, type KgTimeline } from "@/lib/kg";
@@ -22,7 +23,7 @@ import {
 
 type Patch = Record<string, string | null>;
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
-const TRENDS = "/explore/trends";
+const TRENDS = to.exploreView("trends");
 
 /* ------------------------------------------------------------------ a row of choices (one look: the .tab of R7) */
 function Choice<T extends string>({ value, options, onChange, label, className }: {
@@ -232,7 +233,7 @@ function Base({ tl, kind }: { tl: KgTimeline; kind: Kind }) {
           {dens.thin.map((d) => (
             <li key={d.year}>The {K.many} of {d.year} are tagged more thinly than those of a typical year: {one(d.tags)} subject-area tags and {one(d.mentions)} concept mentions each, against {one(dens.typical.tags)} and {one(dens.typical.mentions)}. The shares of {d.year} therefore run lower partly for that reason — read a fall into {d.year} with care.</li>
           ))}
-          {mix && <li>What was recorded changes too: classes on the scriptures are {Math.round(mix.a * 100)}% of the recordings of {early} and {Math.round(mix.b * 100)}% of {late}; the rest are conversations, walks and other occasions, so subjects of conversation rise partly for that reason. <Link to={TRENDS} className="text-accent hover:underline">Talks by kind, year by year</Link></li>}
+          {mix && <li>What was recorded changes too: classes on the scriptures are {Math.round(mix.a * 100)}% of the recordings of {early} and {Math.round(mix.b * 100)}% of {late}; the rest are conversations, walks and other occasions, so subjects of conversation rise partly for that reason. <Link to={TRENDS} className="text-accent underline underline-offset-2 hover:decoration-2">Talks by kind, year by year</Link></li>}
           <li className="text-faint">Not on the time axis: {nf(out.v.units)} verses and {nf(out.b.units)} book chapters, which carry no date{out.t.units ? <>, and {nf(out.t.units)} letters</> : null}{out.l.units ? <>{out.t.units ? " and" : ", and"} {nf(out.l.units)} talks</> : null}{out.t.units || out.l.units ? " without a known year" : ""}.</li>
         </ul>
       </div>

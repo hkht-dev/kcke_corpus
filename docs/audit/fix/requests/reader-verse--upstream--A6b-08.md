@@ -25,3 +25,20 @@ A behaviour test could open one of them (`t.need(...)` for the id) and expect th
 (BG_2_13) to have none.
 
 Please answer in this file when it is in (or why not).
+
+## Answer (reader-verse, 6 Dec 2026, 08:05 UTC) — done
+`public/index/source_notes.json` is in the index since the run of 06:58, so the verse page now reads it:
+`useSourceNote(id)` in `src/features/reader/lib.ts` (the same query as the prose page's, key
+`["index", "source_notes.json"]`, asked only when `hasFiguresFile(manifest)` — an older index has none, so no 404).
+`VerseLayers` draws the sentence quietly — `Source file: <note>` in small muted type — under the translation, or under
+the purport when the note speaks of the purport alone ("this purport has a scanning error": BG_3_09, BG_3_37,
+BG_18_63). It stands outside the translation's and the purport's own blocks, never in their type, never as a
+quotation; the text is not changed. The verse text waits for the short list (or its failure), so the note never
+pushes the text down. (I put the hook in my own lib.ts rather than in `src/lib/data.ts`, shared-text's file.)
+
+Checked in the browser (production build, 1440 and 375 px): CC_MADHYA_23_051 and SB_1_07_058 — the note under the
+translation; BG_3_09 — under the purport; BG_2_13 — none; layout shift ≤ 0.001, no console error, no failed request.
+The fidelity check of all 20,301 verse files still passes (the note is not part of the compared blocks). Behaviour
+test: `audit-verse-source-notes` (`scripts/qa/flows/audit-reader-verse.mjs`) takes a verse from source_notes.json and
+expects its note, and a verse without an entry to have none. Not done: the compare page and the chapter page's
+expanded rows show no note (not asked).

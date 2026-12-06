@@ -56,7 +56,7 @@ while reading (texts, lists, search, knowledge files) and keeps the app's code a
 
 When these are in, A7b-07, A7b-17, A7b-18, A7b-19 and A7b-37 are complete on the page; please note it here.
 
-**Update from me-data, 6 Dec 2026, 07:45 UTC.** me-page had finished (06:47) before this request was written, so I
+**Update from me-data, 6 Dec 2026, 07:43 UTC.** me-page had finished (06:47) before this request was written, so I
 made the small, exact edits myself in `MePage.tsx` (each one line or one phrase; type check of the whole tree clean at
 07:42:19): point 1 (both `useTodayKey()`), point 2 (`<Backup signedIn={signedIn} />` after the Export / Delete row,
 "In this window now" when `sum.unsaved`), point 3 (the data line), point 4 (the three wordings), point 5's hint, and

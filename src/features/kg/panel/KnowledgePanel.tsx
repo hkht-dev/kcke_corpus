@@ -4,6 +4,8 @@
    · Until the notes arrive, the closed bar's place is held at its final height (a quiet skeleton), so the text, the
      links and the footer below it do not move when it arrives (layout shift). The bar has a fixed minimum height
      (a summary of up to two lines on a phone, one line from 640 px) for the same reason.
+   · That place is held only for a text whose stage 4 coverage says it has notes (`foretell`): for one without, a held
+     place would be drawn and taken away again (review finding A2a-05). Nothing is drawn before the coverage answers.
    · The bar always shows the AI notice (<KgNotice inline/>: "AI-extracted, pending review"), closed as well as open.
    · Collapsed into a short summary bar by default; open/closed state and the last tab are remembered. */
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
@@ -12,6 +14,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, ChevronDown, Sparkles } from "lucide-react";
 import { kgTo, useKgUnit, type KgKind } from "@/lib/kg";
+import { S4_MAIN_KEYS, useStage4For, type S4Item } from "@/lib/stage4";
 import { to } from "@/lib/refs";
 import { cn } from "@/lib/cn";
 import { KgNotice } from "@/features/kg/KgNotice";
@@ -22,8 +25,35 @@ export interface KnowledgePanelProps { kind: KgKind; id: string; seg?: number | 
 
 /** The knowledge layer of one item (verse, talk, letter, chapter), embedded on item pages. seg: limit to one lecture segment. */
 export function KnowledgePanel(props: KnowledgePanelProps) {
+  const known = useQueryClient().getQueryState(["kg", `unit/${props.kind}/${props.id}.json`])?.status;
+  const fore = useForesight(props.kind, props.id);
+  // nothing until the coverage has answered: a place held now might have to be given up again (A2a-05); notes (or a 404)
+  // already in this session's cache need no foresight
+  if (fore === undefined && known !== "success" && known !== "error") return null;
   // keyed, so drilling state and laziness start afresh when the host page moves on to another item
-  return <Panel key={`${props.kind}/${props.id}/${props.seg ?? ""}`} {...props} />;
+  return <Panel key={`${props.kind}/${props.id}/${props.seg ?? ""}`} {...props} hold={fore !== "none" && fore !== "empty"} />;
+}
+
+/** What the stage 4 coverage foretells about a text's knowledge notes before they are asked for. "none": no stage 4 file
+    (the notes are made from it). "empty": a file in which every count the notes are made of is 0 — the relationship
+    records aside, which the notes do not show. "some": anything else, or a text the coverage index does not know.
+    Checked by program on 6 Dec 2026 against all 31,140 texts, with today's digest and with kg-generator's new build:
+    "none" and "empty" are exactly the 59 texts whose unit is absent or empty, and no text with notes. It decides only
+    whether the bar's place is held while the notes load — they are asked for either way, so a wrong guess could cost a
+    small shift of the page, never a note. */
+type Foresight = "none" | "empty" | "some";
+const NOTE_KEYS = S4_MAIN_KEYS.filter((k) => k !== "rels");
+function foretell(item: S4Item | null): Foresight {
+  if (!item) return "some";
+  if (!item.exists) return "none";
+  return NOTE_KEYS.every((k) => !item.counts[k]) ? "empty" : "some";
+}
+/** foretell() for one text, from the small detail shard that the marker under the text (Stage4Card) loads anyway — the
+    same query, so no second request. undefined while it loads; "some" when it cannot be had. */
+function useForesight(kind: KgKind, id: string): Foresight | undefined {
+  const s4 = useStage4For(kind, id);
+  if (s4.isError) return "some";
+  return s4.data === undefined ? undefined : foretell(s4.data);
 }
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -35,12 +65,14 @@ const BOX = "relative rounded-2xl border border-dashed bg-raised/45 font-sans";
 /** right-edge fade that hints a strip scrolls sideways */
 const FADE_R = "[mask-image:linear-gradient(to_right,#000_calc(100%-1.75rem),transparent)]";
 
-function Panel({ kind, id, seg, className }: KnowledgePanelProps) {
+/** hold: keep the closed bar's place while the notes load (false for a text foretold to have none: then nothing is drawn
+    unless notes do arrive, and they are asked for at once, there being no placeholder to watch for nearness). */
+function Panel({ kind, id, seg, className, hold = true }: KnowledgePanelProps & { hold?: boolean }) {
   const host = useRef<HTMLDivElement>(null);
   const near = useNear(host, "1600px");                           // well before it is reached, so it is usually there in time
   // a unit already found missing in this session is not asked for again by every panel / badge that mounts
   const missing = useQueryClient().getQueryState(["kg", `unit/${kind}/${id}.json`])?.status === "error";
-  const go = near && !missing;
+  const go = (near || !hold) && !missing;
   const q = useKgUnit(go ? kind : undefined, go ? id : undefined);
   const reduce = useReducedMotion();
   const uid = useId();
@@ -66,7 +98,7 @@ function Panel({ kind, id, seg, className }: KnowledgePanelProps) {
   const ready = !!q.data && !isEmptyView(whole);
   if (q.data && !ready) return null;
   const segNote = fixed ? <span className="text-faint"> · {partNoun(kind).toLowerCase()} {seg}</span> : null;
-  if (!ready) return <div ref={host} className={className}><BarSkeleton>{segNote}</BarSkeleton></div>;   // holds the bar's place; fetches when near
+  if (!ready) return hold ? <div ref={host} className={className}><BarSkeleton>{segNote}</BarSkeleton></div> : null;   // holds the bar's place; fetches when near
   if (holdClosed.current === null) {
     const r = host.current?.getBoundingClientRect();
     const scrolled = startY.current != null && Math.abs(window.scrollY - startY.current) > 8;
@@ -182,11 +214,12 @@ function Panel({ kind, id, seg, className }: KnowledgePanelProps) {
 /** The first line of the bar: the name of the panel and, always in sight, the AI notice — open or closed, on a phone as
     on a desk (it used to appear only after opening: review finding A5b-24). Side by side where the bar is wide enough
     (from about 500 px of screen), otherwise the notice takes a line of its own. The skeleton draws the same line, with
-    the notice out of sight (`quiet`), so that it holds exactly the bar's height. */
+    the notice out of sight (`quiet`), so that it holds exactly the bar's height. The name is a `.label` — no title follows
+    it, so it is not an `.eyebrow` (DESIGN_RULES R4; request A9d-06 of design-ui). */
 function BarTitle({ quiet, children }: { quiet?: boolean; children?: ReactNode }) {
   return (
     <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-      <span className={cn("eyebrow", quiet && "text-faint")}>Knowledge layer{children}</span>
+      <span className="label">Knowledge layer{children}</span>
       <KgNotice inline className={cn(quiet && "invisible")} />
     </span>
   );
@@ -197,7 +230,7 @@ function BarTitle({ quiet, children }: { quiet?: boolean; children?: ReactNode }
     the light theme (review finding A9b-10). */
 function BarSkeleton({ children }: { children?: ReactNode }) {
   return (
-    <div aria-hidden className={cn(BOX, "border-line")}>
+    <div aria-hidden data-kg-placeholder className={cn(BOX, "border-line")}>
       <span className="absolute inset-y-3 left-0 w-0.5 rounded-full bg-accent/25" />
       <div className={BAR}>
         <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent-soft text-faint"><Sparkles className="size-4" /></span>

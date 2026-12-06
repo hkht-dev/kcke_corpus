@@ -7,7 +7,6 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react"
 import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Clock, MapPin } from "lucide-react";
-import { useDays, useLectureMap } from "@/lib/data";
 import { fmtDate, to } from "@/lib/refs";
 import { Empty, ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
@@ -15,7 +14,8 @@ import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
 import { usePageTitle } from "@/features/shell/title";
 import { readTime } from "@/features/lectures/lib";
 import { mdLabel, splitTalks, todayMd, useOnThisDay } from "./OnThisDay";
-import { KeyDateNote, LANES, LAST_DAY, LaneIcon, MONTHS, PHONE, SeriesKey, btn, dayTally, iconBtn, isIso, keyDatesOn, laneOfCat, pad2, talkKind, useMedia } from "./shared";
+import { KeyDateNote, LANES, LAST_DAY, LaneIcon, MONTHS, PHONE, SeriesKey, btn, dayTally, iconBtn, keyDatesOn, laneOfCat, pad2, talkKind, useMedia } from "./shared";
+import { useDayCounts } from "./dayData";
 
 const DIM = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 const validMd = (s: string | null): s is string => !!s && /^\d{2}-\d{2}$/.test(s) && +s.slice(0, 2) >= 1 && +s.slice(0, 2) <= 12 && +s.slice(3) >= 1 && +s.slice(3) <= DIM[+s.slice(0, 2) - 1];
@@ -31,21 +31,21 @@ const listed = (parts: string[]) => (parts.length < 2 ? parts.join("") : `${part
 const QUIET = "bg-lectures/40";
 
 /* ------------------------------------------------------------------ the whole year */
-/** Talks (recordings) and letters per day of the year, all years of the period together. */
+/** Talks (recordings) and letters per day of the year, all years of the period together — from index/counts.json, or
+    counted from the complete lists before that file exists (dayData.ts, A9c-08). A second file of a recording is not
+    counted again. */
 function useYearCounts(test: (d: string) => boolean) {
-  const days = useDays(); const lm = useLectureMap();
+  const { counts } = useDayCounts();
   return useMemo(() => {
     const m = new Map<string, { n: number; years: number }>();
-    if (!days.data || !lm.data) return m;
-    for (const [date, e] of Object.entries(days.data)) {
-      if (!isIso(date) || !test(date)) continue;
-      const L = e.L ?? []; const ids = new Set(L);
-      const talks = L.reduce((a, id) => a + (ids.has(lm.data!.get(id)?.dupOf ?? "") ? 0 : 1), 0);      // a second file of a recording is not counted again
+    if (!counts) return m;
+    for (const [date, [talks, letters]] of counts) {
+      if (!test(date)) continue;
       const k = date.slice(5); const c = m.get(k) ?? { n: 0, years: 0 };
-      c.n += talks + (e.T?.length ?? 0); c.years++; m.set(k, c);
+      c.n += talks + letters; c.years++; m.set(k, c);
     }
     return m;
-  }, [days.data, lm.data, test]);
+  }, [counts, test]);
 }
 /** Five steps of colour, each with its range in the legend: [from, to, share of the accent colour in %]. */
 const STEPS: [number, number, number][] = [[1, 14, 14], [15, 24, 30], [25, 34, 48], [35, 49, 68], [50, Infinity, 90]];

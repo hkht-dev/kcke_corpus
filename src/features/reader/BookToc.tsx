@@ -2,14 +2,14 @@
 import { useMemo } from "react";
 import { Link, Navigate, useLocation, useParams, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { BookOpen, Clock, Flame, Footprints } from "lucide-react";
+import { BookOpen, Clock, Flame, Footprints, Search } from "lucide-react";
 import { useBooks, useVerseToc } from "@/lib/data";
 import type { VerseToc } from "@/lib/types";
 import { BOOK_TITLES, to } from "@/lib/refs";
-import { ErrorState, Page, PageHeader, Stat, compact, nf } from "@/components/ui";
+import { ErrorState, Page, PageHeader, Stat, TabPanel, Tabs, compact, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { btn, HeatBar } from "./bits";
-import { PageSkeleton } from "./skeleton";
+import { PAGE_FILL, PageSkeleton } from "./skeleton";
 import { heatBg, heatScale, loadPositions, readMinutes, useDocTitle } from "./lib";
 import { bareTitle, FRONT_MATTER, headingOnly } from "./proseText";
 import { scripturePlanSlug } from "@/features/journeys/definitions";
@@ -28,7 +28,7 @@ export default function BookToc() {
 function BookNotFound({ code }: { code: string }) {
   useDocTitle("Book not found");
   return (
-    <Page>
+    <Page className={PAGE_FILL}>
       <PageHeader crumbs={[{ label: "Scriptures", to: to.library() }, { label: code }]} eyebrow="Not in the corpus" title="Book not found"
         lede={<>No book of the scriptures has the code “{code}”. The verse books are {Object.values(BOOK_TITLES).join(", ")}; the prose books have their own list.</>} />
       <div className="flex flex-wrap gap-2">
@@ -110,7 +110,7 @@ function Contents({ book }: { book: string }) {
 
   if (q.isLoading) return <PageSkeleton label="Opening the contents…" />;
   if (q.error || !toc) {
-    return <Page><PageHeader crumbs={[{ label: "Scriptures", to: to.library() }, { label: title }]} title={title} /><ErrorState error={q.error ?? "No table of contents"} /></Page>;
+    return <Page className={PAGE_FILL}><PageHeader crumbs={[{ label: "Scriptures", to: to.library() }, { label: title }]} title={title} /><ErrorState error={q.error ?? "No table of contents"} /></Page>;
   }
   if (all.length === 1) return <Navigate replace to={to.chapter(all[0].key)} />;
 
@@ -122,10 +122,42 @@ function Contents({ book }: { book: string }) {
   const gMax = Math.max(0, ...(group?.divisions ?? []).map((d) => d.cites));
   /* the reading plan of the book, where it has one (the Gītā: a chapter a day — the rule of the journeys themselves) */
   const plan = book === "BG" ? scripturePlanSlug("BG", all.length) : null;
+  /* the chapters of the chosen canto / līlā (of the whole book when it has no parts) */
+  const tabs = `toc-${book}`;
+  const list = group ? (
+    <motion.ol key={group.key} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="grid grid-cols-1 gap-3 md:grid-cols-2">
+      {group.divisions.map((d) => {
+        const pos = saved[d.key];
+        const top = gMax > 0 && d.cites === gMax;
+        return (
+          <li key={d.key}>
+            <Link to={pos ? `${to.chapter(d.key)}#v-${pos.id}` : to.chapter(d.key)} className="card group flex h-full items-start gap-4 p-4 transition-colors hover:border-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:p-5">
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-raised font-display text-lg font-semibold tabular-nums text-accent transition-colors group-hover:bg-accent-soft">{d.chapter}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-display text-lg font-medium leading-snug text-ink">{d.title || `Chapter ${d.chapter}`}</span>
+                <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+                  <span className="tabular-nums">{nf(d.count)} {d.count === 1 ? "verse" : "verses"}</span>
+                  <span className="tabular-nums">{readMinutes(d.words)} min</span>
+                  {top && <span className="inline-flex items-center gap-1 text-accent"><Flame className="size-3" />Most cited</span>}
+                  {pos && <span className="rounded-full bg-accent-soft px-1.5 text-accent">Resume {pos.label}</span>}
+                </span>
+                {/* the bar is linear: half the length, half the citations (of the book's most cited chapter) */}
+                <span className="mt-2.5 flex items-center gap-2.5" title={`${nf(d.cites)} citations of this chapter's verses elsewhere in the corpus`}>
+                  <HeatBar value={max > 0 ? d.cites / max : 0} className="flex-1" />
+                  <span className="w-24 shrink-0 text-right text-xs tabular-nums text-faint">{nf(d.cites)} {d.cites === 1 ? "citation" : "citations"}</span>
+                </span>
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+    </motion.ol>
+  ) : null;
 
   return (
     <Page>
       <PageHeader crumbs={[{ label: "Scriptures", to: to.library() }, { label: title }]} eyebrow="Table of contents" title={title}
+        actions={<Link to={`/search?book=${encodeURIComponent(book)}`} className={cn(btn, "no-print max-sm:min-h-11")}><Search aria-hidden className="size-4" />Search in this book</Link>}
         lede={plan ? <Link to={to.journey(plan)} className="touch-target inline-flex items-center gap-1.5 text-accent underline-offset-4 hover:underline"><Footprints aria-hidden className="size-4 shrink-0" />Read it chapter by chapter, with your place kept: a guided journey</Link> : undefined} />
 
       <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -156,46 +188,17 @@ function Contents({ book }: { book: string }) {
 
       <BeforeTheChapters book={book} />
 
+      {/* the cantos / līlās: the shared tabs — one Tab stop, ← → Home End move between them (A1a-23) */}
       {tabbed && (
-        <div role="tablist" aria-label={book === "SB" ? "Cantos" : "Līlās"} className="sticky top-14 z-20 -mx-4 mb-5 flex gap-1.5 overflow-x-auto border-b border-line bg-bg/90 px-4 py-2.5 backdrop-blur scrollbar-thin sm:-mx-6 sm:px-6">
-          {groups.map((g) => (
-            <button key={g.key} role="tab" type="button" aria-selected={g.key === group?.key} onClick={() => setSp({ g: g.key }, { replace: true })}
-              className="tab shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent max-sm:min-h-11">
-              {g.label}<span className="text-xs tabular-nums opacity-70">{g.divisions.length}</span>
-            </button>
-          ))}
+        <div className="sticky top-[var(--header-h,3.5rem)] z-20 -mx-4 mb-5 border-b border-line bg-bg/90 px-4 py-2.5 backdrop-blur sm:-mx-6 sm:px-6">
+          <Tabs idBase={tabs} aria-label={book === "SB" ? "Cantos" : "Līlās"} value={group?.key ?? ""} onChange={(g) => setSp({ g }, { replace: true })}
+            tabs={groups.map((g) => ({ id: g.key, label: g.label, count: g.divisions.length }))} />
         </div>
       )}
 
-      {group && (
-        <motion.ol key={group.key} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} role={tabbed ? "tabpanel" : undefined} className="grid grid-cols-1 gap-3 md:grid-cols-2">
-          {group.divisions.map((d) => {
-            const pos = saved[d.key];
-            const top = gMax > 0 && d.cites === gMax;
-            return (
-              <li key={d.key}>
-                <Link to={pos ? `${to.chapter(d.key)}#v-${pos.id}` : to.chapter(d.key)} className="card group flex h-full items-start gap-4 p-4 transition-colors hover:border-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:p-5">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-raised font-display text-lg font-semibold tabular-nums text-accent transition-colors group-hover:bg-accent-soft">{d.chapter}</span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-display text-lg font-medium leading-snug text-ink">{d.title || `Chapter ${d.chapter}`}</span>
-                    <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
-                      <span className="tabular-nums">{nf(d.count)} {d.count === 1 ? "verse" : "verses"}</span>
-                      <span className="tabular-nums">{readMinutes(d.words)} min</span>
-                      {top && <span className="inline-flex items-center gap-1 text-accent"><Flame className="size-3" />Most cited</span>}
-                      {pos && <span className="rounded-full bg-accent-soft px-1.5 text-accent">Resume {pos.label}</span>}
-                    </span>
-                    {/* the bar is linear: half the length, half the citations (of the book's most cited chapter) */}
-                    <span className="mt-2.5 flex items-center gap-2.5" title={`${nf(d.cites)} citations of this chapter's verses elsewhere in the corpus`}>
-                      <HeatBar value={max > 0 ? d.cites / max : 0} className="flex-1" />
-                      <span className="w-24 shrink-0 text-right text-xs tabular-nums text-faint">{nf(d.cites)} {d.cites === 1 ? "citation" : "citations"}</span>
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </motion.ol>
-      )}
+      {group && (tabbed
+        ? groups.map((g) => <TabPanel key={g.key} idBase={tabs} id={g.key} active={g.key === group.key}>{list}</TabPanel>)
+        : list)}
     </Page>
   );
 }

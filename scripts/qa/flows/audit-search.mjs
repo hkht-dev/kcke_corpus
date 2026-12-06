@@ -196,12 +196,14 @@ export default [
       const ys = await bars.evaluateAll((b) => b.map((x) => x.getAttribute("aria-label")?.slice(0, 4)));
       if (ys.length < 2) throw new SkipFlow("fewer than two years with results");
       const [a, b] = ys.slice(-2);
+      // the address changes at once; the page draws the new count a moment later (the router renders in a transition),
+      // so each count is read once it has changed
       await page.locator(`#search-filters [data-year-bars] button[aria-label^="${a}:"]`).click();
       await until(() => page.url().includes(`year=${a}`), `year=${a}`);
-      const one = await counted(t);
+      const one = await until(async () => { const n = await counted(t); return n !== all ? n : null; }, `the count of ${a}`, { timeout: 20_000 });
       await page.locator(`#search-filters [data-year-bars] button[aria-label^="${b}:"]`).click();
       await until(() => decodeURIComponent(page.url()).includes(`year=${a},${b}`), `year=${a},${b}`);
-      const two = await counted(t);
+      const two = await until(async () => { const n = await counted(t); return n !== one ? n : null; }, `the count of ${a} and ${b}`, { timeout: 20_000 });
       t.expect(one < two && two <= all, `two years give more than one, and no more than all (${all})`, `${one} → ${two}`, PAGE);
     },
   },
@@ -276,7 +278,9 @@ export default [
       const whys = await page.locator("main #search-results [data-why]").evaluateAll((p) => p.map((x) => x.getAttribute("data-why")));
       t.expect(whys.includes("meaning") || whys.includes("both"), "rows found by meaning among the first", whys.slice(0, 12).join(" "), PAGE);
       t.expect(whys.includes("words") || whys.includes("both"), "rows found by the words among the first", whys.slice(0, 12).join(" "), PAGE);
-      const href = await page.locator("main [data-meaning-card] a[data-hit]").first().getAttribute("href");
+      // a row found by meaning only, or by both (which rows the first page holds depends on the index of the day)
+      const byMeaning = page.locator('main #search-results article:has([data-why="meaning"]) a[data-hit], main #search-results article:has([data-why="both"]) a[data-hit]').first();
+      const href = await byMeaning.getAttribute("href", { timeout: 20_000 });
       t.expect(/[?&]hl=/.test(href ?? ""), "a passage found by meaning opens at its sentence (?hl=)", href, PAGE);
     },
   },

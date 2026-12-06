@@ -155,7 +155,7 @@ const LAYERS: { key: string; name: string; to?: string; reads: Partial<Record<Mi
   { key: "coverage", name: "Extraction coverage", to: s4To.dashboard(), reads: { texts: "*", knowledge: "*" } },
   { key: "kg", name: "Knowledge digest", to: "/knowledge", reads: { texts: "*", knowledge: "*" } },
   { key: "search", name: "Full-text search", to: "/search", reads: { texts: "*" } },
-  { key: "sem", name: "Search by meaning", to: "/meaning", reads: { texts: "*" } },
+  { key: "sem", name: "Search by meaning", to: to.meaning(), reads: { texts: "*" } },
 ];
 
 /** Did this sync change anything the layer reads? null: the record of the sync does not say by folder. */

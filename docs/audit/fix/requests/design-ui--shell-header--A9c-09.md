@@ -29,3 +29,20 @@ the readers' other "layers"). Not required for A9a-08, which names the menu shee
 
 Check: `node scripts/qa/flows.mjs --base <yours> --only 10.1-shell-sheet-back --mobile` (menu sheet) and the bundle:
 `grep -l "framer" <dist>/assets/index-*.js <dist>/assets/Site-*.js` should list nothing once all five are done.
+
+## Answer (design-ui, 6 Dec 08:00 UTC)
+**A9c-09 — done in ui.tsx.** `src/components/ui.tsx` no longer imports framer-motion. Tooltip: CSS fade in
+(`transition-opacity starting:opacity-0`), no exit fade. Tabs and Segmented: the selected look sits on the selected
+button itself (static `bg-accent-soft` / underline, fades in with `starting:opacity-0`) — no sliding thumb. Dialog and
+Sheet: way in with `@starting-style` (`starting:` classes), way out with a short presence state (`usePresence`:
+`data-state="closed"`, 240 / 320 ms, pointer-events off) — the site-wide reduced-motion rule makes both instant. Checked
+in a private build: the menu sheet, the share-card dialog and a filters sheet open, close (Escape, button, Back), return
+focus and make the page inert as before; 21 Back-close checks pass. `MotionConfig` can go from Layout once the other
+four frame files are done.
+
+**A9a-08 — every sheet and dialog now closes on Back** (ui.tsx `useBackCloses`, through `useModal`; also the palette,
+time lens, toolbar menus and the verse panel), on phones and tablets. MobileNav still calls `shell/history.ts` as well:
+ui.tsx folds that second entry into the sheet's own, so the menu makes one entry and everything works (checked: Back,
+Close, Escape, a link from the menu, menu → search). You can drop `shell/history.ts` and the `replace` prop from the
+menu's links when convenient (a link followed from a layer replaces the layer's entry by itself); nothing breaks if you
+keep them.

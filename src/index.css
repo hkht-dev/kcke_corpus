@@ -26,6 +26,32 @@
   src: url("../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-ext-wght-normal.woff2") format("woff2-variations");
   unicode-range: U+0100-024F, U+1E00-1E9F, U+1EF2-1EFF;
 }
+/* The IAST letters (ā ī ū ṛ ṝ ḷ ḹ ṅ ṭ ḍ ṇ ś ṣ ḥ ṃ ṁ, capitals, ē ō ń ḿ ḻ) of each face, cut from its own latin-ext file
+   (components/fonts/make_diacritics_cut.py): 7–10 KB each instead of the 33–85 KB latin-ext files, which every page
+   fetched for these letters alone (audit A9c-03, A9c-19: about 170 KB less on a cold page). First in --font-sans /
+   --font-serif / --font-display; the unicode-range is exactly the letters each file holds, so a letter of the set is drawn
+   from the cut, every other letter by its family as before, and a rarer letter (ł, ő …) still fetches the full file.
+   The faces are renamed copies (OFL), the same glyphs, kerning and weight axis. */
+@font-face {
+  font-family: "Vani Diacritics Sans"; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url("./components/fonts/vani-diacritics-sans.woff2?no-inline") format("woff2-variations");
+  unicode-range: U+0100-0101, U+0112-0113, U+012A-012B, U+0143-0144, U+014C-014D, U+015A-015B, U+016A-016B, U+1E0C-1E0D, U+1E24-1E25, U+1E36-1E3B, U+1E3E-1E47, U+1E5A-1E5D, U+1E62-1E63, U+1E6C-1E6D;
+}
+@font-face {
+  font-family: "Vani Diacritics Serif"; font-style: normal; font-display: swap; font-weight: 200 900;
+  src: url("./components/fonts/vani-diacritics-serif.woff2?no-inline") format("woff2-variations");
+  unicode-range: U+0100-0101, U+0112-0113, U+012A-012B, U+0143-0144, U+014C-014D, U+015A-015B, U+016A-016B, U+1E0C-1E0D, U+1E24-1E25, U+1E36-1E3B, U+1E3E-1E3F, U+1E42-1E47, U+1E5A-1E5D, U+1E62-1E63, U+1E6C-1E6D;
+}
+@font-face {
+  font-family: "Vani Diacritics Serif"; font-style: italic; font-display: swap; font-weight: 200 900;
+  src: url("./components/fonts/vani-diacritics-serif-italic.woff2?no-inline") format("woff2-variations");
+  unicode-range: U+0100-0101, U+0112-0113, U+012A-012B, U+0143-0144, U+014C-014D, U+015A-015B, U+016A-016B, U+1E0C-1E0D, U+1E24-1E25, U+1E36-1E3B, U+1E3E-1E3F, U+1E42-1E47, U+1E5A-1E5D, U+1E62-1E63, U+1E6C-1E6D;
+}
+@font-face {
+  font-family: "Vani Diacritics Display"; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url("./components/fonts/vani-diacritics-display.woff2?no-inline") format("woff2-variations");
+  unicode-range: U+0100-0101, U+0112-0113, U+012A-012B, U+0143-0144, U+014C-014D, U+015A-015B, U+016A-016B, U+1E0C-1E0D, U+1E24-1E25, U+1E36-1E37, U+1E3A-1E3B, U+1E42-1E43, U+1E46-1E47, U+1E5A-1E5B, U+1E62-1E63, U+1E6C-1E6D;
+}
 
 @custom-variant dark (&:where(.dark, .dark *));
 @custom-variant sepia (&:where(.sepia, .sepia *));
@@ -50,10 +76,12 @@
    .scrollbar-thin .no-print .print-only .print-sheet .print-credit (print: see the section at the end)
    ════════════════════════════════════════════════════════════════════════════════════════════ */
 @theme {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  /* "Vani IAST Serif" / "Vani IAST Display": the few IAST letters Source Serif 4 and Fraunces lack (components/fonts/iast.css) */
-  --font-serif: "Source Serif 4 Variable", "Vani IAST Serif", "Noto Serif Devanagari", Georgia, serif;
-  --font-display: "Fraunces Variable", "Vani IAST Display", "Source Serif 4 Variable", Georgia, serif;
+  /* "Vani Diacritics …": the IAST letters cut from each face (@font-face above). "Vani IAST Serif" / "Vani IAST Display":
+     the few IAST letters Source Serif 4 and Fraunces lack (components/fonts/iast.css) — before the family, so that a
+     page never fetches the family's latin-ext file only to find the letter missing there (ṁ is on most verse pages). */
+  --font-sans: "Vani Diacritics Sans", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Vani Diacritics Serif", "Vani IAST Serif", "Source Serif 4 Variable", "Noto Serif Devanagari", Georgia, serif;
+  --font-display: "Vani Diacritics Display", "Vani IAST Display", "Fraunces Variable", "Source Serif 4 Variable", Georgia, serif;
   --font-deva: "Noto Serif Devanagari", "Source Serif 4 Variable", "Vani IAST Serif", serif;
   --font-beng: "Noto Serif Bengali", "Noto Serif Devanagari", "Source Serif 4 Variable", "Vani IAST Serif", serif;
 
@@ -501,6 +529,9 @@
   /* colour samples keep their colour — a legend's swatch, a category dot (an empty span or i painted by its style or a
      bg-* class); without this they are drawn as Canvas and vanish */
   :is(span, i):empty:is([style*="background"], [class*="bg-"]) { forced-color-adjust: none; }
+  /* Chromium does not force SVG paint: a chart's labels kept the theme's ink (dark on a black contrast theme). Text in a
+     chart takes the system text colour; the marks keep their colours, like the swatches above. */
+  svg text { fill: CanvasText; }
 }
 
 /* ─────────────────────────────── Print (reading pages) ───────────────────────────────
