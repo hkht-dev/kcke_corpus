@@ -63,10 +63,11 @@
   "ended": "06 Dec 09:25"
  },
  "search": {
-  "state": "running",
+  "state": "handed-back",
   "started": "06 Dec 08:57",
   "runs": 3,
-  "note": "24 fixed, 5 partly (A9c-05, A10b-39, A10c-07, A4a-36, U4); A11-10 fixed: src/features/search/stem.ts (Pagefind 1.6 stemmer, 93,369 words) + pagefind.ts preloads the stem's chunks — same count after reload; left: queries needing more than 8 chunks; for the coordinator: remove phoneKnown 'search' from scripts/qa/design_routes.cjs; foreign edit docs/SEARCH_NOTES.md"
+  "note": "Follow-up: A11-10 re-checked (no race; 6.1 passes 2x desktop, cpu 6, 2x phone) and two-letter words now preloaded too (us 5,585 -> 8,086 fresh, flow audit-search-same-address); lang on excerpts re-checked (done 07:53); phoneKnown already gone; A10b-39 dictionary entry for a word typed as Sanskrit (flow audit-search-dict-word); requests answered: badges /10 (axe 0), chosen tab count text-muted, song excerpt author as Srila Prabhupada (siteExcerpt). 24 fixed, 5 partly.",
+  "ended": "06 Dec 09:39"
  },
  "palette": {
   "state": "handed-back",

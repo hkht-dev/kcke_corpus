@@ -154,7 +154,7 @@ Pagefind extends a word's stem only over the chunks it has loaded — fixed with
 
 ## What next
 
-- Coordinator: one `build_all.py` run with `search` in it (after `songs`; about 7 GB free) — the song rows, the table and the bundle (release 15's data run, as said at 08:0x); then qa-smoke or the coordinator takes `phoneKnown` of "search" out of `scripts/qa/design_routes.cjs` (the check says the fault is gone).
+- Coordinator: one `build_all.py` run with `search` in it (after `songs`; about 7 GB free) — the song rows, the table and the bundle (release 15's data run, as said at 08:0x); (`phoneKnown` of "search" is already out of `scripts/qa/design_routes.cjs`, seen 09:30).
 - No request of search is open; U4's last part (the meaning data split) is sem's, deferred with a plan.
 - When Pagefind is upgraded: compare `src/features/search/stem.ts` with its stemmer again (the comparison program is
   `scratch/w5/search/stem/cmp.mjs`, against Python's `snowballstemmer`; and which chunks Pagefind fetches for
