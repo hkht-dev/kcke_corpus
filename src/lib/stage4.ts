@@ -133,7 +133,11 @@ export interface S4Collection {
 }
 export interface S4Summary {
   schema: number; generatedAt: string;
-  source: { repo: string; commit: string; path: string };
+  source: {
+    repo: string; commit: string; path: string;
+    /** Folders of the source the mirrors leave out, from the sync's records (absent in an index made before them; A6b-14). */
+    notMirrored?: { stage: "stage3" | "stage4"; folder: string; files: number; bytes?: number; commit?: string }[];
+  };
   notice: string;
   naming: { pattern: string; rules: Record<S4CollectionKey, string> };
   countKeys: S4CountKey[]; mainKeys: S4MainKey[]; countLabels: Record<S4CountKey, string>;

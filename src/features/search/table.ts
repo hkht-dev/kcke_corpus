@@ -38,9 +38,7 @@ interface TableFile {
   ids: string;
   n: { verse: number; letter: number; book: number; talk: number; song: number };
   verse: { runs: [number, number][]; books: string[] };
-  /** to/people: every recipient of each letter, as numbers into `people` (slugs of the people pages; tables written
-   *  before 7 Dec 2026 have none — the filter "to" then selects nothing, and the page says why) */
-  letter: { date: string[]; place: number[]; to?: number[][]; people?: string[] };
+  letter: { date: string[]; place: number[] };
   book: { runs: [number, number][]; books: string[] };
   talk: { segs: number[]; date: string[]; place: number[]; coll: number[]; cat: number[]; colls: string[]; cats: string[] };
   song: { book: number[][]; author: number[]; books: string[]; authors: string[] };
@@ -95,8 +93,9 @@ export class SearchTable {
   readonly placeSlugs = new Set<string>();
   /** the first word of every index chunk, in order ([] when the table does not say) */
   readonly chunkStarts: string[];
-  /** the table names every recipient of each letter (the filter "to", a person's slug: "letters to this person") */
-  readonly hasRecipients: boolean;
+  /** the recipients of the letters are loaded (vani-to.json, for the filter "to": a person's slug, "letters to this person") */
+  hasRecipients = false;
+  private readonly letterUnits: [number, number];
 
   private readonly ids: string[];
   private readonly rows = new Map<string, number>();
@@ -153,16 +152,8 @@ export class SearchTable {
     const col = () => new Int32Array(this.units).fill(-1);
     const book = list(), author = list(), collection = list(), category = list(), year = list(), place = list(), to = list();
     const cBook = col(), cAuthor = col(), cColl = col(), cCat = col(), cYear = col(), cPlace = col(), cTo = col();
-    // the recipients of each letter: the first-named in the column, the others beside it (like a song's songbooks)
-    this.hasRecipients = Array.isArray(f.letter.to) && Array.isArray(f.letter.people) && f.letter.to.length === nL;
-    if (this.hasRecipients) {
-      const people = f.letter.people!;
-      for (let i = 0; i < nL; i++) {
-        const rs = (f.letter.to![i] ?? []).map((k) => to.at(people[k]));
-        if (rs.length) cTo[uL + i] = rs[0];
-        if (rs.length > 1) this.moreTo.set(uL + i, rs.slice(1));
-      }
-    }
+    this.letterUnits = [uL, nL];
+    this.addTo = to.at;
 
     let u = 0;
     for (const [b, n] of f.verse.runs) { const v = book.at(f.verse.books[b]); for (let k = 0; k < n; k++) cBook[u++] = v; }
@@ -206,6 +197,23 @@ export class SearchTable {
     this.cols = { book: cBook, author: cAuthor, collection: cColl, category: cCat, year: cYear, place: cPlace, to: cTo };
     this.values = { kind: [...KINDS], book: book.values, author: author.values, collection: collection.values, category: category.values, year: year.values, place: place.values, to: to.values };
     this.numberOf = { kind: new Map(KINDS.map((k) => [k as string, KIND_NO[k]])), book: book.no, author: author.no, collection: collection.no, category: category.no, year: year.no, place: place.no, to: to.no };
+  }
+
+  private readonly addTo: (v: string) => number;
+  /** The recipients of every letter (vani-to.json, written with this table): the first-named in the column, the others
+   *  beside it, like a song's further songbooks. False when the file does not fit this table. */
+  setRecipients(f: RecipientsFile): boolean {
+    const [uL, nL] = this.letterUnits;
+    if (this.hasRecipients) return true;
+    if (f.stamp !== this.stamp || !Array.isArray(f.to) || !Array.isArray(f.people) || f.to.length !== nL) return false;
+    const col = this.cols.to;
+    for (let i = 0; i < nL; i++) {
+      const rs = (f.to[i] ?? []).map((k) => this.addTo(f.people[k]));
+      if (rs.length) col[uL + i] = rs[0];
+      if (rs.length > 1) this.moreTo.set(uL + i, rs.slice(1));
+    }
+    this.hasRecipients = true;
+    return true;
   }
 
   /** The result a record belongs to (a talk for each of its passages); -1 for an id the table does not know. */
@@ -339,6 +347,18 @@ export function loadTable(): Promise<SearchTable | null> {
     void p.then((t) => { if (!t && table === p) table = null; });      // a later call tries again
   }
   return table;
+}
+/** vani-to.json: every recipient of each letter, in the order of the table's letters (scripts/build_search.mjs). */
+export interface RecipientsFile { v: number; stamp: string; to: number[][]; people: string[] }
+/**
+ * The recipients of the letters, added to the table — fetched only when the address asks for "letters to" a person
+ * (?to=), not with the first search (finding A9c-05). Resolves true when the table knows them, false when the file is
+ * missing or belongs to another bundle.
+ */
+export async function loadRecipients(t: SearchTable): Promise<boolean> {
+  if (t.hasRecipients) return true;
+  const f = await json<RecipientsFile>(`${PAGEFIND_BASE}vani-to.json`);
+  return !!f && f.v === 1 && t.setRecipients(f);
 }
 /** The table if it is in memory now. */
 export const tableInMemory = (): SearchTable | null => now;

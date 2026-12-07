@@ -105,3 +105,57 @@ export function clearPaint(): void {
   const reg = registry();
   if (reg) { reg.delete("talk-find"); reg.delete("talk-find-current"); }
 }
+
+/* ---------- a passage named by a link: "?mark=<words>" (finding A10b-36) ----------
+   The knowledge layer gives each statement the words of the text it rests on (the digest's passage, found there by
+   program). A link to a talk segment or a chapter passage may carry the first of those words; the reader opens there and
+   the words are looked for — never inserted — in the text as it is rendered, with the same folding as the find above.
+   Nothing found: the page behaves as without them. */
+/** The words a "?mark=" asks for, as given: at most 160 characters, up to a cut ("…") of the passage. "" when unusable. */
+export function markWords(raw: string | null | undefined): string {
+  if (!raw) return "";
+  const s = raw.split("…")[0].replace(/\s+/g, " ").trim();
+  return s.length >= 12 ? s.slice(0, 160) : "";
+}
+/** The needles tried, longest first: the words, then shorter beginnings of them (whole words, at least 20 characters),
+    so that a passage which runs on into the next paragraph is still found by its start. */
+function needlesOf(words: string): string[] {
+  const full = findNeedle(words);
+  const out = [full];
+  for (const n of [80, 48, 28]) {
+    if (full.length <= n) continue;
+    const cut = full.slice(0, n).replace(/\s+\S*$/, "");
+    if (cut.length >= 20 && !out.includes(cut)) out.push(cut);
+  }
+  return out;
+}
+/** The first place of `words` inside `root` (at or after `from`, an element inside root, when given), or null. */
+export function findPassage(root: HTMLElement, words: string, from?: Element | null): Range | null {
+  const w = markWords(words);
+  if (!w) return null;
+  const index = buildFindIndex(root);
+  for (const needle of needlesOf(w)) {
+    for (const m of findAll(index, needle)) {
+      const r = matchRange(index, m);
+      if (!r) continue;
+      if (from && from !== root && !from.contains(r.startContainer) && !(from.compareDocumentPosition(r.startContainer) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
+      return r;
+    }
+  }
+  return null;
+}
+/** Paint a passage (the soft tint of the find's matches); null takes it away. Without the Highlight API: the selection. */
+export function paintMark(range: Range | null): void {
+  const reg = registry(), H = HighlightCtor();
+  if (reg && H) { if (range) reg.set("talk-find", new H(range)); else reg.delete("talk-find"); return; }
+  const sel = window.getSelection();
+  if (!sel) return;
+  sel.removeAllRanges();
+  if (range) sel.addRange(range);
+}
+/** Bring a painted passage to the upper third of the window (clear of the sticky header and bars). */
+export function scrollToRange(range: Range, behavior: ScrollBehavior = "instant"): void {
+  const box = range.getBoundingClientRect();
+  if (!box.height && !box.width) return;
+  window.scrollTo({ top: Math.max(0, box.top + window.scrollY - Math.max(150, window.innerHeight * 0.3)), behavior });
+}

@@ -1,9 +1,9 @@
 /** Building blocks shared by every catalogue page: source links, concept chips, card chrome, the virtual grid. */
-import { Fragment, createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Fragment, createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Hourglass } from "lucide-react";
+import { ArrowUpRight, ChevronRight, Hourglass } from "lucide-react";
 import { useBooks, useLectureMap, useLetterMap } from "@/lib/data";
 import { kgTo, useConceptSearch, type CatalogName, type KgKind, type KgSrc } from "@/lib/kg";
 import { BOOK_TITLES, fmtDate, to, verseBook, verseLabel } from "@/lib/refs";
@@ -11,7 +11,8 @@ import { BookmarkButton } from "@/components/BookmarkButton";
 import { KgNotice } from "@/features/kg/KgNotice";
 import { nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import { bookCodeOf } from "@/features/kg/panel/kgview";
+import { bookCodeOf, passageAt, passageOn, passagePlace } from "@/features/kg/panel/kgview";
+import { useSaved } from "@/features/me/store";
 import { BROWSE, CATALOGS, KIND_META, conceptFallback, itemHref, pretty, type CatalogMeta, type Row } from "./lib";
 
 /* ------------------------------------------------------------------ context: source + concept lookups, built once per page */
@@ -152,18 +153,66 @@ export function ConceptChips({ ids, className, label }: { ids: string[] | undefi
 }
 export function Save({ row, className }: { row: Row; className?: string }) {
   const { name, meta } = useCatalogCtx();
-  return <BookmarkButton kind={meta.kind} id={`${name}:${row.id}`} title={row.it.title} href={itemHref(name, row)} className={className} />;
+  // saved before 7 Dec 2026 under the hash of source and title (A10e-03): that item is the entry's, and stays it
+  const before = `${name}:${row.hid}`;
+  const old = useSaved((s) => row.hid !== row.id && s.items.some((i) => i.kind === meta.kind && i.id === before));
+  return <BookmarkButton kind={meta.kind} id={old ? before : `${name}:${row.id}`} title={row.it.title} href={itemHref(name, row)} className={className} />;
+}
+
+/** The entry drawn in the spotlight shows the words it rests on at once; in the lists they are one click away. */
+export const SpotlightOpen = createContext(false);
+/** The passage of the source an entry rests on (CatalogItem.at, A5b-31): the words exactly as the text has them, set as a
+    quotation with their place, which is a link there — the speaker named whenever they are not Śrīla Prabhupāda's. The
+    entry above them is the extraction's own wording and stays in the plain face. Nothing when the file has no passage. */
+export function RestsOn({ row, className }: { row: Row; className?: string }) {
+  const { resolve } = useCatalogCtx();
+  const spot = useContext(SpotlightOpen);
+  const [open, setOpen] = useState(spot);
+  const id = useId();
+  const at = passageAt([row.it.at], 0);
+  if (!at) return null;
+  const s = resolve(row.it.src, row.it.d ?? row.dp);
+  const who = at.speaker ? (at.speaker === "?" ? "Speaker not recorded" : at.speaker) : null;
+  const place = passagePlace(s.kind, at.where);
+  return (
+    <div className={cn("min-w-0", className)}>
+      <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}
+        className="inline-flex items-center gap-1 text-xs text-muted hover:text-accent max-sm:min-h-11">
+        <ChevronRight aria-hidden className={cn("size-3.5 shrink-0 transition-transform", open && "rotate-90")} />The words of the source it rests on
+      </button>
+      <div id={id} hidden={!open}>
+        {open && (
+          <figure data-source-words className="mt-1.5 border-l-2 border-accent/45 pl-3">
+            <blockquote lang={/[ऀ-ॿ]/.test(at.words) ? "sa" : /[ঀ-৿]/.test(at.words) ? "bn" : at.where === "v" ? "sa-Latn" : undefined}
+              className="font-serif text-base leading-relaxed text-ink text-pretty [overflow-wrap:anywhere]">
+              {who && <span data-speaker className="mr-1.5 font-sans text-xs font-semibold text-muted">{who}:</span>}{at.words}
+            </blockquote>
+            <figcaption className="mt-0.5 text-xs text-muted">
+              <Link to={passageOn(s.kind, s.href, at.where, at.words)} className="inline-flex items-center gap-1 hover:text-accent hover:underline max-sm:min-h-11">
+                — {s.label}{place ? `, ${place}` : ""}<ArrowUpRight aria-hidden className="size-3 shrink-0" />
+              </Link>
+              {who && <span className="block">The words of {who === "Speaker not recorded" ? "a speaker the transcript does not name" : who} — not Śrīla Prabhupāda’s.</span>}
+            </figcaption>
+          </figure>
+        )}
+      </div>
+    </div>
+  );
 }
 /** Concept chips, then the source link with the bookmark beside it — the same on every card. On a phone the link back
     to the source takes the full width of the card, so the name of the text stays readable, and the bookmark sits
     beside the chips instead. */
 export function CardFoot({ row, cta, className }: { row: Row; cta?: string; className?: string }) {
   const chips = !!row.it.concepts?.length;
+  const words = !!passageAt([row.it.at], 0);
   return (
-    <footer className={cn("mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-3 [grid-template-areas:'chips_save'_'link_link'] sm:[grid-template-areas:'chips_chips'_'link_save']", !chips && "sm:gap-y-0", className)}>
+    <footer className={cn("mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-3",
+      words ? "[grid-template-areas:'chips_save'_'link_link'_'words_words'] sm:[grid-template-areas:'chips_chips'_'link_save'_'words_words']"
+        : "[grid-template-areas:'chips_save'_'link_link'] sm:[grid-template-areas:'chips_chips'_'link_save']", !chips && !words && "sm:gap-y-0", className)}>
       <ConceptChips ids={row.it.concepts} className="[grid-area:chips]" />
       <SourceLink row={row} cta={cta} className="[grid-area:link]" />
       <Save row={row} className="self-start [grid-area:save] sm:self-center" />
+      {words && <RestsOn row={row} className="-mt-1.5 [grid-area:words]" />}
     </footer>
   );
 }

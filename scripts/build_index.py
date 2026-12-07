@@ -1887,6 +1887,12 @@ def _put(rel, data):
     REWRITTEN.append(rel)
 
 
+# manifest.json counts.<key> → the figure of figures.json it is (same value; build_index stops when they differ)
+MANIFEST_COUNTS = {"verses": "verseFiles", "lectures": "talkFiles", "letters": "letters", "bookChapters": "bookFiles",
+                   "files": "sourceFiles", "words": "words", "qa": "questions", "dictWords": "dictionaryWords",
+                   "places": "places", "people": "people", "songs": "songs", "songWords": "wordsSongs"}
+
+
 def write_json(rel, obj):
     _put(rel, json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
 
@@ -3343,7 +3349,19 @@ def main():
     write_json("figures.json", {
         "about": "Every headline number of the library with what exactly it counts. A page that states a number takes "
                  "it from here (or from the list it shows), so that one thing has one number.",
+        # manifest.json → counts.<key> is the figure named here (same value, checked at every build): its meaning is the
+        # figure's `counts` line (review idea A10c-22: pages that still read manifest.counts state the same numbers)
+        "manifestCounts": MANIFEST_COUNTS,
         "figures": figures})
+    # manifest.counts (below) must state exactly the figures it stands for: one thing, one number (A10c-22)
+    manifest_counts = {"verses": len(verses), "lectures": len(lecture_rows), "letters": len(letter_rows), "bookChapters": len(prose),
+                       "files": len(files), "words": total_words, "qa": len(qa_all), "dictWords": len(dic), "places": len(place_rows),
+                       "people": len(people_rows), "songs": len(songs), "songWords": stats["songs"]["words"]}
+    differ = ["counts.%s=%s but figures.%s=%s" % (k, manifest_counts[k], f, figures[f]["value"])
+              for k, f in MANIFEST_COUNTS.items() if manifest_counts[k] != figures[f]["value"]]
+    if set(manifest_counts) != set(MANIFEST_COUNTS) or differ:
+        sys.exit("build_index: manifest.counts and figures.json disagree (%s) — one thing must have one number"
+                 % ("; ".join(differ) or "keys differ"))
 
     manifest = {
         "generatedAt": None,   # set below: the time this content was first built, not the time of this run
@@ -3351,9 +3369,7 @@ def main():
                    "path": src.get("path") or DEFAULT_PATH},
         # files = verses + lectures + letters + bookChapters + songs (each a count of source files); `words` are those
         # of the first four — the songs' words are counts.songWords
-        "counts": {"verses": len(verses), "lectures": len(lecture_rows), "letters": len(letter_rows), "bookChapters": len(prose),
-                   "files": len(files), "words": total_words, "qa": len(qa_all), "dictWords": len(dic), "places": len(place_rows),
-                   "people": len(people_rows), "songs": len(songs), "songWords": stats["songs"]["words"]},
+        "counts": manifest_counts,
         "verseBooks": verse_books,
         # chapters = files of the book (as before); numbered = its chapters, sections = prefaces, introductions, appendix pieces
         "proseBooks": [{"code": b["code"], "title": b["title"], "chapters": len(b["chapters"]), "numbered": census[b["code"]]["chapters"],

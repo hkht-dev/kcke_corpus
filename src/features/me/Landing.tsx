@@ -66,7 +66,7 @@ export function PrivacyNote({ className }: { className?: string }) {
       </summary>
       <ul className="mt-2 list-disc space-y-1.5 pl-5 leading-relaxed">
         <li>Your email address (with Google sign-in also the name and picture of your Google account), whether you have been approved or blocked, when and by whom, and any note an administrator adds. The administrators can see this.</li>
-        <li>Your sign-in is kept in this browser until you sign out or it runs out.</li>
+        <li>Your sign-in is kept in this browser until you sign out or it runs out. On a shared computer, sign out when you finish: that removes your sign-in, and what the site kept for you once it is saved in your account, from this browser.</li>
         <li>Once you are approved, your reading record is kept in your account so that it can follow you to your other devices. No other reader and no administrator can read it through the site; whoever runs the database can, as with any hosted service.</li>
         <li>The hosting service (Lovable) adds its own visitor statistics to every page of this site: they record the address of each page opened, clicks, the time spent on a page, loading times and errors. The hosting also sets two cookies of its own that last up to a day. The site&apos;s own code has no advertising or analytics trackers.</li>
         <li>Nothing is deleted automatically. To have your account and its history removed, ask the person who invited you.</li>

@@ -19,6 +19,7 @@ import { Inline } from "@/components/RichText";
 import { isWidgetTarget } from "@/features/shell/dom";
 import { usePageKeys, type PageKey } from "@/features/shell/pageKeys";
 import { arrival, keepPlace, markShown } from "@/features/lectures/position";
+import { findPassage, markWords, paintMark, scrollToRange } from "@/features/lectures/find";
 import { CloseInMeaning } from "@/features/sem";
 import { bookJourneySlug } from "@/features/journeys/definitions";
 import { hasFiguresFile } from "@/features/provenance/figures";
@@ -333,17 +334,23 @@ function usePlace({ shown, blocks, resolve, text, storeKey, label, title }: {
   const settle = useRef<() => void>(() => {});
   const tracking = useRef(false);
 
-  const goTo = useCallback((b: Block, mark = false) => {
+  const goTo = useCallback((b: Block, mark = false, words = "") => {
     settle.current();
     const top = b === blocks[0];      // the first block is the top of the chapter: its heading stays in view
+    // "?mark=<words>" with "#S03" (a link from the knowledge layer, A10b-36): the words the statement rests on are looked
+    // for from that passage on, painted and brought into view; not found → the passage's paragraph, as before
+    const root = text.current;
+    const r = words && root ? findPassage(root, words, document.getElementById(`p${b.p}`)) : null;
+    paintMark(r);
     // the page is still settling for a moment (a late font, panels below): the jump is repeated until the reader moves
     settle.current = keepPlace(() => {
-      if (top) window.scrollTo({ top: 0, behavior: "instant" });
+      if (r) scrollToRange(r);
+      else if (top) window.scrollTo({ top: 0, behavior: "instant" });
       else document.getElementById(`p${b.p}`)?.scrollIntoView({ behavior: "instant", block: "start" });
     }, text.current);
     if (mark) { setFlash(b.p); window.clearTimeout(flashT.current); flashT.current = window.setTimeout(() => setFlash(null), 2400); }
   }, [blocks, text]);
-  useEffect(() => () => { window.clearTimeout(flashT.current); settle.current(); }, []);
+  useEffect(() => () => { window.clearTimeout(flashT.current); settle.current(); paintMark(null); }, []);
 
   /* ---- arriving, and every later change of the address while the chapter stays open ----
        by a link, or an address typed by hand → its #p12 is gone to; without one, a remembered place is offered
@@ -368,7 +375,8 @@ function usePlace({ shown, blocks, resolve, text, storeKey, label, title }: {
     const done = () => { handled.current = loc; tracking.current = true; };
     if (!b) { if (mode === "fresh" && saved) setOffer(saved); done(); return; }
     tracking.current = false;
-    const t = window.setTimeout(() => { goTo(b, mode === "fresh"); done(); }, 60);
+    const words = b === target && /^#S\d+$/i.test(window.location.hash) ? markWords(new URLSearchParams(window.location.search).get("mark")) : "";
+    const t = window.setTimeout(() => { goTo(b, mode === "fresh", words); done(); }, 60);
     return () => window.clearTimeout(t);
   }, [shown, loc, blocks, resolve, storeKey, goTo]);
 

@@ -28,3 +28,11 @@ the lock suite could stop a release. The plan, for the next pass:
   `POST <mock>/__reset` before and after;
 - its id added to the `--only` list of the stage “flows behind the lock” in `scripts/release/locktest.sh`
   (gate-client's file — one word), once it has passed there.
+
+## Done in the lock suite instead (lock-server/gate-client, third pass, 7 Dec 2026)
+
+The round trip now runs in `scripts/release/e2e_lock.cjs` (section 10, two checks, group "Two devices" in
+docs/RELEASING.md): on device 1 save BG 2.13, highlight words of its translation, add a note on My Atlas and press
+"Sync now"; the mock holds all three; a second browser context as the same reader shows the note and the highlight;
+"Delete my data" there empties the account; device 1 forgets both once it reads the account ("Sync now" on My Atlas and
+on the highlights list). Nothing is needed from qa-flows; flow `8.4-roundtrip` need not be written.

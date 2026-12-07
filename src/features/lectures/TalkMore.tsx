@@ -1,11 +1,12 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
-import { ArrowDown, CalendarDays, FileAudio, MapPin, Search } from "lucide-react";
+import { ArrowDown, CalendarDays, FileAudio, FileCheck2, MapPin, Search } from "lucide-react";
 import { Sheet, nf } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { KgNotice } from "@/features/kg/KgNotice";
 import { ConstellationLink } from "@/features/letters/parts";
 import { catLabel, to } from "@/lib/refs";
+import { s4To } from "@/lib/stage4";
 import { talkKindColor } from "./lib";
 import { QUESTIONS_ANCHOR, useTalkQuestions } from "./TalkQuestions";
 
@@ -113,7 +114,13 @@ export function TalkMoreSheet({ open, onClose, id, twinId, title, hasQuestions, 
           </section>
         )}
 
+        <div className="flex flex-col items-start gap-1">
         <ConstellationLink kind="talk" id={id} className="px-0" />
+        {/* the knowledge-file line stands at the very end of a talk on a phone; one step to it from here (A6a-24, pipeline) */}
+        <Link to={s4To.item("l", id)} onClick={onClose} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent max-sm:min-h-11">
+          <FileCheck2 className="size-4 shrink-0" aria-hidden />Knowledge file and status
+        </Link>
+        </div>
       </div>
     </Sheet>
   );

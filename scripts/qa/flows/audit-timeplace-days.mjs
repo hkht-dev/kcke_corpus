@@ -285,4 +285,36 @@ export default [
       }
     },
   },
+  {
+    id: "audit-row-questions", rows: ["3.4", "3.5"],
+    title: "A3b-18, A3b-28 — a talk row with indexed questions links them (/qa?talk=), a second link of its own; the rest of the row still opens the talk",
+    async run(t) {
+      const { page } = t; const { L } = data(t);
+      // the place with the most dated talks that have questions; its first such talk in the list is not needed — any row will do
+      const by = new Map();
+      for (const l of L) if (l.qa && l.place && l.d && !l.dupOf) by.set(l.place, (by.get(l.place) ?? 0) + 1);
+      const place = [...by.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
+      if (!place) throw new SkipFlow("no dated talk with questions has a place");
+      const withQa = new Set(L.filter((l) => l.qa).map((l) => l.id));
+      await t.go(`/places/${place}`, { wait: "main h1" });
+      const q = page.locator('main a[href^="/qa?talk="]').first();
+      await q.waitFor({ timeout: 20_000 });
+      const href = (await q.getAttribute("href")) ?? "";
+      const id = decodeURIComponent(href.split("talk=")[1] ?? "");
+      t.expect(withQa.has(id), "a “Questions” link only on a talk the questions index lists (qa)", id, SHARED);
+      const row = q.locator('xpath=ancestor::div[contains(@class,"group")][1]');
+      const title = (await row.locator('a[href^="/lectures/"]').first().getAttribute("href")) ?? "";
+      t.expect(title === `/lectures/${id}`, `the row's title opening /lectures/${id}`, title, SHARED);
+      t.step("“Questions” in the row");
+      await q.click();
+      await page.waitForURL((u) => u.pathname === "/qa" && u.searchParams.get("talk") === id, { timeout: 15_000 });
+      await page.goBack();
+      const again = page.locator(`main a[href="${href}"]`).first();
+      await again.waitFor({ timeout: 20_000 });
+      t.step("the row itself, away from its links");
+      const box = await again.locator('xpath=ancestor::div[contains(@class,"group")][1]').boundingBox();
+      await page.mouse.click(box.x + box.width - 12, box.y + box.height / 2);
+      await page.waitForURL((u) => u.pathname === `/lectures/${id}`, { timeout: 15_000 });
+    },
+  },
 ];

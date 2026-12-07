@@ -119,9 +119,15 @@ network counts as one address), but only the login service can protect the e-mai
 - **(a) CAPTCHA** in the Lovable Cloud authentication settings. Careful: once it is on, every e-mail sign-in without a
   CAPTCHA answer fails, so the sign-in page must show the CAPTCHA first (a gate-client change). Order: the change is
   built and released, then the setting is switched on.
-- **(b) Sign-in links only for addresses already known** (pre-approved on the allow-list, or with an account): no new
-  accounts by e-mail; Google sign-in is unaffected. A gate-client change only (`shouldCreateUser: false`, with the same
-  neutral message whatever the address), no setting.
+- **(b) Sign-in links only for people who already have an account**: no new accounts by e-mail; Google sign-in is
+  unaffected. A gate-client change only (`shouldCreateUser: false`, with the same neutral message whatever the
+  address), no setting. Know what it costs: a stranger can then ask for access only with Google, and so can a person
+  you pre-approved who has never signed in (the login service knows only accounts, not the allow-list) — they sign in
+  with Google the first time, or you send the e-mail invitation from the Lovable Cloud user list.
+
+To choose: tell the next session "A8a-09: (a)" or "A8a-09: (b)". (a) also needs the CAPTCHA provider's site key (not a
+secret) from you; the session then builds the sign-in change, both lock suites run, and you switch the setting on after
+that release. Checked 7 Dec 2026: nothing else is left in the code — the server's attempt limit is in place and tested.
 
 Also look at the e-mail rate limit in the authentication settings and keep it low.
 

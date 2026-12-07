@@ -486,6 +486,7 @@ write_record() {   # write_record <released | rehearsal | nothing to release> [<
   R_PUSH="$PUSH" R_TESTS_FROM="$TESTS_FROM" R_DCHECK="${DATA_RES:-}" R_LINKS="${LINKS_RES:-}" R_FID="${FID_RES:-}" R_DB="${DB_RES:-}" R_SMOKE="${OKS:-}/${ALL:-}" \
   R_LOOKS="${LOOKS_RES:-}" R_FLOWS="${FLOWS_RES:-}" R_EXTRA="${EXTRA_RES:-}" R_SERVER="${SERVER_LOCK:-}" R_BROWSER="${BROWSER_LOCK:-}" \
   R_ELAPSED="$(elapsed)" R_TESTED="${TESTED:-}" R_PREV="$pn" R_PREV_APP="$papp" R_PREV_DATA="$pdata" R_STAT="$stat" \
+  R_WATCH="$(cat "${LOCK_DIR:-${TMPDIR:-/tmp}}/source-watch.txt" 2>/dev/null | head -n 1 || true)" \
   python3 - "$WORK_DIR/release.json" <<'PY'
 import json, os, sys, time
 e = os.environ
@@ -502,6 +503,8 @@ rec = {
                "smoke": None if e.get("R_SMOKE") in (None, "", "/") else e["R_SMOKE"], "looks": g("R_LOOKS"), "flows": g("R_FLOWS"), "further": g("R_EXTRA"),
                "server_lock": g("R_SERVER"), "browser_lock": g("R_BROWSER")},
     "elapsed": g("R_ELAPSED"), "summary": g("R_TESTED"), "since_previous_release": prev,
+    # when the source was last looked at (scripts/ops/watch_source.sh writes "<UTC time> <source head>"; A6b-15)
+    "source_checked": dict(zip(("at", "head"), e["R_WATCH"].split()[:2])) if len(e.get("R_WATCH", "").split()) >= 2 else None,
 }
 with open(sys.argv[1], "w", encoding="utf-8") as fh:
     json.dump(rec, fh, indent=1, ensure_ascii=False)

@@ -85,7 +85,7 @@ export function BaseChart({ tl, kind, height = 176 }: { tl: KgTimeline; kind: Ki
                   {h > 0 && <path d={column(cx - bw / 2, y(v), bw, Math.max(1.5, h))} fill={fill} />}
                   {j === peak && !thinAt[j] && <text x={cx} y={y(v) - 5} textAnchor="middle" fontSize={11} fill="var(--muted)" className="tabular-nums">{nf(v)}</text>}
                   <text x={cx} y={ih + 15} textAnchor="middle" fontSize={11} fill={thinAt[j] ? "var(--faint)" : "var(--muted)"} className="tabular-nums">{longYear ? ax.years[j] : shortYear(ax.years[j])}</text>
-                  {thinAt[j] && <text x={cx} y={ih + 28} textAnchor="middle" fontSize={10} fill="var(--faint)">too few</text>}
+                  {thinAt[j] && <text x={cx} y={ih + 28} textAnchor="middle" fontSize={11} fill="var(--faint)">too few</text>}
                 </g>
               );
             })}
@@ -150,16 +150,16 @@ export function AreaPanel({ tl, kind, row }: { tl: KgTimeline; kind: Kind; row: 
           <svg aria-hidden width={w} height={H} className="block" onPointerMove={onMove} onPointerLeave={out}>
             {thinAt.map((t, j) => t && <rect key={j} x={x(j) - iw / (2 * Math.max(1, n - 1))} y={M.top} width={iw / Math.max(1, n - 1)} height={ih} fill="var(--raised)" />)}
             <line x1={M.left} x2={M.left + iw} y1={M.top} y2={M.top} stroke="var(--line)" strokeWidth={1} />
-            <text x={M.left - 5} y={M.top} dy="0.32em" textAnchor="end" fontSize={10} fill="var(--faint)" className="tabular-nums">{tickPct(top)}</text>
-            <text x={M.left - 5} y={M.top + ih} dy="0.32em" textAnchor="end" fontSize={10} fill="var(--faint)" className="tabular-nums">0</text>
+            <text x={M.left - 5} y={M.top} dy="0.32em" textAnchor="end" fontSize={11} fill="var(--faint)" className="tabular-nums">{tickPct(top)}</text>
+            <text x={M.left - 5} y={M.top + ih} dy="0.32em" textAnchor="end" fontSize={11} fill="var(--faint)" className="tabular-nums">0</text>
             <path d={areaOf(M.top + ih)(pts) ?? ""} fill={K.color} opacity={0.14} />
             <path d={lineOf(pts) ?? ""} fill="none" stroke={K.color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
             <line x1={M.left} x2={M.left + iw} y1={M.top + ih} y2={M.top + ih} stroke="var(--line-strong)" strokeWidth={1} />
             {hot != null && <line x1={x(hot)} x2={x(hot)} y1={M.top} y2={M.top + ih} stroke="var(--line-strong)" strokeWidth={1} />}
             {hot != null && row.shares[hot] != null && <circle cx={x(hot)} cy={y(row.shares[hot]!)} r={4} fill={K.color} stroke="var(--surface)" strokeWidth={2} paintOrder="stroke" />}
             {hot == null && lastJ >= 0 && <circle cx={x(lastJ)} cy={y(row.shares[lastJ]!)} r={3.5} fill={K.color} stroke="var(--surface)" strokeWidth={2} paintOrder="stroke" />}
-            <text x={M.left} y={H - 3} fontSize={10} fill="var(--faint)" className="tabular-nums">{ax.years[0]}</text>
-            <text x={M.left + iw} y={H - 3} textAnchor="end" fontSize={10} fill="var(--faint)" className="tabular-nums">{ax.years[n - 1]}</text>
+            <text x={M.left} y={H - 3} fontSize={11} fill="var(--faint)" className="tabular-nums">{ax.years[0]}</text>
+            <text x={M.left + iw} y={H - 3} textAnchor="end" fontSize={11} fill="var(--faint)" className="tabular-nums">{ax.years[n - 1]}</text>
           </svg>
         )}
       </span>
@@ -289,7 +289,7 @@ export function CompareChart({ tl, kind, lines, onOpen, height = 300 }: { tl: Kg
             {thinAt.map((t, j) => t && (
               <g key={j}>
                 <rect x={x(j) - band / 2 + 1} y={M.top} width={Math.max(0, band - 2)} height={ih} rx={4} fill="var(--raised)" />
-                <text x={x(j)} y={M.top + ih + 29} textAnchor="middle" fontSize={10} fill="var(--faint)">too few</text>
+                <text x={x(j)} y={M.top + ih + 29} textAnchor="middle" fontSize={11} fill="var(--faint)">too few</text>
               </g>
             ))}
             {ticks.map((v) => (

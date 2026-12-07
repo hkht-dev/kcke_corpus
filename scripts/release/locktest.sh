@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The lock in a real browser: 69 checks with the pass cookie, 7 in a browser that drops it, ten core behaviour
+# The lock in a real browser: 71 checks with the pass cookie, 9 in a browser that drops it, ten core behaviour
 # flows as an approved reader behind the lock (scripts/qa/flows.mjs --signin approved) and every address of the
 # smoke test behind the lock (scripts/qa/smoke.mjs --locked; SMOKE_ONLY=<prefixes> shortens it for a trial run).
 #

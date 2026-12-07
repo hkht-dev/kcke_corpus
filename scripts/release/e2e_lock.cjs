@@ -1,5 +1,5 @@
 // The locked site in a real browser: the built server bundle (lock on) under harness.mjs + the mock login backend.
-// 69 checks. Normally run by locktest.sh, which builds a copy of the Lovable tree against the mock and starts both.
+// 71 checks. Normally run by locktest.sh, which builds a copy of the Lovable tree against the mock and starts both.
 //
 //   node scripts/release/e2e_lock.cjs [base=http://127.0.0.1:4853]
 //     MOCK=<address of mock_login_backend.mjs>   default http://127.0.0.1:4852 (the build under test must point at it)
@@ -86,7 +86,8 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
     // everything the page holds — also the text of the closed privacy note — and its head
     const all = await page.evaluate(() => [document.title, document.querySelector('meta[name="description"]')?.content ?? '', document.body.textContent].join(' ').replace(/\s+/g, ' '));
     const hit = all.match(INSIDE);
-    t('signed out: the sign-in page names nothing inside (no collection, no figure)', !hit && /what is kept about you/i.test(all), hit ? `found "${hit[0]}"` : 'privacy note present');
+    // the privacy note also tells a reader on a shared computer what to do (A14-18)
+    t('signed out: the sign-in page names nothing inside (no collection, no figure)', !hit && /what is kept about you/i.test(all) && /on a shared computer, sign out when you finish/i.test(all), hit ? `found "${hit[0]}"` : 'privacy note present, with the shared-computer sentence');
     // the watermark is a drawing hidden from assistive technology, not Devanagari text: no Devanagari font file is fetched (A9c-03)
     const mark = await page.evaluate(() => ({ svg: !!document.querySelector('[aria-hidden] svg[aria-hidden="true"]'), deva: /[ऀ-ॿ]/.test(document.body.textContent),
       fonts: performance.getEntriesByType('resource').map((e) => e.name).filter((n) => /devanagari-devanagari-/i.test(n)).map((n) => n.split('/').pop()) }));
@@ -508,6 +509,66 @@ const TRACES = ['vani-last', 'vani-reader-pos', 'vani-talk-pos', 'vani-journeys'
     t('blocked, then restored: the open screen lets them in by itself (no button pressed)', inside, `${Math.round((Date.now() - blockedTab.restoredAt) / 1000)} s after the restore — ` + w.body.slice(0, 100));
     await ctx.close();
     await setUser('blocked', { status: 'blocked' }); }
+
+  // 10. the round trip browser → account → browser (A15-07): a bookmark with a note and a highlight made on one device
+  //     come back on a second device of the same reader (the mock keeps rows per made-up reader); "Delete my data" on the
+  //     second device empties the account, and the first device forgets them when it next reads the account
+  { await fetch(MOCK + '/__reset', { method: 'POST' }).catch(() => {});
+    const rows = () => fetch(MOCK + '/__rows?user=approved').then((r) => r.json()).catch(() => ({}));
+    const NOTE = 'Lock test note ' + Date.now().toString(36);
+    const one = await open(browser, 'approved', '/verse/BG_2_13');
+    await one.page.locator('main button[aria-pressed="false"][aria-label^="Save: "]').first().click({ timeout: 30000 }).catch(() => {});
+    // a highlight: select words of the translation, then the toolbar's first colour
+    let picked = null;
+    await until(async () => !!(picked = await one.page.evaluate(() => {
+      const root = document.querySelector("main section[aria-label='Translation']") ?? document.querySelector('main');
+      const w = root && document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+      while (w && (n = w.nextNode())) {
+        const s = n.textContent || ''; if (s.trim().length <= 30 || n.parentElement.closest('button, nav, [data-vani-ui], [role=note]')) continue;
+        n.parentElement.scrollIntoView({ block: 'center' });
+        const a = s.search(/\S/), r = document.createRange(); r.setStart(n, a); r.setEnd(n, Math.min(s.length, a + 28));
+        const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); return s.slice(a, a + 28);
+      }
+      return null;
+    })), 15000);
+    await one.page.getByRole('toolbar', { name: 'Selected text' }).getByRole('button', { name: /^Highlight in / }).first().click({ timeout: 10000 }).catch(() => {});
+    // a note on the bookmark, written on My Atlas
+    await one.page.goto(BASE + '/me#bookmarks', { waitUntil: 'domcontentloaded' });
+    await one.page.getByRole('button', { name: /^Add a note to / }).first().click({ timeout: 30000 }).catch(() => {});
+    await one.page.keyboard.type(NOTE);
+    await one.page.getByRole('button', { name: /^Done$/ }).first().click({ timeout: 5000 }).catch(() => {});
+    // bookmarks travel at the next sync (every minute, when the tab is hidden, or "Sync now"): the reader presses it
+    await one.page.getByRole('button', { name: /^Sync now$/ }).first().click({ timeout: 10000 }).catch(() => {});
+    const sent = await until(async () => { const r = await rows(); return (r.saved_items ?? []).some((x) => x.note === NOTE) && (r.highlights ?? []).length > 0; }, 30000);
+    const held = await rows();
+    // the second device: a new browser context, the same reader
+    const two = await open(browser, 'approved', '/me#bookmarks');
+    const back = await waitText(two.page, new RegExp(NOTE), 30000);
+    const hl = picked ? await waitText(two.page, new RegExp(picked.slice(0, 20).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), 20000) : { took: -1 };
+    t('round trip (A15-07): a bookmark, its note and a highlight saved on one device come back on another device of the same reader',
+      sent && back.took >= 0 && hl.took >= 0, `in the account: ${(held.saved_items ?? []).length} bookmark(s), note ${sent}, ${(held.highlights ?? []).length} highlight(s) · device 2: note ${back.took >= 0}, highlight “${picked}” ${hl.took >= 0}`);
+    // "Delete my data" on the second device
+    await two.page.getByRole('button', { name: /^Delete my data$/ }).first().click({ timeout: 20000 }).catch(() => {});
+    await two.page.getByRole('button', { name: /^Delete everything$/ }).first().click({ timeout: 10000 }).catch(() => {});
+    const emptied = await until(async () => { const r = await rows(); return !(r.saved_items ?? []).length && !(r.highlights ?? []).length; }, 30000);
+    await two.ctx.close();
+    // the first device, when it next reads the account (every few minutes by itself; at once with "Sync now" — My Atlas
+    // has one for bookmarks and reading, the highlights list its own)
+    const forgot = async (path, press, re) => {
+      await one.page.goto(BASE + path, { waitUntil: 'domcontentloaded' });
+      await press().catch(() => {});
+      // gone from the screen and from the browser's storage (the stores of bookmarks and highlights)
+      return until(async () => { const b = await text(one.page).catch(() => ''); const kept = await one.page.evaluate(() => (localStorage.getItem('vani-saved') ?? '') + (localStorage.getItem('vani-highlights') ?? '')).catch(() => '');
+        return /My Atlas|Highlights/.test(b) && !re.test(b) && !re.test(kept); }, 30000);
+    };
+    const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const noBookmark = await forgot('/me#bookmarks', () => one.page.getByRole('button', { name: /^Sync now$/ }).first().click({ timeout: 30000 }), new RegExp(esc(NOTE)));
+    const noHighlight = await forgot('/me/highlights', () => one.page.locator('button[title="Sync now"]').first().click({ timeout: 30000 }), new RegExp(esc((picked ?? 'no text picked').slice(0, 20))));
+    const again = await rows();
+    t('round trip (A15-07): "Delete my data" on the second device empties the account, and the first device forgets them when it next reads the account',
+      emptied && noBookmark && noHighlight && !(again.saved_items ?? []).length && !(again.highlights ?? []).length, `account emptied ${emptied} · device 1 forgot the bookmark ${noBookmark}, the highlight ${noHighlight} · account after device 1's sync: ${(again.saved_items ?? []).length} bookmark(s), ${(again.highlights ?? []).length} highlight(s)`);
+    await one.ctx.close();
+    await fetch(MOCK + '/__reset', { method: 'POST' }).catch(() => {}); }
 
   await browser.close();
   console.log(`\nRESULT: ${pass} passed, ${fail} failed`);

@@ -5,7 +5,7 @@ import { Inline } from "@/components/RichText";
 import { nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { ExplorerShell, ROW, useExplorer, type Explorer } from "./Explorer";
-import { CardFoot, CardShell, ConceptChips, Eyebrow, Facet, Save, SourceLine, VirtualGrid, soft } from "./parts";
+import { CardFoot, CardShell, ConceptChips, Eyebrow, Facet, RestsOn, Save, SourceLine, VirtualGrid, soft } from "./parts";
 import { pretty, tallyExtra, xkey, xkeys, type Row } from "./lib";
 
 const PER_GROUP = 6, MAX_GROUPS = 40;
@@ -43,6 +43,7 @@ function Item({ row, last, app, onApp }: { row: Row; last: boolean; app: string;
             <SourceLine row={row} />
             <Save row={row} className="shrink-0" />
           </div>
+          <RestsOn row={row} className="mt-1" />
         </div>
       </div>
     </div>

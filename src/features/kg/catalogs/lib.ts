@@ -42,7 +42,7 @@ export const KIND_META = Object.fromEntries(KINDS.map((k) => [k.k, k])) as Recor
 /* ------------------------------------------------------------------ rows */
 /** One catalogue item prepared for the explorers. `ht`/`hx` are folded haystacks, filled lazily.
     `dp`: the month or year ("1972-02", "1966") of a source that has no full date — see partialDate(). */
-export interface Row { it: CatalogItem; id: string; shard: string; y: number | null; dp: string | null; ht?: string; hx?: string }
+export interface Row { it: CatalogItem; id: string; hid: string; shard: string; y: number | null; dp: string | null; ht?: string; hx?: string }
 
 /* A few talks and letters are dated only to a month or a year. The catalogue files carry `d: null` for their entries,
    but the id of the source says what is known: a talk id begins YYMMDD_ ("720200_SB_1_1_1_LOS_ANGELES" = February 1972,
@@ -89,12 +89,16 @@ export function rowsOf(data: CatalogItem[], shard: string): Row[] {
   const seen = new Set<string>();
   for (const it of data) {
     if (!it || !Array.isArray(it.src) || !it.title || isCodeLike(it.title)) continue;
-    const id = hash53(`${it.src[0]}|${it.src[1]}|${it.src[2] ?? ""}|${it.title}`).toString(36);
-    if (seen.has(id)) continue;
-    seen.add(id);
+    /* The key of an entry (saved items, ?pick=, list keys) is its stage 4 id, which stays the same when the digest is
+       rebuilt from the same extraction (A10e-03); `hid`, the hash of source and title it was keyed by before, is kept
+       so that links and saved items made with it still find the entry. A file without ids keys by the hash alone. */
+    const hid = hash53(`${it.src[0]}|${it.src[1]}|${it.src[2] ?? ""}|${it.title}`).toString(36);
+    const id = typeof it.id === "string" && it.id ? it.id : hid;
+    if (seen.has(hid) || seen.has(id)) continue;
+    seen.add(hid); seen.add(id);
     const dp = it.d ? null : partialDate(it.src);
     const y = Number((it.d ?? dp ?? "").slice(0, 4));
-    rows.push({ it, id, shard, y: Number.isFinite(y) && y > 0 ? y : null, dp });
+    rows.push({ it, id, hid, shard, y: Number.isFinite(y) && y > 0 ? y : null, dp });
   }
   prepared.set(data, rows);
   return rows;
@@ -389,7 +393,20 @@ export const looksLikeType = (s: string | undefined | null): s is string => !!s 
 /** Fallback label for a concept id until concepts/search.json resolves it: "Concept_PureDevotee" → "Pure Devotee" */
 export const conceptFallback = (id: string) => id.replace(/^[A-Za-z]+_/, "").replace(/_/g, " ").replace(/([a-z0-9])([A-Z])/g, "$1 $2").trim() || id;
 /** Permalink of one catalogue item: its domain page with the item drawn out on top. */
-export const itemHref = (name: CatalogName, r: Row) => `${kgTo.catalog(name, r.shard)}?pick=${r.id}`;
+export const itemHref = (name: CatalogName, r: Row) => `${kgTo.catalog(name, r.shard)}?pick=${encodeURIComponent(r.id)}`;
+/** The entry a "?pick=" names: by its stage 4 id, or by the hash an older link or saved item carries. */
+export const isPicked = (r: Row, pick: string) => r.id === pick || r.hid === pick;
+/** The text a stage 4 id of a catalogue entry belongs to, where its form says so (a talk, a letter, a verse); else null.
+    For an entry that is no longer in the catalogue: the reader is offered the text it came from. */
+export function unitOfId(id: string): KgSrc | null {
+  const s = id.replace(/#q\d+$/, "");
+  let m = /^(LTR_\d{8}_.+?_\d{3})_/.exec(s);
+  if (m) return ["t", m[1], null];
+  m = /^(?:LECTURE_)?(\d{6}_.+?)_S(\d{2,3})_/.exec(s);
+  if (m) return ["l", m[1], Number(m[2])];
+  m = /^((?:BG|SB|CC|ISO|NOI)_(?:[A-Z]+_)?\d+(?:_\d+)*?)_(?:IC_\d+_)?[A-Z]+_\d+$/.exec(s);
+  return m ? ["v", m[1], null] : null;
+}
 export const pickRandom = <T,>(a: T[]): T | undefined => (a.length ? a[Math.floor(Math.random() * a.length)] : undefined);
 
 /* One person, several spellings. The extraction wrote "Śrīla Prabhupāda" (702 stories), "A.C. Bhaktivedanta Swami

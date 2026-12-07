@@ -457,6 +457,18 @@ function Body({ s, scope, rows }: { s: S4Summary; scope: S4Collection | null; ro
           <p className="mt-3 text-xs text-faint">
             Source repository {s.source.repo} @ {s.source.commit.slice(0, 10)} · {s.source.path} · index generated {dateWords(s.generatedAt.slice(0, 10))} from {nf(s.report.stage3.files)} stage 3 and {nf(s.totals.stage4Files)} stage 4 files by <span className="font-mono">scripts/build_coverage.py</span>.
           </p>
+          {!!s.source.notMirrored?.length && (
+            <div className="mt-2 text-xs text-faint">
+              <p>Left out of the mirrors (the source holds these folders; the sync records them and copies none of their files):</p>
+              <ul className="mt-1 space-y-0.5">
+                {s.source.notMirrored.map((x) => (
+                  <li key={x.stage + x.folder}>
+                    {x.stage === "stage3" ? "Stage 3" : "Stage 4"} <Mono>{x.folder}</Mono> — {plural(x.files, "file", "files")}{x.bytes != null && <> · {s4Bytes(x.bytes)}</>}{x.commit && <> · at {x.commit.slice(0, 10)}</>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </section>
     </div>

@@ -22,7 +22,7 @@ import {
   COL_LABEL, VERSE_CHIP, byDate, talkKindColor, isVerseId, makeResolver, nameKey, pad2, parseTalk, partialNote, readTime, refKey, resolveRefs, segAnchor, speakerKeys,
   splitDate, stemRef, talkDateLabel, voicesOf, wordShares, type Voice,
 } from "./lib";
-import { FIND_MAX, FIND_MIN, buildFindIndex, canHighlight, clearPaint, findAll, findNeedle, matchRange, paintCurrent, paintMatches, type FindIndex } from "./find";
+import { FIND_MAX, FIND_MIN, buildFindIndex, canHighlight, clearPaint, findAll, findNeedle, findPassage, markWords, matchRange, paintCurrent, paintMark, paintMatches, scrollToRange, type FindIndex } from "./find";
 import { arrival, clearPos, keepPlace, loadPos, markShown, savePos, type TalkPos } from "./position";
 import { QUESTIONS_ANCHOR, TalkQuestionsCard } from "./TalkQuestions";
 import { TalkMoreSheet, type TalkBlock } from "./TalkMore";
@@ -169,6 +169,7 @@ function OtherTalks({ verses, all, selfId, twinId }: { verses: string[]; all: Le
         <VerseRef id={cur} className="text-xs">Read {verseLabel(cur)}</VerseRef>
         {on.length > 0 && <Link to={`${to.lectures()}?tv=${refKey(cur)}`} className="text-muted hover:text-accent">All classes on it →</Link>}
         <Link to={to.verse(cur)} className="text-muted hover:text-accent">Everything on this verse →</Link>
+        {total > 0 && <Link to={`${to.compare(cur)}?a=${encodeURIComponent(selfId)}`} className="text-muted hover:text-accent">Compare the talks side by side →</Link>}
       </div>
     </RailCard>
   );
@@ -398,7 +399,7 @@ export default function LecturePage() {
   //   by link or typed address  → "#S07" is honoured; a remembered position is offered, not imposed
   //   by reload or back/forward → the reader is put back where they were (the router restores the scroll itself when the
   //                               transcript was still in memory; otherwise the remembered position is used, then the #S07)
-  const visit = `${id}|${location.key}|${location.hash}`;
+  const visit = `${id}|${location.key}|${location.hash}|${location.search}`;
   const arrived = useRef<{ visit: string; mode: "fresh" | "return"; hadText: boolean } | null>(null);
   if (arrived.current?.visit !== visit) arrived.current = { visit, mode: arrival(navType, location.key), hadText: parsed.length > 0 };
   // only now is the page on screen for this history entry (a render may be thrown away before it gets this far)
@@ -412,7 +413,16 @@ export default function LecturePage() {
     const saved = loadPos(id);
     let t = 0, stop = () => {};
     // a jump made while the page is still settling (web font, late panels) is repeated until it holds or the reader moves
-    const toSegment = (n: number) => { jump(n, false); stop = keepPlace(() => document.getElementById(segAnchor(n))?.scrollIntoView({ behavior: "instant", block: "start" }), articleRef.current); };
+    // "?mark=<words>" (a link from the knowledge layer, A10b-36): the words the statement rests on are looked for inside that
+    // segment and, when found, painted and brought into view instead of the segment's top; not found → the segment, as before
+    const words = markWords(new URLSearchParams(location.search).get("mark"));
+    const toSegment = (n: number) => {
+      jump(n, false);
+      const seg = document.getElementById(segAnchor(n));
+      const r = words && seg ? findPassage(seg, words) : null;
+      paintMark(r);
+      stop = keepPlace(() => (r ? scrollToRange(r) : document.getElementById(segAnchor(n))?.scrollIntoView({ behavior: "instant", block: "start" })), articleRef.current);
+    };
     if (mode === "fresh") {
       if (hash) t = window.setTimeout(() => toSegment(Number(hash[1])), 80);
       else {
@@ -425,7 +435,7 @@ export default function LecturePage() {
       else if (hash) t = window.setTimeout(() => toSegment(Number(hash[1])), 80);
     }
     return () => { window.clearTimeout(t); stop(); };
-  }, [parsed, visit, id, location.hash, jump, restore]);
+  }, [parsed, visit, id, location.hash, location.search, jump, restore]);
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   /* ----- find in this talk ----- */

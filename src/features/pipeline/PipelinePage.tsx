@@ -8,14 +8,16 @@
  * Page state lives in the URL: st, q, fl, sort, by + g (the list) · c, m, mby, view (technical details).
  */
 import { useEffect, useRef, type ReactNode } from "react";
-import { useLocation, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { CircleCheck, Files, Hourglass, CircleSlash, Workflow } from "lucide-react";
 import { Button, Empty, ErrorState, Loading, Page, PageHeader, SectionTitle, Stat, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { kgTo } from "@/lib/kg";
+import { to } from "@/lib/refs";
+import { useChangelogStage4, utcDay } from "@/features/provenance/figures";
 import { KgNotice } from "@/features/kg/KgNotice";
 import { isS4Collection, s4Bytes, s4Pct, s4To, useStage4Rows, useStage4Summary, type S4Collection, type S4CollectionKey, type S4Summary } from "@/lib/stage4";
-import { COLL_SHORT, COLL_UNIT, CollectionBar, CoverageMeter, SERIES, plural, useParams2, waitingOf } from "./parts";
+import { COLL_SHORT, COLL_UNIT, CollectionBar, CoverageMeter, SERIES, dateWords, plural, useParams2, waitingOf } from "./parts";
 import { CompleteLines, GAP_SET, GapFigure } from "./Gaps";
 import { ItemsTable } from "./ItemsTable";
 import { Maintainers } from "./Maintainers";
@@ -64,6 +66,25 @@ function Headline({ s, scope }: { s: S4Summary; scope: S4Collection | null }) {
       </div>
       {tiles}
     </section>
+  );
+}
+
+/**
+ * One line from the change log of the knowledge files (index/changelog_stage4.json, newest first): when the latest sync
+ * ran and what it brought — review idea A6a-35. Nothing when the log is missing or empty.
+ */
+function LastSync({ className }: { className?: string }) {
+  const log = useChangelogStage4();
+  const e = log.data?.[0];
+  if (!e) return null;
+  const day = utcDay(e.syncedAt), t = Date.parse(e.syncedAt);
+  const hm = Number.isNaN(t) ? null : new Date(t).toISOString().slice(11, 16);
+  const what = [e.added && `${plural(e.added, "file", "files")} added`, e.changed && `${plural(e.changed, "file", "files")} changed`, e.removed && `${plural(e.removed, "file", "files")} removed`].filter(Boolean) as string[];
+  return (
+    <p className={cn("text-sm text-muted", className)}>
+      Latest sync of the knowledge files{day ? <>: {dateWords(day)}{hm ? `, ${hm} UTC` : ""}</> : null} — {what.length ? what.join(", ") : "no file changed"}; {plural(e.total, "file", "files")} in all.{" "}
+      <Link to={to.whatsNew()} className="inline-flex min-h-11 items-center text-accent hover:underline sm:min-h-0">What’s new</Link>
+    </p>
   );
 }
 
@@ -131,6 +152,7 @@ export default function PipelinePage() {
           actions={<Button to={kgTo.review()} size="sm" className="max-sm:h-11">Review status</Button>} />
         <KgNotice className="mb-6" />
         <Headline s={s} scope={null} />
+        <LastSync className="mt-4" />
 
         <section aria-labelledby="by-collection" className="mt-12">
           <SectionTitle id="by-collection" title="By collection"

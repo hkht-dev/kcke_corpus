@@ -6,7 +6,7 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { BookOpen, FileCheck2, Search, X } from "lucide-react";
+import { BookOpen, Download, FileCheck2, Search, X } from "lucide-react";
 import { Empty, ErrorState, Loading, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { fold, verseLabel } from "@/lib/refs";
@@ -190,6 +190,12 @@ export function ItemsTable({ coll, by, group, onClearGroup }: { coll: S4Collecti
         {coll.key === "letters" && st === "waiting" && (
           <Link to="/letters?kl=none" className="inline-flex min-h-11 items-center text-xs text-accent hover:underline sm:min-h-7">The same letters in the list of letters</Link>
         )}
+        {rows && idx.length > 0 && (
+          <button type="button" onClick={() => saveCsv(listCsv(rows, idx), `${coll.key}${st !== "all" ? `-${st}` : ""}${filtered && (text || flag) ? "-filtered" : ""}.csv`)}
+            className="ml-auto inline-flex min-h-11 items-center gap-1 text-xs text-accent hover:underline sm:min-h-7">
+            <Download aria-hidden className="size-3.5" /> Download this list (CSV)
+          </button>
+        )}
       </div>
 
       {q.isError ? <div className="mt-3"><ErrorState error={q.error} title="The list could not be loaded." onRetry={() => q.refetch()} /></div>
@@ -258,6 +264,41 @@ export function ItemsTable({ coll, by, group, onClearGroup }: { coll: S4Collecti
             )}
     </div>
   );
+}
+
+/** One CSV field: quoted when needed; a leading = + - @ is kept from being read as a formula by a spreadsheet. */
+const csvField = (v: string | number): string => {
+  let s = String(v);
+  if (/^[=+\-@\t\r]/.test(s) && typeof v === "string") s = `'${s}`;
+  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+};
+
+/**
+ * The rows the list shows now, as a CSV file built in the browser from the rows already loaded (A6a-35: for the people
+ * who run the extraction). The knowledge-layer counts carry their label in the column names.
+ */
+function listCsv(rows: S4Rows, idx: number[]): string {
+  const c = rows.cols;
+  const head = ["id", "title", ...(rows.date ? ["date"] : []), "status", "parts found", "parts expected",
+    "concepts (AI-extracted, pending review)", "key points (AI-extracted, pending review)", "bytes", "notes"];
+  const lines = [head.map(csvField).join(",")];
+  for (const i of idx) {
+    const id = c.id[i];
+    const status = s4StatusOf(rows.collection, c.found[i], c.exp[i], !!rows.folder);
+    const label = rows.kind === "v" ? verseLabel(id) : rows.label?.[i] || "";
+    const flags = (Object.keys(S4_FLAG) as S4FlagName[]).filter((f) => (c.fl[i] & S4_FLAG[f]) !== 0 && f !== "explicit").map((f) => FLAG_SHORT[f].toLowerCase());
+    lines.push([id, label, ...(rows.date ? [rows.date[i] ?? ""] : []), STATUS[status].label, c.found[i], c.exp[i],
+      c.found[i] ? rows.counts.concepts[i] : "", c.found[i] ? rows.counts.claims[i] : "", c.found[i] ? c.bytes[i] : "", flags.join("; ")].map(csvField).join(","));
+  }
+  return lines.join("\r\n") + "\r\n";
+}
+
+function saveCsv(text: string, name: string) {
+  const url = URL.createObjectURL(new Blob(["\ufeff" + text], { type: "text/csv;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = name; a.hidden = true;
+  document.body.appendChild(a); a.click(); a.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
 }
 
 /** Order of "Waiting first": waiting, partly extracted, has a file, not planned. */

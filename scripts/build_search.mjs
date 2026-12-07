@@ -603,9 +603,11 @@ async function writeTable(bundle, generatedAt) {
     return out;
   };
   // Every recipient of each letter (finding A4a-36, "search the letters to this person"): the people slugs of the
-  // letters index (public/index/letters.json → toSlugs, or toSlug alone; build_all.py runs the index first). Written
-  // only when that index names exactly the letters of this table; otherwise the table has no `to` and the page says
-  // that the filter cannot be used. letter.to[i] = numbers into letter.people (the first is the first-named recipient).
+  // letters index (public/index/letters.json → toSlugs, or toSlug alone; build_all.py runs the index first), in a file
+  // of its own beside the table, vani-to.json { v, stamp, to, people } — fetched by the page only for ?to=, so that the
+  // first search does not carry it (finding A9c-05). to[i] = numbers into people for the i-th letter of the table (the
+  // first is the first-named recipient). Written only when that index names exactly the letters of this table;
+  // otherwise there is no file and the page says that the filter cannot be used.
   let letterTo = null;
   try {
     const stubs = JSON.parse(readFileSync(path.join(process.env.INDEX_DIR ?? path.join(ROOT, "public/index"), "letters.json"), "utf8"));
@@ -621,7 +623,7 @@ async function writeTable(bundle, generatedAt) {
     ids: all.map((id) => id.slice(prefix.length)).join(" "),
     n: { verse: table.verses.length, letter: table.letters.length, book: table.chapters.length, talk: table.talks.reduce((s, r) => s + r.urls.length, 0), song: table.songs.length },
     verse: { runs: runs(table.verses, verseBooks), books: verseBooks.list },
-    letter: { date: table.letters.map((r) => r.date), place: table.letters.map((r) => places.at(r.place)), ...(letterTo ?? {}) },
+    letter: { date: table.letters.map((r) => r.date), place: table.letters.map((r) => places.at(r.place)) },
     book: { runs: runs(table.chapters, proseCodes), books: proseCodes.list },
     talk: {
       segs: table.talks.map((r) => r.urls.length), date: table.talks.map((r) => r.date), place: table.talks.map((r) => places.at(r.place)),
@@ -633,6 +635,8 @@ async function writeTable(bundle, generatedAt) {
   };
   const file = path.join(bundle, "vani-table.json");
   const kept = await writeKept(bundle, "vani-table.json", doc);
+  if (letterTo) await writeKept(bundle, "vani-to.json", { v: 1, stamp, generatedAt, ...letterTo });
+  else await fs.rm(path.join(bundle, "vani-to.json"), { force: true });
   const { size } = await fs.stat(file);
   return { records: all.length, bytes: size, gzipBytes: zlib.gzipSync(await fs.readFile(file)).length, stamp, kept };
 }

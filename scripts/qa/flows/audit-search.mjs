@@ -354,9 +354,9 @@ export default [
     async run(t) {
       const { page } = t;
       const person = t.need("person", "the index has no person with letters and talks");
-      const res = await page.request.get(`${t.base}/pagefind/vani-table.json`);
-      const tbl = res.ok() ? await res.json() : null;
-      if (!tbl?.letter?.to) throw new SkipFlow("the record table does not yet name the recipients of the letters (scripts/build_search.mjs, next search run)");
+      const res = await page.request.get(`${t.base}/pagefind/vani-to.json`);
+      const rec = res.ok() && /json/.test(res.headers()["content-type"] ?? "") ? await res.json() : null;
+      if (!rec?.to) throw new SkipFlow("the search index does not yet name the recipients of the letters (pagefind/vani-to.json: scripts/build_search.mjs, next search run)");
       await t.go(`/people/${person.slug}`, { wait: "main [data-search-to]" });
       await page.locator("main [data-search-to]").click();
       await page.waitForURL(/\/search\?to=/);

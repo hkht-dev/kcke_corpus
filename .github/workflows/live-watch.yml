@@ -25,6 +25,7 @@ on:
 
 permissions:
   contents: read
+  issues: write          # a failed run opens (or adds to) one issue "Live watch failed" — the built-in token, no secret
 
 concurrency:
   group: live-watch
@@ -36,12 +37,18 @@ jobs:
     timeout-minutes: 20
     env:
       PRIVATE_REPO: "0"
+      EXPECT_HEADERS: "1"    # the lock's headers and the fixed preview picture: live since release 16 (seen 7 Dec 2026)
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
         with:
           sparse-checkout: |
             scripts/ops
             scripts/qa
+            releases
+      - name: The released app commit (robots.txt, manifest and sw.js are compared with its files)
+        run: |
+          APP=$(python3 -c 'import glob, json, os; fs = sorted(glob.glob("releases/[0-9]*.json"), key=lambda f: int(os.path.basename(f).split(".")[0])); print(json.load(open(fs[-1]))["app"] if fs else "")')
+          [ -z "$APP" ] || git fetch --no-tags --depth=1 --filter=blob:none origin "$APP" || echo "could not fetch $APP: the three files are then printed, not compared"
       - name: The published site from outside (scripts/ops/verify_live.sh)
         run: mkdir -p "$RUNNER_TEMP/watch" && VERIFY_JSON="$RUNNER_TEMP/watch/verify.json" bash scripts/ops/verify_live.sh -
       - name: A signed-out visitor in a real browser (scripts/qa/liveprobe.cjs)
@@ -59,3 +66,13 @@ jobs:
           path: ${{ runner.temp }}/watch
           if-no-files-found: ignore
           retention-days: 14
+      - name: On failure, open or add to the issue "Live watch failed"
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RUN="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          BODY="The live watch failed at $(date -u +%Y-%m-%dT%H:%MZ): $RUN (the log names each check marked !!; docs/RELEASING.md §5)."
+          N=$(gh issue list --repo "${{ github.repository }}" --state open --search 'in:title "Live watch failed"' --json number --jq '.[0].number' || true)
+          if [ -n "$N" ]; then gh issue comment "$N" --repo "${{ github.repository }}" --body "$BODY"
+          else gh issue create --repo "${{ github.repository }}" --title "Live watch failed" --body "$BODY"; fi

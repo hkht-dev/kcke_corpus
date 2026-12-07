@@ -10,8 +10,8 @@ import { Empty, ErrorState, Loading, Page, PageHeader, Sheet, nf } from "@/compo
 import { KgNotice } from "@/features/kg/KgNotice";
 import { cn } from "@/lib/cn";
 import { pill, useMedia } from "../atlas/shared";
-import { BROWSE, CATALOGS, KINDS, SORT_LABEL, applyFilters, filesOf, mergeParts, pickRandom, readFilters, rowsOf, shardQuery, useCatalogRows, useUrlState, useUrlText, type IndexPlus, type Row, type Sort } from "./lib";
-import { CatalogProvider, Facet, Preparing } from "./parts";
+import { BROWSE, CATALOGS, KINDS, SORT_LABEL, applyFilters, filesOf, isPicked, mergeParts, pickRandom, unitOfId, readFilters, rowsOf, shardQuery, useCatalogRows, useUrlState, useUrlText, type IndexPlus, type Row, type Sort } from "./lib";
+import { CatalogProvider, Facet, Preparing, SourceLine, SpotlightOpen } from "./parts";
 
 export interface ExplorerOpts {
   /** questions: match the title only, ignore small words */
@@ -51,7 +51,8 @@ export function useExplorer(name: CatalogName, opts: ExplorerOpts = {}) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [loaded.rows, dq, kindsKey, f.y1, f.y2, f.sort, lens.from, lens.to, extra?.sig, opts.strictTitle],
   );
-  const picked = useMemo(() => (f.pick ? loaded.rows.find((r) => r.id === f.pick) : undefined), [f.pick, loaded.rows]);
+  // by the entry's stage 4 id, or by the hash a link or saved item made before 7 Dec 2026 carries (A10e-03)
+  const picked = useMemo(() => (f.pick ? loaded.rows.find((r) => isPicked(r, f.pick!)) : undefined), [f.pick, loaded.rows]);
   // a link to one entry was opened on the page of all domains and its domain is not read yet: read on until it is found
   const { complete, busy, more } = loaded;
   useEffect(() => { if (f.pick && !picked && !complete && !busy) more(); }, [f.pick, picked, complete, busy, more]);
@@ -324,6 +325,7 @@ function ReadOn({ ex }: { ex: Explorer }) {
 function Spotlight({ ex, render }: { ex: Explorer; render: (r: Row) => ReactNode }) {
   const reduce = useReducedMotion();
   const r = ex.picked;
+  const gone = !!ex.f.pick && !r && ex.loaded.complete && !ex.loaded.busy;
   return (
     <div ref={ex.spotRef} className="scroll-mt-40">
       <AnimatePresence mode="wait" initial={false}>
@@ -337,11 +339,32 @@ function Spotlight({ ex, render }: { ex: Explorer; render: (r: Row) => ReactNode
                 <button type="button" onClick={() => ex.set({ pick: null })} aria-label="Close the selected item" className="btn btn-sm btn-icon max-sm:size-11"><X className="size-3.5" aria-hidden /></button>
               </span>
             </div>
-            <div className="mx-auto max-w-4xl">{render(r)}</div>
+            <div className="mx-auto max-w-4xl"><SpotlightOpen.Provider value={true}>{render(r)}</SpotlightOpen.Provider></div>
           </motion.section>
         )}
+        {!r && gone && <Gone key="gone" ex={ex} pick={ex.f.pick!} />}
       </AnimatePresence>
     </div>
+  );
+}
+/** A "?pick=" (a shared link, a saved entry) that names no entry of this catalogue once every domain has been read: say
+    so, and offer the text the entry came from where its id says which (A10e-03). */
+function Gone({ ex, pick }: { ex: Explorer; pick: string }) {
+  const unit = unitOfId(pick);
+  const partial = ex.loaded.failed > 0;
+  return (
+    <section role="status" aria-label="Entry not found" className="card mb-6 flex flex-wrap items-start gap-x-4 gap-y-3 p-4">
+      <div className="min-w-0 flex-1">
+        <h2 className="h-card">{partial ? "This entry was not found in the domains that could be read" : "This entry is no longer in the catalogue"}</h2>
+        <p className="mt-1 text-sm text-muted">
+          {partial ? "Some domains of the catalogue could not be read just now; it may be in one of them."
+            : <>The link or saved item names {/^[aeiou]/.test(ex.meta.one) ? "an" : "a"} {ex.meta.one} the present knowledge layer no longer lists here — it was dropped or reworded when the layer was rebuilt.</>}
+          {unit && " The text it came from:"}
+        </p>
+        {unit && <SourceLine row={{ it: { title: "", text: "", src: unit, d: null, concepts: [] }, id: pick, hid: pick, shard: "", y: null, dp: null }} className="mt-1.5" />}
+      </div>
+      <button type="button" onClick={() => ex.set({ pick: null })} className="btn btn-sm max-sm:h-11">Close</button>
+    </section>
   );
 }
 

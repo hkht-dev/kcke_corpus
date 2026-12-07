@@ -1,8 +1,8 @@
 # Audit build — progress
 
-Written by `scripts/audit/progress.py` at 2026-12-07 05:54 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
+Written by `scripts/audit/progress.py` at 2026-12-07 06:04 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
 
-**730 findings: 579 fixed, 67 partly, 27 need the owner, 14 upstream, 43 deferred, 0 left as they are, 0 not reproduced, 0 open (663 closed, 90 %).**
+**730 findings: 596 fixed, 43 partly, 31 need the owner, 14 upstream, 46 deferred, 0 left as they are, 0 not reproduced, 0 open (687 closed, 94 %).**
 
 ## By severity
 
@@ -10,9 +10,9 @@ Written by `scripts/audit/progress.py` at 2026-12-07 05:54 UTC. Source: `docs/au
 |---|---|---|---|---|---|---|---|---|---|
 | critical | 6 | 3 | 0 | 0 | 0 | 1 | 2 | 0 | 0 |
 | high | 19 | 16 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
-| medium | 243 | 204 | 23 | 0 | 0 | 8 | 4 | 4 | 0 |
-| low | 318 | 281 | 17 | 0 | 0 | 10 | 4 | 6 | 0 |
-| upgrade ideas | 144 | 75 | 27 | 0 | 0 | 8 | 1 | 33 | 0 |
+| medium | 243 | 211 | 12 | 0 | 0 | 11 | 4 | 5 | 0 |
+| low | 318 | 286 | 12 | 0 | 0 | 10 | 4 | 6 | 0 |
+| upgrade ideas | 144 | 80 | 19 | 0 | 0 | 9 | 1 | 35 | 0 |
 
 ## By package
 
@@ -26,26 +26,26 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | reader-verse | 25 | 23 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 08:28 |
 | reader-books | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:26 |
 | language | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:26 |
-| timeplace-days | 25 | 21 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:15 |
+| timeplace-days | 25 | 22 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | handed back 06 Dec 09:15 |
 | timeplace-places | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 08:52 |
 | home-journeys-network | 20 | 17 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 09:25 |
-| search | 28 | 24 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:39 |
+| search | 28 | 27 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 09:39 |
 | palette | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:32 |
 | sem | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:59 |
 | explore | 22 | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 08:11 |
 | kg-panel | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 08:30 |
 | kg-atlas | 25 | 24 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | handed back 06 Dec 07:56 |
 | kg-catalogs | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:41 |
-| kg-generator | 27 | 8 | 11 | 0 | 0 | 1 | 1 | 6 | 0 | handed back 06 Dec 07:48 |
+| kg-generator | 27 | 14 | 2 | 0 | 0 | 3 | 1 | 7 | 0 | handed back 06 Dec 07:48 |
 | index-a | 15 | 7 | 4 | 0 | 0 | 0 | 2 | 2 | 0 | handed back 06 Dec 07:25 |
-| index-b | 30 | 16 | 1 | 0 | 0 | 2 | 2 | 9 | 0 | handed back 07 Dec 03:40 |
-| songs | 31 | 28 | 1 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 07:53 |
+| index-b | 30 | 17 | 0 | 0 | 0 | 2 | 2 | 9 | 0 | handed back 07 Dec 03:40 |
+| songs | 31 | 29 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 07:53 |
 | me-page | 17 | 15 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | handed back 06 Dec 09:03 |
 | me-data | 18 | 16 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 07:53 |
 | gate-client | 31 | 27 | 1 | 0 | 0 | 3 | 0 | 0 | 0 | handed back 06 Dec 09:38 |
 | lock-server | 26 | 4 | 6 | 0 | 0 | 10 | 0 | 6 | 0 | handed back 06 Dec 09:13 |
 | highlights | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:06 |
-| pipeline | 24 | 16 | 5 | 0 | 0 | 0 | 2 | 1 | 0 | handed back 06 Dec 07:26 |
+| pipeline | 24 | 17 | 4 | 0 | 0 | 0 | 2 | 1 | 0 | handed back 06 Dec 07:26 |
 | provenance | 21 | 18 | 0 | 0 | 0 | 2 | 0 | 1 | 0 | handed back 06 Dec 08:51 |
 | shell-header | 24 | 19 | 3 | 0 | 0 | 0 | 0 | 2 | 0 | handed back 06 Dec 08:55 |
 | shell-features | 22 | 21 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 08:53 |
@@ -53,10 +53,10 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | design-ui | 17 | 10 | 4 | 0 | 0 | 0 | 0 | 3 | 0 | handed back 06 Dec 09:22 |
 | shared-text | 16 | 10 | 0 | 0 | 0 | 1 | 2 | 3 | 0 | handed back 06 Dec 09:25 |
 | shared-build | 16 | 12 | 0 | 0 | 0 | 2 | 2 | 0 | 0 | handed back 06 Dec 09:19 |
-| qa-smoke | 16 | 13 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 07:54 |
-| qa-flows | 13 | 11 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:17 |
+| qa-smoke | 16 | 15 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 07:54 |
+| qa-flows | 13 | 11 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 09:17 |
 | release-ops | 19 | 12 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:53 |
-| sync | 12 | 7 | 4 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 08:13 |
+| sync | 12 | 9 | 1 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 08:13 |
 | docs-records | 41 | 39 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 09:00 |
 | docs-guides | 9 | 7 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | handed back 06 Dec 08:51 |
 | upstream | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | handed back 06 Dec 15:13 |
@@ -151,13 +151,13 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | U13 | release-ops | partly | Outside watch: .github/workflows/live-watch.yml runs scripts/ops/verify_live.sh - every two hours and a signed-out real browser (scripts/qa/liveprobe.cjs) daily; a failed run is the alarm; no secret. Way back: docs/RELEASING.md §5a (find the app commit in releases/<n>.json or the Lovable history, re |
 | U14 | qa-smoke | fixed | Speed budgets: scripts/qa/budgets.mjs fails when a page's first load grows past a set size or time — per route in scripts/qa/budgets.json: total, script, CSS, fonts and data (gzip), requests, layout shift at 1440 and 375 px, time to the heading; the review's goals printed beside. Release stage EXTRA |
 | U15 | coordinator | needs-owner | Roadmap U15 (usage figures without persons). Part 1, the privacy sentence made true (A8b-06), is in this build (gate-client, me-page). The project's own count needs the owner's decisions 8 and 11 (the hosting's statistics script and plan) and a database change. |
-| U16 | fidelity | partly | Built the release checks of U16 in scripts/qa/fidelity/: verses.mjs, letters.mjs, prose.mjs, songs.mjs (shared _lib.mjs, reviewed source faults known.json). Each draws the real page (VerseLayers, LetterPage, ProseChapter, SongPage) with react-dom/server and compares it word for word with the stage 3 |
+| U16 | fidelity | fixed | All five fidelity checks of scripts/qa/fidelity/ (verses, letters, prose, songs, talks) pass and run as the release stage 'fidelity' of scripts/release/release.sh: release 16 (releases/16.json, app dc19e8bf29ea, live 7 Dec) ran the stage on its own commit with all five PASS — letters (letters-people |
 | U17 | release-ops | fixed | The hand-over proves itself: scripts/ops/check_handoff.py checks that every file, folder and command HANDOFF.md, docs/RELEASING.md and CLAUDE.md name exists (here, or in the source / Lovable clone for their files) and that every script they tell a session to run parses (bash -n, compile(), node --ch |
 | U2-step1 | kg-generator | fixed | Data side of roadmap U2 step 1 built, additive only (every new field optional; old files and pages keep working). Every item of the digest keeps its stage 4 id (611,757 of 611,758; catalogue entries and asked questions too), the passage of the source it rests on ([where, words, speaker?] - the words |
 | U2-step1-panel | kg-panel | fixed | Built in the knowledge panel and the knowledge view: each statement (key point, instruction, process, analogy, view answered, story) that rests on a passage of the source has a toggle 'In the text' (aria-expanded, 44 px on phones) that opens, under the AI summary (plain face, unchanged), the passage |
 | U2-steps-2-3 | coordinator | needs-owner | Roadmap U2 steps 2 and 3 (show the reviewers' decisions that exist upstream; a reviewers' queue). Step 1 (item ids and the source sentence in the digest, opened from the panel) is in this build (kg-generator, kg-panel). Step 2 needs the source team to publish its decision ledger (227 decisions, 216  |
 | U3 | coordinator | deferred | Roadmap U3 (an ask box that answers only with passages of the texts, never with generated sentences). For the wave after the findings: it rests on the corrected talk text (A12-01, talks-text), the one search for words and meaning (U4, search) and the source sentences in the digest (U2 step 1, kg-gen |
-| U4 | search | partly | Built on the search page: one box with the switch 'Exact words · Both · Close in meaning' (?mode=both/meaning); 'Both' merges the word list and the meaning list (reciprocal rank, k = 60, the first 30 of each) and each row says why it is there; the input is folded (diacritics, Devanagari as IAST, eve |
+| U4 | search | deferred | One search for words and meaning is built and live: one box, the switch 'Exact words · Both · Close in meaning' (?mode=both/meaning), 'Both' merged by reciprocal rank with each row saying why it is there, the input folded (diacritics, Devanagari, everyday spellings), names and journeys first (A10b-3 |
 | U5 | coordinator | deferred | Roadmap U5 (what the app must be ready for when the source pipeline moves on). The four rows that need nothing from upstream are findings of this build: replaced ids said plainly instead of a silent miss (A10e-04, sync), a list of known folders that stops the sync on an unknown one (A10e-05 kg-gener |
 | U6 | coordinator | deferred | Roadmap U6 (songs in the knowledge layer). What needs no upstream data is with the songs and reader-verse builders as findings of this build: the talks in which Śrīla Prabhupāda explains a song joined to their songs (A7a-26), from a verse to the songs that sing it (A7a-28), search inside the lyrics  |
 | U7 | coordinator | needs-owner | Roadmap U7 (audio). 3,842 of the 3,854 talk files name a recording, but no recording is in the source and nothing may be linked from another site: the owner settles where the recordings come from and under which permission, and where 40 to 100 GB are kept (U1 step 2). Prepared in this build: a recor |
@@ -200,6 +200,8 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 - **A10b-24** (low) — The owner decides whether a letter page may show where a letter was sent (recipient_address, 4,159 letters; recipients may be living — proposal: town and country only, never the street). Meanwhile the index reads recipient_address only to complete recipient lists the source cut short (names; nothing of the address is shown or written). The reply marker: is_reply_to is the placeholder UNRESOLVED_RE
 - **A2b-37** (low) — Depends on the same decision as A10b-24: the owner decides whether the recipient's town may be shown (recipient_address of 4,159 letters; recipients may be living — proposal: town and country only). If yes, the plan: the letters part of build_index.py reads the town from the address block into the letter stub (sentTo, normalised like the places), counted per place as 'written to'; timeplace-places
 - **A10e-02** (medium) — Done in the app: what the review page says about a human review now follows review.json instead of a fixed sentence. Without a 'reviewed' field (today): 'No review by senior devotees is shown here yet: the record of their decisions is kept apart from the extraction files this library is built from.'; with reviewed.decisions = 0: 'No unit has been reviewed by senior devotees yet.'; above 0: how man
+- **A5a-10** (medium) — Tried a word-by-word rule from the printed books (stage 3 verses and book prose; a word is spelled as the books print it when they print it so at least 98 % of the time, in one spelling at least 90 %): it gives the right spelling for most names (Krsna -> Kṛṣṇa, Sankirtana -> Saṅkīrtana, Ksirodakasayi -> Kṣīrodakaśāyī) but also half-corrected names (Tamala Kṛṣṇa Goswami, Krishna Balarāma Temple), n
+- **A5a-09** (medium) — Built and live: every concept record lists the other records of the same name (same); the concept page shows them under "Also recorded as" with "Separate entries of the same name in the extraction, not yet merged — the figures on this page are for this entry only", the atlas list and search show a name once with its most-mentioned record; the generator merges ids, sums mentions and sources and wri
 - **A5a-28** (medium) — Built: the reviewed merge table (scripts/overrides/concept_merges.json: groups `to`, `from`, `label`, `why`, `approved`), the generator applying approved groups only (summing mentions, counts, sources; no chains), concepts/redirects.json from old ids to the merged id, `same` on every record, and scripts/kg/merge_candidates.py, which seeds the table mechanically (`--write` adds every same-name grou
 - **A8b-01** (critical) — Owner decision 1 — only the owner can do it. WHAT THE OWNER DOES, in this order (also in docs/OWNER_STEPS_LOCK_SERVER.md, section 1): (1) GitHub → Settings → Developer settings → Fine-grained personal access token: resource owner hkht-dev, repository access ONLY hkht-dev/kcke_corpus, permission Contents: Read-only, nothing else; note the expiry date. (2) Lovable → Project Settings → Secrets: add G
 - **A7b-14** (medium) — Prepared and tested, waits for the owner to apply it (a database change reaches the live database only through the owner's Lovable project): docs/owner/0005_lock_rules.sql. (1) Only approved readers can add or change rows in reading_time, saved_items, reading_progress and highlights: four pairs of RESTRICTIVE policies over a security-definer is_approved(); reading and deleting own rows stay open t
@@ -218,6 +220,8 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 - **A15-01** (medium) — The published bundle is cut by hkht-dev/v-atlas's vite.config.ts, a file of Lovable's template: CLAUDE.md rule 5 forbids editing files Lovable generates, and lovable/apply_overlay.mjs protects it (PROTECTED). Needed from the owner: a yes or no to adding build options to that file (its defineConfig accepts extra vite settings). If yes, measure before choosing: on this repository's build the obvious
 - **A9a-04** (low) — Reproduced in the code: with nothing stored the theme is 'dark' (src/lib/store.ts theme: 'dark'; index.html <html class="dark">, its boot script reads only a saved theme; lovable/overlay/src/routes/__root.tsx className 'dark' and THEME_BOOT the same). docs/BUILD_BRIEF.md says 'light, sepia and dark themes (default dark)', and the finding itself leaves it to the owner. The owner decides: should a f
 - **A7a-17** (low) — Two things only the owner can settle. (1) Whether these six pairs of author ids are one person each, and if so under which name: Govinda dāsa (23 songs, all 'attributed') / Govinda Dasa Kaviraja (84); Rāmānanda (4) / Ramananda Raya (1); Jagannātha dāsa (2) / Jagannatha Dasa Babaji (1); Kṛṣṇa dāsa (11) / Krsnadasa Kaviraja Goswami (16); Narahari dāsa (57) / Narahari Sarakara (2); Kānu dāsa (2) / Ka
+- **A10c-08** (medium) — Everything the repository can do is built (sync-stage3.yml: schedule only with SYNC_SCHEDULE=on, pinned actions, swap, Python 3.13 + meaning-layer packages, PRIVACY_STRICT=1, validate_kg --full and validate_sem --current before the commit, then starts verify-mirror.yml and verify-stage4.yml, which both have workflow_dispatch since release-ops' change of 06:52). What is left can only be done by the
+- **A3b-31** (low) — Everything the page itself can do is built and checked (calendar of the year with 366 cells, 'A short reading for this day' with reading times, the tab title naming the day, the page and home block following the time lens — see the earlier line). What is left needs the owner, and was tried here only as far as a builder may: (1) the morning note — an opt-in e-mail or push that carries only the date
 
 ## To be corrected upstream
 

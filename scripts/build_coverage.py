@@ -735,6 +735,26 @@ def main():
             if commit:
                 break
 
+    # What the source holds that the mirrors leave out (audit A6b-14): the sync's records list each left-out folder with its
+    # file count and, when every size is known, its bytes ("excludedFolders"; an older record without it gives nothing).
+    not_mirrored = []
+    for stage_, rec in (("stage3", os.path.join(ROOT, "public", "corpus", "SOURCE.json")),
+                        ("stage4", os.path.join(os.path.dirname(stage4), "SOURCE_stage4.json"))):
+        try:
+            with open(rec, encoding="utf-8") as fh:
+                src = json.load(fh)
+        except Exception:  # noqa: BLE001
+            continue
+        for x in src.get("excludedFolders") or []:
+            if not isinstance(x, dict) or not isinstance(x.get("folder"), str) or not isinstance(x.get("files"), int):
+                continue
+            e = {"stage": stage_, "folder": x["folder"], "files": x["files"]}
+            if isinstance(x.get("bytes"), int):
+                e["bytes"] = x["bytes"]
+            if isinstance(src.get("commit"), str):
+                e["commit"] = src["commit"]
+            not_mirrored.append(e)
+
     prev_summary, prev_orphans = None, None
     try:
         with open(os.path.join(out, "summary.json"), encoding="utf-8") as fh:
@@ -1457,7 +1477,7 @@ def main():
     totals["aliases"] = len(alias_pairs)
     summary = {
         "schema": SCHEMA, "generatedAt": None,
-        "source": {"repo": SOURCE_REPO, "commit": commit, "path": SOURCE_PATH},
+        "source": dict({"repo": SOURCE_REPO, "commit": commit, "path": SOURCE_PATH}, **({"notMirrored": not_mirrored} if not_mirrored else {})),
         "notice": NOTICE, "naming": naming,
         "countKeys": COUNT_KEYS, "mainKeys": MAIN_KEYS, "countLabels": COUNT_LABELS,
         "verdicts": VERDICTS, "states": ["missing", "present", "empty", "unreadable"],

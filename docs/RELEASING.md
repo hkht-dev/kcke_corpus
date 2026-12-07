@@ -187,7 +187,7 @@ The release stops at the first stage that fails.
 | lovable build | the tree that will be pushed builds with `bunx vite build`, with the clone's own `.env` | Lovable's own build: Lovable builds the pushed commit again when you publish |
 | lovable typecheck | `bunx tsc --noEmit` passes in the clone (Lovable's build does not run it) | — |
 | server lock | on the server bundle of that build, the checks of `test_server_lock.sh` with `curl` (188 on 6 Dec, about a minute): pages stay reachable, data is refused without a pass, a session is opened only for an approved person, data is served with a pass, forged passes are refused (section 6) | see the limits below |
-| browser lock | in Chromium, 69 checks with the pass cookie and 7 in a browser that drops it: what a signed-out, waiting, blocked, approved and administrator reader sees and can load (section 6); and ten core behaviour flows and every address of the smoke test as an approved reader behind the lock | see the limits below |
+| browser lock | in Chromium, 71 checks with the pass cookie and 9 in a browser that drops it: what a signed-out, waiting, blocked, approved and administrator reader sees and can load (section 6); and ten core behaviour flows and every address of the smoke test as an approved reader behind the lock | see the limits below |
 | commit + push | the Lovable repository has the release | that the site changed: publish, then check from outside (section 5) |
 
 **Why the browser stage builds a second time.** The address of the login backend is built into the pages. A browser
@@ -223,8 +223,10 @@ run on the same source, built for the mock.
 
 1. Before you publish, note what the site serves now: `curl -sI https://<site>/ | grep -i x-deployment-id`.
 2. Open the project in Lovable and wait until it shows the commit you pushed.
-3. Publish it. Lovable builds the pushed commit itself and names the deployment with an id. A publication that has
-   been started is not yet a site that has changed.
+3. Publish it: the owner, in the Lovable editor, **Publish → Update** (HANDOFF §4.2). Lovable builds the pushed commit
+   itself and names the deployment with an id. The Lovable connector's `deploy_project` does not reach the published
+   site (seen 7 Dec 2026): do not count on it. A publication that has been started is not yet a site that has changed;
+   after a publication by hand there is no id to wait for — use `-` below and compare `x-deployment-id` with step 1.
 4. From this repository, without signing in:
 
 ```sh
@@ -238,10 +240,17 @@ the result: the home page and a deep link answer 200 with `x-robots-tag: noindex
 install manifest carry only the fixed wording; robots.txt keeps crawlers out of the data folders; from the release
 that carries lock-server's changes of 6 Dec, `/pagefind/pagefind-ui.js` answers 401, `/` sends the frame-ancestors and
 permissions policies, and the preview picture is `/icons/icon-512.png` (`EXPECT_HEADERS`: 1 by default when a
-deployment id is given, 0 with `-` — then these are notes; set `EXPECT_HEADERS: "1"` in the live watch once such a
-release is live; `EXPECT_HEADERS=0` when going back to an older release); and it notes whether the data repository on
+deployment id is given, 0 with `-` — then these are notes; the live watch sets `EXPECT_HEADERS: "1"` since release 16
+carries them; `EXPECT_HEADERS=0` when going back to an older release); and it notes whether the data repository on
 GitHub answers an anonymous request (public today, owner decision 1 in `docs/OWNER_STEPS_LOCK_SERVER.md`;
-`PRIVATE_REPO=1` makes it a failure). Last line `RESULT: live and locked (<id>)`, exit 0; `RESULT: CHECK FAILED — …`, exit 1; exit 2
+`PRIVATE_REPO=1` makes it a failure). The exposure watch (A8b-23) adds: the hosting's security headers
+(strict-transport-security, nosniff, referrer policy); the pass cookie's attributes (HttpOnly, Secure, SameSite=None,
+Path=/ — read from the answer to `DELETE /api/access/session`, which only clears a cookie) and no pass cookie for a
+stranger; the HTML of `/` and three deep links is the empty shell (no page drawn on the server, no words of the
+library); `robots.txt`, `manifest.webmanifest` and `sw.js` are byte for byte those of the app commit of the newest
+`releases/<n>.json`; nothing under `/og/` answers an image. What a stranger's browser asks for — hosts and methods
+against an allow-list — is `node scripts/ops/signin_requests.cjs` (Playwright; the live watch runs it with the
+signed-out browser). Last line `RESULT: live and locked (<id>)`, exit 0; `RESULT: CHECK FAILED — …`, exit 1; exit 2
 when the site does not answer. By hand, the three that matter most:
 
 ```sh
@@ -342,11 +351,11 @@ reader's rows.
 | Forged and broken passes | 12 | another user id, a later expiry, a changed signature, a truncated, empty, random or wrong-version pass, a login token used as a pass (in the header and as `Bearer`), an expired pass, a pass signed with another secret → 401; a pass made by a second implementation of the documented format → 200 |
 | Sign-out and other methods | 3 | `DELETE` clears the cookie; `PUT` on the session and `POST` on a data file → 405 |
 
-**Browser suite** — `scripts/release/e2e_lock.cjs`, 69 checks, with the pass cookie.
+**Browser suite** — `scripts/release/e2e_lock.cjs`, 71 checks, with the pass cookie.
 
 | Group | Checks | What is checked |
 | --- | --- | --- |
-| Signed out | 10 | a deep link shows the landing page, not the verse; no data request leaves the browser; no page error; clean console; a data request made by hand is refused; the sign-in page names nothing inside and carries the privacy note; its watermark is a drawing hidden from assistive technology, with no Devanagari text and no Devanagari font file; a deep link comes back with its #fragment after sign-in; words carried in a sign-in link's address are not shown; inside an embed frame, one line that leads to the site — nothing inside, no data |
+| Signed out | 10 | a deep link shows the landing page, not the verse; no data request leaves the browser; no page error; clean console; a data request made by hand is refused; the sign-in page names nothing inside and carries the privacy note (with its sentence for a shared computer); its watermark is a drawing hidden from assistive technology, with no Devanagari text and no Devanagari font file; a deep link comes back with its #fragment after sign-in; words carried in a sign-in link's address are not shown; inside an embed frame, one line that leads to the site — nothing inside, no data |
 | Waiting | 5 | the waiting screen; no data served; no page error; no promise of approval, and whom to tell; "Withdraw my request" asks first, then removes the request — or, while the database cannot (owner's update 0005 not applied), says so quietly, without an error |
 | Blocked | 3 | the blocked screen; no data served; no page error |
 | Approved | 13 | the app renders and loads data; requests carry the pass header; the pass is asked for once on a page load; no page error; clean console; the pass cookie is set and HttpOnly; the note kept for offline use holds no address and no role; a verse page renders; search returns results (it waits up to 90 seconds and prints the time); every request for the search index succeeds; the cookie alone opens data; `/me` has a sign-out control |
@@ -360,14 +369,16 @@ reader's rows.
 | Phone | 3 | the landing page does not scroll sideways at 390 pixels; its controls are 44 pixels and its text 12 pixels or more; the e-mail card by keyboard |
 | Approving | 3 | approving empties the waiting list; no page error; the person approved a moment ago gets in |
 | Blocked, then restored | 1 | the open blocked screen lets the person in by itself once access is restored |
+| Two devices | 2 | a bookmark, its note and a highlight saved on one device come back on a second device of the same reader (the mock keeps rows per reader, A15-07); "Delete my data" there empties the account, and the first device forgets them when it next reads the account ("Sync now" on My Atlas and on the highlights list) |
 
-**Browser suite without the pass cookie** — `scripts/release/e2e_lock_nocookie.cjs`, 7 checks. The harness drops
+**Browser suite without the pass cookie** — `scripts/release/e2e_lock_nocookie.cjs`, 9 checks. The harness drops
 the cookie, as an embedded preview does when the browser refuses third-party cookies.
 
 | Group | Checks | What is checked |
 | --- | --- | --- |
 | The app | 2 | it renders; a request without the header is refused, which shows that the cookie really is gone |
 | Search | 3 | it returns results (waits up to 90 seconds, prints the time); every request for the search index carries the header and succeeds; Pagefind did not start a worker |
+| Downloads | 2 | "Download original" of a source file saves the file whose SHA-256 the page shows; "Download" of a stage 4 file saves the file — both from what the page fetched with the header, not a navigation that needs the cookie (A15-13) |
 | Clean | 2 | no page error; clean console — the one refusal allowed is the probe's own request without the header, by its address |
 
 **Flows behind the lock** — between the two suites, while the first harness and its mock still run, `locktest.sh`

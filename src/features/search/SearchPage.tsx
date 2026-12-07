@@ -36,7 +36,7 @@ import {
   COLLECTION_LABEL, FACET_TITLE, KINDS, KIND_META, SearchIndexMissing, asKind, exactTitleFirst, facetLabel, hitHref, inTurn, kindOf, loadPagefind, recordsOfKind, searchWords, siteExcerpt,
   type Kind, type PagefindDoc, type PagefindHit,
 } from "./pagefind";
-import { FACETS, UNDATED, datedIn, emptySelection, loadTable, tableInMemory, type Facet, type FacetCounts, type Period, type SearchTable, type Selection } from "./table";
+import { FACETS, UNDATED, datedIn, emptySelection, loadRecipients, loadTable, tableInMemory, type Facet, type FacetCounts, type Period, type SearchTable, type Selection } from "./table";
 import { parseRef, resolveRef, useRefsFile, type RefTarget } from "./refparse";
 import { devanagariToIast, hasDevanagari, looseKey, planQuery, spellingsOf } from "./deva";
 
@@ -438,11 +438,16 @@ export default function SearchPage() {
   const words = useWords(urlQ, table, attempt);
   const anyFilter = FACETS.some((f) => sel[f].length > 0);
   const narrowed = PANEL.some((f) => sel[f].length > 0) || sel.to.length > 0;
+  // "letters to" a person (?to=): the recipients of the letters are fetched only then (vani-to.json, A4a-36 / A9c-05);
+  // the list waits for them, so that it never shows the counts of a filter that is not yet known
+  const wantTo = sel.to.length > 0;
+  const recipients = useQuery({ queryKey: ["search-recipients", table?.stamp], queryFn: () => loadRecipients(table!), enabled: !!table && wantTo, staleTime: Infinity, gcTime: Infinity });
+  const toReady = !wantTo || recipients.data !== undefined || recipients.isError;
   const listing = useMemo(() => {
-    if (!table) return null;
+    if (!table || !toReady) return null;
     if (urlQ) return words.found ? makeListing(table, words.found.units, sel, sort, period, true, `${words.found.q}\u0000${words.found.searched}`) : null;
     return makeListing(table, null, sel, sort, period, false, "");
-  }, [table, urlQ, words.found, sel, sort, period]);
+  }, [table, urlQ, words.found, sel, sort, period, toReady, recipients.data]);      // eslint-disable-line react-hooks/exhaustive-deps
   const meaning = useMeaning(urlQ, mode !== "words");
 
   /* ---------------- what this entry of the history shows (review finding A13-05) */
@@ -651,7 +656,7 @@ export default function SearchPage() {
   return (
     <Page wide>
       <PageHeader eyebrow="Full-text search" title="Search the teachings" className="mb-4 sm:mb-8 max-sm:[&>p]:hidden"
-        lede="Every verse and purport, every talk, letter, book chapter and song — searched in your browser. Diacritics are optional: krsna finds Kṛṣṇa, Krishna finds it too, and देवनागरी is read as well." />
+        lede={<>Every verse and purport, every talk, letter, book chapter and song — searched in your browser. Diacritics are optional: krsna finds Kṛṣṇa, Krishna finds it too, and <span lang="hi">देवनागरी</span> is read as well.</>} />
 
       {/* the box sticks under the header; on a phone it alone does (the counts and tabs scroll with the list) */}
       <div ref={stickyRef} className="sticky top-[var(--header-h,3.5rem)] z-30 -mx-4 bg-bg/90 px-4 pt-1 backdrop-blur-md sm:-mx-6 sm:px-6">
@@ -718,7 +723,7 @@ export default function SearchPage() {
           )}
           {urlQ && !searching && !unavailable && mode !== "meaning" && <SearchedAs plan={plan} found={words.found} />}
           {mode !== "words" && urlQ && meaningView?.blocked && <p className="mb-3 text-sm text-muted" data-meaning-blocked>Passages close in meaning are not narrowed by book, collection, occasion, author, place or recipient: they are left out while one of these filters is set.</p>}
-          {sel.to.length > 0 && table && !table.hasRecipients && <p className="mb-3 text-sm text-muted" role="status" data-to-unavailable>This copy of the search index does not yet name the recipients of the letters, so it cannot be narrowed to the letters to one person.{toPerson.data && <> Their letters are listed on <Link to={to.person(toPerson.data.slug)} className="text-accent underline-offset-4 hover:underline">{toPerson.data.name}’s page</Link>.</>}</p>}
+          {wantTo && table && toReady && !table.hasRecipients && <p className="mb-3 text-sm text-muted" role="status" data-to-unavailable>This copy of the search index does not yet name the recipients of the letters, so it cannot be narrowed to the letters to one person.{toPerson.data && <> Their letters are listed on <Link to={to.person(toPerson.data.slug)} className="text-accent underline-offset-4 hover:underline">{toPerson.data.name}’s page</Link>.</>}</p>}
           {mode !== "words" && urlQ && meaning.isError && !unavailable && <p className="mb-3 text-sm text-muted" role="status">Passages close in meaning could not be loaded{mode === "both" ? "; the list has the results with the words only" : ""}. <button type="button" className="text-accent underline-offset-4 hover:underline" onClick={() => void meaning.refetch()}>Try again</button></p>}
 
           {target && <GoTo target={target} />}

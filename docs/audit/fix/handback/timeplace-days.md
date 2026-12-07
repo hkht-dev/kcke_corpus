@@ -109,3 +109,30 @@ hardware (CDP touch events only); screen readers (names and live region read fro
 3. Data note for index-a (no request written, the pages already handle it): `journey.json`'s last stay runs to
    15 Nov 1977, and `days.json`'s `place` follows the records, not the stay, on 11 days; the pages trim and decide by
    the stay.
+
+## Partly-done pass (third account, from 05:45 UTC, 7 Dec 2026)
+Scratch `/tmp/claude-0/s/341990495187/scratchpad/b8/`, port 4981; scratch builds of the tree; Playwright probes in
+`b8/probes/` (service worker blocked, so that every request is seen and can be withheld).
+
+- **A9c-08 → fixed.** Release 16 put the small files live (`manifest.json` `"timeFiles": 1`). Measured on the live
+  data, gzip of the time data each page fetched: `/day/1971-08-15` 67 KB instead of 652 KB (days.json + lectures.json
+  + letters.json); `/today?md=03-12` 15 KB instead of 652; `/timeline` 179 KB instead of 577; `/timeline?year=1973`
+  216 instead of 577; `/period/1974-10` 76 instead of 652; the home block reads `onthisday/<mm-dd>.json` only. Three
+  runs — files / lists (manifest patched to `timeFiles: 0`) / files answering 500 — gave the same heading, sentence and
+  counts on all six addresses. Left with their owners (not this package): the home page's corpus chart (CorpusPulse,
+  explore) still loads lectures.json + letters.json; `/places`, `/places/:slug`, `/globe` (timeplace-places),
+  `/explore` (explore), the time lens (shell-features), `/people` (letters-people).
+- **A3b-18 → fixed, A3b-28 → fixed.** The shared talk row (`TalkRow`, `shared.tsx`) is now one row with two links:
+  the title is the row's link, stretched over the row (a click anywhere still opens the talk); a talk the questions
+  index lists (`qa`) adds "Questions" (sr: "asked in this talk") → `/qa?talk=<id>`, its own tab stop, 44 px on phones.
+  Every list gets it: timeline, globe month panel, place pages, period page. The place page's "Questions asked here"
+  (`/qa?place=`) was built by timeplace-places/talks-ui meanwhile; the knowledge layer has no place dimension
+  (kg-generator; the per-text "Knowledge file" links stand). A3b-28's share card is a link preview — not to be built
+  by the owner's decision of 6 Dec (rule 3); month-only records are on the globe (timeplace-places, `monthOnly`).
+  Flow `audit-row-questions` (new).
+- **A3b-31 → needs-owner**: the morning note (server function + stored addresses behind the lock; supabase/lovable
+  no-touch; a decision on personal data) and the day's share card (link preview, owner's rule).
+
+Files: `src/features/timeplace/shared.tsx` (TalkRowView), `scripts/qa/flows/audit-timeplace-days.mjs` (+1 flow).
+Next to build: nothing left of this package's findings; the other owners' list readers above can move to
+`counts.json` / `days/<yyyy>.json` the way `dayData.ts` does (with the same fallback).

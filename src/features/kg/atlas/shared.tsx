@@ -10,7 +10,7 @@ import { VerseRef } from "@/components/RichText";
 import { useBooks, useLectureMap, useLetterMap } from "@/lib/data";
 import { BOOK_TITLES, fmtDate, to, verseLabel } from "@/lib/refs";
 import { kgTo, useConceptSearch, type ConceptSearchRow, type KgKind, type KgSrc } from "@/lib/kg";
-import { bookCodeOf, conceptFamily, passageAt, passagePlace, tierNote, type MarkShape, type Passage } from "@/features/kg/panel/kgview";
+import { bookCodeOf, conceptFamily, passageAt, passageOn, passagePlace, tierNote, type MarkShape, type Passage } from "@/features/kg/panel/kgview";
 import { prepare, searchConcepts, type Found } from "./search";
 
 /* ------------------------------------------------------------------ palette */
@@ -470,10 +470,8 @@ export function passageWhere(kind: KgKind, part: number | null, where: string): 
   return passagePlace(kind, where);
 }
 /** The address of the passage: a purport paragraph opens at itself (#p2, marked by the verse page); else the text's own link. */
-export function passageLink(info: SrcInfo, where: string): string {
-  const m = info.kind === "v" ? where.match(/^p(\d+)$/) : null;
-  if (info.kind === "t" && /^(?:b[1-9]\d*|ps)$/.test(where)) return `${info.href}#${where}`;   // the letter page marks the file's paragraph / postscript (letters-people)
-  return m && Number(m[1]) > 0 ? `${info.href}#p${Number(m[1])}` : info.href;
+export function passageLink(info: SrcInfo, where: string, words?: string): string {
+  return passageOn(info.kind, info.href, where, words);   // a talk segment / chapter passage also carries "?mark=" (A10b-36)
 }
 const langOfWords = (where: string, words: string) => (/[ऀ-ॿ]/.test(words) ? "sa" : /[ঀ-৿]/.test(words) ? "bn" : where === "v" ? "sa-Latn" : undefined);
 export function SourceWords({ at, info, part, label, className }: { at: Passage; info: SrcInfo; part: number | null; label: string; className?: string }) {
@@ -487,7 +485,7 @@ export function SourceWords({ at, info, part, label, className }: { at: Passage;
         {who && <span data-speaker className="mr-1.5 font-sans text-xs font-semibold text-muted">{who}:</span>}{at.words}
       </blockquote>
       <figcaption className="mt-1 pl-3 text-xs text-muted">
-        <Link to={passageLink(info, at.where)} className="inline-flex items-center gap-1 hover:text-accent hover:underline max-sm:min-h-11">
+        <Link to={passageLink(info, at.where, at.words)} className="inline-flex items-center gap-1 hover:text-accent hover:underline max-sm:min-h-11">
           — {info.label}{place ? `, ${place}` : ""}<ArrowUpRight aria-hidden className="size-3 shrink-0" />
         </Link>
         {who && <span className="block">The words of {who === "Speaker not recorded" ? "a speaker the transcript does not name" : who} — not Śrīla Prabhupāda’s.</span>}

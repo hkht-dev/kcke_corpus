@@ -633,4 +633,35 @@ export default [
       t.expect(/^Today: [\d,]+ of [\d,]+ minutes read/.test(today), "a card “Today’s reading” with the minutes read and the goal", today, DOOR);
     },
   },
+  {
+    id: "11.8-home-new-since", rows: ["11.8-home"],
+    title: "A9a-33 — a returning reader is told what is new since the last look at What’s new (the syncs after it, summed); after What’s new the line goes; a first visit has none",
+    async run(t) {
+      const { page } = t;
+      const log = t.index("public/index/changelog.json");
+      if (!Array.isArray(log) || !log.length) throw new SkipFlow("no sync recorded in index/changelog.json");
+      const newest = log.map((e) => e.syncedAt).sort().pop();
+      const mark = new Date(Date.parse(newest) - 1000).toISOString();
+      const added = log.filter((e) => Date.parse(e.syncedAt) > Date.parse(mark)).reduce((n, e) => n + (e.added || 0), 0);
+      await t.go("/", { wait: "main h1" });
+      await page.evaluate((m) => { localStorage.setItem("vani-last", JSON.stringify({ title: "A text", href: "/library", at: Date.now() })); localStorage.setItem("vani-whats-new-seen", m); }, mark);
+      await t.go("/", { wait: "main h1" });
+      const line = page.locator("main p").filter({ hasText: "New since" }).first();
+      await line.waitFor({ timeout: 20_000 });
+      const said = (await line.innerText()).replace(/\s+/g, " ");
+      if (added > 0) t.expect(said.includes(`Texts: ${nf(added)} added`), `“Texts: ${nf(added)} added” (the syncs after ${mark})`, said, DOOR);
+      t.step("What’s new");
+      await line.getByRole("link", { name: /What’s new/ }).click();
+      await page.waitForURL((u) => u.pathname === "/whats-new", { timeout: 15_000 });
+      await until(async () => (await page.evaluate(() => localStorage.getItem("vani-whats-new-seen"))) !== mark, "What’s new moving the mark", { timeout: 15_000 });
+      await t.go("/", { wait: "main h1" });
+      await page.locator("main a").filter({ hasText: "Continue reading" }).first().waitFor({ timeout: 20_000 });
+      await page.waitForTimeout(1500);
+      t.expect((await page.locator("main p").filter({ hasText: "New since" }).count()) === 0, "no “New since” line after What’s new", "still there", DOOR);
+      t.step("a first visit");
+      await page.evaluate(() => { localStorage.removeItem("vani-last"); localStorage.removeItem("vani-journeys"); localStorage.removeItem("vani-whats-new-seen"); });
+      await t.go("/", { wait: "section[aria-labelledby=start-here]" });
+      t.expect((await page.locator("main p").filter({ hasText: "New since" }).count()) === 0, "no “New since” line on a first visit", "there", DOOR);
+    },
+  },
 ];

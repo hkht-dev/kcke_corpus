@@ -188,4 +188,53 @@ export default [
       t.expect(!/No recorded talk/.test(await page.locator("main").innerText()), "no “No recorded talk cites this verse” for a verse that does not exist", "the sentence is there", COMPARE);
     },
   },
+  {
+    id: "audit-verse-recite-chapter", rows: ["1.1"], timeout: 120,
+    title: "A1a-25 — “Recite this chapter” opens its first verse in Recitation; the verses can advance by themselves, and the run stops at the chapter's last verse",
+    async run(t) {
+      const { page } = t; const v = t.need("verse");
+      const ch = t.index(`public/index/verses/ch/${v.chapter}.json`);
+      if (!ch?.verses?.length || ch.verses.length < 2) throw new SkipFlow(`the chapter index of ${v.chapter} is missing or holds one verse`);
+      const [first, second] = ch.verses, last = ch.verses[ch.verses.length - 1];
+      const book = v.id.split("_")[0];
+      await t.go(`/read/${book}/${v.chapter}`, { wait: "main h1" });
+      t.step("“Recite this chapter”");
+      await page.getByRole("link", { name: "Recite this chapter, verse after verse" }).click();
+      const sheet = page.getByRole("dialog", { name: /recitation mode$/ });
+      await sheet.waitFor({ timeout: 20_000 });
+      await page.waitForURL((u) => u.pathname === `/verse/${first.id}` && !u.searchParams.has("mode"), { timeout: 15_000 });
+      t.step("Next verse: after 20 s");
+      await sheet.locator("select").selectOption("20");
+      await page.waitForURL((u) => u.pathname === `/verse/${second.id}`, { timeout: 40_000 });
+      t.expect(await sheet.isVisible(), "still in Recitation on the next verse", "the sheet closed", VERSE);
+      t.expect((await sheet.locator("select").inputValue()) === "20", "the pace kept on the next verse", await sheet.locator("select").inputValue(), VERSE);
+      t.step("the chapter's last verse, with a pace chosen");
+      await t.go(`/verse/${last.id}?mode=recite`, { wait: '[data-reading-sheet] select' });
+      await sheet.locator("select").selectOption("20");
+      await until(async () => (await sheet.locator("select").inputValue()) === "0", "the pace back to “by hand” at the chapter's end (no run into the next chapter)", { timeout: 5_000 });
+      t.step("Leave this mode");
+      await page.getByRole("button", { name: "Leave this mode (Esc)" }).click();
+      await sheet.waitFor({ state: "detached" });
+    },
+  },
+  {
+    id: "audit-verse-skip-script", rows: ["10.3"],
+    title: "A9b-34 — “Screen readers: skip the … script” hides the verse in its script from screen readers only, and is remembered",
+    async run(t) {
+      const { page } = t; const v = t.need("verse");
+      await t.go(`/verse/${v.id}`, { wait: 'main section[aria-label="Translation"]' });
+      await page.evaluate(() => localStorage.removeItem("vani-sr-skip-script"));
+      await t.go(`/verse/${v.id}`, { wait: 'main [lang="sa"]' });
+      const script = page.locator('main [lang="sa"]').first();
+      t.expect((await script.getAttribute("aria-hidden")) == null, "the script read by default", await script.getAttribute("aria-hidden"), "src/features/reader/VerseLayers.tsx");
+      await page.getByRole("button", { name: /^Layers shown/ }).click();
+      const sw = page.getByRole("switch", { name: /^Screen readers: skip the/ });
+      await sw.click();
+      await until(async () => (await script.getAttribute("aria-hidden")) === "true", "the script hidden from screen readers");
+      t.expect(await script.isVisible(), "the script still on the screen", "hidden", "src/features/reader/VerseLayers.tsx");
+      await t.go(`/verse/${v.id}`, { wait: 'main [lang="sa"]' });
+      await until(async () => (await page.locator('main [lang="sa"]').first().getAttribute("aria-hidden")) === "true", "the choice remembered after a reload");
+      await page.evaluate(() => localStorage.removeItem("vani-sr-skip-script"));
+    },
+  },
 ];

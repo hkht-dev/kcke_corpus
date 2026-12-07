@@ -240,4 +240,81 @@ export default [
       t.expect(status.startsWith(`${nf(c.flagged.empty)} of`), `the list to hold ${nf(c.flagged.empty)} talks`, status, ROUTES);
     },
   },
+  /* ── third pass, 7 Dec 2026 ── */
+  {
+    id: "15.4-raw-private", rows: ["15.4"], title: "Raw-file viewer: no user name from a local path, and the keys the sync lists as private withheld (A8b-24)",
+    async run(t) {
+      const { page } = t;
+      const dir = path.join(ROOT, "data/stage4/kg_extracted_v10_prose");
+      if (!fs.existsSync(dir)) throw new SkipFlow("no stage 4 prose folder in data/stage4");
+      const USERDIR = /[A-Za-z]:\\+(?:Users|Documents and Settings)\\+(?!\[user name withheld\])[^\\"]+/i;
+      const name = fs.readdirSync(dir).sort().find((n) => USERDIR.test(fs.readFileSync(path.join(dir, n), "utf8")));
+      if (!name) throw new SkipFlow("no stage 4 prose file names a user folder");
+      const id = name.replace(/_kg_v\d+_claude\.json$/, "");
+      let hideKeys = [];
+      try { hideKeys = JSON.parse(fs.readFileSync(path.join(ROOT, "public/index/privacy.json"), "utf8")).stages?.stage4?.hideKeys ?? []; } catch { /* patterns only */ }
+      await t.go(`/stage4/b/${id}`);
+      const shown = await openRaw(t);
+      t.expect(!USERDIR.test(shown), "no user folder on the page", "one is shown", RAW);
+      const note = (await page.locator('main p[role="note"]').allInnerTexts()).join(" | ");
+      t.expect(/withheld here, in Copy and in Download/.test(note), "a note of what is withheld", note, RAW);
+      const dl = await download(t);
+      t.expect(!USERDIR.test(dl.text), "no user folder in the downloaded file", "one is saved", RAW);
+      let parsed = null; try { parsed = JSON.parse(dl.text); } catch { /* below */ }
+      const cli = parsed?.extraction_metadata?.extraction_cli_version;
+      if (hideKeys.includes("extraction_cli_version")) t.expect(cli === "[withheld]", "extraction_cli_version withheld as the sync lists it", String(cli), RAW);
+      else t.expect(typeof cli === "string" && cli.includes("[user name withheld]"), "the user name in extraction_cli_version withheld", String(cli), RAW);
+    },
+  },
+  {
+    id: "15.3-sync-line", rows: ["15.3"], title: "The coverage dashboard names the latest sync of the knowledge files from the change log (A6a-35)",
+    async run(t) {
+      const { page } = t; t.need("coverage");
+      let log = null; try { log = t.index("public/index/changelog_stage4.json"); } catch { /* below */ }
+      const e = Array.isArray(log) ? log[0] : null;
+      if (!e) throw new SkipFlow("no change log of the knowledge files");
+      await t.go("/pipeline");
+      const line = await until(async () => { const l = page.locator("main p", { hasText: "Latest sync of the knowledge files" }); return (await l.count()) ? l.first().innerText() : null; }, "the line of the latest sync", { timeout: 15_000 });
+      const day = dateWords(new Date(Date.parse(e.syncedAt)).toISOString());
+      t.expect(line.includes(day), `the day “${day}”`, line, "src/features/pipeline/PipelinePage.tsx");
+      t.expect(line.includes(`${nf(e.total)} files in all`), `“${nf(e.total)} files in all”`, line, "src/features/pipeline/PipelinePage.tsx");
+      if (e.added) t.expect(line.includes(`${nf(e.added)} file${e.added === 1 ? "" : "s"} added`), `“${nf(e.added)} files added”`, line, "src/features/pipeline/PipelinePage.tsx");
+    },
+  },
+  {
+    id: "15.3-csv", rows: ["15.3"], title: "A coverage list can be saved as CSV: the rows shown, knowledge counts labelled (A6a-35)",
+    async run(t) {
+      const { page } = t; t.need("coverage");
+      const s = t.index("public/index/stage4/summary.json");
+      const key = s.order.find((k) => s.collections[k].stage3Files - s.collections[k].complete - (s.collections[k].excluded ?? 0) > 0);
+      if (!key) throw new SkipFlow("no collection with texts waiting");
+      await t.go(`/pipeline/${key}?st=waiting#list`, { wait: 'main [role="status"]' });
+      const status = await until(async () => { const x = await page.locator('main [role="status"]').first().innerText(); return /^\d/.test(x) ? x : null; }, "the count of the list");
+      const n = Number(status.split(" of ")[0].replace(/,/g, ""));
+      t.step("Download this list (CSV)");
+      const [dl] = await Promise.all([page.waitForEvent("download"), page.locator("main").getByRole("button", { name: /Download this list/ }).first().click()]);
+      const csv = fs.readFileSync(await dl.path(), "utf8").replace(/^﻿/, "");
+      const lines = csv.split("\r\n").filter(Boolean);
+      t.expect(dl.suggestedFilename() === `${key}-waiting.csv`, `the file ${key}-waiting.csv`, dl.suggestedFilename(), LIST);
+      t.expect(lines.length === n + 1, `a header and ${nf(n)} rows`, `${lines.length} lines`, LIST);
+      t.expect(/concepts \(AI-extracted, pending review\)/.test(lines[0]), "the knowledge counts labelled “AI-extracted, pending review”", lines[0], LIST);
+    },
+  },
+  {
+    id: "15.5-talk-more", rows: ["15.5"], title: "On a phone the talk's “More” sheet leads to its knowledge file and status (A6a-24)",
+    async run(t) {
+      const { page } = t;
+      if (!t.mobile) throw new SkipFlow("a phone rule: run with --mobile");
+      const talk = t.need("talk");
+      await t.go(`/lectures/${talk.id}`);
+      t.step("open “More about this talk”");
+      await page.getByRole("button", { name: /More|About this talk/ }).first().click();
+      const link = page.getByRole("link", { name: "Knowledge file and status" });
+      await link.waitFor({ timeout: 10_000 });
+      const box = await link.boundingBox();
+      t.expect(box && box.height >= 44, "a link at least 44 px high", box ? `${box.height} px` : "none", "src/features/lectures/TalkMore.tsx");
+      await link.click();
+      await until(() => new URL(page.url()).pathname === `/stage4/l/${encodeURIComponent(talk.id)}`, "the knowledge-file page of the talk");
+    },
+  },
 ];

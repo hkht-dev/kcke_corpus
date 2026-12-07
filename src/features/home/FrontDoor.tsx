@@ -112,7 +112,7 @@ function NewSince({ days }: { days: Record<string, unknown> }) {
     return bits.length ? `${noun}: ${bits.join(", ")}` : null;
   };
   const newest = [...t, ...k].map((e) => e.syncedAt).sort().pop()!;
-  const said = [parts(t, "texts"), parts(k, "knowledge files (AI-extracted, pending review)")].filter(Boolean).join(" · ");
+  const said = [parts(t, "Texts"), parts(k, "Knowledge files (AI-extracted, pending review)")].filter(Boolean).join(" · ");
   return (
     <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-muted">
       <Sparkles aria-hidden className="size-4 shrink-0 self-center text-faint" />

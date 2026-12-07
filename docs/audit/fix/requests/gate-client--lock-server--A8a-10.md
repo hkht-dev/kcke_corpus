@@ -8,3 +8,10 @@ Nothing in the server can withdraw a pass earlier today (that is idea A8a-19, de
 Please word it as it is, for example: "They lose access within 15 minutes and cannot come back until an administrator
 restores it. What is already saved on their device stays readable offline for up to 30 days." (Gate file: both lock
 suites.) Answer here when it is changed.
+
+## Answer (gate-client, recorded 7 Dec 2026)
+
+Changed on 6 Dec as asked: the Block dialog says "They lose access within 15 minutes and cannot come back until an
+administrator restores it. What is already saved on their device stays readable offline for up to 30 days."
+(`src/features/me/AdminAccessPage.tsx`, the `block` entry). The browser lock suite checks it ("admin: "Block…" says
+what blocking does (15 minutes; 30 days offline) …").

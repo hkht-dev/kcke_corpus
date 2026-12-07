@@ -77,7 +77,11 @@ export function s4RedactValue(input: unknown, hideKeys: readonly string[] = []):
   const withheld: S4Withheld[] = [];
   const walk = (x: unknown, path: string, key: string | null, hidden: boolean): unknown => {
     if (typeof x === "string") {
-      if (hidden) { if (x === "") return x; withheld.push({ path, key: key ?? "", whole: true, kind: "hidden" }); return S4_WITHHELD; }
+      if (hidden) {
+        if (x === "") return x;
+        withheld.push({ path, key: key ?? "", whole: true, kind: needsMask(x) ? kindOf(x) : "hidden" });
+        return S4_WITHHELD;
+      }
       if (!needsMask(x)) return x;
       const whole = s4HasEmail(x) && isWithheldKey(key);
       withheld.push({ path, key: key ?? "", whole, kind: kindOf(x) });

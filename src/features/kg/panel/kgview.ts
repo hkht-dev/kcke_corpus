@@ -94,11 +94,26 @@ export function passagePlace(kind: KgKind, where: string): string {
 }
 /** Where the reader finds a passage: a purport paragraph (#p2 — the verse page opens there and marks it), a talk's
     segment, a chapter's passage, a letter. */
-export function passageHref(kind: KgKind, id: string, seg: number | null, where: string, bookCode?: string): string {
+export function passageHref(kind: KgKind, id: string, seg: number | null, where: string, bookCode?: string, words?: string): string {
+  return passageOn(kind, sourceHref(kind, id, seg, bookCode), where, words);
+}
+/** The same from the text's own address (`href`: a talk or chapter link with its "#S07", when the part is known): a
+    purport paragraph → "#p2", a letter's paragraph → "#b3", a talk segment or chapter passage → "?mark=" with the first
+    words of the passage (the talk and chapter readers look for them there and mark them, A10b-36). */
+export function passageOn(kind: KgKind, href: string, where: string, words?: string): string {
   const m = kind === "v" ? where.match(/^p(\d+)$/) : null;
-  if (m && Number(m[1]) > 0) return `${to.verse(id)}#p${Number(m[1])}`;
-  if (kind === "t" && /^(?:b[1-9]\d*|ps)$/.test(where)) return `${sourceHref(kind, id, seg, bookCode)}#${where}`;   // the letter page marks the file's paragraph / postscript (letters-people)
-  return sourceHref(kind, id, seg, bookCode);
+  if (m && Number(m[1]) > 0) return `${href.split("#")[0]}#p${Number(m[1])}`;
+  if (kind === "t" && /^(?:b[1-9]\d*|ps)$/.test(where)) return `${href.split("#")[0]}#${where}`;   // the letter page marks the file's paragraph / postscript (letters-people)
+  return (kind === "l" || kind === "b") && words ? withMark(href, words) : href;
+}
+/** `href` with "?mark=<the first words>" before its "#S07" — only where it names a segment or passage. */
+export function withMark(href: string, words: string): string {
+  const at = href.indexOf("#");
+  if (at < 0 || !/^#S\d+$/i.test(href.slice(at)) || href.slice(0, at).includes("?")) return href;
+  let w = words.split("…")[0].replace(/\s+/g, " ").trim();
+  if (w.length > 120) w = w.slice(0, 120).replace(/\s+\S*$/, "");
+  w = w.replace(/[\s.,;:!?'"“”‘’(\[-]+$/, "");
+  return w.length >= 12 ? `${href.slice(0, at)}?mark=${encodeURIComponent(w)}${href.slice(at)}` : href;
 }
 /** An item's own authority code (KgTrace.tier: set only where it differs from its text's) in words. his: still words
     of Śrīla Prabhupāda's text (a verse of scripture he quotes); otherwise the item rests on somebody else's words. */

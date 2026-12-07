@@ -170,7 +170,7 @@ function SourceQuote({ words, at, seg, c, className }: { words: string; at?: Pas
         {who && <span data-speaker className="mr-1.5 font-sans text-xs font-semibold text-muted">{who}:</span>}{words}
       </blockquote>
       <figcaption className="mt-0.5 text-xs text-muted">
-        <Link to={passageHref(c.kind, c.id, seg, at?.where ?? "", c.bookCode)} className="inline-flex items-center gap-1 hover:text-accent hover:underline max-sm:min-h-11">
+        <Link to={passageHref(c.kind, c.id, seg, at?.where ?? "", c.bookCode, at?.words ?? words)} className="inline-flex items-center gap-1 hover:text-accent hover:underline max-sm:min-h-11">
           — {placeOf(c, seg, at?.where)}{c.by ? ` · by ${c.by}` : ""}<ArrowUpRight aria-hidden className="size-3 shrink-0" />
         </Link>
       </figcaption>
