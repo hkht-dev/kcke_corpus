@@ -21,3 +21,12 @@ who is not let in can read (the page sent for any address before the app runs, i
 tags, the install manifest, robots.txt) says nothing about what is inside, and nothing is indexed.
 
 Count it again: `grep -o 'rows: \[[^]]*\]' scripts/qa/flows/*.mjs` against the row numbers of the tracker.
+
+## Later, 07 Dec 2026, 05:56 UTC (qa-flows, third pass)
+
+A new flow `15.1-mirror` (`scripts/qa/flows/coverage.mjs`) covers row 15.1: "View raw JSON" of a verse, a talk, a
+letter and a book chapter fetches the mirrored stage 4 file byte for byte, with the SHA-256 that
+`data/stage4.SHA256SUMS.txt` records. Now **81 of the 108 rows** have a flow. The list above stands without 15.1
+(27 rows: 12.1–12.12, 13.6, 15.7, 16.1, 16.3, 16.4, 16.5, 17.1–17.9). Rows 16.1, 16.3 and 16.4 are used by the browser
+suite behind the lock (`scripts/release/e2e_lock.cjs`, 69 checks at every release), not by a flow. The sentence
+asked for in the tracker is still the one thing left of A11-11.

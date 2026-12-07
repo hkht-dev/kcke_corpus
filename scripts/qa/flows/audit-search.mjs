@@ -329,4 +329,43 @@ export default [
       t.expect(/[?&]hl=/.test(href ?? ""), "a passage found by meaning opens at its sentence (?hl=)", href, PAGE);
     },
   },
+  {
+    id: "audit-search-journeys", rows: ["6.1"], title: "Words that ask for a journey show the guided journeys above the text hits; an ordinary search loads none (A10b-39)",
+    async run(t) {
+      const { page } = t;
+      const asked = [];
+      page.on("request", (r) => { if (/\/index\/lectures\.json/.test(r.url())) asked.push(r.url()); });
+      await search(t, "surrender");
+      await page.locator(HIT).first().waitFor({ timeout: 30_000 });
+      t.expect((await page.locator("main [data-journeys]").count()) === 0, "no journeys for an ordinary search", "a journeys block", PAGE);
+      t.expect(asked.length === 0, "the journeys' indexes are not fetched for an ordinary search", asked.join(" "), PAGE);
+      t.step("search for: journeys 1976");
+      await search(t, "journeys 1976");
+      const links = page.locator("main [data-journeys] a[data-journey]");
+      await links.first().waitFor({ timeout: 60_000 });
+      const labels = await links.allInnerTexts();
+      t.expect(labels.length > 0 && labels.every((l) => l.includes("1976")), "every journey listed has 1976 in its name", labels.join(" | "), PAGE);
+      const href = await links.first().getAttribute("href");
+      t.expect(/^\/journeys\/[^/]+$/.test(href ?? ""), "a journey opens its page", href, PAGE);
+    },
+  },
+  {
+    id: "audit-search-letters-to", rows: ["6.1", "4.1"], title: "Search the letters to one person: the person page links to it, the list holds exactly their letters (A4a-36)",
+    async run(t) {
+      const { page } = t;
+      const person = t.need("person", "the index has no person with letters and talks");
+      const res = await page.request.get(`${t.base}/pagefind/vani-table.json`);
+      const tbl = res.ok() ? await res.json() : null;
+      if (!tbl?.letter?.to) throw new SkipFlow("the record table does not yet name the recipients of the letters (scripts/build_search.mjs, next search run)");
+      await t.go(`/people/${person.slug}`, { wait: "main [data-search-to]" });
+      await page.locator("main [data-search-to]").click();
+      await page.waitForURL(/\/search\?to=/);
+      const n = await counted(t);
+      t.expect(n === person.letters, `${person.letters} letters to ${person.name} (their page lists as many)`, n, PAGE);
+      t.expect(/Letters to/.test(await page.locator("main [data-chips]").innerText()), "a chip says whose letters are searched", await page.locator("main [data-chips]").innerText(), PAGE);
+      await page.locator(HIT).first().waitFor({ timeout: 30_000 });
+      const hrefs = await page.locator(HIT).evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+      t.expect(hrefs.length > 0 && hrefs.every((h) => /^\/letters\//.test(h ?? "")), "only letters are listed", hrefs.slice(0, 3).join(" "), PAGE);
+    },
+  },
 ];

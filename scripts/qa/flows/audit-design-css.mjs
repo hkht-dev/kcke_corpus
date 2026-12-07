@@ -253,4 +253,28 @@ export default [
       t.expect(r.end === "0.25", "an animation with an end state (fill forwards) shows that end state", r.end, CSS);
     },
   },
+  {
+    id: "11.3-phone-text-floor", rows: ["11.3"], title: "Phone (375 px): no visible text in a page's content is smaller than 12 px (R12; svg chart text aside) — count badges of the tabs, year labels, date stamps",
+    async run(t) {
+      if (!t.mobile) throw new SkipFlow("a phone rule: run with --mobile");
+      const { page } = t; const v = t.need("verse");
+      for (const route of [`/verse/${v.id}`, "/today", "/explore", "/read/SB"]) {
+        t.step(route);
+        await t.go(route, { wait: "main h1" });
+        await sleep(1200);
+        const small = await page.evaluate(() => {
+          const out = []; const w = document.createTreeWalker(document.getElementById("content") ?? document.body, NodeFilter.SHOW_TEXT);
+          for (let n; (n = w.nextNode());) {
+            const el = n.parentElement; if (!n.textContent.trim() || !el || el.closest("svg, .sr-only")) continue;
+            const cs = getComputedStyle(el); if (parseFloat(cs.fontSize) >= 11.95) continue;
+            const r = el.getBoundingClientRect(); if (!r.width || !r.height || cs.visibility === "hidden") continue;
+            let o = el, shown = true; for (; o; o = o.parentElement) { const s = getComputedStyle(o); if (s.display === "none" || s.opacity === "0") { shown = false; break; } }
+            if (shown) out.push(`${cs.fontSize} «${n.textContent.trim().slice(0, 24)}»`);
+          }
+          return out;
+        });
+        t.expect(small.length === 0, `${route}: no text under 12 px`, small.slice(0, 4).join(" · ") || "none", CSS);
+      }
+    },
+  },
 ];

@@ -195,3 +195,42 @@ Pages: saved items and `?pick=` by `id` and the `gone.json` notice (kg-catalogs;
 (kg-catalogs, A9c-04 follow-up); `review.json → reviewed` once the owner settles the stage 8 record (A10e-02); Sanskrit
 terms per unit with a dictionary section (A10b-17); a reviewed spelling list for concept labels (A5a-10); a second full
 build to run `build_all.py --verify --only kg` on a calm machine.
+
+## Partly-done pass (third account, from 2026-12-07T05:45Z)
+
+The 11 findings marked `partly` were taken up again against the **published** digest (data run of 7 Dec 03:35, live with
+release 16) and the pages kg-panel, kg-atlas and kg-catalogs built on it in the meantime. Checked on a scratch production
+build (`BUILD_COPY_PUBLIC=0 PRERENDER=0`, served by `scripts/qa/serve.mjs` with the real `public/kg`, port 4911) with the
+flows `audit-kg-source-words`, `audit-kg-chip-door` (both pass) and Playwright scripts in the scratch folder
+`/tmp/claude-0/s/341990495187/scratchpad/b1/pw/`.
+
+| Finding | New status | What |
+|---|---|---|
+| A10b-18 | fixed | passages carried (329,829 of 343,071 claims) and shown by kg-panel / kg-atlas; a verse opens at the paragraph, marked |
+| A10b-36 | partly | verses and letters open at the passage; talks and chapters only at the segment — request `talks-ui--kg-generator--A10b-36.md` (`?mark=` arrival in the talk and chapter readers, then one line in kg-panel) |
+| A5a-03 | fixed | `vb` claims set as quotations (unit view, concept page), all others labelled "Summary" with "Rests on" |
+| A10b-20 | fixed | review page: gap table (61 rows), priority table, the 1,073 critical claims; per-file gap list on the stage 4 page not built (optional) |
+| A10e-10 | fixed | per-family allowance; 399 of 456 MiB, released twice and published; "8 of 19 shown" on the unit view |
+| A5b-07 | fixed | **one line added to `src/features/kg/asked/AskedList.tsx` (kg-catalogs' file)**: each card says transcript words / close / summary (`w`) |
+| A5b-31 | fixed | every kind of item compared with its source and shown as quotation or summary; `at` beside catalogue entries left as a further step for kg-catalogs |
+| A10e-03 | partly | ids published and used as anchors; `?pick=` / saved catalogue items still keyed by a hash — kg-catalogs' files, their plan in `kg-catalogs--kg-generator--A10e-03.md` |
+| A10e-19 | deferred | passages, tier and priority carried and shown; Sanskrit terms = A10b-17's plan (three packages) |
+| A5a-10 | needs-owner | word rule tried and found unsafe unreviewed (USA → UṢĀ, Tarun Kānti Ghosh, half-corrected names); `merge_candidates.py --spelling` proposes 705 spellings (518 with a point to check) for a reviewer; the generator already applies approved ones |
+| A5a-09 | needs-owner | visible grouping live ("Also recorded as"); merges wait for a person to approve (as A5a-28) |
+
+Files changed in this pass: `scripts/kg/merge_candidates.py` (`--spelling`; in merge mode a spelling-only group no longer
+keeps its record out of a merge), `src/features/kg/asked/AskedList.tsx` (one line, foreign: kg-catalogs),
+`scripts/qa/flows/audit-kg-generator.mjs` (new: `audit-kg-asked-wording`, passes at desktop and `--mobile`), request
+`docs/audit/fix/requests/talks-ui--kg-generator--A10b-36.md`. `scripts/build_kg.py` was edited for a test (two counts in
+the build report) and **put back exactly**: `build_all.py --list` says kg fresh — **no data run is needed**.
+`npx tsc --noEmit -p .`: 0 errors.
+
+Spelling test: a `--limit 40` build into the scratch folder with two proposals approved renamed both records
+("Krsna's transcendental loving service" → "Kṛṣṇa's …", "Syamasundara" → "Śyāmasundara"), the same 713 records,
+`validate_kg.py` ALL CHECKS PASSED. The 705 proposals are not written into `scripts/overrides/concept_merges.json` (they
+change nothing until approved; the reviewer runs `python3 scripts/kg/merge_candidates.py --spelling --write`).
+
+**For the owner:** one decision serves A5a-09, A5a-10 and A5a-28 — who may approve concept merges and spellings (a senior
+devotee or the source team); that person fills `approved` (name, date) per group. **For the coordinator:** dispatch
+talks-ui / reader-books for `talks-ui--kg-generator--A10b-36.md` and kg-catalogs for parts 1 and 3 of
+`kg-catalogs--kg-generator--A10e-03.md` (ids for `?pick=` and saved items; `at` beside entries).

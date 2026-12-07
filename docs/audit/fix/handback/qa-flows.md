@@ -219,3 +219,13 @@ tree of 08:47 (`dist/`).
   are the coordinator's at release). 16.6-quiet reads only static files, which the locked build serves the same way.
 - Firefox / WebKit: not installed on this machine (coordinator: must not be changed here).
 - The flows at a load of 80–100 (the release machine's usual load): this run saw up to 65.
+
+## Partly-done pass (third account, from 2026-12-07 05:45 UTC)
+
+| ID | was | now | what |
+|---|---|---|---|
+| A11-24 | partly | **deferred** | axe-core 4.14.1 is now a dev dependency (added in this pass, see qa-smoke's hand-back), so `10.3-axe` runs instead of being skipped: passes at desktop and phone size twice each, `axeKnown` empty (the palette's and search's faults are mended). `smoke.mjs` got `--motion` and `--browser`; smoke with animations on: 132/132. Left (plan): Firefox and WebKit cannot be installed for Playwright on this machine — on another machine `npx playwright install firefox webkit`, then `smoke.mjs --browser webkit|firefox` and `flows.mjs --browser webkit|firefox`; a release stage with `--motion` asked of release-ops (`requests/release-ops--qa-flows--A11-24.md`). |
+| A11-11 | partly | partly | New flow **`15.1-mirror`** (`scripts/qa/flows/coverage.mjs`, rows 15.1 and 15.6): "View raw JSON" of a verse, a talk, a letter and a book chapter fetches the mirrored stage 4 file byte for byte, with the SHA-256 that `data/stage4.SHA256SUMS.txt` records. Passes at desktop and phone size twice each (4 files compared per run). Flows now name **81 of 108** rows. The 27 left are not reader actions in the app (12.1–12.12, 13.6, 15.7, 16.1/16.3/16.4 — used by `e2e_lock.cjs` behind the lock —, 16.5, 17.1–17.9). Left: the tracker's plain sentence that these rows have no flow — docs-records' file; `requests/docs-records--qa-flows--A11-11.md` updated with today's list. |
+
+Not checked: `15.1-mirror` behind the lock (it is not in locktest's list; the locked build serves `/corpus/stage4/` through
+the data proxy, which may answer differently) and against a fault put in (the comparison is a plain byte and hash check).

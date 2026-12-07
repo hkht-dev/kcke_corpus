@@ -83,3 +83,25 @@ tests). Roadmap **U14 fixed** (speed budgets). What is left of each `partly` is 
    it as a devDependency (one package, no runtime effect) — until then the a11y stage runs the keyboard part only.
 4. A15-06: read the result of gate-client's first locktest run with the new stage (`WORK_DIR/logs/smoke-locked.log`);
    when it passes, A15-06 is fixed.
+
+## Partly-done pass (third account, from 2026-12-07 05:45 UTC)
+
+| ID | was | now | what |
+|---|---|---|---|
+| A11-14 | partly | **fixed** | `noUnusedLocals: true` in `tsconfig.json` (the release type check). Three unused names were left in `src/` and are removed: import `nf` (`provenance/WhatsNew.tsx`), type import `UnitInfo` (`sem/SemPage.tsx`), helper `cap` (`timeplace/TodayPage.tsx`). Checked: tsc with the flag through a scratch tsconfig extending ours — 3 × TS6133 before, 0 after; `npx tsc --noEmit -p .` exit 0 with the flag in place. |
+| A9b-30 | partly | **fixed** | `axe-core` 4.14.1 added as an exact devDependency (coordinator's decision: yes, dev only) — `package.json` + `package-lock.json`, one package. It never reaches the Lovable app: `lovable/apply_overlay.mjs` takes no devDependency except runtime ones and `@types/*`. `a11y.mjs` now runs its axe part from `node_modules` (head comment updated). Checked: `a11y.mjs --only home,verse --themes dark` on a scratch build — "axe from node_modules/axe-core/axe.min.js", no violations, palette keeps focus, nothing above the baseline. |
+| A15-06 | partly | **fixed** | The pending stage has run in two real releases: "smoke behind the lock: 132/132 passed" (release records of 6 Dec 15:37 and 7 Dec 04:28 UTC, `checks.browser_lock`; `logs/smoke-locked.log` "through the lock (mock login …)"). |
+
+Also (for A11-24, qa-flows): `smoke.mjs` got `--motion` (animations on; reducedMotion "no-preference") and
+`--browser chromium|firefox|webkit` (a plain stop when the engine is not installed); `report.json` records both.
+`smoke.mjs --motion`: 132/132 on the scratch build. Request `release-ops--qa-flows--A11-24.md` (a release stage with
+`--motion`).
+
+Files of other packages touched (single-line removals, Edit-sized): `src/features/provenance/WhatsNew.tsx`,
+`src/features/sem/SemPage.tsx`, `src/features/timeplace/TodayPage.tsx`.
+
+**For the coordinator:** `package.json` / `package-lock.json` now carry `axe-core` 4.14.1 (devDependencies) — other
+checkouts run `npm install` (or `npm ci`) once. `noUnusedLocals` is on: an unused import in a builder's half-written
+file now fails `tsc --noEmit -p .` (the release check). Baselines due on a quiet machine: `a11y.mjs --update` (axe
+counts fell, e.g. home and verse label-content-name-mismatch 3 → 0 and 4 → 0), `tsc_strict.mjs --update` (TS6133
+counts fell), `design_rules.mjs --update`, `budgets.mjs --write`. None regenerated here.
