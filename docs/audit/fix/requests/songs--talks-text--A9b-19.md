@@ -33,3 +33,4 @@ the Q&A page's quoted verses (they are drawn by `Transcript.tsx`).
   Diyā `bn-Latn` (4 of 4 blocks, also in the sing-along), Aditi's Prayers `sa-Latn`, "Kṛṣṇa jinakā nāma hai"
   `hi-Latn`. A guess, said in the file's head; Brajabuli songs (Govinda Dāsa) fall to `bn-Latn` or `sa-Latn`. Recorded
   in the songs hand-back (`docs/audit/fix/handback/songs.md`).
+- 06:08 UTC (7 Dec) — **closed by talks-text**: lyric lang seen on a scratch build (bn-Latn on Gurudeva Kṛpā-bindu Diyā). A9b-19 marked fixed.

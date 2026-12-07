@@ -51,6 +51,18 @@ Four items, no finding of this package changed status (31 marked: fixed 27, part
      control, `vani-lock` posted, no data cache left), flows behind the lock 11/11, smoke behind the lock 132/132.
 - `npx tsc --noEmit -p .`: 0 errors after every change.
 
+## Partly-done pass (third account, from 05:45 UTC 7 Dec 2026)
+
+A14-18 → **needs-owner**. Built what can be built without changing where the login library keeps the session: the
+privacy note on the sign-in card now says "On a shared computer, sign out when you finish: that removes your sign-in,
+and what the site kept for you once it is saved in your account, from this browser." (`Landing.tsx`; says nothing about
+the inside; checked by the lock suite's signed-out check). The "shared computer" checkbox itself is not built: on Lovable
+the session lives in Lovable's generated client (`src/integrations/supabase/client.ts`, never edited by us), so a
+per-tab sign-in would need a copy-to-sessionStorage trick on page hide that a reload cannot tell from closing the tab,
+a crash leaves behind, and an e-mail link (new tab) loses — a promise the device cannot keep. Owner: decide whether the
+choice is wanted at all; the sentence covers the need meanwhile.
+Lock suite changes (this pass, see lock-server's hand-back): `e2e_lock.cjs` 69 → 71, `e2e_lock_nocookie.cjs` 7 → 9.
+
 ## What changed
 - `access.ts`, `pass.ts`, `AccessGate.tsx`: time limits (database 10 s, sign-in 10 s, pass 12 s); one "Cannot verify
   your access right now" screen for every failure after sign-in (plain cause, when the last clear answer came, Retry,

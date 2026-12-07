@@ -51,6 +51,31 @@ copy was made (08:48), while the tree's smoke list already named it; re-run on a
 `SMOKE_ONLY="=/ask,/verse,/me"` → RESULT **74 passed, 0 failed**, flows 11/11, smoke 11/11 (`/ask` ok). Final server
 suite on that fresh build: **188 passed, 0 failed**; `bunx tsc --noEmit` in the copy → exit 0.
 
+## Partly-done pass (third account, from 05:45 UTC 7 Dec 2026)
+
+Scratch /tmp/claude-0/s/341990495187/scratchpad/b4, ports 4941/4942 (+ a data server on a port the system chose).
+Both lock-server and gate-client were mine in this pass.
+
+| Finding | New status | What was done / left |
+|---|---|---|
+| A15-13 | fixed | The two Download buttons now save what the page fetched (provenance `saveBytes`, pipeline `saveText`, both done on 6 Dec in answer to my requests). New: two checks in `e2e_lock_nocookie.cjs` (7 → 9) click "Download original" on `/source/verses/BG/BG_2_13.json` and "Download" on `/stage4/v/BG_2_13` in the browser that drops the cookie: the file is saved (the source file's SHA-256 = the one the page shows). A plain `<a href download>` of a data address in the same browser is `canceled` (checked by a scratch script) — so the check would catch the old way. |
+| A15-07 | fixed | The round trip is in the browser lock suite (`e2e_lock.cjs` section 10, 69 → 71): device 1 saves BG 2.13, highlights words of the translation, writes a note on My Atlas, presses Sync now; the mock holds all three; a second browser context as the same reader shows the note and the highlight; "Delete my data" there empties the account; device 1 forgets both when it reads the account. Seen to fail when device 1 is not made to read the account. qa-flows' request answered (no flow needed). Found on the way: My Atlas's "Sync now" does not read highlights — `requests/me-page--lock-server--sync-now-highlights.md`. |
+| O-01 | fixed | Live check 06:00 UTC 7 Dec (release 16, deployment 460fa3fc): `content-security-policy: frame-ancestors 'self' https://lovable.dev https://*.lovable.dev`, `permissions-policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()`, `/pagefind/pagefind-ui.js` 401, og/twitter image = the app icon; the owner has used the Lovable editor (Publish → Update) since. The full content policy stays with A8b-25 (deferred, plan there). |
+| A8a-10 | fixed | The Block dialog says "within 15 minutes … up to 30 days offline" (gate-client, 6 Dec); the lock suite checks it; request file answered. |
+| A8a-09 | needs-owner | Server part done and tested; the e-mail form can only be protected by the owner's choice (a) CAPTCHA or (b) links only for existing accounts. Owner steps §4 corrected: (b) also stops pre-approved people who never signed in from using an e-mail link (the login service knows accounts, not the allow-list). |
+| A8a-04 | needs-owner | Everything that can run here runs (server 188, database 119, browser 71 + 9, flows and smoke behind the lock). Left, only on the real host / with real accounts: `scripts/ops/edge_check.js` signed in on the live site (A15-17); a real Google and a real e-mail-link sign-in; Firefox and Safari (Playwright's Firefox download is refused by this machine's proxy). |
+
+Branch (coordinator task): `lovable/overlay/src/vani/server/data-proxy.ts` — `DEFAULT_BRANCH = "claude/compassionate-bohr-3mtvzb"`
+and the header comment. No other code, script, test, workflow or file under lovable/ named an old branch (grep of
+scripts/, .github/, lovable/, supabase/, src/). The unpinned server run read `hkht-dev/kcke_corpus@claude/compassionate-bohr-3mtvzb`.
+
+Files changed: `lovable/overlay/src/vani/server/data-proxy.ts`, `src/features/me/Landing.tsx` (A14-18 sentence),
+`scripts/release/e2e_lock.cjs`, `scripts/release/e2e_lock_nocookie.cjs`, `scripts/release/locktest.sh` (counts),
+`docs/RELEASING.md` (counts and two groups), `docs/OWNER_STEPS_LOCK_SERVER.md` §4, request files
+(qa-flows--lock-server--A15-07, gate-client--lock-server--A8a-10 answered; me-page--lock-server--sync-now-highlights new).
+
+Runs: see "Results" below.
+
 ## What is in the repository
 
 - `lovable/overlay/src/vani/server/access.ts` — fail closed (on unless `VANI_REQUIRE_ACCESS=0`, and on even then while

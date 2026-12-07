@@ -61,3 +61,10 @@ time, 5–10 min of waiting at a load of 70–100. Single talks: `node scripts/q
 - Follow up the open requests above — timeplace-days had already handed back when its request was written (07:29).
 - Whoever changes `parseTalk`/`clean()` runs the proof and adds a line to `talks-text--index-b--speaker-marks.md`.
 - A9b-19 closes when songs and search answer.
+
+## Partly-done pass (third account, from 05:45 UTC, 7 Dec 2026)
+- **A9b-19 → fixed.** Both places left were answered by their owners (songs: `lyricLang`/`songLang`; search:
+  `withLang`/`LangRuns`/`translitLang`). Re-checked on a scratch build of 06:02 UTC at 1440 and 375 px: the song
+  page's lyric blocks carry `bn-Latn`; `/search?q="hindi transcription"` — 1,088 Devanagari/Bengali letters in main,
+  0 outside an element with its lang after one exact Edit in search's `SearchPage.tsx` (the page lede's "देवनागरी"
+  in `<span lang="hi">`; 8 letters before). Closing lines added to both request files.

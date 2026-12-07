@@ -126,3 +126,15 @@ data file was touched; no git command that writes was run.
 2. Route the page parts of A9b-29 and A9d-16 to the page packages.
 3. Owner: A9a-31 (should "Auto" be the default theme?).
 4. `src/components/ui.tsx` (design-ui), line ~515, has a comment that still names the retired `shell/history.ts`.
+
+## Partly-done pass (third account, from 05:45 UTC, 7 Dec 2026, to 06:15 UTC)
+- **A9c-09 fixed** — highlights (SelectionToolbar) and home-journeys-network (Home, FrontDoor) took framer-motion out;
+  on a build of the tree `Site-*.js` / `index-*.js` import no framer chunk, and `/`, `/letters`, `/search` (desktop and
+  phone) fetch none. With reduced motion only `shell/motion.ts` fetches it, as designed.
+- **A9d-16 fixed** — the page part done site-wide in `src/index.css` (see design-css's hand-back), plus one-token edits in
+  Transcript.tsx (talks-ui: bracket notes and verse chips at least 12 px) and kg/time/charts.tsx (small-multiple ticks
+  10 → 11 px). Probe at 375: 115 → 0 (text), 112 → 0 (svg under 11).
+- **A9b-29 still partly** — content failures of WCAG 2.5.8 at 375: 452 → 221; all exempt or false except the MiniMap
+  markers on `/globe` (54) and `/places/:id` (43), which have no list of the same places on the page. Request
+  `requests/timeplace-places--shell-header--A9b-29.md` (nearest-marker taps on coarse pointers, or a list).
+- A1a-03 (reader-verse) was already fixed by reader-books (09:25 UTC, 6 Dec); nothing to do.

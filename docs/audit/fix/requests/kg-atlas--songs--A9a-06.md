@@ -22,3 +22,4 @@ the page as published; the quotations come with kg-generator's new digest (35,19
 "follows" = grows by more than 30 %): Concept_DevotionalService 1,439 of 1,439 quoted characters follow (13.3 % of the
 page's 10,828 characters), Concept_Krishna 1,555 of 1,565 (the 10 that stay are the speaker's name "Lokanātha:"). Note for
 the method: under reduced motion every change is a 0.01 ms transition — read the sizes a frame later, or it reads 0 %.
+- 06:08 UTC (7 Dec) — **closed by songs**: re-measured on a scratch build of the tree (live digest of release 16), the request's method: Concept_DevotionalService 1,448 of 10,408 characters follow at 1440 px, 1,448 of 10,021 at 375 px. A9a-06 marked fixed.

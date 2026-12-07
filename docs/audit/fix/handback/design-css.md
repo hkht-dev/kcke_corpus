@@ -81,3 +81,18 @@ locked build.
 ## Next
 Preload plugin (shared-build); the Landing watermark (coordinator); card paddings per R5 (page owners); a budgets
 `--write` after this batch (fonts lighter).
+
+## Partly-done pass (third account, from 05:45 UTC, 7 Dec 2026, to 06:15 UTC)
+- **A9d-07 fixed** — no card above `p-6` any more (Home, Library, Compare, VerseHub, kg Preparing, GalaxyPage, AskPage,
+  SemPage: one-token edits); R5 in DESIGN_RULES.md names the two kinds that keep a smaller padding on purpose.
+- **A9d-16's page part (shell-header's finding) — `src/index.css` (shared, flagged)**: one unlayered phone rule raises
+  the hand-set sizes under 12 px inside `#content` to 12 px (`text-[11px]`, `[10px]`, `[10.5px]`, `[9px]`,
+  `[0.6875rem]`, `[0.625rem]`, `[0.65rem]`); `.divider-ornament` 12 px on phones. The share and quote cards are drawn
+  outside `#content` (portal) and keep their picture scale. New flow `11.3-phone-text-floor` (phone) in
+  `scripts/qa/flows/audit-design-css.mjs`. Probe: 115 → 0 pieces of text under 12 px over 72 routes at 375 px.
+- **A9c-03 / A9c-19 still partly** — only the preload of the two first-screen faces is left, and it belongs in the
+  published head (`lovable/overlay/src/routes/__root.tsx`, lock-server's), not in this repository's `vite.config.ts`
+  (which does not reach the published build): request `requests/lock-server--design-css--A9c-03.md` with the code; the
+  `?url` import was checked to name the same emitted font file as fontsource's `url()`. The sign-in page's watermark is
+  in (Landing.tsx uses VaniWatermark).
+- The reduced-motion request (0.01 ms) was already answered (08:49 UTC, 6 Dec: 0 s durations and delays); nothing new.

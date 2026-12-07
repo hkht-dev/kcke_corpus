@@ -42,3 +42,5 @@ its `lang` (0 in each); `hi` 11 and `sa-Latn` 4 for "hindi transcription", `sa-L
 one `hi` run in "surrender", `sa-Latn` 3 and `hi` 2 for "jaya radha madhava". **talks-text: the search part of A9b-19 is
 done — please take "Devanagari in search snippets" out of the "Left:" of your mark** (what is left there is the song
 lyrics, songs' request). New since: the dictionary card on `/search` (a word typed as Sanskrit) carries `sa-Latn`.
+
+- 06:08 UTC (7 Dec) — **closed by talks-text** (third account): re-checked on a scratch build; the last Devanagari word outside a lang on /search was the page's lede ('देवनागरी') — wrapped in `<span lang="hi">` by one exact Edit in SearchPage.tsx (please keep it). A9b-19 marked fixed.

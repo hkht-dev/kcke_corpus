@@ -149,3 +149,20 @@ stay (read from `GlobePage.tsx`, not measured).
 
 A10a-23 list bar; "On this day" as a journey; "new since the last visit" on the home page (with me-data, for the browser
 key); the timeline, verse, book and palette links to journeys (owners, with the exported lookups).
+
+## Partly-done pass (third account, from 05:45 UTC, 7 Dec 2026)
+Scratch `/tmp/claude-0/s/341990495187/scratchpad/b8/`, port 4981, scratch build of the tree of 06:02 UTC.
+
+- **A9a-33 → fixed.** "What is new since the last visit" without a new browser key: `NewSince` in `FrontDoor.tsx`
+  sums the syncs of both mirrors (`changelog.json`, `changelog_stage4.json`) recorded after the mark — the sync the
+  reader last saw on What's new (`vani-whats-new-seen`, already written by that page) or, before a first look there,
+  the first day of the reading record — in one line with a link to What's new; knowledge files are named
+  "AI-extracted, pending review". Opening What's new moves the mark, so the line goes. Nothing new is stored, so
+  "Delete my data" (DEVICE_TRACES, access.ts) needs no change. Flow `11.8-home-new-since` (new), 2× desktop, 2× phone.
+- **A3b-29 → deferred** with the plan in the status line: the journey links all exist now (place, timeline year,
+  verse, prose book, Gītā contents, one-chapter scriptures, occasions, home, palette); "A year with Śrīla Prabhupāda"
+  needs a path per day (`/today/:md`) and a stop kind "day", because stops are matched by path alone and every day
+  is `/today?md=`; "save this list as a journey" is a larger feature.
+
+Files: `src/features/home/FrontDoor.tsx`, `scripts/qa/flows/audit-home-journeys-network.mjs` (+1 flow).
+Regression on the same build: 11.8-home-front-door, 11.8-home-returning-row, 6.2-home-surprise pass, desktop and phone.

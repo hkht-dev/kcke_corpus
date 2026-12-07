@@ -147,3 +147,16 @@ the last change. Server on 5546 stopped.
 - Add `node scripts/qa/routes_check.mjs` to the release checks (A10a-19).
 - `AdminAccessPage.tsx:69` crumb (gate file), as before.
 - Not checked: Firefox and WebKit (Chromium only, desktop and phone); the locked build with sign-in.
+
+## Partly-done pass (third account, from 05:45 UTC, 7 Dec 2026)
+- **A10a-19 → deferred** (the registry), with the test part complete. `scripts/qa/routes_check.mjs` (already in
+  scripts/qa/ from the follow-up run) now also checks the menus: every entry, sub-page link and tab of
+  `src/components/shell/nav.ts` (44 — the header menu, phone sheet, footer and command palette are all drawn from
+  NAV_GROUPS, so "every menu entry is a palette entry" holds by construction) must lead to a page, and every menu
+  page must light a tab. Run: 69 builders, 115 addresses, 44 menu and tab entries, 92 patterns, 82 reached, exit 0,
+  0.4 s. Negative test on a scratch copy (a menu entry pointed at `/no-such-page`): 1 problem, exit 1. "Every pattern
+  has a smoke address" is smoke.mjs's own check.
+- Request written: `docs/audit/fix/requests/release-ops--shared-text--A10a-19.md` — run it at every release (one case
+  in `release.sh`'s `extra_check`, default list `doclint routes`).
+- Deferred plan: the registry `src/lib/routes.ts` from which nav.ts, smoke.mjs's RAW_ROUTES, design_routes.cjs and the
+  prerender list are derived one at a time, each move checked by routes_check.

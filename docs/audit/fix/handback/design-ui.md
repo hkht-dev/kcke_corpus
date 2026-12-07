@@ -88,3 +88,19 @@ probes `probe_crumbs.cjs`, `probe_cls.cjs`, `probe_sing.cjs`, `probe_look.cjs`);
 - **Requests answered:** songs--design-ui--A9b-31 (done), songs--design-ui--A9d-11 (agreed), explore--design-ui--A9d-11 (closed).
 - **Page test:** `smoke.mjs --only` /embed, a song (+ ?sing=1), /verse/SB_2_01_000, a talk, /meaning (with their sub-addresses), dark, phone: 22/22 (load ~44 on the machine). Server on 5536 stopped.
 - **Not checked:** WebKit/Firefox; the locked build (no gate file touched; useModal's change is opt-in); Windows forced colours.
+
+## Partly-done pass (third account, from 05:45 UTC, 7 Dec 2026, to 06:15 UTC)
+- **A9d-05 fixed** — the two search result titles are `.h-card` (SearchPage, exact replacement ×2). The 23 headings
+  left with a hand-made class are list-item headings (sans semibold, as the heading note in index.css prescribes),
+  knowledge rail headings with a dot and a count, the network panel's name row, embeds (on hold) and gate files.
+- **A9d-06 fixed** — /ask's speaker name → `.label` (AskPage). The 16 strings left are pills, badges, pictures, a
+  calendar stamp, chart heads, inherited sort buttons, embeds and the sign-in page — none of them a label.
+- **A10a-11 fixed** — a talk's "Other talks on this verse" card links to `/compare/<verse>?a=<this talk>` (LecturePage,
+  talks-ui's file, one line). New flow file `scripts/qa/flows/audit-design-ui.mjs` (`audit-talk-to-compare`), passes
+  twice on desktop and phone with the talk flows.
+- **A9c-22 deferred** — boot prefetch of a deep link's page chunk waits for A15-01 (owner's yes on v-atlas
+  `vite.config.ts`); plan in the status line.
+- **Card paddings (A9d-07, design-css's finding)** — feature and empty cards capped at `p-6` in Home, Library, Compare,
+  VerseHub, kg catalogs' Preparing, GalaxyPage, AskPage, SemPage (one-token edits).
+- Checked: build of the tree on port 4971/4972; screenshots /, /read, /search at 1440 and 375; flows listed in the status
+  lines (twice desktop, twice phone). Shared files: none of design-ui's (ui.tsx untouched in this pass).

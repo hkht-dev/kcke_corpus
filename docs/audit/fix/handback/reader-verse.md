@@ -91,3 +91,24 @@ A1a-05, A1a-23 — done 08:00; the A1a-03 follow-up above is new); language and 
 - Scratch: `/tmp/claude-0/s/770239987828/scratchpad/w5/reader-verse` — whole-corpus checks `check_wfw.mjs`,
   `render_check.mjs`, `dict_check.mjs`, `labels_check.mjs`; browser probes in `pw2/` (`share*.cjs`, `cls2.cjs`,
   `req.cjs`, `tiles.cjs`, `hit.cjs`, `phone.cjs`); marks scripts in `marks/`. Ports 5306, 5307.
+
+## Partly-done pass (third account, from 05:45 UTC, 7 Dec 2026)
+Scratch `/tmp/claude-0/s/341990495187/scratchpad/b8/`, port 4981, scratch build of the tree of 06:02 UTC. (A1a-03 is
+the design builder's in this round — not touched.)
+
+- **A1a-25 → fixed.** "Recite this chapter" (icon link in the chapter page's header actions — one line in reader-books'
+  `Chapter.tsx`, flagged in a comment) opens the first verse with `?mode=recite`; `VersePage` takes the mode from the
+  address and drops it. In Recitation the sheet offers "Next verse: by hand (→) / after 20 s / 40 s / 1 min": the
+  verses advance by themselves at that pace, the pace is kept from verse to verse, the run stops at the chapter's last
+  verse and ends on leaving the mode; the arrow keys are left to the select while it has the focus. Flow
+  `audit-verse-recite-chapter` (new).
+- **A9b-34 → fixed.** Layers menu: switch "Screen readers: skip the Devanāgarī script, read the transliteration"
+  (Bengali for CC), `useSkipScript` in `lib.ts` (persisted as `vani-sr-skip-script`, off by default); `VerseLayers`
+  puts `aria-hidden` on the script layer when it is on and the transliteration is shown (verse page and chapter page).
+  "Script only" is not offered (the transliteration holds the focusable word-for-word buttons). A session with real
+  NVDA / VoiceOver users is still worth having (not possible here). Flow `audit-verse-skip-script` (new).
+
+Files: `src/features/reader/VersePage.tsx`, `src/features/reader/lib.ts`, `src/features/reader/VerseLayers.tsx`,
+`src/features/reader/Chapter.tsx` (reader-books', one link), `scripts/qa/flows/audit-reader-verse.mjs` (+2 flows).
+Checked: both new flows 2× desktop and 2× `--mobile`; regression audit-verse-sheet-focus, audit-verse-hub-tabs pass;
+no sideways scroll on the chapter page or the sheet at 375 / 1440 px (screenshots); tsc 0 errors.

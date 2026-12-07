@@ -161,3 +161,10 @@ lyric shows them, with "The lyric of this stanza is not in the song file"; 10 st
 2. A7a-16: `same_text.json` from the generator and the note on the song page (plan in the request file).
 3. The speaker-line first lines of 9 verse songs (above).
 4. A7a-30: the reviewed authority list of song authors (plan in the record); then A7a-17 by the owner's decision.
+
+## Partly-done pass (third account, from 05:45 UTC, 7 Dec 2026)
+- **A9a-06 → fixed.** kg-atlas answered the last surface (quoted words of the source on concept pages, `SourceWords`,
+  `calc(1rem * var(--reading-scale, 1))`). Re-measured on a scratch build of the tree with the live digest, the
+  request's method: Concept_DevotionalService 1,448 of 10,408 characters follow the reading size at 1440 px (13.9 %),
+  1,448 of 10,021 at 375 px — the quotations; labels and AI-extracted summaries keep their size, as asked. Closing line
+  added to `kg-atlas--songs--A9a-06.md`. No code change of mine in this pass.
