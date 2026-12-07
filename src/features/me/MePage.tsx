@@ -10,9 +10,12 @@ import { format, formatDistanceToNow } from "date-fns";
 import { ArrowRight, BookOpen, Check, Download, Flame, LogOut, Minus, Pencil, Plus, RefreshCw, ShieldCheck, Trash2, Trophy, Undo2, WifiOff } from "lucide-react";
 import { Page, PageHeader, Stat, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import { useManifest, useVerseChapter, useVerseToc } from "@/lib/data";
+import { useQuery } from "@tanstack/react-query";
+import { getJSON, indexUrl, useManifest, useVerseChapter, useVerseToc } from "@/lib/data";
 import { BOOK_TITLES, fmtDate, to, verseLabel } from "@/lib/refs";
-import type { VerseBook, VerseStub } from "@/lib/types";
+import type { LectureStub, VerseBook, VerseStub } from "@/lib/types";
+import { kgTo, useKgGone, type KgGone } from "@/lib/kg";
+import { figureOf, hasFiguresFile, useFiguresFile } from "@/features/provenance/figures";
 import { KgNotice } from "@/features/kg/KgNotice";
 import { hlHref, isAiHighlight, useHighlights, type Highlight } from "@/features/highlights/store";
 import { useHlSync } from "@/features/highlights/sync";
@@ -451,11 +454,37 @@ function BookPlan({ book, read }: { book: VerseBook; read: string[] }) {
   );
 }
 
+/**
+ * The talks read, counted the way the talks list and the home page count them: recordings (figures.json "talks", 3,705),
+ * a recording the source keeps in two transcript files (`dupOf` on the second) counted once — not the 3,854 files of
+ * manifest counts.lectures. The progress set holds the files opened, so the list of talks is read (only once a talk has
+ * been read; the talks list shares the same cached file) to fold the second file onto the first. Until it arrives the
+ * files opened stand in (at most one too many per recording read in both files); on an index without figures.json the
+ * files are counted and called so.
+ */
+function useTalkProgress(ids: string[], m: ReturnType<typeof useManifest>["data"]) {
+  const has = hasFiguresFile(m);
+  const figures = useFiguresFile(has);
+  const recordings = figureOf(figures.data, "talks");
+  const list = useQuery({ queryKey: ["index", "lectures.json"], queryFn: () => getJSON<LectureStub[]>(indexUrl("lectures.json")),
+    enabled: ids.length > 0 && recordings != null, staleTime: Infinity, gcTime: 30 * 60_000 });
+  const waiting = !m || (has && figures.isLoading);
+  return useMemo(() => {
+    if (waiting) return { read: ids.length, total: undefined, files: false };            // a dash for a moment, never the other figure
+    if (recordings == null) return { read: ids.length, total: m?.counts.lectures, files: true };
+    if (!list.data) return { read: ids.length, total: recordings, files: false };          // the files opened: at most a twin too many
+    const first = new Map<string, string>();
+    for (const l of list.data) if (l.dupOf) first.set(l.id, l.dupOf);
+    return { read: new Set(ids.map((id) => first.get(id) ?? id)).size, total: recordings, files: false };
+  }, [ids, list.data, recordings, m, waiting]);
+}
+
 function ProgressSection() {
   const books = useProgress((s) => s.books);
   const manifest = useManifest();
   const m = manifest.data;
   const n = (k: string) => books[k]?.length ?? 0;
+  const talks = useTalkProgress(books.lectures ?? NONE, m);
   const started = Object.keys(books).filter((k) => k.startsWith("p:") && books[k].length).map((k) => k.slice(2));
   const rows: { key: string; title: string; href: string; read: number; total?: number; unit: string; extra?: string; color: string; book?: VerseBook }[] = [
     ...VERSE_BOOKS.map((b) => {
@@ -463,7 +492,8 @@ function ProgressSection() {
       return { key: b, book: b, title: info?.title ?? BOOK_TITLES[b], href: to.book(b), read: n(`v:${b}`), total: info?.verses, unit: "verses",
         extra: `${nf(n(`c:${b}`))}${info ? ` of ${nf(info.divisions)}` : ""} ${b === "ISO" || b === "NOI" ? "overview" : "chapters"} opened`, color: "var(--c-verses)" };
     }),
-    { key: "lectures", title: "Talks", href: to.lectures(), read: n("lectures"), total: m?.counts.lectures, unit: "talks", color: "var(--c-lectures)" },
+    { key: "lectures", title: "Talks", href: to.lectures(), read: talks.read, total: talks.total, unit: talks.files ? "talk files" : "talks",
+      extra: talks.files ? undefined : "Recordings: two files of one talk count once", color: "var(--c-lectures)" },
     { key: "letters", title: "Letters", href: to.letters(), read: n("letters"), total: m?.counts.letters, unit: "letters", color: "var(--c-letters)" },
     // songs are recorded since me-data's pass (progress set `songs`, song ids as in /songs/<id>)
     { key: "songs", title: "Songs", href: to.songs(), read: n("songs"), total: m?.counts.songs, unit: "songs", color: "var(--c-songs)" },
@@ -642,6 +672,9 @@ function SavedSection() {
   const shown = useMemo(() => (filter === "all" ? items : filter === "notes" ? items.filter((i) => i.note) : items.filter((i) => kindMeta(i.kind, i.href).group === filter)), [items, filter]);
   const visible = shown.slice(0, limit);
   const anyKg = visible.some((i) => kindMeta(i.kind, i.href).kg);
+  // what became of a saved knowledge entry whose id a later build no longer has (gone.json) — read only when one is saved
+  const hasKg = useMemo(() => items.some((i) => kindMeta(i.kind, i.href).kg), [items]);
+  const gone = useKgGone(hasKg).data;
   const exportJson = () => downloadJson(`vani-atlas-bookmarks-${dayKey()}.json`, {
     exportedAt: new Date().toISOString(), source: location.origin,
     items: items.map((i) => ({ kind: i.kind, id: i.id, title: i.title, href: i.href, savedAt: new Date(i.savedAt).toISOString(), note: i.note ?? null })),
@@ -678,7 +711,7 @@ function SavedSection() {
           <ul ref={list} className="divide-y divide-line">
             {visible.map((it, at) => {
               const key = savedKey(it.kind, it.id);
-              return <SavedRow key={key} it={it} editing={editing === key} waiting={!!problem && dirty.includes(key)}
+              return <SavedRow key={key} it={it} fate={kindMeta(it.kind, it.href).kg ? fateOf(gone, it.id) : null} editing={editing === key} waiting={!!problem && dirty.includes(key)}
                 onEdit={(on) => setEditing(on ? key : null)} onNote={(text) => setNote(it.kind, it.id, text)}
                 onRemove={() => { remove(it.kind, it.id); setUndo({ item: it, at }); }} />;
             })}
@@ -690,7 +723,39 @@ function SavedSection() {
     </Card>
   );
 }
-function SavedRow({ it, editing, waiting, onEdit, onNote, onRemove }: { it: SavedItem; editing: boolean; waiting: boolean; onEdit: (on: boolean) => void; onNote: (t: string) => void; onRemove: () => void }) {
+/**
+ * What became of a saved knowledge-layer entry (request A10e-04): its id under `ids` of kg/gone.json — withdrawn, or
+ * replaced by another — or under `reassigned`: the id still exists but now stands for another item. A catalogue entry is
+ * saved as "<catalogue>:<id>", so the id after the prefix is looked up too.
+ */
+type Fate = { left: KgGone["ids"][string] } | { since: string };
+function fateOf(g: KgGone | undefined, savedId: string): Fate | null {
+  if (!g) return null;
+  const ids = [savedId];
+  const colon = savedId.indexOf(":");
+  if (colon > 0) ids.push(savedId.slice(colon + 1));
+  for (const id of ids) {
+    const left = g.ids && Object.prototype.hasOwnProperty.call(g.ids, id) ? g.ids[id] : undefined;
+    if (left && typeof left.gone === "string") return { left };
+    const moved = g.reassigned && Object.prototype.hasOwnProperty.call(g.reassigned, id) ? g.reassigned[id] : undefined;
+    if (moved && typeof moved.since === "string") return { since: moved.since };
+  }
+  return null;
+}
+function FateNote({ fate, title }: { fate: Fate; title: string }) {
+  if ("since" in fate) return <p className="mt-1 text-xs text-muted">This entry changed on {fmtDate(fate.since)}: it may now show another item.</p>;
+  const { left } = fate;
+  const next = typeof left.replacedBy === "string" && left.replacedBy ? left.replacedBy : null;
+  const label = typeof left.label === "string" && left.label.trim() ? left.label.trim() : null;
+  return (
+    <p className="mt-1 text-xs text-muted">
+      {next ? "Replaced" : "Withdrawn from the knowledge layer"} on {fmtDate(left.gone)}
+      {next && left.kind === "concept" ? <> · <Link to={kgTo.concept(next)} className="text-accent underline">open the entry that took its place</Link></> : next ? " by another entry" : ""}
+      {label && label !== title && <span className="text-faint"> · last recorded as “{label}” (AI-extracted, pending review)</span>}
+    </p>
+  );
+}
+function SavedRow({ it, fate, editing, waiting, onEdit, onNote, onRemove }: { it: SavedItem; fate: Fate | null; editing: boolean; waiting: boolean; onEdit: (on: boolean) => void; onNote: (t: string) => void; onRemove: () => void }) {
   const meta = kindMeta(it.kind, it.href);
   const { head, tail } = tidyTitle(it.title);
   const when = dateOfId(it.kind, it.id);
@@ -712,6 +777,7 @@ function SavedRow({ it, editing, waiting, onEdit, onNote, onRemove }: { it: Save
             <span className="line-clamp-2 text-ink group-hover:text-accent">{head}{tail && <span className="text-muted"> — {tail}</span>}</span>
             <span className="block text-xs text-faint">{meta.label}{when && !it.title.includes(when) ? ` · ${when}` : ""} · saved {format(it.savedAt, "d MMM yyyy")}{waiting && <span className="text-muted"> · not yet in your account</span>}</span>
           </Link>
+          {fate && <FateNote fate={fate} title={head} />}
           {editing ? (
             <div className="mt-2">
               <textarea autoFocus rows={3} maxLength={4000} value={it.note ?? ""} onChange={(e) => onNote(e.target.value)} aria-label={`Note on ${plain}`} placeholder="What struck you here?"

@@ -3,7 +3,7 @@
 Package: the server lock, the data proxy, the database rules, the server lock suite and its mock login.
 Owns `lovable/**`, `supabase/**`, `scripts/release/{test_server_lock.sh,mock_login_backend.mjs,harness.mjs,harness.env.example}`.
 
-## State — finished (first run 6 Dec 2026, 07:35 UTC; second run 09:14 UTC, below)
+## State — finished (first run 6 Dec 2026, 07:35 UTC; second run 09:14 UTC; third pass 7 Dec, see "Partly-done pass")
 
 All 26 findings have a status line: **4 fixed · 6 partly · 10 needs-owner · 6 deferred** (`slice.py lock-server --open`
 shows only the six `partly`). Requests to lock-server: all three answered.
@@ -91,7 +91,7 @@ Two items the coordinator added during the pass:
 - Server lock suite `test_server_lock.sh`: unpinned 188/0 (reads `…@claude/compassionate-bohr-3mtvzb`), pinned 188/0,
   after the font preload 188/0, final tree (font preload + edge-cache marker) **188 passed, 0 failed**.
 - Browser lock suite `locktest.sh` (71 + 9 checks): run 1 (branch, downloads, round trip, sentence) **80/0**, flows
-  11/11, smoke 132/132; run 2 (+ font preload) **80/0**, flows 11/11, smoke 132/132; run 3 (final tree): see Log.
+  11/11, smoke 132/132; run 2 (+ font preload) **80/0**, flows 11/11, smoke 132/132; run 3 (final tree, edge-cache marker included) **80/0**, flows 11/11, smoke 132/132.
 - `bunx vite build` and `bunx tsc --noEmit` in the copy: exit 0.
 
 ## What is in the repository
@@ -182,4 +182,9 @@ The owner's six sections (above all §1 and §2); then A8a-19 (immediate block) 
   119/119 (SKIP_0005: 61 failed). RELEASING.md and owner steps counts.
 - 09:02 locktest 67/0, 7/0, flows 11/11, smoke 130/131 (/ask registered after my copy); re-run with /ask 74/0, smoke 11/11.
 - 09:13 final server suite 188/188; servers stopped (the suites stop their own); hand-back complete.
-
+- 7 Dec 05:45 third pass (this account) start: scratch /tmp/claude-0/s/341990495187/scratchpad/b4, ports 4941/4942.
+- 05:50 DEFAULT_BRANCH → claude/compassionate-bohr-3mtvzb; 06:00 no-cookie download checks, round trip, sentence.
+- 06:20 run 1: server 188/0 (unpinned, pinned), browser lock 80/0, flows 11/11, smoke 132/132.
+- 06:30 font preload (design-css); run 2: server 188/0, browser lock 80/0. 06:45 edge-cache marker (release-ops).
+- 06:28 run 3 (final tree): server 188/0, browser lock 80/0, flows 11/11, smoke 132/132. Marks written; servers stopped.
+  lock-server now: A15-13, A15-07, O-01, A8a-10 fixed; A8a-09, A8a-04 needs-owner. gate-client: A14-18 needs-owner.

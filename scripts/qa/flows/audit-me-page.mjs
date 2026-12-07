@@ -283,4 +283,66 @@ export default [
       }
     },
   },
+  {
+    id: "audit-me-talks-recordings", rows: ["8.2"], title: "My Atlas counts talks the way the talks list does: recordings (figures.json “talks”), the two files of one recording read count once",
+    async run(t) {
+      const { page } = t;
+      await t.go("/me");
+      // the data: one recording kept in two files (the second has dupOf) and one other talk — taken from public/index
+      const d = await page.evaluate(async () => {
+        const [list, fig] = await Promise.all([fetch("/index/lectures.json").then((r) => r.json()), fetch("/index/figures.json").then((r) => r.json())]);
+        const twin = list.find((l) => l.dupOf);
+        const other = list.find((l) => !l.dupOf && l.id !== twin?.dupOf && !list.some((x) => x.dupOf === l.id));
+        return { a: twin?.dupOf, b: twin?.id, c: other?.id, talks: fig?.figures?.talks?.value, files: fig?.figures?.talkFiles?.value };
+      });
+      if (!d.a || !d.c || !d.talks) throw new SkipFlow("no recording kept in two files, or no figures.json");
+      await plant(t, { "vani-progress": { state: { books: { lectures: [d.a, d.b, d.c] }, dirty: [], base: {} }, version: 1 } });
+      await t.go("/me");
+      const row = page.locator("#progress li").filter({ hasText: "Talks" }).first();
+      const want = `2 of ${Number(d.talks).toLocaleString("en-US")} talks`;
+      await until(async () => (await row.innerText()).replace(/\s+/g, " ").includes(want), `“${want}”`, { timeout: 15_000 });
+      const text = (await row.innerText()).replace(/\s+/g, " ");
+      t.expect(/two files of one talk count once/.test(text), "says what it counts", text, ME);
+      t.expect(!text.includes(Number(d.files).toLocaleString("en-US")), "not the number of transcript files", text, ME);
+    },
+  },
+  {
+    id: "audit-me-A10e-04-gone-note", rows: ["8.4"], title: "A10e-04 — a saved knowledge entry that left the knowledge layer says so on My Atlas: replaced (with a link), withdrawn, or changed",
+    async run(t) {
+      const { page } = t;
+      await t.go("/me");
+      const real = await page.evaluate(async () => (await fetch("/kg/concepts/top.json").then((r) => r.json()))?.[0]?.id);
+      if (!real) throw new SkipFlow("no concept in public/kg/concepts/top.json");
+      // a copy of kg/gone.json made for this flow (today it lists only questions): three saved entries, three fates
+      const gone = { about: "flow", ids: {
+        Concept_FlowReplaced: { kind: "concept", label: "A name the extraction gave once", gone: "2026-12-05", replacedBy: real },
+        Concept_FlowWithdrawn: { kind: "concept", label: null, gone: "2026-12-06", replacedBy: null },
+      }, reassigned: { [real]: { since: "2026-12-04", heldBefore: null } } };
+      await page.route("**/kg/gone.json", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(gone) }));
+      const now = Date.now();
+      await plant(t, { "vani-saved": savedStore([
+        { kind: "concept", id: "Concept_FlowReplaced", title: "Saved concept one", href: "/knowledge/concept/Concept_FlowReplaced", savedAt: now },
+        { kind: "concept", id: "Concept_FlowWithdrawn", title: "Saved concept two", href: "/knowledge/concept/Concept_FlowWithdrawn", savedAt: now - 1000 },
+        { kind: "concept", id: real, title: "Saved concept three", href: `/knowledge/concept/${real}`, savedAt: now - 2000 },
+      ]) });
+      await t.go("/me");
+      const card = page.locator("#bookmarks");
+      const row = (title) => card.locator("li").filter({ hasText: title }).first();
+      await until(async () => /Replaced on/.test(await row("Saved concept one").innerText()), "“Replaced on …” under the first", { timeout: 15_000 });
+      const one = (await row("Saved concept one").innerText()).replace(/\s+/g, " ");
+      t.expect(/Replaced on 5 December 2026/.test(one), "the day it was replaced", one, ME);
+      t.expect(/last recorded as “A name the extraction gave once” \(AI-extracted, pending review\)/.test(one), "the last label, marked AI-extracted", one, ME);
+      const link = row("Saved concept one").getByRole("link", { name: "open the entry that took its place" });
+      t.expect(await link.getAttribute("href") === `/knowledge/concept/${encodeURIComponent(real)}`, "a link to the entry that took its place", await link.getAttribute("href"), ME);
+      const two = (await row("Saved concept two").innerText()).replace(/\s+/g, " ");
+      t.expect(/Withdrawn from the knowledge layer on 6 December 2026/.test(two) && !/last recorded/.test(two), "withdrawn, no label to repeat", two, ME);
+      const three = (await row("Saved concept three").innerText()).replace(/\s+/g, " ");
+      t.expect(/This entry changed on 4 December 2026: it may now show another item\./.test(three), "an id that now stands for another item", three, ME);
+      t.expect(/AI-extracted/.test(await card.innerText()), "the knowledge notice above the list", "", ME);
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      t.expect(over <= 0, "nothing wider than the screen", `${over} px`, ME);
+      await link.click();
+      await page.waitForURL((u) => u.pathname === `/knowledge/concept/${encodeURIComponent(real)}`);
+    },
+  },
 ];
