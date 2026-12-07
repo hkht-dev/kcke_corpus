@@ -16,7 +16,7 @@
  *   DATA_REPO           owner/name of the data repository         default  hkht-dev/kcke_corpus
  *   DATA_REF            branch, tag or commit SHA                 default  the commit this release was synced with
  *                                                                           (../data-ref.ts, written by apply_overlay.sh);
- *                                                                           without one, the branch claude/kind-dirac-nvp8a3
+ *                                                                           without one, the branch claude/compassionate-bohr-3mtvzb
  *   GITHUB_DATA_TOKEN   SECRET. Read-only token for the data repository. Required while it is private; recommended
  *                       anyway (anonymous raw.githubusercontent.com is heavily rate-limited). Only ever sent to
  *                       raw.githubusercontent.com (as  Authorization: Bearer <token>) — never to DATA_ORIGIN and never
@@ -76,7 +76,7 @@ const MAX_PATH = 1_024;
  */
 const EDGE_CACHE_VERSION = 2;
 const DEFAULT_REPO = "hkht-dev/kcke_corpus";
-const DEFAULT_BRANCH = "claude/kind-dirac-nvp8a3"; // the corpus repository's published branch (switch to "main" once it exists; or set DATA_REF)
+const DEFAULT_BRANCH = "claude/compassionate-bohr-3mtvzb"; // the corpus repository's one branch (7 Dec 2026); only a fallback when no data commit is pinned (set DATA_REF to override)
 /** The commit recorded at sync time when there is one — otherwise the branch. */
 const DEFAULT_REF = typeof BUILD_DATA_REF === "string" && /^[0-9a-f]{40}$/.test(BUILD_DATA_REF) ? BUILD_DATA_REF : DEFAULT_BRANCH;
 /** A full commit id names content that can never change. */

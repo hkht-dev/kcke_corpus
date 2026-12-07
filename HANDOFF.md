@@ -64,7 +64,7 @@ see §8 decision 1). The owner signed in with Google on 5 Dec at 19:34 and holds
 | What | Where | Notes |
 |---|---|---|
 | Source (read only) | `github.com/zelarhq/kkce-kg-poc`, branch `main` | `data/stage3` (texts), `data/stage4` (AI extractions). Never push there. |
-| This repository | `github.com/hkht-dev/kcke_corpus` (public) | Working branch **`claude/compassionate-bohr-3mtvzb`** since 15:00 on 6 Dec (the third account's session may push only there; it is `claude/kind-dirac-nvp8a3` merged with the second account's `claude/sleepy-bell-pi9hjz` at `d4bf006` — commit `fec7770`; neither earlier branch is written any more; `claude/kind-dirac-nvp8a3` stays GitHub's default branch). One other branch exists, `claude/festive-meitner-5ifye5` (the review session's, last commit 03:16 on 6 Dec; at 06:39 it held no commit the working branch lacks) — not worked on. If a new session is told to use another branch, bring it to the tip of this one (§3 step 1, "Branches"), push it, and record it here: releases read the data at a pinned commit, so any pushed branch works; the data proxy's fallback branch is `DEFAULT_BRANCH` in `lovable/overlay/src/vani/server/data-proxy.ts`. |
+| This repository | `github.com/hkht-dev/kcke_corpus` (public) | **One branch: `claude/compassionate-bohr-3mtvzb`.** On 7 Dec every earlier branch (`claude/kind-dirac-nvp8a3`, `claude/sleepy-bell-pi9hjz`, `claude/festive-meitner-5ifye5`) was checked to be wholly contained in it; they are deleted once the release that points the data proxy's fallback (`DEFAULT_BRANCH` in `lovable/overlay/src/vani/server/data-proxy.ts`) at this branch is live. **Owner step:** GitHub → Settings → General → Default branch → this branch (a session cannot change repository settings); until then GitHub's default is still `claude/kind-dirac-nvp8a3`, and scheduled workflows run from it. If a new session is given another branch name, it starts from the tip of this one (§3 step 1), works and pushes there, and records it here; releases read the data at a pinned commit, so any pushed branch works. |
 | Lovable repository | `github.com/hkht-dev/v-atlas`, branch `main` | What Lovable builds and hosts (TanStack Start template + our overlay). Written only by `scripts/release/release.sh` (normal pushes). Lovable itself also commits there (e.g. its Google sign-in integration) — the release fast-forwards first. |
 | Lovable project | "Vani Atlas", id `831ca51d-f84b-40e2-9c59-b730ca0ef3e9` | Editor <https://lovable.dev/projects/831ca51d-f84b-40e2-9c59-b730ca0ef3e9>; published <https://vani-atlas.lovable.app> (publish slug `vani-atlas`). Free plan (the "Edit with Lovable" badge and agent/database limits come from it). |
 | Sign-in and database | Lovable Cloud (Supabase) of that project | Tables and rules: `supabase/migrations/0001–0004` (applied live). Administrators approve readers at `/admin/access`. Everything about the lock: `docs/LOVABLE_SUPABASE.md`. |
@@ -105,9 +105,9 @@ and file this document names exists. Last line `RESULT: ready` or `RESULT: N ite
    clone on its own session branch (often a single-branch clone), without an upstream and possibly behind; put them
    right before anything else — in each clone `git config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'
    && git fetch origin`, then in v-atlas `git checkout -B main origin/main` and here
-   `git checkout -B claude/kind-dirac-nvp8a3 origin/claude/kind-dirac-nvp8a3` (each then tracks its upstream; tried
+   `git checkout -B claude/compassionate-bohr-3mtvzb origin/claude/compassionate-bohr-3mtvzb` (each then tracks its upstream; tried
    on a single-branch clone). If the session must use its own branch here: `git checkout -B <its branch>
-   origin/claude/kind-dirac-nvp8a3 && git push -u origin <its branch>`, and record it in §2.
+   origin/claude/compassionate-bohr-3mtvzb && git push -u origin <its branch>`, and record it in §2.
 2. **Tools**: Node 22 (`npm install` in this repository), Bun 1.4 (`bun install` in v-atlas; install Bun with
    `npm install -g bun` if it is missing), Python 3 with numpy (generators), Playwright with Chromium (preinstalled
    in Claude's cloud image — never `playwright install` there), git, curl, bash.
@@ -524,6 +524,8 @@ The tracker's "Open decisions" section has the details; the short list:
     for readers (A8b-07, A8b-27); optionally apply `docs/audit/fix/owner/gate-client--A14-22.sql` (A14-22); applying
     `docs/owner/0005_lock_rules.sql` switches on withdraw / delete / remove with no further release; the credit
     wording on song share cards (highlights).
+25. **One branch** (7 Dec, the owner asked to keep one branch): GitHub → Settings → General → Default branch → `claude/compassionate-bohr-3mtvzb` (a session may not change repository settings). After that and the next release, the coordinator deletes `claude/kind-dirac-nvp8a3`, `claude/sleepy-bell-pi9hjz` and `claude/festive-meitner-5ifye5` (all wholly contained in the one branch), or the owner does it on GitHub's Branches page.
+26. **New kinds of content upstream** (7 Dec): the source repository added `data/pastimes` (16,673 files, 108 books) and a songs source layer, outside `data/stage3` and `data/stage4`; nothing is mirrored until the owner decides to take them in (then `KNOWN_FOLDERS` in `scripts/mirror_tool.py` and a new mirror, §4.3).
 
 ## 9. Known faults and traps
 
@@ -756,3 +758,16 @@ The tracker's "Open decisions" section has the details; the short list:
   upstream, 42 deferred, 0 open. Release 16 started.
 - **03:48–03:52 (7 Dec)** — **Release 15 live.** Two deploy_project calls (03:10, 03:22) never reached the site; the owner pressed Publish → Update in the Lovable editor and deployment 0534ccf4 went live (release 15's bundle index-CMp2Z3tf.js). verify_live.sh: live and locked; liveprobe.cjs: only the sign-in page, 0 data requests, 0 errors. Recorded with scripts/ops/record_release.py.
 - **04:20–04:50 (7 Dec)** — **Release 16 live.** First run (`02b9024`) stopped at the desktop flows: `audit-prov-open-data` found no card on the Data files page for index-b's seven new file families — cards added to `src/features/provenance/OpenData.tsx`; second run (`dc19e8b`) passed every stage, pushed v-atlas `2c35d11`. The connector's `deploy_project` (`3e0e555e`) again did not reach the site in 7½ minutes; the owner pressed Publish → Update and deployment `460fa3fc` went live. **Publishing from now on: the owner's Publish → Update in the Lovable editor** (the connector's publish failed three times on 7 Dec). verify_live.sh and liveprobe.cjs pass.
+- **05:45–05:46 (7 Dec)** — The owner asked (1) whether the first account's automatic chain (search by meaning → save →
+  release) had run: its first part did — the search and search-by-meaning data were saved at 08:26 on 6 Dec
+  (`71a4525`), the very data release 15 shipped; its release step died with that machine (hence the three later runs of
+  release 15); search by meaning was rebuilt and validated again for release 16 (live); the first account's branch got
+  its last save at 10:05 on 6 Dec and nothing since: nothing of that chain is still running or missing. (2) **One
+  branch**: every other branch is wholly contained in `claude/compassionate-bohr-3mtvzb`; CLAUDE.md, §2, §3, the
+  handover README and the tracker now name it; the data proxy's fallback is being changed (lock-server builder) and goes
+  out with release 17; GitHub's default branch must be switched by the owner (§8 item 25 — repository settings are
+  refused to a session); then the three old branches are deleted. (3) **The partly-done findings**: 73 (69 findings +
+  U4, U12, U13, U16) in 21 packages; eight builders started (kg-generator; release-ops + fidelity; qa-smoke + qa-flows;
+  lock-server + gate-client + the branch fallback; pipeline + sync; search + index-a + index-b; design-ui + design-css +
+  shell-header; timeplace-days + home-journeys-network + reader-verse + shared-text + songs + talks-text). Save loop and
+  type-check loop running (115 min).

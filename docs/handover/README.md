@@ -19,10 +19,10 @@ record; this folder adds the snapshot of the moment and the steps to restart.
 2. **Lovable connector**: in claude.ai, Settings → Connectors → add **Lovable** and sign in with the Lovable account
    that owns the project **vani-atlas** (project id `831ca51d-f84b-40e2-9c59-b730ca0ef3e9`, live at
    https://vani-atlas.lovable.app). Without it the session can build and push a release but not publish it.
-3. **Start a cloud session** on repository `hkht-dev/kcke_corpus`, branch **`claude/kind-dirac-nvp8a3`**, and add the
+3. **Start a cloud session** on repository `hkht-dev/kcke_corpus`, branch **`claude/compassionate-bohr-3mtvzb`** (the one branch since 7 Dec), and add the
    repositories `hkht-dev/v-atlas` and `zelarhq/kkce-kg-poc` to the session (or let the session attach them).
    If the session is given another branch name, it follows `HANDOFF.md` §2 (work continues on
-   `claude/kind-dirac-nvp8a3` when allowed; otherwise on the given branch, merged from it, never forced).
+   `claude/compassionate-bohr-3mtvzb` when allowed; otherwise on the given branch, merged from it, never forced).
 4. **Model**: the strongest available (Opus); the builders run as background agents of that session.
 5. Paste the prompt of §2. Secrets are never pasted into a chat; those the site needs live in Lovable.
 
@@ -98,7 +98,7 @@ brief (fill in the package; give each its own scratch folder and two free ports)
 
 ```
 You are the builder of the package <package> in the audit build of Vāṇī Atlas (repository /home/user/kcke_corpus,
-branch claude/kind-dirac-nvp8a3). A builder of this package was at work in another account's session that ended at
+branch claude/compassionate-bohr-3mtvzb). A builder of this package was at work in another account's session that ended at
 about 08:25 UTC on 6 Dec; its work up to the last save is in the tree. Read docs/audit/fix/BUILDER_BRIEF.md and
 docs/BUILD_BRIEF.md, then your record docs/audit/fix/handback/<package>.md (done; in progress; left — continue from
 "in progress"), then run python3 scripts/audit/slice.py <package> --open and look into docs/audit/fix/requests/ for

@@ -25,7 +25,6 @@ function shift(md: string, d: number) { // leap-year safe walk through the 366 m
 }
 const YEARS = Array.from({ length: 31 }, (_, i) => 1947 + i);
 const todayHref = (md: string, real: string) => (md === real ? to.today() : `${to.today()}?md=${md}`);
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const listed = (parts: string[]) => (parts.length < 2 ? parts.join("") : `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`);
 /** the lighter talks colour of a recording without a transcript — the same in the strip of the day page */
 const QUIET = "bg-lectures/40";

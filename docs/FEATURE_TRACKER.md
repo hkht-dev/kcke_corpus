@@ -325,8 +325,8 @@ No real person has signed in yet, and nobody has opened the published address fr
 3. **Google only, or e-mail links as well.** The sign-in page offers Google (Lovable's managed sign-in) and an
    e-mail link. Google has worked once on the real service (the owner's sign-in). The e-mail link has not been tried
    with a real account, and the number of sign-in e-mails per hour is limited. Keep both, or Google only?
-4. **The scheduled sync: secret, branch, switch.** The default branch of `kcke_corpus` is the working branch,
-   `claude/kind-dirac-nvp8a3` (a second branch, `claude/festive-meitner-5ifye5`, is an older line of work). Scheduled
+4. **The scheduled sync: secret, branch, switch.** The default branch of `kcke_corpus` is to be the one branch,
+   `claude/compassionate-bohr-3mtvzb` (the earlier branches were merged into it on 7 Dec; GitHub's default still names `claude/kind-dirac-nvp8a3` until the owner switches it — HANDOFF §8). Scheduled
    workflows run from the default branch, so the sync ran once on its schedule (00:12 on 6 Dec) and failed for want of
    the secret `SOURCE_REPO_TOKEN`, a read-only token for the private source repository (9.2, 12.3). Since the audit
    build (6 Dec) the schedule is off until the repository variable `SYNC_SCHEDULE` is `on` (while the repository is

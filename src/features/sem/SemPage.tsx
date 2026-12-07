@@ -24,7 +24,7 @@ import { usePageKeys, type PageKey } from "@/features/shell/pageKeys";
 import { useLensFilter } from "@/features/shell/TimeLens";
 import { withMark } from "./arrive";
 import { arrange, cardKey, closestSentences, KINDS, unitsOf, type Card, type Excerpt, type Manifest, type SemKind } from "./core";
-import { describe, isMissing, loadLeads, loadManifest, loadSearch, loadUnits, search, textOf, type SearchCore, type SearchResult, type UnitInfo } from "./engine";
+import { describe, isMissing, loadLeads, loadManifest, loadSearch, loadUnits, search, textOf, type SearchCore, type SearchResult } from "./engine";
 import CloseInMeaning from "./CloseInMeaning";
 import { Emph, KIND_META, KindBadge, NeighbourList, NeighbourSkeleton, subLine, useInView, useNeighbours } from "./ui";
 

@@ -7,7 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import { fmtDate, to } from "@/lib/refs";
 import { S4_KIND, S4_ORDER, s4Folder, s4Suffix, s4To, useStage4Summary, type S4Kind } from "@/lib/stage4";
 import { KgNotice } from "@/features/kg/KgNotice";
-import { Empty, ErrorState, Loading, Page, PageHeader, Stat, nf } from "@/components/ui";
+import { Empty, ErrorState, Loading, Page, PageHeader, Stat } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { renderedRoute } from "./SourceBrowser";
 import { Fig, useBuildState, useChangelogStage4, utcDay } from "./figures";

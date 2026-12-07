@@ -23,8 +23,8 @@ next). Builders read `docs/BUILD_BRIEF.md` and `docs/DESIGN_RULES.md`.
 4. **Privacy and secrets**: never commit or send an e-mail address, key, token or password. Secrets live in Lovable
    (Project Settings → Secrets) and are added by the owner, never pasted into a chat.
 5. **Git**: never force-push; never rewrite published history; no pull request unless the owner asks. This
-   repository's working branch is `claude/kind-dirac-nvp8a3` (see HANDOFF.md §2 if your session is given another
-   branch). In `hkht-dev/v-atlas` push only normal commits to `main`; do not add `supabase/migrations/` or `drizzle/`
+   repository has **one** branch, `claude/compassionate-bohr-3mtvzb` — every earlier branch was merged into it on 7 Dec 2026 (see HANDOFF.md
+   §2 if your session is given another branch: merge from this one, push, never force). In `hkht-dev/v-atlas` push only normal commits to `main`; do not add `supabase/migrations/` or `drizzle/`
    there and do not edit files Lovable generates.
 6. Generated data (`public/index`, `public/kg`, `public/pagefind`) is changed only by its generator scripts.
 7. Wording: sacred literature — plain, respectful, exact; diacritics as in the data; never present AI-extracted text
