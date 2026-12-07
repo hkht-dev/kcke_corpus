@@ -778,3 +778,18 @@ The tracker's "Open decisions" section has the details; the short list:
   lock-server + gate-client + the branch fallback; pipeline + sync; search + index-a + index-b; design-ui + design-css +
   shell-header; timeplace-days + home-journeys-network + reader-verse + shared-text + songs + talks-text). Save loop and
   type-check loop running (115 min).
+- **06:30–06:45 (7 Dec)** — **The partly-done pass is finished: all 730 findings are closed** (632 fixed, 0 partly,
+  36 need the owner, 14 upstream, 48 deferred; `python3 scripts/audit/progress.py --print`); every one of the 43
+  packages has handed back (`scripts/audit/builders.py`). The eight builders and two follow-ups (kg-generator's two
+  partly; My Atlas: a note under saved knowledge items that left the layer (A10e-04), the recordings count 3,705 from
+  `figures.json`, "Sync now" also reads highlights; the raw-viewer sentence in `docs/DATA_PIPELINE.md`) each wrote a
+  "Partly-done pass" section in their hand-back. The coordinator: A11-11 (row 17.9 of the tracker names the 27 rows
+  without a flow), the four known source faults point at `docs/UPSTREAM_REPORT.md` § 6.9, tracker row 15.4, §6's
+  coordinator list marked done but for the baselines. New owner items from the pass: A8a-09 (CAPTCHA, or e-mail links
+  only for existing accounts), A8a-04 (edge_check.js signed in, real sign-ins, Firefox/Safari), A14-18 (whether to have
+  a "shared computer" checkbox; the sentence is on the sign-in page), A5a-09/A5a-10 (who approves concept merges and
+  spellings), A3b-31, A10c-08, A8b-24, A11-22, U13 — all in `docs/STATUS_REPORT.md` §6. Release 17's data run
+  (06:30–06:36, under the lock): every generator fresh, `validate_sem --current`, `validate_kg --full` and
+  `build_all.py --check` pass; no machine path in `public/kg/build_report.json`; saved `325d1fc`. GitHub workflows run
+  by hand on the one branch: Live watch passed; App checks' first job passed (sync guard, type check, build, links,
+  fidelity). Release 17 started 06:37.
