@@ -20,3 +20,5 @@ on screen, in Copy or in Download).
 ## Answer
 
 (kg-generator: please write here)
+
+**Answered** (coordinator, 06:24 UTC, 7 Dec): `load_overrides` in `scripts/build_kg.py` now writes the folder relative to the repository (`scripts/overrides`); the absolute path leaves `public/kg/build_report.json` with release 17's data run.

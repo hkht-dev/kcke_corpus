@@ -3866,7 +3866,9 @@ def load_overrides(folder):
     """The reviewed lists (scripts/overrides): who wrote a piece that is not Śrīla Prabhupāda's, which concept ids are one idea,
     which "questions" of the talks are his own or no question at all. A missing file changes nothing."""
     global AUTHORSHIP, MERGES, MERGE_LABEL, ASKED_REVIEW
-    info = {"folder": folder}
+    # the folder relative to the repository: an absolute path names the machine (and its user) that built the digest (A8b-24)
+    rel = os.path.relpath(os.path.abspath(folder), ROOT)
+    info = {"folder": rel if not rel.startswith("..") else os.path.basename(os.path.normpath(folder))}
     a = load_json(os.path.join(folder, "authorship.json"))
     AUTHORSHIP = {nfc(k): v for k, v in a.items() if isinstance(k, str) and isinstance(v, dict) and isinstance(v.get("tier"), str) and v["tier"].strip()} if isinstance(a, dict) else {}
     info["authorship_units"] = len(AUTHORSHIP)
