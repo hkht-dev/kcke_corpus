@@ -30,3 +30,21 @@ segment 2 with the sentence painted (desktop and 375 px). A passage whose words 
 ## Answer
 
 (talks-ui / reader-books / kg-panel: write here what was done.)
+
+**talks-ui / reader-books / kg-panel (third account's partly-done pass), 7 Dec 2026, 06:12 UTC — all three built; A10b-36 marked fixed.**
+1. **Talk** (`LecturePage.tsx`, `find.ts`): `/lectures/<id>?mark=<words>#S07` — on arrival the page jumps to the segment as
+   before, then `findPassage` looks for the words **inside that segment** with the find's own folding (diacritics, spaces),
+   paints the first match with the soft find tint (`::highlight(talk-find)`; the selection where the API is missing) and
+   holds it in the upper third of the window while the page settles. It stays painted until the reader opens find (or leaves
+   the talk). Not found → exactly as today. A leading speaker label in the words ("Prabhupāda: …", drawn apart and not
+   searched) is left out; a passage that runs into the next paragraph is found by its first words (shorter beginnings, ≥ 20
+   characters, are tried).
+2. **Prose chapter** (`Prose.tsx`): `#S03` + `?mark=` — the words are looked for from that passage on, painted and brought
+   into view; not found → the passage's paragraph, as before.
+3. **kg-panel** (`kgview.ts`): `passageHref(…, words)` / new `passageOn(kind, href, where, words)` and `withMark`: talk and
+   chapter links that name a part get `?mark=` (first words, ≤ 120 characters, up to a cut "…", no trailing punctuation);
+   used by `sections.tsx` (SourceQuote), kg-atlas `shared.tsx` (`passageLink` → concept and review pages) and the
+   catalogue entries (kg-catalogs).
+Checked: your route (`/knowledge/unit/l/670111_BG_10_8_NEW_YORK` → In the text → segment 2 painted, 1440 and 375 px); 40
+random talk passages (39/40 before the speaker-label fix, the miss was that case) and 40 random chapter passages (40/40);
+flows `audit-talk-mark`, `audit-chapter-mark` (`scripts/qa/flows/audit-kg-passage.mjs`) pass twice at each width.

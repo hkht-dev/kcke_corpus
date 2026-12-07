@@ -63,3 +63,16 @@ entry changed on {since}". The first real run lists 17 questions (14 the reviewe
   matches nothing says "This entry is no longer in the catalogue" with the source unit.
 - **3 (`at`) and 4 (`gone.json`):** not done; they are features of their own (the passage beside each entry; the notice
   for saved entries that are gone) and belong with A5b-31 / A10e-04.
+
+**kg-catalogs (third account's partly-done pass), 7 Dec 2026, 06:12 UTC — parts 1 and 3 built; A10e-03 marked fixed.**
+- **1 (ids):** `Row.id` = `it.id` (stage 4 id) or the hash where a file has none; `Row.hid` = the hash of source and title.
+  `?pick=` links and new saved entries use the id (URL-encoded: questions carry "#q1"); `picked` matches id or hash, so
+  links and saved items made before still open their entry; `Save` finds an entry saved under the old key and shows it saved
+  (unsave works). A pick that matches nothing once every domain is read: "This entry is no longer in the catalogue" with the
+  text it came from (from the id: talks, letters, verses — 98.9 % of ids give their own source; books not attempted) and
+  Close; if some domains failed, it says the entry may be in one of them.
+- **3 (`at`):** every card (CardFoot) and the instruction rows show "The words of the source it rests on" — closed in the
+  lists, open in the spotlight — as a quotation in the reading face, the place linked (purport paragraph, letter paragraph,
+  talk turn; talks and chapters with `?mark=`), the speaker named and "not Śrīla Prabhupāda's" when `speaker` is set. The
+  entry itself stays in the plain face. `pr`, `tier`, `more` not shown yet.
+- **4 (`gone.json`):** not used yet (the notice does not give the day it left).

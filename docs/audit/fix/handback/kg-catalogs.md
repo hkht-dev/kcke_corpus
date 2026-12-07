@@ -108,3 +108,28 @@ In (answered in each file):
   of a first visit), `js/audit.cjs` (axe-core 4.14.1 rules target-size, heading-order, landmark-unique, duplicate-id,
   aria-allowed-role …; R9 line count; phone toolbar and first entry), `js/look.cjs` (page text, screenshots in `shots/`).
 - `py/asked_cols.py`, `py/cat_index2.py`, `py/cast_fold.py`, `py/cast_ids.py` (data checks).
+
+## Partly-done pass (third account, from 2026-12-07T05:57Z)
+
+Requests of kg-generator `talks-ui--kg-generator--A10b-36.md` and `kg-catalogs--kg-generator--A10e-03.md` (parts 1 and 3),
+done in one pass for talks-ui, reader-books and kg-catalogs; both findings (kg-generator's) marked **fixed**. Answers in the
+request files.
+
+- **A10b-36 — open at the sentence:** `?mark=<words>` with `#S07` (talk) / `#S03` (prose chapter): the words are looked for
+  inside the segment / from the passage on (`findPassage` in `src/features/lectures/find.ts`, the find's folding), painted
+  with the find's soft tint and brought into view; not found → as before. Files: `src/features/lectures/find.ts`,
+  `src/features/lectures/LecturePage.tsx` (talks-ui), `src/features/reader/Prose.tsx` (reader-books, `usePlace` / `goTo`).
+  Foreign, small: `src/features/kg/panel/kgview.ts` (`passageHref` gains `words`; new `passageOn`, `withMark`),
+  `src/features/kg/panel/sections.tsx` (one argument), `src/features/kg/atlas/shared.tsx` (`passageLink` → `passageOn`).
+- **A10e-03 — catalogue ids:** `src/features/kg/catalogs/lib.ts` (`Row.hid`, `isPicked`, `unitOfId`, encoded `itemHref`),
+  `Explorer.tsx` (pick by either key; "This entry is no longer in the catalogue"), `parts.tsx` (`Save` reads the old key;
+  `RestsOn` — the words of the source, `SpotlightOpen`), `InstructionsPage.tsx` (`RestsOn` in the rows).
+- **Tests:** new `scripts/qa/flows/audit-kg-passage.mjs` — `audit-talk-mark`, `audit-chapter-mark`, `audit-catalog-pick`:
+  pass twice at desktop and twice `--mobile` (scratch build, port 4991). Also pass: audit-kg-source-words, audit-prose-place,
+  14.5-catalogue, 14.5-catalogues, 14.4-concept, 14.7-review, audit-talk-questions, audit-talk-bar, audit-talk-shift.
+  Probes: 40 random talk passages 39 → (after the speaker-label fix) the miss is handled; 40 random chapter passages 40/40;
+  screenshots of the cards and the notice at 1280 and 375 px, no overflow, no console errors. `npx tsc --noEmit -p .`: 0.
+- **Not checked:** browsers without the Highlight API (the selection stands in; not run); Safari; a talk with "his words
+  only" on at arrival (off by default on a fresh page). The mark stays painted until find is opened or the page is left (it
+  is not cleared when the reader scrolls on). `gone.json` (A10e-04) not used; `pr`/`tier`/`more` on entries not shown.
+- **Data runs:** none needed (the digest already carries ids and passages).
