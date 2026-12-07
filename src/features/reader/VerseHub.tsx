@@ -177,7 +177,7 @@ export function VerseHub({ id, cited = 0 }: { id: string; cited?: number }) {
 
       {waiting ? <HubSkeleton rows={Math.min(Math.max(cited, 1), 6)} chart={cited > 2} />
         : x.error ? <div className="card p-6 text-sm text-muted">The citation index is not available right now.</div>
-        : total === 0 ? <div className="card p-8 text-center text-muted">No other part of the corpus cites this verse directly.</div>
+        : total === 0 ? <div className="card p-6 text-center text-muted">No other part of the corpus cites this verse directly.</div>
         : (
           <div className="card overflow-hidden">
             {/* R11: a chart needs five years with a citation (the list below carries fewer); it stays while a year filter is set, so it can be cleared (A9d-22) */}

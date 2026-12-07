@@ -6,7 +6,7 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate, useNavigationType, useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowUpRight, BookOpen, ChevronDown, ChevronsDownUp, ChevronsUpDown, Footprints, List, Loader2, RotateCcw, Search } from "lucide-react";
+import { ArrowUpRight, BookOpen, ChevronDown, ChevronsDownUp, ChevronsUpDown, Footprints, GalleryVerticalEnd, List, Loader2, RotateCcw, Search } from "lucide-react";
 import { useBooks, useVerse, useVerseChapter } from "@/lib/data";
 import type { VerseStub } from "@/lib/types";
 import { BOOK_TITLES, divisionKey, divisionLabel, fold, to, unwiki, verseBook } from "@/lib/refs";
@@ -276,6 +276,8 @@ function ChapterView({ divKey, book }: { divKey: string; book: string }) {
           {/* the search page narrowed to this book, the box empty (A4a-36) */}
           <Link to={`/search?book=${encodeURIComponent(book)}`} aria-label={`Search in ${BOOK_TITLES[book] ?? book}`} title="Search in this book" className={cn(iconBtn, "max-sm:size-11")}><Search className="size-4" /></Link>
           <BookmarkButton kind="chapter" id={ch.key} title={`${title} — ${ch.label}`} href={to.chapter(ch.key)} />
+          {/* recitation through the chapter, verse after verse (A1a-25, reader-verse: the verse page takes ?mode=recite) */}
+          {ch.verses[0] && <Link to={`${to.verse(ch.verses[0].id)}?mode=recite`} aria-label="Recite this chapter, verse after verse" title="Recite this chapter" className={cn(iconBtn, "max-sm:size-11")}><GalleryVerticalEnd className="size-4" /></Link>}
         </span>}
       />
 

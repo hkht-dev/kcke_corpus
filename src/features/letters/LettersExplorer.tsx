@@ -44,6 +44,7 @@ export default function LettersExplorer() {
   const dq = useDeferredValue(q);
   const year = sp.get("year"); const place = sp.get("place"); const person = sp.get("to"); const az = sp.get("az");
   const onlyNone = sp.get("kl") === "none";
+  const several = sp.get("several") === "1";      // only letters addressed to several people (index-b's A2b-33: toSlugs)
   const sort = (SORTS.some((s) => s.value === sp.get("sort")) ? sp.get("sort") : "old") as SortKey;
   const lens = useLensFilter();      // the site-wide time lens: heatmap, facet counts and the list all follow it
   const layer = useLettersWithoutLayer();
@@ -100,19 +101,21 @@ export default function LettersExplorer() {
     const searching = fold(dq).trim() !== "";
     const yearC = new Map<string, number>(), placeC = new Map<string, number>(), personC = new Map<string, number>(), azC = new Map<string, number>();
     const list: Row[] = []; const heat: LetterStub[] = [];
-    let noneC = 0, chosenC = 0, jointC = 0;
+    let noneC = 0, chosenC = 0, jointC = 0, severalC = 0;
     for (const r of rows) {
       if (!inLensLoose(r.l.d, lens) || (searching && !match(hayOf(r)))) continue;
       const okY = !year || r.year === year, okP = !place || r.place === place, okA = !az || r.az === az;
       const mine = chosenIds ? chosenIds.has(r.l.id) : !!person && r.slugs.includes(person);
       const okT = !person || mine;
       const bare = layer.none?.has(r.l.id) ?? false;
-      const okK = !onlyNone || bare;
+      const many = r.slugs.length > 1;
+      const okK = (!onlyNone || bare) && (!several || many);
+      if (okY && okP && okT && okA && (!onlyNone || bare) && many) severalC++;
       if (okP && okT && okA && okK) { inc(yearC, r.year); heat.push(r.l); }
       if (okY && okT && okA && okK) inc(placeC, r.place);
       if (okY && okP && okA && okK) { for (const s of r.slugs) inc(personC, s); if (person && mine) chosenC++; }
       if (okY && okP && okT && okK) inc(azC, r.az);
-      if (okY && okP && okT && okA && bare) noneC++;
+      if (okY && okP && okT && okA && bare && (!several || many)) noneC++;
       if (okY && okP && okT && okA && okK) { list.push(r); if (person && r.l.toSlug !== person) jointC++; }
     }
     const cmp: Record<SortKey, (a: Row, b: Row) => number> = {
@@ -149,14 +152,14 @@ export default function LettersExplorer() {
       if (person && !peopleOpts.some((o) => o.value === person)) peopleOpts.push({ value: person, count: chosenC, label: names.person.get(person) ?? person });
     } else peopleOpts = opts(personC, (k) => names.person.get(k) ?? k, person).map((o) => (o.value === person ? { ...o, count: chosenC } : o));
     peopleOpts.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
-    return { list, heat, words, years, places, people: peopleOpts, firstOnly, azC, noneC, jointC };
-  }, [rows, dq, year, place, person, az, sort, names, lens, chosenIds, onlyNone, layer.none, hayOf, allNamed, people.data]);
+    return { list, heat, words, years, places, people: peopleOpts, firstOnly, azC, noneC, jointC, severalC };
+  }, [rows, dq, year, place, person, az, sort, names, lens, chosenIds, onlyNone, several, layer.none, hayOf, allNamed, people.data]);
 
   // the names and the number of recipients come with the people list: the page is drawn once, with both
   if (letters.isLoading || (people.isLoading && !letters.error)) return <Holding label="Opening the letter archive…" />;
   if (letters.error) return <Page wide><PageHeader title="Letters" /><ErrorState error={letters.error} /></Page>;
   const all = letters.data ?? [];
-  const filtered = !!(q || year || place || person || az || onlyNone);
+  const filtered = !!(q || year || place || person || az || onlyNone || several);
   const s4c = s4.data?.collections.letters;
 
   return (
@@ -192,6 +195,14 @@ export default function LettersExplorer() {
             <span aria-hidden className="inline-block size-2.5 shrink-0 rounded-full border border-danger" />
             Without knowledge layer{layer.none ? <span className="tabular-nums"> ({nf(view.noneC)})</span> : null}
           </button>
+          {allNamed && (
+            <button type="button" role="switch" aria-checked={several} disabled={!several && view.severalC === 0} onClick={() => setParams({ several: several ? null : "1" })}
+              title="Show only the letters addressed to several people"
+              className={cn("flex h-10 items-center gap-2 rounded-full border px-3.5 text-sm transition-colors disabled:cursor-default disabled:opacity-60 max-sm:h-11", several ? CHIP_ON : "border-line bg-surface text-muted enabled:hover:text-ink")}>
+              <Users className="size-4 text-letters" aria-hidden />
+              Addressed to several<span className="tabular-nums"> ({nf(view.severalC)})</span>
+            </button>
+          )}
         </div>
         <div className="mt-3">
           <AzStrip label="Recipients A to Z" value={az} counts={view.azC} onChange={(l) => setParams({ az: l })} />
@@ -204,7 +215,7 @@ export default function LettersExplorer() {
           {person && names.person.get(person) && <> · <Link to={to.person(person)} className="text-accent hover:underline">About {names.person.get(person)}</Link></>}
           {person && view.jointC > 0 && <span className="text-faint"> · {nf(view.jointC)} of them {view.jointC === 1 ? "is" : "are"} addressed to several people, with another name first</span>}
         </Tally>
-        {filtered && <button type="button" onClick={() => { setQ(""); setParams({ q: null, year: null, place: null, to: null, az: null, kl: null }); }} className="text-accent hover:underline">Clear all filters</button>}
+        {filtered && <button type="button" onClick={() => { setQ(""); setParams({ q: null, year: null, place: null, to: null, az: null, kl: null, several: null }); }} className="text-accent hover:underline">Clear all filters</button>}
       </div>
       {/* the knowledge layer of the whole collection in one line; its place is kept so the list does not move when the numbers arrive */}
       <div className="mb-3 flex min-h-7 flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted">

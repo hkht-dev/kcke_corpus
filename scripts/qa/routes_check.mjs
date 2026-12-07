@@ -12,6 +12,10 @@
  * the route tables (src/components/Site.tsx, src/features/**\/routes.tsx), read the way scripts/qa/smoke.mjs reads
  * them. The catch-all not-found route and the "one level up" redirects of Site.tsx do not count as pages.
  *
+ * The menus are checked the same way (src/components/shell/nav.ts — the header menu, the phone sheet, the footer and
+ * the command palette are drawn from NAV_GROUPS, the tab bar from TABS): every entry and sub-page link leads to a page
+ * and every menu page lights a tab. That a pattern no address of the page test opens fails is scripts/qa/smoke.mjs's.
+ *
  * Fails (exit 1) when an address matches no page, when a builder was added that this check cannot call (add its
  * samples below), or when a builder object cannot be found. `--list` also prints every address and its pattern, and
  * the patterns no builder reaches (for information: many pages are opened only from inside another, or by an id).

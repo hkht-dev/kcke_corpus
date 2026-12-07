@@ -1,6 +1,21 @@
 /* Section 15 of the feature tracker — extraction coverage (stage 4): the dashboard shows the numbers of the coverage
  * tables; a verse's marker leads to its file page; the raw file opens there. */
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { heading, nf, until } from "./lib.mjs";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
+/** data/stage4.SHA256SUMS.txt: "<sha256>  <folder>/<file>" per line, written by the sync with the mirror (row 15.1) */
+let SUMS = null;
+const sums = () => {
+  if (!SUMS) {
+    SUMS = new Map();
+    try { for (const line of fs.readFileSync(path.join(ROOT, "data/stage4.SHA256SUMS.txt"), "utf8").split("\n")) { const m = /^([0-9a-f]{64}) [ *]?(.+)$/.exec(line.trim()); if (m) SUMS.set(m[2], m[1]); } } catch { /* reported by the flow */ }
+  }
+  return SUMS;
+};
 
 export default [
   {
@@ -106,6 +121,45 @@ export default [
         const back = page.locator(`main a[href^="${path}"]`).first();
         t.expect(await back.count() > 0, `a way back to the ${what} (${path}) on its file page`, "none", "src/features/pipeline/Stage4ItemPage.tsx");
       }
+    },
+  },
+  {
+    // row 15.1 (A11-11): the raw stage 4 mirror as a reader reaches it — the file page's "View raw JSON" of a verse, a
+    // talk, a letter and a book chapter fetches the mirrored file itself: its bytes are the bytes of data/stage4 and
+    // their SHA-256 is the one data/stage4.SHA256SUMS.txt records for that file (what scripts/verify_mirror.py checks
+    // for the whole mirror; here the path from the page to the file)
+    id: "15.1-mirror", rows: ["15.1", "15.6"], title: "“View raw JSON” of a verse, a talk, a letter and a book chapter fetches the mirrored stage 4 file byte for byte, as the checksum list records it",
+    timeout: 180,
+    async run(t) {
+      const { page } = t;
+      const list = sums();
+      t.expect(list.size > 0, "the checksum list of the mirror (data/stage4.SHA256SUMS.txt)", "missing or empty", "data/stage4.SHA256SUMS.txt");
+      const v = t.need("verse"), talk = t.ids.talk, letter = t.ids.letter, prose = (t.ids.citingProse ?? [])[0];
+      const texts = [["v", v.id, "verse"], talk && ["l", talk.id, "talk"], letter && ["t", letter.id, "letter"], prose && ["b", prose.stem, "book chapter"]].filter(Boolean);
+      let checked = 0;
+      for (const [k, id, what] of texts) {
+        t.step(`the raw file of the ${what} ${id}`);
+        await t.go(`/stage4/${k}/${encodeURIComponent(id)}`, { wait: "main h1" });
+        const open = page.getByRole("button", { name: "View raw JSON" }).first();
+        const has = await until(async () => (await open.count()) > 0 || /no knowledge file|not extracted yet|not planned/i.test(await page.locator("main").innerText()), `the file page of the ${what} to load`, { timeout: 15_000 }).catch(() => false);
+        if (!has || !(await open.count())) { t.warn(`${what} ${id}: no stage 4 file to open (not extracted)`); continue; }
+        const got = page.waitForResponse((r) => new URL(r.url()).pathname.startsWith("/corpus/stage4/"), { timeout: 20_000 });
+        await open.scrollIntoViewIfNeeded();
+        await (t.mobile ? open.tap() : open.click());
+        const res = await got;
+        const rel = decodeURIComponent(new URL(res.url()).pathname.slice("/corpus/stage4/".length));
+        t.expect(res.status() === 200, `${rel} served (200)`, String(res.status()), "scripts/qa/serve.mjs · vite.config.ts");
+        const body = await res.body();
+        const disk = path.join(ROOT, "data/stage4", rel);
+        t.expect(fs.existsSync(disk), `${rel} in the mirror (data/stage4)`, "no such file", "data/stage4");
+        t.expect(fs.existsSync(disk) && Buffer.compare(body, fs.readFileSync(disk)) === 0, `the ${what}'s file fetched byte for byte as data/stage4/${rel}`, `${body.length} bytes`, "scripts/qa/serve.mjs");
+        const want = list.get(rel), have = crypto.createHash("sha256").update(body).digest("hex");
+        t.expect(want === have, `its SHA-256 the one data/stage4.SHA256SUMS.txt records for ${rel}`, want ? `${have.slice(0, 12)}… against ${want.slice(0, 12)}…` : "not in the list", "data/stage4.SHA256SUMS.txt");
+        await until(async () => (await page.getByRole("button", { name: "Copy JSON" }).count()) > 0, `the ${what}'s raw file shown`, { timeout: 15_000 });
+        checked++;
+      }
+      t.expect(checked >= 2, "at least two of the four kinds of stage 4 file opened and compared", `${checked}`, "public/index/stage4");
+      t.metric?.("mirrorFiles", checked);
     },
   },
 ];

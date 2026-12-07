@@ -141,6 +141,7 @@ const Card = memo(function Card({ table, row, open, onToggle, width, name, names
       <div className="mt-3 grid grid-cols-1 gap-x-8 gap-y-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <div className="min-w-0">
           <Wording id={hid} q={it?.q ?? r[1]} note={it?.note} open={open} onToggle={toggle} width={width} />
+          {it?.w !== undefined && <p data-wording={it.w} className="mt-1 text-xs text-muted">{it.w === 2 ? "The question in the words of the transcript" : it.w === 1 ? "Close to the words of the transcript, retouched by the extraction" : "A summary of the question by the extraction — not the words that were spoken"}</p>}
           {it && it.concepts.length > 0 && (
             <ul aria-label="Concepts of this exchange" className="mt-3 flex flex-wrap gap-1.5">
               {it.concepts.map((c) => {

@@ -249,6 +249,12 @@ export type ReadMode = "study" | "focus" | "recite";
 export const useReaderMode = create<{ mode: ReadMode; setMode: (m: ReadMode) => void }>()(persist((set) => ({ mode: "study", setMode: (mode) => set({ mode }) }),
   { name: "vani-reader-mode", partialize: (s) => ({ mode: s.mode }) }));
 
+/** Screen readers: skip the verse in its script and read the transliteration only (A9b-34). The same verse is otherwise
+ *  read twice, the first time with a Sanskrit or Bengali voice the device may not have. Off by default: the script is
+ *  only hidden from screen readers (aria-hidden) when the transliteration is on the page to be read instead. */
+export const useSkipScript = create<{ skip: boolean; setSkip: (v: boolean) => void }>()(persist((set) => ({ skip: false, setSkip: (skip) => set({ skip }) }),
+  { name: "vani-sr-skip-script", partialize: (s) => ({ skip: s.skip }) }));
+
 const POS_KEY = "vani-reader-pos";
 export interface SavedPos { id: string; label: string; title: string; t: number }
 export function loadPositions(): Record<string, SavedPos> {

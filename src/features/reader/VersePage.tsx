@@ -12,7 +12,7 @@ import { ErrorState, Page, PageHeader, isNotFound } from "@/components/ui";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { cn } from "@/lib/cn";
 import { AuthorityBadge, BodySkeleton, btn, CopyButton, iconBtn, MenuButton, menuItem, NavArrow, Ornament, PrevNext, Segmented, SizeControl, SourceLink, TextSkeleton } from "./bits";
-import { authorityOf, canonicalId, editionOf, fullLabel, isBengali, isTyping, isVerseStem, longLabel, shortLabel, stemKnown, textLabel, translatorOf, useDocTitle, useReaderMode, useResolvedVerse, useSourceNote, verseQuery, VerseNotFound, type ReadMode } from "./lib";
+import { authorityOf, canonicalId, editionOf, fullLabel, isBengali, isTyping, isVerseStem, longLabel, shortLabel, stemKnown, textLabel, translatorOf, useDocTitle, useReaderMode, useResolvedVerse, useSkipScript, useSourceNote, verseQuery, VerseNotFound, type ReadMode } from "./lib";
 import { PAGE_FILL, scriptOfBook, useReadingFonts } from "./skeleton";
 import { VerseLayers, type Layers } from "./VerseLayers";
 import { CitedFigure, VerseHub } from "./VerseHub";
@@ -93,6 +93,26 @@ function Verse({ id }: { id: string }) {
   }, [verses, i, nextCh.data, ch.data?.next]);
 
   const prevId = prev && "vid" in prev ? prev.vid : undefined, nextId = next && "vid" in next ? next.vid : undefined;
+
+  /* ---- a recitation run through a chapter (A1a-25): the chapter page's "Recite this chapter" opens its first verse with
+     ?mode=recite (the mode is taken, the word dropped from the address); in Recitation the reader may let the verses
+     advance by themselves at a slow pace, which stops at the chapter's last verse, on leaving the mode, and by choice. */
+  const modeAsked = new URLSearchParams(loc.search).get("mode");
+  useEffect(() => {
+    if (modeAsked !== "recite" && modeAsked !== "focus" && modeAsked !== "study") return;
+    setMode(modeAsked);
+    const sp = new URLSearchParams(loc.search); sp.delete("mode");
+    navigate({ pathname: loc.pathname, search: sp.toString() ? `?${sp}` : "", hash: loc.hash }, { replace: true, state: loc.state });
+  }, [modeAsked]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [pace, setPace] = useState(0);                          // seconds a verse stays before the next; 0 = by hand
+  const nextInChapter = nextId && divisionKey(nextId) === key ? next!.href : null;
+  useEffect(() => {
+    if (mode !== "recite" || !pace || !v) return;
+    if (!nextInChapter) { setPace(0); return; }                 // the chapter is recited: the run stops at its last verse
+    const t = window.setTimeout(() => navigate(nextInChapter), pace * 1000);
+    return () => window.clearTimeout(t);
+  }, [mode, pace, v, nextInChapter, navigate]);
+  useEffect(() => { if (mode !== "recite") setPace(0); }, [mode]);
   useEffect(() => {
     const t = window.setTimeout(() => { for (const n of [nextId, prevId]) if (n) void qc.prefetchQuery(verseQuery(n)); }, 250);
     return () => window.clearTimeout(t);
@@ -111,7 +131,7 @@ function Verse({ id }: { id: string }) {
       // the arrows belong to the knowledge panel's tabs or to an open dialog (embed, display settings) — but the reading
       // sheet (focus, recitation) is this page itself: its keys are the page's, after its own controls (defaultPrevented)
       const inSheet = e.target instanceof Element && !!e.target.closest("[data-reading-sheet]");
-      if (e.defaultPrevented || (!inSheet && isWidgetTarget(e.target))) return;
+      if (e.defaultPrevented || (!inSheet && isWidgetTarget(e.target)) || e.target instanceof HTMLSelectElement) return;      // the sheet's pace menu keeps its own keys
       const ui = useUi.getState();
       if (ui.drawerVerse || ui.paletteOpen) return;
       if (e.key === "ArrowLeft" && prev) { e.preventDefault(); navigate(prev.href); }
@@ -286,6 +306,17 @@ function Verse({ id }: { id: string }) {
                 {chapterTitle && <div className="hidden truncate text-xs text-faint sm:block">{chapterTitle}</div>}
               </div>
               <div className="flex items-center justify-end gap-2">
+                {mode === "recite" && (
+                  <label className="inline-flex items-center gap-1.5 text-sm text-muted" title="Let the verses of this chapter follow one another by themselves">
+                    <span className="max-sm:sr-only">Next verse</span>
+                    <select value={pace} onChange={(e) => setPace(Number(e.target.value))} className="h-9 rounded-full border border-line bg-surface px-2.5 text-sm text-ink focus-visible:outline-2 focus-visible:outline-accent max-sm:h-11">
+                      <option value={0}>by hand (→)</option>
+                      <option value={20}>after 20 s</option>
+                      <option value={40}>after 40 s</option>
+                      <option value={60}>after 1 min</option>
+                    </select>
+                  </label>
+                )}
                 <Segmented label="Reading mode" value={mode} onChange={setMode} options={MODES} className="hidden lg:inline-flex" />
                 <SizeControl className="hidden sm:inline-flex" />
                 <button type="button" data-autofocus onClick={() => setMode("study")} aria-label="Leave this mode (Esc)" title="Back to study mode (Esc)" className={cn(iconBtn, "max-sm:size-11")}><X className="size-4" /></button>
@@ -330,6 +361,7 @@ function Toolbar({ id, mode, setMode, scriptName, citation, onShare }: { id: str
   const layers = usePrefs((s) => s.layers);
   const toggleLayer = usePrefs((s) => s.toggleLayer);
   const shown = LAYERS.filter((l) => layers[l.k]).length;
+  const { skip: skipScript, setSkip: setSkipScript } = useSkipScript();
   const row = cn(menuItem, "justify-start border-0 bg-transparent shadow-none hover:border-0");      // a menu row, also when the control brings its own button look
   return (
     <div data-reading-modes className="no-print card mb-8 flex items-center gap-2 p-2 sm:mb-10 sm:gap-3 sm:p-2.5">
@@ -342,6 +374,11 @@ function Toolbar({ id, mode, setMode, scriptName, citation, onShare }: { id: str
             {l.k === "deva" ? scriptName : l.label}
           </button>
         ))}
+        <button type="button" role="switch" aria-checked={skipScript} onClick={() => setSkipScript(!skipScript)} className={cn(menuItem, "border-t border-line")}
+          title="A screen reader then reads the verse once, in transliteration, and not first in the script">
+          <span aria-hidden className={cn("grid size-4 shrink-0 place-items-center rounded border", skipScript ? "border-accent bg-accent-soft text-accent" : "border-line-strong")}>{skipScript && <Check className="size-3" />}</span>
+          Screen readers: skip the {scriptName} script, read the transliteration
+        </button>
         <p className="px-3 pb-1 pt-2 text-xs text-faint">Remembered on this device.</p>
       </MenuButton>
       <MenuButton label="Verse actions: copy, share card, embed" title="Copy with citation, share card, embed" align="end" className="ml-auto" button={<Ellipsis aria-hidden className="size-4" />}>

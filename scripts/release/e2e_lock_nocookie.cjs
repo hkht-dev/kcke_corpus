@@ -1,4 +1,4 @@
-// The locked site in a browser that drops the pass cookie: only the X-Vani-Pass header can open the data. 7 checks.
+// The locked site in a browser that drops the pass cookie: only the X-Vani-Pass header can open the data. 9 checks.
 // Normally run by locktest.sh. The harness behind <base> must have been started with STRIP_COOKIES=1.
 //
 //   node scripts/release/e2e_lock_nocookie.cjs [base=http://127.0.0.1:4854]
@@ -48,6 +48,30 @@ const t = (name, ok, extra = '') => { if (ok) { pass++; console.log('ok   ' + na
   t('no cookie: search returns results', /results/i.test(body) && /surrender/i.test(body) && !/not available|failed/i.test(body), `${searchMs} ms to the first results${searchMs > 4000 ? ' (SLOW)' : ''} — ` + body.slice(0, 160));
   t('no cookie: every index request carries the header and succeeds', pf.length > 0 && pf.every((n) => n.pass && (n.s === 200 || n.s === 304)), JSON.stringify(pf.filter((n) => !n.pass || (n.s !== 200 && n.s !== 304)).slice(0, 4)) + ` of ${pf.length}`);
   t('no cookie: Pagefind did not start a worker', !workers.some((u) => /pagefind-worker/.test(u)), workers.join(', '));
+  // The two Download buttons (A15-13) save what the page itself fetched — through the header — so they work without the
+  // cookie: a plain <a href download> would be cancelled without a word here (the harness drops the cookie).
+  const crypto = require('crypto');
+  const saved = async (click) => {
+    const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 30000 }), click()]);
+    const file = await dl.path().catch(() => null); const failure = await dl.failure().catch(() => 'no answer');
+    const buf = file ? require('fs').readFileSync(file) : Buffer.alloc(0);
+    return { name: dl.suggestedFilename(), bytes: buf.length, sha: crypto.createHash('sha256').update(buf).digest('hex'), json: (() => { try { JSON.parse(buf.toString('utf8')); return true; } catch { return false; } })(), failure };
+  };
+  { await page.goto(BASE + '/source/verses/BG/BG_2_13.json', { waitUntil: 'domcontentloaded' });
+    const btn = page.getByRole('link', { name: /^download original$/i }).first();
+    const ready = await btn.waitFor({ state: 'visible', timeout: 45000 }).then(() => true, () => false);
+    const got = ready ? await saved(() => btn.click()).catch((e) => ({ error: String(e).slice(0, 120) })) : { error: 'no "Download original" button' };
+    const shown = (await page.evaluate(() => document.body.innerText).catch(() => '')).match(/\b[0-9a-f]{64}\b/g) ?? [];
+    t('no cookie: "Download original" of a source file saves the file whose SHA-256 the page shows', !got.error && !got.failure && got.json && got.name === 'BG_2_13.json' && shown.includes(got.sha),
+      got.error ?? `${got.name} · ${got.bytes} bytes · sha256 ${String(got.sha).slice(0, 12)}… shown ${shown.includes(got.sha)}${got.failure ? ' · ' + got.failure : ''}`); }
+  { await page.goto(BASE + '/stage4/v/BG_2_13', { waitUntil: 'domcontentloaded' });
+    const view = page.getByRole('button', { name: /^view raw json$/i }).first();
+    const opened = await view.click({ timeout: 45000 }).then(() => true, () => false);
+    const btn = page.getByRole('button', { name: /^download$/i }).first();
+    const ready = opened && await btn.waitFor({ state: 'visible', timeout: 30000 }).then(() => true, () => false);
+    const got = ready ? await saved(() => btn.click()).catch((e) => ({ error: String(e).slice(0, 120) })) : { error: opened ? 'no "Download" button after opening the raw JSON' : 'no "View raw JSON" button' };
+    t('no cookie: "Download" of a stage 4 file saves the file', !got.error && !got.failure && got.json && /\.json$/.test(got.name) && got.bytes > 100,
+      got.error ?? `${got.name} · ${got.bytes} bytes${got.failure ? ' · ' + got.failure : ''}`); }
   t('no cookie: no page errors', errs.length === 0, errs.join(' | '));
   // the one refusal this suite causes on purpose — the probe above asks for /index/manifest.json without the header —
   // is allowed by its address; any other error line fails the check

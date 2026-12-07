@@ -436,6 +436,7 @@
 
   /* <div class="divider-ornament"/> → hairline · lotus · hairline; with children the content sits between the hairlines */
   .divider-ornament { display: flex; align-items: center; gap: 1rem; color: var(--faint); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+  @media (max-width: 639.98px) { .divider-ornament { font-size: 0.75rem; } }
   .divider-ornament::before, .divider-ornament::after { content: ""; flex: 1; height: 1px; }
   .divider-ornament::before { background: linear-gradient(to right, transparent, var(--line-strong)); }
   .divider-ornament::after { background: linear-gradient(to left, transparent, var(--line-strong)); }
@@ -501,6 +502,14 @@
   *, *::before, *::after { animation-duration: 0s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
   .aurora::before, .skeleton { animation: none !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* R12 on phones: text is at least 12 px (audit A9d-16). The hand-set small sizes in page content (count badges, date
+   stamps, chart captions, year labels) step up to 12 px below 640 px; desktop keeps them. Only inside #content: the
+   share and quote cards are pictures with their own type scale and are drawn in a portal outside it, and the shell is
+   12 px by itself. Unlayered, so it wins over the utility it corrects. Text inside an <svg> follows its own attribute. */
+@media (max-width: 639.98px) {
+  #content :is(.text-\[11px\], .text-\[10px\], .text-\[10\.5px\], .text-\[9px\], .text-\[0\.6875rem\], .text-\[0\.625rem\], .text-\[0\.65rem\]) { font-size: 0.75rem; }
 }
 
 /* ─────────────────────────────── Preferences ─────────────────────────────── */

@@ -6,7 +6,8 @@
  * so the page itself counts, filters, sorts by date, applies the time lens and shows one row per talk: exactly, at
  * once, and the same whatever was searched before. With nothing typed, a tab or a filter lists the texts it holds.
  *
- * The address holds the whole state: q, kind, book, author, collection, category, year, place (several values: a,b),
+ * The address holds the whole state: q, kind, book, author, collection, category, year, place, to (a person: the letters
+ * addressed to them; several values: a,b),
  * sort (oldest | newest), mode (both | meaning). Each deliberate step — a tab, a filter, the sort, the switch, Enter, a
  * pause in typing — is an entry of the history, so Back returns to it; Back to the page also brings back as many results
  * as were loaded, and the talks that were opened (the shell then puts the reader at the place they left).
@@ -15,12 +16,13 @@ import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, use
 import { Link, useLocation, useNavigate, useNavigationType, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import {
-  ArrowRight, BookMarked, CalendarDays, CalendarRange, CornerDownLeft, History, Languages, Lightbulb, Loader2, MapPin, Music, RotateCcw, Search, SlidersHorizontal, Sparkles, User, X,
+  ArrowRight, BookMarked, CalendarDays, CalendarRange, CornerDownLeft, History, Languages, Lightbulb, Loader2, MapPin, Music, RotateCcw, Route, Search, SlidersHorizontal, Sparkles, User, X,
 } from "lucide-react";
+import { useJourneys } from "@/features/journeys/useJourneys";
 import { Page, PageHeader, Segmented, Sheet, Skeleton, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { catLabel, to, unwiki } from "@/lib/refs";
-import { dictLetter, useDictShard, useVerse } from "@/lib/data";
+import { dictLetter, useDictShard, usePerson, useVerse } from "@/lib/data";
 import { useTimeLens } from "@/lib/store";
 import { useNamedMatches, type NameGroup } from "@/components/CommandPalette";
 import { KgNotice } from "@/features/kg/KgNotice";
@@ -331,6 +333,9 @@ export default function SearchPage() {
   const refs = useRefsFile();
   /** prose-book codes and songbook ids → titles, for the filter labels */
   const bookTitles = useMemo(() => ({ ...refs.data?.proseBooks, ...refs.data?.songBooks }), [refs.data]);
+  /** "letters to this person" (?to=<slug>, review finding A4a-36): the name of the person's page, for the chip */
+  const toPerson = usePerson(sel.to[0]);
+  const toNames = useMemo<Record<string, string>>(() => (toPerson.data ? { [toPerson.data.slug]: toPerson.data.name } : {}), [toPerson.data]);
 
   /* ---------------- the box and the address */
   const [text, setText] = useState(urlQ);
@@ -432,7 +437,7 @@ export default function SearchPage() {
   const { table, failed: tableFailed } = useTable(attempt);
   const words = useWords(urlQ, table, attempt);
   const anyFilter = FACETS.some((f) => sel[f].length > 0);
-  const narrowed = PANEL.some((f) => sel[f].length > 0);
+  const narrowed = PANEL.some((f) => sel[f].length > 0) || sel.to.length > 0;
   const listing = useMemo(() => {
     if (!table) return null;
     if (urlQ) return words.found ? makeListing(table, words.found.units, sel, sort, period, true, `${words.found.q}\u0000${words.found.searched}`) : null;
@@ -466,7 +471,7 @@ export default function SearchPage() {
   /* ---------------- passages close in meaning: narrowed by the tabs, the years and the time lens */
   const meaningView = useMemo(() => {
     if (!meaning.data) return null;
-    const blocked = PANEL.some((f) => f !== "year" && sel[f].length > 0);
+    const blocked = PANEL.some((f) => f !== "year" && sel[f].length > 0) || sel.to.length > 0;
     const yearOf = (c: MeaningCard) => (c.info.date && /^\d{4}/.test(c.info.date) ? c.info.date.slice(0, 4) : c.kind === "Talk" || c.kind === "Letter" ? UNDATED : null);
     const pass = blocked ? [] : meaning.data.cards.filter((c) => {
       if (sel.year.length) { const y = yearOf(c); if (!y || !sel.year.includes(y)) return false; }
@@ -679,7 +684,7 @@ export default function SearchPage() {
           <div className="mt-1.5 flex flex-wrap items-center gap-1.5" data-chips>
             {FACETS.flatMap((f) => sel[f].map((v) => (
               <button key={f + v} type="button" onClick={() => toggle(f, v)} className="flex min-h-8 items-center gap-1 rounded-full border border-accent/40 bg-accent-soft px-2.5 text-xs text-accent hover:border-accent max-sm:min-h-11">
-                <span className="sr-only">{FACET_TITLE[f]}: </span>{facetLabel(f, v, bookTitles)}<X aria-hidden className="size-3" /><span className="sr-only">(remove)</span>
+                <span className="sr-only">{FACET_TITLE[f]}: </span>{facetLabel(f, v, bookTitles, toNames)}<X aria-hidden className="size-3" /><span className="sr-only">(remove)</span>
               </button>
             )))}
             <button type="button" onClick={clearFilters} className="inline-flex min-h-8 items-center px-1 text-xs text-muted underline-offset-2 hover:text-ink hover:underline max-sm:min-h-11">Clear all</button>
@@ -712,12 +717,14 @@ export default function SearchPage() {
             </p>
           )}
           {urlQ && !searching && !unavailable && mode !== "meaning" && <SearchedAs plan={plan} found={words.found} />}
-          {mode !== "words" && urlQ && meaningView?.blocked && <p className="mb-3 text-sm text-muted" data-meaning-blocked>Passages close in meaning are not narrowed by book, collection, occasion, author or place: they are left out while one of these filters is set.</p>}
+          {mode !== "words" && urlQ && meaningView?.blocked && <p className="mb-3 text-sm text-muted" data-meaning-blocked>Passages close in meaning are not narrowed by book, collection, occasion, author, place or recipient: they are left out while one of these filters is set.</p>}
+          {sel.to.length > 0 && table && !table.hasRecipients && <p className="mb-3 text-sm text-muted" role="status" data-to-unavailable>This copy of the search index does not yet name the recipients of the letters, so it cannot be narrowed to the letters to one person.{toPerson.data && <> Their letters are listed on <Link to={to.person(toPerson.data.slug)} className="text-accent underline-offset-4 hover:underline">{toPerson.data.name}’s page</Link>.</>}</p>}
           {mode !== "words" && urlQ && meaning.isError && !unavailable && <p className="mb-3 text-sm text-muted" role="status">Passages close in meaning could not be loaded{mode === "both" ? "; the list has the results with the words only" : ""}. <button type="button" className="text-accent underline-offset-4 hover:underline" onClick={() => void meaning.refetch()}>Try again</button></p>}
 
           {target && <GoTo target={target} />}
           {namesWanted && names.length > 0 && <Names groups={names} q={urlQ} />}
           {namesWanted && typedAsSanskrit(urlQ) && <DictWord q={urlQ} />}
+          {namesWanted && asksJourneys(urlQ) && <JourneyMatches q={urlQ} />}
 
           {unavailable && <Unavailable onRetry={retry} />}
           {!listed && !unavailable && <Welcome onPick={pick} table={table} />}
@@ -938,7 +945,7 @@ function ResultCard({ doc, why, passages, scope, open, onToggle, onOpen }: {
       <Link to={hitHref(doc)} data-hit onClick={onOpen} className="group block rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-surface">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <KindBadge kind={kind} />
-          <h2 className="min-w-0 flex-1 basis-40 font-display text-lg font-semibold leading-snug text-ink group-hover:text-accent">{m.title || hitHref(doc)}</h2>
+          <h2 className="h-card min-w-0 flex-1 basis-40 leading-snug group-hover:text-accent">{m.title || hitHref(doc)}</h2>
           <ArrowRight aria-hidden className="size-4 shrink-0 text-faint opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
         </div>
         {(date || m.place || bits.length > 0) && (
@@ -1017,7 +1024,7 @@ function MeaningCardView({ card, data, why, onOpen }: { card: MeaningCard; data:
       <Link to={withMark(card.info.href, ex?.best)} data-hit onClick={onOpen} className="group block rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-surface">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <KindBadge kind={card.kind} />
-          <h2 className="min-w-0 flex-1 basis-40 font-display text-lg font-semibold leading-snug text-ink group-hover:text-accent">{card.info.title}</h2>
+          <h2 className="h-card min-w-0 flex-1 basis-40 leading-snug group-hover:text-accent">{card.info.title}</h2>
         </div>
         {sub && <p className="mt-1 text-xs text-muted">{sub}</p>}
         {raw.isError ? <p className="mt-3 text-sm text-faint">This passage could not be loaded.</p>
@@ -1076,6 +1083,45 @@ function Names({ groups, q }: { groups: NameGroup[]; q: string }) {
           <Link to={`/dictionary?q=${encodeURIComponent(word)}`} className="inline-flex min-h-11 items-center text-accent underline-offset-4 hover:underline sm:min-h-0" data-dictionary-link>Look up “{word}” in the dictionary</Link>
         </p>
       )}
+    </section>
+  );
+}
+
+/** The words ask for the guided journeys ("journey london", "journeys 1976"), as in the ⌘K palette. */
+const asksJourneys = (q: string) => /(^|\s)journ/i.test(q);
+/**
+ * The guided journeys whose title or family holds the other words, above the text hits (review idea A10b-39). The
+ * journeys are worked out from twelve indexes (about 590 kB compressed), so — as in the ⌘K palette — they are loaded
+ * only when the words ask for them, never for an ordinary search.
+ */
+function JourneyMatches({ q }: { q: string }) {
+  const { list, pending } = useJourneys();
+  // a year ("1976") is matched as typed; a word in its loose form (diacritics and everyday spellings forgiven)
+  const words = q.split(/\s+/).filter((w) => w && !/^journ/i.test(w)).map((w) => (/\d/.test(w) ? w : looseKey(w))).filter(Boolean);
+  const found = useMemo(() => {
+    if (pending) return [];
+    return list.filter((j) => { const hay = `${looseKey(`${j.title} ${j.family}`)} ${j.title}`; return words.every((w) => hay.includes(w)); }).slice(0, 6);
+  }, [list, pending, words.join(" ")]);      // eslint-disable-line react-hooks/exhaustive-deps
+  if (pending) return <p className="mb-4 text-sm text-muted" role="status" data-journeys-pending>Looking for guided journeys…</p>;
+  return (
+    <section aria-label="Guided journeys" className="mb-4 rounded-2xl border border-line bg-surface/60 p-3 sm:p-4" data-journeys>
+      <h2 className="label mb-2">Guided journeys</h2>
+      {found.length > 0 ? (
+        <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+          {found.map((j) => (
+            <li key={j.slug}>
+              <Link to={to.journey(j.slug)} className="group flex min-h-11 items-center gap-2.5 rounded-xl px-2 py-1.5 outline-none hover:bg-raised focus-visible:ring-2 focus-visible:ring-accent" data-journey={j.slug}>
+                <Route aria-hidden className="size-4 shrink-0 text-faint group-hover:text-accent" />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-sm font-medium text-ink group-hover:text-accent">{j.title}</span>
+                  <span className="block truncate text-xs text-faint">Journey · {j.family}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : <p className="px-2 text-sm text-muted">No journey has these words in its name.</p>}
+      <p className="mt-2 px-2 text-xs text-muted"><Link to={to.journeys()} className="inline-flex min-h-11 items-center text-accent underline-offset-4 hover:underline sm:min-h-0">All guided journeys</Link></p>
     </section>
   );
 }

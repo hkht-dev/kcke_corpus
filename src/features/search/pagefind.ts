@@ -362,16 +362,18 @@ export const COLLECTION_LABEL: Record<string, string> = {
   BG: "Bhagavad-gītā classes", SB: "Śrīmad-Bhāgavatam classes", CC: "Caitanya-caritāmṛta classes", CONV: "Conversations & other talks",
 };
 
-export const FACET_TITLE: Record<Facet, string> = { kind: "Type", book: "Book or songbook", author: "Song author", collection: "Talk collection", category: "Occasion", year: "Year", place: "Place" };
+export const FACET_TITLE: Record<Facet, string> = { kind: "Type", book: "Book or songbook", author: "Song author", collection: "Talk collection", category: "Occasion", year: "Year", place: "Place", to: "Recipient" };
 
-/** `books` maps prose-book codes and songbook ids to their titles (both come from vani-refs.json); places come from the table. */
-export function facetLabel(facet: Facet, value: string, books?: Record<string, string>): string {
+/** `books` maps prose-book codes and songbook ids to their titles (both come from vani-refs.json); places come from the
+ *  table; `people` maps a person's slug to the name of their page (the filter "to"). */
+export function facetLabel(facet: Facet, value: string, books?: Record<string, string>, people?: Record<string, string>): string {
   switch (facet) {
     case "kind": return KIND_META[value as Kind]?.plural ?? value;
     case "book": return BOOK_TITLES[value] ?? books?.[value] ?? value.replace(/^SONGBK_/, "").replace(/_/g, " ");
     case "collection": return COLLECTION_LABEL[value] ?? value;
     case "category": return catLabel(value);
     case "place": return tableInMemory()?.placeNames[value] ?? value;
+    case "to": return `Letters to ${people?.[value] ?? value}`;
     default: return value;
   }
 }

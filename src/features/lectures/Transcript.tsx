@@ -90,7 +90,7 @@ export function TalkInline({ text }: { text: string }) {
           if (cites.length === 1) return <VerseRef key={i} id={resolve(citeToId(cites[0]))} className={cn("mx-0.5 whitespace-nowrap", CITE_CHIP, "no-underline hover:underline")}>[{plain}]</VerseRef>;
           if (cites.length > 1) return <span key={i} className={cn("mx-0.5", CITE_CHIP)}>[<CiteLinks plain={plain} cites={cites} resolve={resolve} />]</span>;
           if (TIME.test(plain)) return <span key={i} className="mx-1 rounded bg-raised px-1.5 py-px font-sans text-[0.68em] not-italic tabular-nums text-faint" title="Position in the recording">[{plain}]</span>;
-          return <span key={i} className="font-sans text-[0.78em] italic text-faint">[<Md text={inner} />]</span>;
+          return <span key={i} className="font-sans text-[max(0.78em,0.75rem)] italic text-faint">[<Md text={inner} />]</span>;
         }
         if (!part) return null;
         let s = part;
@@ -104,7 +104,7 @@ export function TalkInline({ text }: { text: string }) {
   );
 }
 
-const CITE_CHIP = "rounded-md bg-accent-soft px-1.5 py-px font-sans text-[0.72em] font-medium not-italic text-accent";
+const CITE_CHIP = "rounded-md bg-accent-soft px-1.5 py-px font-sans text-[max(0.72em,0.75rem)] font-medium not-italic text-accent";
 /** A bracket that holds more than one reference ("[SB 4.8.41, Cc. Ādi 1.90]"): each opens its own verse. */
 function CiteLinks({ plain, cites, resolve }: { plain: string; cites: RegExpMatchArray[]; resolve: RefResolver }) {
   const out: ReactNode[] = []; let last = 0;

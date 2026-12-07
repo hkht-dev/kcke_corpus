@@ -6,8 +6,9 @@
  *
  * Two parts, on the tier-1 pages of scripts/qa/design_routes.cjs, each judged once drawn:
  *   axe      axe-core (WCAG 2.0/2.1/2.2 A and AA) in every theme given: violations per rule and page.
- *            axe-core is not a dependency of the site: the script takes node_modules/axe-core/axe.min.js, or the file
- *            named by AXE_PATH; without either, this part is skipped and the run says so.
+ *            axe-core is a dev dependency only (package.json devDependencies, never shipped with the site; the Lovable
+ *            overlay does not take it): the script takes node_modules/axe-core/axe.min.js, or the file named by AXE_PATH;
+ *            without either, this part is skipped and the run says so.
  *   keys     a Tab walk in the first theme (25 stops per page): a stop without a visible focus indicator (no outline,
  *            no ring) and a stop entirely covered (the header, the tab bar) are counted; on the home page the command
  *            palette is opened (Control+K) and focus must stay inside it for 15 Tabs and leave with Escape.

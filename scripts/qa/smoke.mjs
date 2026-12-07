@@ -54,6 +54,9 @@ const HELP = `Page test of Vāṇī Atlas: every route in a real browser.
                      script is in; a release can pass its export, so that the patterns of the commit it tests are covered
   --data DIR         the checkout whose public/ holds the generated indexes the samples come from — default the tree
                      this script is in (give it when the script runs from an export without the data folders)
+  --browser NAME     chromium (default), firefox or webkit — the engine must be installed for Playwright
+                     (npx playwright install firefox webkit; A11-24: what Safari and Firefox readers get)
+  --motion           animations on (no "reduce motion" preference), the path most readers get; default off
   --list             print the addresses (first column) and the route patterns they cover, open nothing`;
 
 const argv = process.argv.slice(2);
@@ -76,6 +79,9 @@ if (!fs.existsSync(path.join(SRC, "src/components/Site.tsx"))) bail(`--src ${SRC
 const VIEW_SIZES = { desktop: { name: "desktop", width: 1360, height: 900 }, mobile: { name: "mobile", width: 375, height: 760 } };
 const VIEWS = String(typeof args.views === "string" ? args.views : args.mobile ? "desktop,mobile" : "desktop").split(",").map((v) => v.trim()).filter(Boolean)
   .map((v) => VIEW_SIZES[v] || bail(`--views: unknown view "${v}" (desktop, mobile)`));
+const BROWSER = String(typeof args.browser === "string" ? args.browser : "chromium").toLowerCase();
+if (!["chromium", "firefox", "webkit"].includes(BROWSER)) bail("--browser takes chromium, firefox or webkit");
+const MOTION = !!args.motion;
 if (args.locked && !LOCKED) bail("--locked needs the address of the mock login backend, e.g. --locked http://127.0.0.1:4852");
 
 /* ---------------------------------------------------------------- samples from the generated indexes */
@@ -236,13 +242,14 @@ if (args.list) {
 if (!LIST.length) bail(`--only ${args.only} matches no address (see --list)`);
 
 /* ---------------------------------------------------------------- the browser */
-const { chromium } = require("playwright");
+const engines = require("playwright");
 fs.mkdirSync(OUT, { recursive: true });
 const jobs = [];
 for (const theme of THEMES) for (const view of VIEWS) for (const r of LIST) jobs.push({ ...r, theme, view });
 const t00 = Date.now();
-console.log(`smoke: ${LIST.length} addresses${FULL ? ` over ${PATTERNS.length - UNCOVERED.length} of ${PATTERNS.length} route patterns` : ""} × ${THEMES.join(",")} × ${VIEWS.map((v) => v.name).join(",")} = ${jobs.length} loads, ${CONC} at a time, against ${BASE}${LOCKED ? ` through the lock (mock login ${LOCKED})` : ""}`);
-const browser = await chromium.launch();
+console.log(`smoke: ${LIST.length} addresses${FULL ? ` over ${PATTERNS.length - UNCOVERED.length} of ${PATTERNS.length} route patterns` : ""} × ${THEMES.join(",")} × ${VIEWS.map((v) => v.name).join(",")} = ${jobs.length} loads, ${CONC} at a time, against ${BASE}${LOCKED ? ` through the lock (mock login ${LOCKED})` : ""}${BROWSER !== "chromium" ? ` in ${BROWSER}` : ""}${MOTION ? ", animations on" : ""}`);
+let browser;
+try { browser = await engines[BROWSER].launch(); } catch (e) { bail(`${BROWSER} does not start (${String(e?.message ?? e).split("\n")[0].slice(0, 200)}) — is it installed for Playwright?`); }
 
 // The made-up approved reader of the release harness (scripts/release/mock_login_backend.mjs: token aaa.approved.zzz);
 // the login library keeps the session under "sb-<first label of the backend's host>-auth-token".
@@ -277,7 +284,7 @@ const IGNORE_FAILED = [/favicon/, /\/pagefind\/.*\.pf_meta/];
 const NOT_FOUND_LOG = /Failed to load resource: the server responded with a status of 404/;
 async function run(job, readyMs) {
   const { theme, view, route, name, expect, bare } = job;
-  const ctx = await browser.newContext({ viewport: { width: view.width, height: view.height }, deviceScaleFactor: 1, reducedMotion: "reduce" });
+  const ctx = await browser.newContext({ viewport: { width: view.width, height: view.height }, deviceScaleFactor: 1, reducedMotion: MOTION ? "no-preference" : "reduce" });
   await ctx.addInitScript((t) => {
     try {
       const k = "vani-prefs"; const cur = JSON.parse(localStorage.getItem(k) || "{}");
@@ -384,7 +391,7 @@ for (const p of listProblems) { console.log(`FAIL list  ${p}`); results.push({ r
 
 results.sort((a, b) => a.route.localeCompare(b.route) || String(a.theme).localeCompare(String(b.theme)) || String(a.view).localeCompare(String(b.view)));
 const bad = results.filter((r) => !r.ok);
-fs.writeFileSync(path.join(OUT, "report.json"), JSON.stringify({ base: BASE, at: new Date().toISOString(), locked: !!LOCKED, addresses: ALL.length, patterns: PATTERNS.length,
+fs.writeFileSync(path.join(OUT, "report.json"), JSON.stringify({ base: BASE, at: new Date().toISOString(), locked: !!LOCKED, browser: BROWSER, motion: MOTION, addresses: ALL.length, patterns: PATTERNS.length,
   uncovered: UNCOVERED.map((p) => p.pattern), missingSamples: MISSING, seconds: Math.round((Date.now() - t00) / 1000), total: results.length, failed: bad.length, results }, null, 1));
 console.log(`\n${results.length - bad.length}/${results.length} passed → ${path.join(OUT, "report.json")}`);
 process.exit(bad.length ? 1 : 0);

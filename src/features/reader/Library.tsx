@@ -74,7 +74,7 @@ export default function Library() {
             return (
               <motion.div key={b.book} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.06 }} whileHover={{ y: -3 }}
                 className={cn("md:col-span-3", i === 0 && "md:col-span-6", i < 3 && "lg:col-span-2")}>
-                <Link to={to.book(b.book)} className="card group relative flex h-full min-h-64 flex-col overflow-hidden p-6 transition-colors hover:border-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:p-7">
+                <Link to={to.book(b.book)} className="card group relative flex h-full min-h-64 flex-col overflow-hidden p-6 transition-colors hover:border-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
                   <div aria-hidden className="pointer-events-none absolute inset-0 opacity-70" style={{ background: "radial-gradient(90% 70% at 100% 0%, color-mix(in oklab, var(--c-verses) 14%, transparent), transparent 70%)" }} />
                   <div className="relative flex items-start justify-between gap-3">
                     <div aria-hidden lang={b.book === "CC" ? "bn" : "sa"} className={cn(b.book === "CC" ? "beng" : "deva", "min-w-0 select-none truncate text-3xl leading-[1.5] text-accent/35 transition-colors group-hover:text-accent/60 sm:text-4xl")}>{art?.script}</div>
@@ -114,7 +114,7 @@ export default function Library() {
       {m.isError && <p className="mt-4 text-sm text-faint">Counts are unavailable until the index has been generated.</p>}
 
       <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.35 }} className="mt-4">
-        <Link to={to.proseBooks()} className="card group flex flex-col gap-4 p-6 transition-colors hover:border-books/60 sm:flex-row sm:items-center sm:p-7">
+        <Link to={to.proseBooks()} className="card group flex flex-col gap-4 p-6 transition-colors hover:border-books/60 sm:flex-row sm:items-center">
           <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-books/15 text-books"><BookText className="size-6" /></span>
           <span className="min-w-0 flex-1">
             <span className="block font-display text-xl font-semibold text-ink sm:text-2xl">The prose books</span>

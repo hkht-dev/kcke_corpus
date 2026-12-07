@@ -602,12 +602,26 @@ async function writeTable(bundle, generatedAt) {
     for (const r of rows) { const i = col.at(r.book); const last = out[out.length - 1]; if (last && last[0] === i) last[1]++; else out.push([i, 1]); }
     return out;
   };
+  // Every recipient of each letter (finding A4a-36, "search the letters to this person"): the people slugs of the
+  // letters index (public/index/letters.json → toSlugs, or toSlug alone; build_all.py runs the index first). Written
+  // only when that index names exactly the letters of this table; otherwise the table has no `to` and the page says
+  // that the filter cannot be used. letter.to[i] = numbers into letter.people (the first is the first-named recipient).
+  let letterTo = null;
+  try {
+    const stubs = JSON.parse(readFileSync(path.join(process.env.INDEX_DIR ?? path.join(ROOT, "public/index"), "letters.json"), "utf8"));
+    const slugsOf = new Map(stubs.map((l) => [l.id, (l.toSlugs?.length ? l.toSlugs : [l.toSlug]).filter(Boolean)]));
+    const ids = table.letters.map((r) => r.url.slice("/letters/".length));
+    if (slugsOf.size === ids.length && ids.every((id) => slugsOf.has(id))) {
+      const people = column();
+      letterTo = { to: ids.map((id) => slugsOf.get(id).map((s) => people.at(s))), people: people.list };
+    } else log("  (public/index/letters.json does not name the letters of this table: no recipients in the table)");
+  } catch { log("  (no public/index/letters.json: no recipients in the table)"); }
   const doc = {
     v: 1, stamp, generatedAt, prefix,
     ids: all.map((id) => id.slice(prefix.length)).join(" "),
     n: { verse: table.verses.length, letter: table.letters.length, book: table.chapters.length, talk: table.talks.reduce((s, r) => s + r.urls.length, 0), song: table.songs.length },
     verse: { runs: runs(table.verses, verseBooks), books: verseBooks.list },
-    letter: { date: table.letters.map((r) => r.date), place: table.letters.map((r) => places.at(r.place)) },
+    letter: { date: table.letters.map((r) => r.date), place: table.letters.map((r) => places.at(r.place)), ...(letterTo ?? {}) },
     book: { runs: runs(table.chapters, proseCodes), books: proseCodes.list },
     talk: {
       segs: table.talks.map((r) => r.urls.length), date: table.talks.map((r) => r.date), place: table.talks.map((r) => places.at(r.place)),

@@ -416,7 +416,7 @@ function Results({ res, core, shown, more, listRef, onListKey, stale }: {
 
   if (!parsed.known.length) {
     return (
-      <div className="card p-6 text-center sm:p-8" data-sem-empty="unknown">
+      <div className="card p-6 text-center" data-sem-empty="unknown">
         <p className="font-display text-xl text-ink">None of these words occur in the texts</p>
         {unknown}
         <p className="mx-auto mt-2 max-w-md text-sm text-muted">Try other words, or another spelling (diacritics are optional: krsna finds Kṛṣṇa).</p>
@@ -425,7 +425,7 @@ function Results({ res, core, shown, more, listRef, onListKey, stale }: {
   }
   if (!parsed.stems.some((s) => res.weight(s) > 0)) {
     return (
-      <div className="card p-6 text-center sm:p-8" data-sem-empty="common">
+      <div className="card p-6 text-center" data-sem-empty="common">
         <p className="font-display text-xl text-ink">These words are too common to tell passages apart</p>
         {unknown}
         <p className="mx-auto mt-2 max-w-md text-sm text-muted">Say a little more: a whole thought works best.</p>
@@ -434,7 +434,7 @@ function Results({ res, core, shown, more, listRef, onListKey, stale }: {
   }
   if (!hits.length) {
     return (
-      <div className="card p-6 text-center sm:p-8" data-sem-empty="none">
+      <div className="card p-6 text-center" data-sem-empty="none">
         <p className="font-display text-xl text-ink">No passage found in the chosen collections</p>
         <p className="mx-auto mt-2 max-w-md text-sm text-muted">Choose “All”, or try other words.</p>
       </div>

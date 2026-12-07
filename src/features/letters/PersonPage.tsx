@@ -169,7 +169,11 @@ export default function PersonPage() {
         eyebrow={p.kind ? KIND_LABEL[p.kind] : nLetters > 0 && nFiles > 0 ? "Correspondent & voice in the talks" : nLetters > 0 ? "Correspondent" : "Voice in the talks"}
         title={p.name}
         lede={p.aliases?.length ? <span className="text-base">Also appears as {p.aliases.map((a, i) => <span key={a}>{i > 0 && ", "}<span className="text-ink">{a}</span></span>)}</span> : undefined}
-        actions={<BookmarkButton kind="person" id={p.slug} title={p.name} href={to.person(p.slug)} />}
+        actions={<>
+          {/* the words of the letters addressed to them, on the search page (?to=<slug>, search's A4a-36) */}
+          {nLetters > 0 && <Link to={`/search?to=${encodeURIComponent(p.slug)}`} className="btn btn-sm" data-search-to>Search their letters<span className="sr-only">: the letters to {p.name}</span></Link>}
+          <BookmarkButton kind="person" id={p.slug} title={p.name} href={to.person(p.slug)} />
+        </>}
       />
 
       <LensBanner className="mb-4" />

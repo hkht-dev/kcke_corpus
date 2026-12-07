@@ -43,7 +43,10 @@ R1–R12). Whoever adds or changes a page follows these; a rule is changed here 
 - **R5 cards.** `.card` with `p-4` (item, stat) / `p-5` (default) / `p-6` (feature, chart). Shadows only `shadow-e1/e2/e3`.
   Tailwind's own steps are mapped onto them in `src/index.css` (`shadow-xs/sm` = e1, `md/lg` = e2, `xl/2xl` = e3, 6 Dec
   2026, audit A9d-07), so a stray `shadow-xl` follows the theme — but write the token. A list of many short rows is one
-  card with `divide-y` rows, not a card per row; a feature card does not grow past `p-6` at wider screens. The rule is
+  card with `divide-y` rows, not a card per row; a feature card does not grow past `p-6` at wider screens (an empty or
+  "nothing found" note included). Two kinds keep a smaller padding on purpose: a card that is only a frame for a
+  toolbar, a list or a chart that pads its own rows (`p-1.5`–`p-2.5`), and a phone step down to `p-3` under a `sm:p-4`
+  or `sm:p-5` card (7 Dec 2026, A9d-07). The rule is
   about elevation (how far a surface stands off the page): an inset ring drawn with `box-shadow: inset 0 0 0 1px …` (a
   hollow marker, a pipeline cell, a highlight's ring) and the small light under the menu's 2 px current-page line and
   dot are drawing, not elevation, and stay as they are.

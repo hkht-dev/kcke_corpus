@@ -20,8 +20,9 @@ people.json, people/{slug}.json, places.json) and writes two folders it owns com
 
   public/index/network/people.json
       { nodes: [{id: slug, name, letters, talks, first, last}],          # people with >= 3 items, at most 600, biggest first
-        links: [{s: slug, t: slug, w, years: {"1973": n, ...}}] }        # spoke in the same talk (LectureStub.sp); w >= 2
-      years counts the shared talks per year (undated talks are in w only).
+        links: [{s: slug, t: slug, w, years: {"1973": n, ...}}],         # spoke in the same talk (LectureStub.sp); w >= 2
+        letterLinks: [{s, t, w, years}] }                                 # recipients of the same letter (toSlugs); w >= 2
+      years counts the shared talks (letters) per year (undated ones are in w only).
 
   public/index/network/correspondence.json
       [{slug, name, total, first, last, undated, byYear: {"1969": n}, places: [[placeSlug, n], ... top 5]}]   # top 60 recipients
@@ -227,7 +228,22 @@ def build_network(out):
             links.append({"s": a, "t": b, "w": w, "years": {y: pair_years[(a, b)][y] for y in sorted(pair_years[(a, b)])}})
     links.sort(key=lambda k: (-k["w"], k["s"], k["t"]))
     nodes = [{"id": p["slug"], "name": p["name"], "letters": p["letters"], "talks": p["talks"], "first": p.get("first"), "last": p.get("last")} for p in kept]
-    out.write("network", "people.json", {"nodes": nodes, "links": links})
+    # written to together (A2b-33): two kept people are tied when both are recipients of the same letter (toSlugs, or
+    # toSlug alone), in at least LINK_MIN_W letters; the same shape and order as `links`. The network page counts these
+    # ties itself from letters.json and reads letterLinks only when letters.json cannot be loaded.
+    let_w = Counter()
+    let_years = defaultdict(Counter)
+    for l in letters:
+        to = sorted(set(s for s in (l.get("toSlugs") or [l.get("toSlug")]) if s in kept_slugs))
+        y = year_of(l.get("d"))
+        for a, b in combinations(to, 2):
+            let_w[(a, b)] += 1
+            if y:
+                let_years[(a, b)][y] += 1
+    letter_links = [{"s": a, "t": b, "w": w, "years": {y: let_years[(a, b)][y] for y in sorted(let_years[(a, b)])}}
+                    for (a, b), w in let_w.items() if w >= LINK_MIN_W]
+    letter_links.sort(key=lambda k: (-k["w"], k["s"], k["t"]))
+    out.write("network", "people.json", {"nodes": nodes, "links": links, "letterLinks": letter_links})
 
     # ---- correspondence.json : top recipients x years, and person <-> place weights
     person_place = {}                      # slug -> {place: [letters, talks]}
@@ -284,7 +300,7 @@ def build_network(out):
     mentioned = set(pp_people) | {r[0] for v in pp_places.values() for r in v}
     out.write("network", "person-place.json", {"names": {s: name_of.get(s, s) for s in sorted(mentioned)}, "people": pp_people, "places": pp_places})
 
-    return {"nodes": len(nodes), "links": len(links), "maxW": links[0]["w"] if links else 0, "recipients": len(rows),
+    return {"nodes": len(nodes), "links": len(links), "letterLinks": len(letter_links), "maxW": links[0]["w"] if links else 0, "recipients": len(rows),
             "personPlaceLinks": sum(len(v) for v in pp_people.values()), "placesWithPeople": len(pp_places)}
 
 
@@ -299,8 +315,8 @@ def main():
     removed = out.prune()
     print("build_graph: related — %d sources, %d cited verses, %d co-cited pairs (shared >= %d) -> %d verses in %d shards" % (
         r["sources"], r["versesCited"], r["pairs"], MIN_SHARED, r["versesWithRelated"], r["shards"]))
-    print("build_graph: network — %d people, %d links (max %d shared talks) · %d recipients · %d person-place links, %d places" % (
-        n["nodes"], n["links"], n["maxW"], n["recipients"], n["personPlaceLinks"], n["placesWithPeople"]))
+    print("build_graph: network — %d people, %d links (max %d shared talks), %d written-to-together links · %d recipients · %d person-place links, %d places" % (
+        n["nodes"], n["links"], n["maxW"], n["letterLinks"], n["recipients"], n["personPlaceLinks"], n["placesWithPeople"]))
     print("build_graph: wrote %d files, %.1f KB, removed %d stale, %.2fs" % (
         sum(len(v) for v in out.written.values()), out.bytes / 1024.0, removed, time.time() - t0))
 

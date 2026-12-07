@@ -22,7 +22,7 @@ import type { Place } from "@/lib/types";
 import { KINDS, PAGEFIND_BASE, type Kind } from "./base";
 
 /** Filters of the search page, in the order they are shown. */
-export const FACETS = ["kind", "book", "author", "collection", "category", "year", "place"] as const;
+export const FACETS = ["kind", "book", "author", "collection", "category", "year", "place", "to"] as const;
 export type Facet = (typeof FACETS)[number];
 export type Selection = Record<Facet, string[]>;
 export type FacetCounts = Record<Facet, Record<string, number>>;
@@ -38,7 +38,9 @@ interface TableFile {
   ids: string;
   n: { verse: number; letter: number; book: number; talk: number; song: number };
   verse: { runs: [number, number][]; books: string[] };
-  letter: { date: string[]; place: number[] };
+  /** to/people: every recipient of each letter, as numbers into `people` (slugs of the people pages; tables written
+   *  before 7 Dec 2026 have none — the filter "to" then selects nothing, and the page says why) */
+  letter: { date: string[]; place: number[]; to?: number[][]; people?: string[] };
   book: { runs: [number, number][]; books: string[] };
   talk: { segs: number[]; date: string[]; place: number[]; coll: number[]; cat: number[]; colls: string[]; cats: string[] };
   song: { book: number[][]; author: number[]; books: string[]; authors: string[] };
@@ -48,8 +50,8 @@ interface TableFile {
 }
 
 const KIND_NO: Record<Kind, number> = { Verse: 0, Talk: 1, Letter: 2, Book: 3, Song: 4 };
-export const emptyCounts = (): FacetCounts => ({ kind: {}, book: {}, author: {}, collection: {}, category: {}, year: {}, place: {} });
-export const emptySelection = (): Selection => ({ kind: [], book: [], author: [], collection: [], category: [], year: [], place: [] });
+export const emptyCounts = (): FacetCounts => ({ kind: {}, book: {}, author: {}, collection: {}, category: {}, year: {}, place: {}, to: {} });
+export const emptySelection = (): Selection => ({ kind: [], book: [], author: [], collection: [], category: [], year: [], place: [], to: [] });
 
 /** The days a date covers: a whole year for "1966-00-00", a month for "1974-07-00"; null without a year. */
 function span(date: string): [string, string] | null {
@@ -93,6 +95,8 @@ export class SearchTable {
   readonly placeSlugs = new Set<string>();
   /** the first word of every index chunk, in order ([] when the table does not say) */
   readonly chunkStarts: string[];
+  /** the table names every recipient of each letter (the filter "to", a person's slug: "letters to this person") */
+  readonly hasRecipients: boolean;
 
   private readonly ids: string[];
   private readonly rows = new Map<string, number>();
@@ -104,6 +108,8 @@ export class SearchTable {
   private readonly cols: Record<Exclude<Facet, "kind">, Int32Array>;
   /** a song in several songbooks: the numbers of the further ones */
   private readonly moreBooks = new Map<number, number[]>();
+  /** a letter addressed to several people: the numbers of the further recipients */
+  private readonly moreTo = new Map<number, number[]>();
   private readonly numberOf: Record<Facet, Map<string, number>>;
 
   constructor(f: TableFile, places: Place[] | null) {
@@ -145,8 +151,18 @@ export class SearchTable {
       return { values, no, at: (v) => { let i = no.get(v); if (i === undefined) { i = values.length; values.push(v); no.set(v, i); } return i; } };
     };
     const col = () => new Int32Array(this.units).fill(-1);
-    const book = list(), author = list(), collection = list(), category = list(), year = list(), place = list();
-    const cBook = col(), cAuthor = col(), cColl = col(), cCat = col(), cYear = col(), cPlace = col();
+    const book = list(), author = list(), collection = list(), category = list(), year = list(), place = list(), to = list();
+    const cBook = col(), cAuthor = col(), cColl = col(), cCat = col(), cYear = col(), cPlace = col(), cTo = col();
+    // the recipients of each letter: the first-named in the column, the others beside it (like a song's songbooks)
+    this.hasRecipients = Array.isArray(f.letter.to) && Array.isArray(f.letter.people) && f.letter.to.length === nL;
+    if (this.hasRecipients) {
+      const people = f.letter.people!;
+      for (let i = 0; i < nL; i++) {
+        const rs = (f.letter.to![i] ?? []).map((k) => to.at(people[k]));
+        if (rs.length) cTo[uL + i] = rs[0];
+        if (rs.length > 1) this.moreTo.set(uL + i, rs.slice(1));
+      }
+    }
 
     let u = 0;
     for (const [b, n] of f.verse.runs) { const v = book.at(f.verse.books[b]); for (let k = 0; k < n; k++) cBook[u++] = v; }
@@ -187,9 +203,9 @@ export class SearchTable {
     for (let i = 0; i < nL; i++) { const p = f.letter.place[i]; if (p >= 0) cPlace[uL + i] = placeOf[p]; }
     for (let t = 0; t < nT; t++) { const p = f.talk.place[t]; if (p >= 0) cPlace[uT + t] = placeOf[p]; }
 
-    this.cols = { book: cBook, author: cAuthor, collection: cColl, category: cCat, year: cYear, place: cPlace };
-    this.values = { kind: [...KINDS], book: book.values, author: author.values, collection: collection.values, category: category.values, year: year.values, place: place.values };
-    this.numberOf = { kind: new Map(KINDS.map((k) => [k as string, KIND_NO[k]])), book: book.no, author: author.no, collection: collection.no, category: category.no, year: year.no, place: place.no };
+    this.cols = { book: cBook, author: cAuthor, collection: cColl, category: cCat, year: cYear, place: cPlace, to: cTo };
+    this.values = { kind: [...KINDS], book: book.values, author: author.values, collection: collection.values, category: category.values, year: year.values, place: place.values, to: to.values };
+    this.numberOf = { kind: new Map(KINDS.map((k) => [k as string, KIND_NO[k]])), book: book.no, author: author.no, collection: collection.no, category: category.no, year: year.no, place: place.no, to: to.no };
   }
 
   /** The result a record belongs to (a talk for each of its passages); -1 for an id the table does not know. */
@@ -248,7 +264,8 @@ export class SearchTable {
     if (f === "kind") return set.has(this.kinds[unit]);
     const v = this.cols[f][unit];
     if (v >= 0 && set.has(v)) return true;
-    if (f === "book") { const more = this.moreBooks.get(unit); if (more) for (const b of more) if (set.has(b)) return true; }
+    const more = f === "book" ? this.moreBooks.get(unit) : f === "to" ? this.moreTo.get(unit) : undefined;
+    if (more) for (const b of more) if (set.has(b)) return true;
     return false;
   }
   private add(counts: FacetCounts, f: Facet, unit: number) {
@@ -256,7 +273,8 @@ export class SearchTable {
     if (f === "kind") { const k = this.kindOf(unit); c[k] = (c[k] ?? 0) + 1; return; }
     const v = this.cols[f][unit];
     if (v >= 0) { const name = this.values[f][v]; c[name] = (c[name] ?? 0) + 1; }
-    if (f === "book") { const more = this.moreBooks.get(unit); if (more) for (const b of more) { const name = this.values.book[b]; c[name] = (c[name] ?? 0) + 1; } }
+    const more = f === "book" ? this.moreBooks.get(unit) : f === "to" ? this.moreTo.get(unit) : undefined;
+    if (more) for (const b of more) { const name = this.values[f][b]; c[name] = (c[name] ?? 0) + 1; }
   }
 
   /**

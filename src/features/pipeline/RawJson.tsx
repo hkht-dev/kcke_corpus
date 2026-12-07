@@ -1,12 +1,14 @@
 /**
  * Lazy viewer for one raw stage 4 file: fetched only when opened, shown as a collapsible tree, with copy and download.
- * E-mail addresses in a file are withheld on screen, in Copy and in Download (./redact.ts, audit A8b-02); the mirror is unchanged.
+ * E-mail addresses in a file are withheld on screen, in Copy and in Download (./redact.ts, audit A8b-02), and so are user
+ * names in file paths and the keys the sync lists as private in public/index/privacy.json (A8b-24); the mirror is unchanged.
  */
 import { memo, useId, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Check, ChevronRight, Copy, Download, EyeOff, FileX } from "lucide-react";
 import { Spinner } from "@/components/ui";
 import { cn } from "@/lib/cn";
+import { getJSON, indexUrl } from "@/lib/data";
 import { s4Bytes, type S4File } from "@/lib/stage4";
 import { SELECT } from "./parts";
 import { s4Redact, type S4Withheld } from "./redact";
@@ -14,13 +16,27 @@ import { s4Redact, type S4Withheld } from "./redact";
 const PAGE = 100;   // children shown per step in a big array / object
 const LONG = 300;   // longer strings are clipped until asked for
 
-/** The file as the viewer hands it out: e-mail addresses withheld from the tree, the copied text and the download. */
+/**
+ * Keys whose whole value the viewer withholds, as the sync lists them for stage 4 (public/index/privacy.json, written by
+ * scripts/mirror_tool.py; A8b-24). Without the file (an older index) the list is empty: e-mail addresses and user names
+ * in paths are withheld by pattern all the same.
+ */
+interface PrivacyReport { stages?: { stage4?: { hideKeys?: string[] } } }
+async function fetchHideKeys(): Promise<string[]> {
+  try {
+    const r = await getJSON<PrivacyReport>(indexUrl("privacy.json"));
+    const k = r?.stages?.stage4?.hideKeys;
+    return Array.isArray(k) ? k.filter((x): x is string => typeof x === "string" && x !== "") : [];
+  } catch { return []; }
+}
+
+/** The file as the viewer hands it out: private data withheld from the tree, the copied text and the download. */
 async function fetchRaw(url: string): Promise<{ text: string; value: unknown; withheld: S4Withheld[] }> {
-  const r = await fetch(url);
+  const [r, hideKeys] = await Promise.all([fetch(url), fetchHideKeys()]);
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   const text = await r.text();
   // A static host may answer an unknown path with the app's own HTML: anything that is not JSON counts as "not served here".
-  try { return s4Redact(text); } catch { throw new Error("not JSON"); }
+  try { return s4Redact(text, hideKeys); } catch { throw new Error("not JSON"); }
 }
 
 /**
@@ -35,14 +51,25 @@ function saveText(text: string, name: string) {
   window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
 }
 
+const WITHHELD_WORDS: Record<S4Withheld["kind"], [string, string]> = {
+  email: ["an e-mail address", "e-mail addresses"],
+  user: ["a user name in a file path", "user names in file paths"],
+  hidden: ["a value the sync lists as private", "values the sync lists as private"],
+};
+
 function WithheldNote({ withheld }: { withheld: S4Withheld[] }) {
-  const n = withheld.length;
   const fields = [...new Set(withheld.map((w) => w.key).filter(Boolean))];
+  const parts = (["email", "user", "hidden"] as const).map((k) => {
+    const n = withheld.filter((w) => w.kind === k).length;
+    return n === 0 ? null : n === 1 ? WITHHELD_WORDS[k][0] : `${n.toLocaleString("en-US")} ${WITHHELD_WORDS[k][1]}`;
+  }).filter((x): x is string => !!x);
+  const list = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : parts[0] ?? "";
+  const what = `${list.charAt(0).toUpperCase()}${list.slice(1)} in this file ${withheld.length === 1 ? "is" : "are"}`;
   return (
     <p role="note" className="mb-2 flex items-start gap-1.5 text-xs text-muted">
       <EyeOff aria-hidden className="mt-px size-3.5 shrink-0 text-faint" />
       <span>
-        {n === 1 ? "An e-mail address in this file is" : `${n.toLocaleString("en-US")} e-mail addresses in this file are`} withheld here, in Copy and in Download
+        {what} withheld here, in Copy and in Download
         {fields.length > 0 && <> (field{fields.length === 1 ? "" : "s"} {fields.map((f, i) => <span key={f}>{i > 0 && ", "}<code className="font-mono">{f}</code></span>)})</>}.
       </span>
     </p>

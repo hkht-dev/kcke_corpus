@@ -448,23 +448,27 @@ interface TalkRowProps { l: LectureStub; showDate?: boolean; showPlace?: boolean
 /** `quiet`: the file holds no transcript; `unsure`: it is short enough to be such a file and has not been read yet — its kind is left out until then, never guessed. */
 function TalkRowView({ l, showDate = true, showPlace = true, also, quiet, unsure }: TalkRowProps & { quiet?: boolean; unsure?: boolean }) {
   const lane = laneOfCat(l.cat);
+  /* One row, two links (finding A3b-18): the title is the row's link, stretched over the whole row (as before, a click
+     anywhere opens the talk); a talk whose questions are indexed (`qa`) adds "Questions", its own tab stop above the
+     stretched link, opening /qa?talk=<id> — the exchanges of that talk. Every list of talks gets it at once (timeline,
+     globe month panel, place pages, period and day lists). */
   return (
-    <Link to={to.lecture(l.id)} className={rowCls}>
+    <div className={cn(rowCls, "relative has-[a:focus-visible]:border-accent")}>
       {quiet
         ? <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-raised text-muted"><LaneIcon lane={5} className="size-3.5" /></span>
         : <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg" style={{ background: `color-mix(in srgb, var(${LANES[lane].cssVar}) 16%, transparent)`, color: `var(${LANES[lane].cssVar})` }}><LaneIcon lane={lane} className="size-3.5" /></span>}
       <span className="min-w-0 flex-1">
-        <span className="block truncate font-medium text-ink group-hover:text-accent">{l.t || l.id}</span>
+        <Link to={to.lecture(l.id)} className="block truncate font-medium text-ink outline-none after:absolute after:inset-0 after:rounded-xl after:content-[''] group-hover:text-accent">{l.t || l.id}</Link>
         <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted">
           {quiet ? <span>Recording</span> : !unsure && <span style={{ color: `var(${LANES[lane].cssVar})` }}>{catLabel(l.cat || "talk")}</span>}
           {showDate && <DateBit l={l} />}
           {showPlace && l.loc && <span>{l.loc}</span>}
           {quiet ? <span className="text-faint">no transcript</span> : !unsure && l.wc > 0 && <span className="tabular-nums text-faint">{nf(l.wc)} words</span>}
-          {l.qa && <span className="text-faint">Q&amp;A</span>}
+          {l.qa && <Link to={`${to.qa()}?talk=${encodeURIComponent(l.id)}`} className="relative z-10 inline-flex items-center rounded text-accent underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-accent max-sm:min-h-11 [@media(pointer:coarse)]:min-h-11">Questions<span className="sr-only"> asked in this talk</span></Link>}
           {!!also && <span className="text-faint">filed in {also + 1} files</span>}
         </span>
       </span>
-    </Link>
+    </div>
   );
 }
 /** A talk file short enough to hold only a note of the source is opened to see (see "recordings without a transcript"

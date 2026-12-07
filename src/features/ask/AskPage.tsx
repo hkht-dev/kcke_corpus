@@ -202,7 +202,7 @@ function Opening() {
 
 function EmptyQuestion({ why }: { why: Empty }) {
   return (
-    <div className="card p-6 text-center sm:p-8" data-ask-empty={why}>
+    <div className="card p-6 text-center" data-ask-empty={why}>
       <p className="font-display text-xl text-ink">{why === "nothing" ? "Type a question" : "Ask about something"}</p>
       <p className="mx-auto mt-2 max-w-md text-sm text-muted">
         {why === "frame"
@@ -247,7 +247,7 @@ function Results({ a, pending, sim, moreBusy, onMore }: { a: Answer; pending: bo
     return (
       <div className="space-y-4">
         {words}
-        <div className="card p-6 text-center sm:p-8" data-ask-empty="words">
+        <div className="card p-6 text-center" data-ask-empty="words">
           <p className="font-display text-xl text-ink">{unknown.length && !a.prep.words.some((w) => !a.unknown.includes(w)) ? "None of these words occur in the texts" : "These words are too common to tell passages apart"}</p>
           <p className="mx-auto mt-2 max-w-md text-sm text-muted">Say a little more, or use other words (diacritics are optional: krsna finds Kṛṣṇa).</p>
         </div>
@@ -274,7 +274,7 @@ function Results({ a, pending, sim, moreBusy, onMore }: { a: Answer; pending: bo
       </div>
 
       {nothing && (
-        <div className="card p-6 sm:p-8" role="status" data-ask-nothing>
+        <div className="card p-6" role="status" data-ask-nothing>
           <p className="font-display text-xl text-ink">Nothing close was found</p>
           <p className="measure mt-2 text-sm text-muted">
             No passage of his books, talks or letters, and no question put to him, holds even half of this question. Other
@@ -361,7 +361,7 @@ function Excerpt({ p }: { p: Passage }) {
   const { ex } = p;
   return (
     <blockquote className="measure mt-3 font-serif text-[1.02rem] leading-relaxed text-muted" data-excerpt>
-      {p.spoken && <span className="mr-1.5 font-sans text-xs font-semibold uppercase tracking-wider text-faint">Śrīla Prabhupāda</span>}
+      {p.spoken && <span className="label mr-1.5 font-sans">Śrīla Prabhupāda</span>}
       {ex.gapBefore[0] && <span aria-hidden className="text-faint">… </span>}
       {ex.parts.map((part, k) => (
         <Fragment key={k}>

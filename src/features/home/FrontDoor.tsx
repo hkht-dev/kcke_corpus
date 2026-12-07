@@ -4,8 +4,10 @@
    browser (localStorage "vani-last", the journeys' progress "vani-journeys"); nothing is sent anywhere. */
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, Route, Timer } from "lucide-react";
-import { to } from "@/lib/refs";
+import { ArrowRight, BookOpen, Route, Sparkles, Timer } from "lucide-react";
+import { fmtDate, to } from "@/lib/refs";
+import { useChangelog } from "@/lib/data";
+import { useChangelogStage4 } from "@/features/provenance/figures";
 import type * as T from "@/lib/types";
 import { nf } from "@/components/ui";
 import { scripturePlanSlug, withJourney } from "@/features/journeys/definitions";
@@ -70,6 +72,7 @@ export function FrontDoor({ manifest }: { manifest: T.Manifest | undefined }) {
         {journey && <NextStop slug={journey} />}
         {counted && <TodayGoal seconds={days[todayKey]?.total ?? 0} goal={goal} />}
       </div>
+      <NewSince days={days} />
       {kinds.length > 0 && (
         <nav aria-label="Continue each kind of reading" className="flex flex-wrap items-baseline gap-x-1 gap-y-1 text-sm">
           <span className="label mr-2">Also continue</span>
@@ -84,6 +87,39 @@ export function FrontDoor({ manifest }: { manifest: T.Manifest | undefined }) {
         </nav>
       )}
     </div>
+  );
+}
+
+/* What is new since the last visit (A9a-33). No new key is kept for it: the mark is the sync the reader last saw on
+   What's new ("vani-whats-new-seen", written by that page), or, before the first look there, the first day of the
+   reading record of this browser. The syncs of both mirrors recorded after it (index/changelog.json,
+   changelog_stage4.json) are summed in one line that leads to What's new — which moves the mark, so the line goes. */
+const SEEN_KEY = "vani-whats-new-seen";
+const msOf = (iso: string | null | undefined) => { const t = iso ? Date.parse(iso) : NaN; return Number.isNaN(t) ? null : t; };
+function NewSince({ days }: { days: Record<string, unknown> }) {
+  const [seen] = useState<number | null>(() => { try { return msOf(localStorage.getItem(SEEN_KEY)); } catch { return null; } });
+  const first = useMemo(() => { const k = Object.keys(days).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort()[0]; return k ? msOf(`${k}T00:00:00Z`) : null; }, [days]);
+  const mark = seen ?? first;
+  const texts = useChangelog().data, kg = useChangelogStage4().data;
+  if (mark == null || (!texts && !kg)) return null;
+  const after = (log: { syncedAt: string; added: number; changed: number; removed: number }[] | null | undefined) =>
+    (log ?? []).filter((e) => (msOf(e.syncedAt) ?? 0) > mark);
+  const t = after(texts), k = after(kg);
+  if (!t.length && !k.length) return null;
+  const sum = (es: typeof t, f: "added" | "changed" | "removed") => es.reduce((n, e) => n + (Number(e[f]) || 0), 0);
+  const parts = (es: typeof t, noun: string) => {
+    const bits = ([["added", sum(es, "added")], ["changed", sum(es, "changed")], ["removed", sum(es, "removed")]] as const).filter(([, n]) => n > 0).map(([w, n]) => `${nf(n)} ${w}`);
+    return bits.length ? `${noun}: ${bits.join(", ")}` : null;
+  };
+  const newest = [...t, ...k].map((e) => e.syncedAt).sort().pop()!;
+  const said = [parts(t, "texts"), parts(k, "knowledge files (AI-extracted, pending review)")].filter(Boolean).join(" · ");
+  return (
+    <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-muted">
+      <Sparkles aria-hidden className="size-4 shrink-0 self-center text-faint" />
+      <span className="label">New since {seen != null ? "you last looked" : "you began reading here"}</span>
+      <span>{said || "the source was synced again"} (last on {fmtDate(newest.slice(0, 10))})</span>
+      <Link to={to.whatsNew()} className="inline-flex items-center gap-1 text-accent underline-offset-2 hover:underline max-sm:min-h-11">What’s new <ArrowRight aria-hidden className="size-3.5" /></Link>
+    </p>
   );
 }
 

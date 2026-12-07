@@ -176,7 +176,7 @@ function VerseOfTheDay({ source, failed, onRetry }: { source: VerseSource | unde
   const v = useVerse(id);
   const today = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
   return (
-    <Reveal as="article" className="card relative overflow-hidden p-4 sm:p-9">
+    <Reveal as="article" className="card relative overflow-hidden p-4 sm:p-6">
       <div aria-hidden className="pointer-events-none absolute -right-16 -top-20 size-64 rounded-full bg-verses/10 blur-3xl" />
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="eyebrow text-verses">Verse of the day</div>
@@ -294,7 +294,7 @@ function Surprise({ manifest }: { manifest: T.Manifest | undefined }) {
     { k: "song", label: "A song", tone: "songs", Icon: Music },
   ];
   return (
-    <Reveal className="card flex flex-1 flex-col gap-5 p-6 sm:p-7">
+    <Reveal className="card flex flex-1 flex-col gap-5 p-6">
       <div>
         <div className="eyebrow">Serendipity</div>
         <h2 className="mt-2 h-section">Open the corpus anywhere</h2>
@@ -337,7 +337,7 @@ function Composition({ words, failed }: { words: Record<string, number> | undefi
   if (!total) return null;
   const pct = (n: number) => { const p = (n / total) * 100; return p < 10 ? p.toFixed(1) : String(Math.round(p)); };
   return (
-    <Reveal className="card p-6 sm:p-7">
+    <Reveal className="card p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <div className="label whitespace-nowrap">Where the words are</div>
         <div className="whitespace-nowrap text-sm text-muted"><span className="font-display text-lg font-semibold tabular-nums text-ink">{compact(total)}</span> words</div>

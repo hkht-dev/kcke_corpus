@@ -9,7 +9,7 @@ import { to } from "@/lib/refs";
 import { cn } from "@/lib/cn";
 import { highlightElement } from "@/features/highlights/api";
 import { Eyebrow, Ornament } from "./bits";
-import { isBengali, matchSynonyms, parseSynonyms, tokenizeLines, useCopied, type ReadMode, type Syn } from "./lib";
+import { isBengali, matchSynonyms, parseSynonyms, tokenizeLines, useCopied, useSkipScript, type ReadMode, type Syn } from "./lib";
 import { dropLoneAsterisk } from "./wordforword";
 
 export interface Layers { deva: boolean; iast: boolean; synonyms: boolean; translation: boolean; purport: boolean }
@@ -52,6 +52,7 @@ export function VerseLayers({ verse, id, mode = "study", layers = ALL, anchors, 
 
   const script = (verse.verse_text_devanagari ?? "").trim();
   const iast = (verse.verse_text_iast || verse.verse_text || "").trim();
+  const skipScript = useSkipScript((s) => s.skip) && show.iast && !!iast;      // the reader's choice for screen readers (A9b-34)
   const syns = useMemo(() => parseSynonyms(verse), [verse]);
   const { lines, keys } = useMemo(() => tokenizeLines(iast), [iast]);
   const match = useMemo(() => matchSynonyms(syns, keys), [syns, keys]);
@@ -189,7 +190,7 @@ export function VerseLayers({ verse, id, mode = "study", layers = ALL, anchors, 
   return (
     <div ref={wrap} className={cn("mx-auto w-full", recite ? "max-w-5xl" : "max-w-3xl", className)}>
       {show.deva && script && (
-        <div lang={bengali ? "bn" : "sa"} className={cn(bengali ? "beng" : "deva", "text-center text-ink", compact ? "mb-5" : "mb-7")}
+        <div lang={bengali ? "bn" : "sa"} aria-hidden={skipScript || undefined} className={cn(bengali ? "beng" : "deva", "text-center text-ink", compact ? "mb-5" : "mb-7")}
           style={{ fontSize: recite ? `calc(clamp(1.45rem, 4.6vw, 3.4rem) * var(--reading-scale, 1))` : scaled(compact ? 1.3 : 1.5) }}>
           {script.split("\n").map((l, i) => <div key={i} className="text-balance">{l}</div>)}
         </div>

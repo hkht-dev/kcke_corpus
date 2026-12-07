@@ -142,7 +142,7 @@ function CompareVerse({ id }: { id: string }) {
       />
 
       {!loading && verse && (
-        <figure className="card mx-auto mb-8 max-w-3xl p-5 text-center sm:p-7">
+        <figure className="card mx-auto mb-8 max-w-3xl p-5 text-center sm:p-6">
           <div lang="sa-Latn" className="whitespace-pre-line font-serif text-lg italic leading-relaxed text-muted">{(verse.verse_text_iast || verse.verse_text || "").replace(/\n{2,}/g, "\n")}</div>
           <figcaption className="mt-4 text-pretty font-serif text-lg font-semibold leading-snug text-ink"><Inline text={dropLoneAsterisk(verse.translation)} /></figcaption>
           <Link to={to.verse(id)} className="mt-3 inline-flex items-center gap-1 text-sm text-accent hover:underline max-sm:min-h-11">Open {label}<ArrowUpRight className="size-3.5" aria-hidden /></Link>
@@ -152,7 +152,7 @@ function CompareVerse({ id }: { id: string }) {
       {loading ? <BodySkeleton label="Finding the talks that cite this verse…" />
         : x.error ? <ErrorState error={x.error} />
         : options.length < 2 ? (
-          <div className="card p-8 text-center text-muted">
+          <div className="card p-6 text-center text-muted">
             {options.length === 1 ? "Only one recorded talk cites this verse, so there is nothing to compare yet." : "No recorded talk cites this verse."}
             <div className="mt-4 flex flex-wrap justify-center gap-2">
               {options[0] && <Link to={to.lecture(options[0].id, options[0].segs[0])} className={btn}>Open the talk</Link>}

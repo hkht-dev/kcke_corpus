@@ -447,7 +447,7 @@ function ConceptTable({ rows, domName, onShow, wide }: { rows: ConceptStub[]; do
       </button>
     </div>
   );
-  if (!rows.length) return <div className="card py-16 text-center text-muted">No concept matches these filters.</div>;
+  if (!rows.length) return <div className="card p-6 text-center text-muted">No concept matches these filters.</div>;
   return (
     <div>
       <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -459,7 +459,7 @@ function ConceptTable({ rows, domName, onShow, wide }: { rows: ConceptStub[]; do
         </div>
         <p className="text-xs text-muted" aria-live="polite">{text.trim() ? `${nf(sorted.length)} of ${nf(rows.length)} concepts` : `${nf(rows.length)} concepts`}<span className="hidden md:inline"> · in the list, the arrow keys move through the rows and Tab leaves it</span></p>
       </div>
-      {!sorted.length ? <div className="card py-16 text-center text-muted">No concept in the list is named like that.</div> : (
+      {!sorted.length ? <div className="card p-6 text-center text-muted">No concept in the list is named like that.</div> : (
         <div role="grid" aria-label="Concepts. Up and Down move through the rows, Left and Right between the links of a row; Tab leaves the list." aria-rowcount={sorted.length + 1} aria-colcount={5} className="card overflow-hidden">
           <div role="row" aria-rowindex={1} className={cn(grid, "border-b border-line bg-raised/50 label")}>
             <Head k="label">Concept</Head>

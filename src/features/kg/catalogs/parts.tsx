@@ -219,7 +219,7 @@ export function Facet({ active, onClick, children, count, dot, title }: { active
 /* ------------------------------------------------------------------ "being prepared" */
 export function Preparing({ what, detail }: { what?: string; detail?: ReactNode }) {
   return (
-    <div className="card mx-auto mt-6 max-w-2xl p-8 text-center">
+    <div className="card mx-auto mt-6 max-w-2xl p-6 text-center">
       <span className="mx-auto grid size-12 place-items-center rounded-2xl bg-accent-soft text-accent"><Hourglass className="size-5" /></span>
       <h2 className="h-section mt-4">The knowledge layer is being prepared</h2>
       <p className="mx-auto mt-2 max-w-md text-muted">{detail ?? <>{what ?? "This catalogue"} is not available yet. The source texts are all here in the meantime — nothing in the library depends on it.</>}</p>

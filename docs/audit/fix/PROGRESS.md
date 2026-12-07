@@ -1,8 +1,8 @@
 # Audit build — progress
 
-Written by `scripts/audit/progress.py` at 2026-12-07 03:40 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
+Written by `scripts/audit/progress.py` at 2026-12-07 05:54 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
 
-**730 findings: 578 fixed, 69 partly, 27 need the owner, 14 upstream, 42 deferred, 0 left as they are, 0 not reproduced, 0 open (661 closed, 90 %).**
+**730 findings: 579 fixed, 67 partly, 27 need the owner, 14 upstream, 43 deferred, 0 left as they are, 0 not reproduced, 0 open (663 closed, 90 %).**
 
 ## By severity
 
@@ -12,7 +12,7 @@ Written by `scripts/audit/progress.py` at 2026-12-07 03:40 UTC. Source: `docs/au
 | high | 19 | 16 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
 | medium | 243 | 204 | 23 | 0 | 0 | 8 | 4 | 4 | 0 |
 | low | 318 | 281 | 17 | 0 | 0 | 10 | 4 | 6 | 0 |
-| upgrade ideas | 144 | 74 | 29 | 0 | 0 | 8 | 1 | 32 | 0 |
+| upgrade ideas | 144 | 75 | 27 | 0 | 0 | 8 | 1 | 33 | 0 |
 
 ## By package
 
@@ -38,7 +38,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | kg-catalogs | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:41 |
 | kg-generator | 27 | 8 | 11 | 0 | 0 | 1 | 1 | 6 | 0 | handed back 06 Dec 07:48 |
 | index-a | 15 | 7 | 4 | 0 | 0 | 0 | 2 | 2 | 0 | handed back 06 Dec 07:25 |
-| index-b | 30 | 16 | 1 | 0 | 0 | 2 | 2 | 9 | 0 | at work since 06 Dec 07:29 |
+| index-b | 30 | 16 | 1 | 0 | 0 | 2 | 2 | 9 | 0 | handed back 07 Dec 03:40 |
 | songs | 31 | 28 | 1 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 07:53 |
 | me-page | 17 | 15 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | handed back 06 Dec 09:03 |
 | me-data | 18 | 16 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 07:53 |
@@ -51,9 +51,9 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | shell-features | 22 | 21 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 08:53 |
 | design-css | 16 | 13 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:26 |
 | design-ui | 17 | 10 | 4 | 0 | 0 | 0 | 0 | 3 | 0 | handed back 06 Dec 09:22 |
-| shared-text | 16 | 10 | 1 | 0 | 0 | 1 | 2 | 2 | 0 | handed back 06 Dec 09:25 |
+| shared-text | 16 | 10 | 0 | 0 | 0 | 1 | 2 | 3 | 0 | handed back 06 Dec 09:25 |
 | shared-build | 16 | 12 | 0 | 0 | 0 | 2 | 2 | 0 | 0 | handed back 06 Dec 09:19 |
-| qa-smoke | 16 | 12 | 3 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 07:54 |
+| qa-smoke | 16 | 13 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 07:54 |
 | qa-flows | 13 | 11 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:17 |
 | release-ops | 19 | 12 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:53 |
 | sync | 12 | 7 | 4 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 08:13 |
@@ -84,7 +84,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 - **kg-catalogs** — 11 fixed, 1 partly (A9b-22, waits kg-panel); 11 routes 0 axe failures at 1440/375; after the kg real run: py/asked_cols.py --check public/kg (0) and py/cat_index2.py --check public/kg in its scratch
 - **kg-generator** — 8 fixed, 11 partly, 1 needs-owner, 1 upstream, 6 deferred; U2-step1 fixed (data side); no real run — full scratch build passes (0 of 8,685 kg/asked person links broken); public/kg 241 → 396 MiB; owner: concept merges A5a-28, stage 8 review record A10e-02
 - **index-a** — 7 fixed, 4 partly, 2 upstream (A10e-01, A5a-34), 2 deferred (A10e-17, A10c-24); real index run 06:58; build_index.py since holds reader-verse A1a-05/A10b-29 (scratch-checked, no real run): index+graph stale; A9c-08 not taken; owner: rights decision A10e-17
-- **index-b** — 30 marked (10 fixed, 6 partly, 10 deferred, 2 upstream, 2 needs-owner); its generator changes are in public/index (index-a's real run 06:58); generator fixes held back for the next index run are listed in its hand-back; after the last index run kg, sem and the search index must be rebuilt
+- **index-b** — third run: port in the tree; release 16 data run; 4 fixed, 1 upstream
 - **songs** — 28 fixed, 1 partly (A9a-06, kg-atlas request), 1 needs-owner (A7a-17), 1 deferred (A7a-30); fidelity songs pass; audit-songs flows 8/8 desktop 7/7 phone; foreign: VersePage.tsx, LecturePage.tsx
 - **me-page** — Follow-up: Songs row in How far you have read; Clear for kept offline texts; Delete my account on /me (lock-server A8b-13). Requests answered; new request gate-client--me-page--A8b-13. tsc clean; audit-me flows 23/23 (+3 new).
 - **me-data** — 14 fixed, 2 partly (A7b-08, A13-24), 1 needs-owner (A7b-03), 1 deferred (A7b-09); My Atlas flows 27/27

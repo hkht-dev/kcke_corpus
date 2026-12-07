@@ -23,6 +23,11 @@
  * The detector of this proof is broader than the pattern the viewer withholds by — any at sign with a character before it
  * and, after it, a dot followed by a letter before the next space or quotation mark — so a gap in the viewer's pattern
  * makes this check fail. Exit 0: proven. Exit 1: something can reach a page (paths are printed, values never).
+ *
+ * Since 7 Dec 2026 (A8b-24) the same proof covers user names in local file paths (C:\Users\<name>\…, /home/<name>/…; the
+ * viewer replaces the name) and the keys the sync lists as private (public/index/privacy.json `stages.stage4.hideKeys`,
+ * option --privacy; the viewer withholds their whole value): files holding either are read too, nothing of them may be
+ * left in the tree, the Copy text or the download, and the generated data must hold no user folder.
  * Needs node 22.18 or later (it loads the TypeScript module directly).
  */
 import fs from "node:fs";
@@ -38,6 +43,7 @@ const STAGE4 = path.resolve(ROOT, opt("--stage4", "data/stage4"));
 const GENERATED = has("--skip-generated") ? [] : opt("--generated", "public/index,public/kg,public/pagefind").split(",").filter(Boolean).map((d) => path.resolve(ROOT, d));
 const DIST = opt("--dist", null);
 const JSON_OUT = opt("--json", null);
+const PRIVACY = path.resolve(ROOT, opt("--privacy", "public/index/privacy.json"));
 
 process.removeAllListeners("warning");   // node's note that type stripping is new
 let R;
@@ -51,6 +57,20 @@ const NARROW = new RegExp(R.S4_EMAIL_SOURCE, "gu");
 const AT_RAW = /@|\\u(?:0040|ff20|fe6b)|\xEF\xBC\xA0|\xEF\xB9\xAB/i;          // on the latin1 view of the bytes
 const unescape = (s) => s.replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
 const leaksIn = (s) => BROAD.test(s) || BROAD.test(unescape(s));
+/* user folders: the viewer's own pattern; a name it left in place (other than its own placeholder) is a leak */
+const USER = new RegExp(R.S4_USER_PATH_SOURCE, "gi");
+const USER_RAW = /(?:users|documents and settings|home)(?:\\\\|\/|\\u005c)/i;
+const userLeak = (s) => R.s4HasUserPath(s) || R.s4HasUserPath(unescape(s).replace(/\\\\/g, "\\"));
+let HIDE_KEYS = [];
+try { const k = JSON.parse(fs.readFileSync(PRIVACY, "utf8"))?.stages?.stage4?.hideKeys; if (Array.isArray(k)) HIDE_KEYS = k.filter((x) => typeof x === "string" && x); }
+catch { /* no privacy report yet: patterns only */ }
+const keyedRaw = (latin) => HIDE_KEYS.some((k) => latin.includes(`"${k}"`));
+/** Every string value that stands under a hidden key (at any depth below it), with its path. */
+function* hiddenStrings(v, p = "", under = false) {
+  if (typeof v === "string") { if (under && v !== "") yield [p, v]; return; }
+  if (Array.isArray(v)) { for (const x of v) yield* hiddenStrings(x, `${p}[]`, under); return; }
+  if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) yield* hiddenStrings(x, p ? `${p}.${k}` : k, under || HIDE_KEYS.includes(k));
+}
 
 const failures = [];
 const fail = (what) => { failures.push(what); };
@@ -74,10 +94,12 @@ const out = {
   checked: new Date().toISOString(), stage4: rel(STAGE4), viewerModule: "src/features/pipeline/redact.ts",
   files: 0, bytes: 0, byFolder: {}, withAtSign: 0, notJson: [],
   email: { files: 0, strings: 0, distinct: 0, byFolder: {}, byPath: {} },
+  userPath: { files: 0, strings: 0, distinct: 0, byFolder: {}, byPath: {} }, hideKeys: HIDE_KEYS, hidden: { files: 0, values: 0 },
   viewer: { filesRun: 0, withheldFiles: 0, withheldPlaces: 0, unchanged: 0, layoutKept: 0, rewrittenWhole: 0, leaks: 0 },
   otherAtSigns: {}, code: { ok: true, files: [], masked: [] }, generated: {}, seconds: 0, ok: false,
 };
 const addresses = new Set();   // in memory only, to search the generated data for them; never printed or written
+const accounts = new Set();    // the same for user names found in paths
 
 /* ── 1 + 2: every stage 4 file ── */
 if (!fs.existsSync(STAGE4)) { console.error(`no stage 4 tree at ${rel(STAGE4)}`); process.exit(2); }
@@ -85,19 +107,26 @@ for (const f of walkFiles(STAGE4)) {
   const buf = fs.readFileSync(f);
   const folder = path.relative(STAGE4, f).split(path.sep)[0];
   out.files += 1; out.bytes += buf.length; bump(out.byFolder, folder);
-  if (!AT_RAW.test(buf.toString("latin1"))) continue;   // no at sign: nothing e-mail-like, handed out unchanged
-  out.withAtSign += 1;
+  const latin = buf.toString("latin1");
+  const hasAt = AT_RAW.test(latin);
+  if (!hasAt && !USER_RAW.test(latin) && !keyedRaw(latin)) continue;   // nothing the viewer withholds: handed out unchanged
+  if (hasAt) out.withAtSign += 1;
   const text = buf.toString("utf8");
   let value;
   try { value = JSON.parse(text); } catch {
     out.notJson.push(rel(f));            // the viewer does not show it (it says "not served here"); report what it holds
     if (leaksIn(text)) fail(`${rel(f)}: not JSON, holds an e-mail-like string (the viewer would not show it, but the file is served)`);
+    if (userLeak(text)) fail(`${rel(f)}: not JSON, holds a user folder (the viewer would not show it, but the file is served)`);
     continue;
   }
   // inventory of the original
-  let fileHas = false;
+  let fileHas = false, fileHasUser = false;
+  const fileHidden = [...hiddenStrings(value)].length;
+  if (fileHidden) { out.hidden.files += 1; out.hidden.values += fileHidden; }
   for (const [p, s] of strings(value)) {
     const found = s.match(NARROW) ?? [];
+    const users = [...s.matchAll(USER)];
+    if (users.length) { fileHasUser = true; out.userPath.strings += users.length; bump(out.userPath.byPath, p, users.length); for (const m of users) accounts.add(m[2].toLowerCase()); }
     if (found.length) { fileHas = true; out.email.strings += found.length; bump(out.email.byPath, p.replace(/\[\]/g, "[]"), found.length); for (const a of found) addresses.add(a.toLowerCase()); }
     else if (BROAD.test(s)) fail(`${rel(f)} ${p}: an e-mail-like string the viewer's pattern does not catch`);
     else if (/[@＠﹫]/u.test(s)) {
@@ -105,14 +134,20 @@ for (const f of walkFiles(STAGE4)) {
     }
   }
   if (fileHas) { out.email.files += 1; bump(out.email.byFolder, folder); }
+  if (fileHasUser) { out.userPath.files += 1; bump(out.userPath.byFolder, folder); }
   // what the viewer makes of it
   out.viewer.filesRun += 1;
   let r;
-  try { r = R.s4Redact(text); } catch (e) { fail(`${rel(f)}: the viewer's redaction threw (${e.message})`); continue; }
+  try { r = R.s4Redact(text, HIDE_KEYS); } catch (e) { fail(`${rel(f)}: the viewer's redaction threw (${e.message})`); continue; }
   const shown = [...strings(r.value)];
   const leakShown = shown.find(([, s]) => leaksIn(s));
   if (leakShown) fail(`${rel(f)} ${leakShown[0]}: an e-mail-like string left in the tree on screen`);
   if (leaksIn(r.text)) fail(`${rel(f)}: an e-mail-like string left in the text of Copy / Download`);
+  const userShown = shown.find(([, s]) => userLeak(s));
+  if (userShown) fail(`${rel(f)} ${userShown[0]}: a user name in a path left in the tree on screen`);
+  if (userLeak(r.text)) fail(`${rel(f)}: a user name in a path left in the text of Copy / Download`);
+  const hiddenShown = [...hiddenStrings(r.value)].find(([, s]) => s !== R.S4_WITHHELD);
+  if (hiddenShown) fail(`${rel(f)} ${hiddenShown[0]}: a key the sync lists as private shown with its value`);
   let parsedOut;
   try { parsedOut = JSON.parse(r.text); } catch { fail(`${rel(f)}: the text of Copy / Download is not JSON`); }
   if (parsedOut !== undefined) {
@@ -123,15 +158,17 @@ for (const f of walkFiles(STAGE4)) {
   if (r.withheld.length) {
     out.viewer.withheldFiles += 1; out.viewer.withheldPlaces += r.withheld.length;
     if (r.text === R.s4RedactText(text)) out.viewer.layoutKept += 1; else out.viewer.rewrittenWhole += 1;
-    if (!fileHas) fail(`${rel(f)}: the viewer withheld something the inventory did not count`);
+    const kinds = new Set(r.withheld.map((w) => w.kind));
+    if ((kinds.has("email") && !fileHas) || (kinds.has("user") && !fileHasUser) || (kinds.has("hidden") && !fileHidden)) fail(`${rel(f)}: the viewer withheld something the inventory did not count`);
   } else {
     if (r.text !== text) fail(`${rel(f)}: nothing withheld, but the text handed out differs from the file`);
-    if (fileHas) fail(`${rel(f)}: holds an e-mail-like string, but the viewer withheld nothing`);
+    if (fileHas || fileHasUser || fileHidden) fail(`${rel(f)}: holds an e-mail-like string, a user folder or a private key, but the viewer withheld nothing`);
     out.viewer.unchanged += 1;
   }
 }
 out.viewer.leaks = failures.length;
 out.email.distinct = addresses.size;
+out.userPath.distinct = accounts.size;
 
 /* ── 3: the code — nothing else fetches or links a raw stage 4 file without the viewer's redaction ──
    Outside the viewer's own files, a file may reach raw stage 4 files only when it imports the redaction
@@ -155,7 +192,7 @@ for (const f of walkFiles(path.join(ROOT, "src"))) {
   out.code.ok = false; out.code.files.push(r); fail(`${r}: reaches raw stage 4 files without the viewer's redaction (use RawJson, or s4Redact / s4MaskEmails from src/features/pipeline/redact.ts on every response read)`);
 }
 const viewer = fs.readFileSync(path.join(ROOT, "src/features/pipeline/RawJson.tsx"), "utf8");
-if (!/return s4Redact\(text\)/.test(viewer)) { out.code.ok = false; fail("src/features/pipeline/RawJson.tsx: fetchRaw no longer returns s4Redact(text)"); }
+if (!/return s4Redact\(text(?:, hideKeys)?\)/.test(viewer)) { out.code.ok = false; fail("src/features/pipeline/RawJson.tsx: fetchRaw no longer returns s4Redact(text)"); }
 if (!/<button[^\n]*onClick=\{\(\) => saveText\(q\.data!\.text, file\.name\)\}[^\n]*Download<\/button>/.test(viewer) || /<a [^\n]*href=\{file\.url\}/.test(viewer)) { out.code.ok = false; fail("src/features/pipeline/RawJson.tsx: Download no longer saves the viewer's own (withheld) text, or a plain link to the raw file is back"); }
 
 /* ── 4: generated data ──
@@ -177,6 +214,7 @@ function scanTree(dir, { broad }) {
     const latin = buf.toString("latin1");
     const isText = TEXT_DATA.test(f);
     if (isText) res.textFiles += 1;
+    if (broad && isText && USER_RAW.test(latin) && userLeak(buf.toString("utf8"))) { res.leaks += 1; res.userFolders = (res.userFolders ?? 0) + 1; fail(`${rel(f)}: holds a user folder`); continue; }
     if (!AT_RAW.test(latin)) continue;
     if (!isText) {
       const low = latin.toLowerCase();
@@ -202,10 +240,13 @@ console.log(`stage 4: ${nf(out.files)} files, ${(out.bytes / 1e9).toFixed(2)} GB
 console.log(`  with an at sign: ${nf(out.withAtSign)} · not JSON: ${out.notJson.length}`);
 console.log(`  with an e-mail-like string: ${nf(out.email.files)} files, ${nf(out.email.strings)} strings, ${nf(out.email.distinct)} distinct (${Object.entries(out.email.byFolder).map(([k, n]) => `${k} ${nf(n)}`).join(", ") || "none"})`);
 for (const [p, n] of Object.entries(out.email.byPath).sort((a, b) => b[1] - a[1])) console.log(`    field ${p}: ${nf(n)}`);
+console.log(`  with a user name in a file path: ${nf(out.userPath.files)} files, ${nf(out.userPath.strings)} strings, ${nf(out.userPath.distinct)} distinct account(s) (${Object.entries(out.userPath.byFolder).map(([k, n]) => `${k} ${nf(n)}`).join(", ") || "none"})`);
+for (const [p, n] of Object.entries(out.userPath.byPath).sort((a, b) => b[1] - a[1]).slice(0, 8)) console.log(`    field ${p}: ${nf(n)}`);
+console.log(`  keys the sync lists as private (${HIDE_KEYS.length ? HIDE_KEYS.join(", ") : `none: ${rel(PRIVACY)} not read`}): ${nf(out.hidden.values)} values in ${nf(out.hidden.files)} files`);
 const others = Object.entries(out.otherAtSigns).sort((a, b) => b[1] - a[1]);
 console.log(`  other at signs (not e-mail-like; letters and digits shown as x): ${nf(others.reduce((s, [, n]) => s + n, 0))}${others.length ? ":" : ""}`);
 for (const [ctx, n] of others.slice(0, 12)) console.log(`    ${n} × ${JSON.stringify(ctx)}`);
-console.log(`viewer (redact.ts) run over ${nf(out.viewer.filesRun)} files: ${nf(out.viewer.withheldFiles)} with something withheld (${nf(out.viewer.withheldPlaces)} places; layout kept ${nf(out.viewer.layoutKept)}, rewritten whole ${nf(out.viewer.rewrittenWhole)}), ${nf(out.viewer.unchanged)} handed out unchanged; the other ${nf(out.files - out.viewer.filesRun)} files have no at sign and are handed out unchanged`);
+console.log(`viewer (redact.ts) run over ${nf(out.viewer.filesRun)} files: ${nf(out.viewer.withheldFiles)} with something withheld (${nf(out.viewer.withheldPlaces)} places; layout kept ${nf(out.viewer.layoutKept)}, rewritten whole ${nf(out.viewer.rewrittenWhole)}), ${nf(out.viewer.unchanged)} handed out unchanged; the other ${nf(out.files - out.viewer.filesRun)} files hold no at sign, user folder or private key and are handed out unchanged`);
 console.log(`code: ${out.code.ok ? `only the raw-file viewer reaches raw stage 4 files, through redact.ts${out.code.masked.length ? `; ${out.code.masked.join(", ")} mask${out.code.masked.length === 1 ? "s" : ""} every response read` : ""}` : `PROBLEM in ${out.code.files.join(", ") || "RawJson.tsx"}`}`);
 for (const [d, r] of Object.entries(out.generated)) console.log(`generated ${d}: ${r.missing ? "not there (skipped)" : `${nf(r.files)} files (${nf(r.textFiles)} text data${r.opened ? `, ${nf(r.opened)} gzip opened` : ""}), ${nf(r.leaks)} with an address`}`);
 if (JSON_OUT) { fs.mkdirSync(path.dirname(path.resolve(JSON_OUT)), { recursive: true }); fs.writeFileSync(JSON_OUT, JSON.stringify(out, null, 1) + "\n"); console.log(`inventory written to ${JSON_OUT}`); }
@@ -215,4 +256,4 @@ if (failures.length) {
   if (failures.length > 50) console.log(`  … and ${failures.length - 50} more`);
   process.exit(1);
 }
-console.log(`\nOK — no e-mail address can reach a page from a stage 4 file (${out.seconds} s).`);
+console.log(`\nOK — no e-mail address, user name in a path or private key can reach a page from a stage 4 file (${out.seconds} s).`);
