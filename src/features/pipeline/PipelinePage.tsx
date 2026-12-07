@@ -9,6 +9,8 @@
  */
 import { useEffect, useRef, type ReactNode } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { CORPUS_BASE, getJSON } from "@/lib/data";
 import { CircleCheck, Files, Hourglass, CircleSlash, Workflow } from "lucide-react";
 import { Button, Empty, ErrorState, Loading, Page, PageHeader, SectionTitle, Stat, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
@@ -88,6 +90,28 @@ function LastSync({ className }: { className?: string }) {
   );
 }
 
+/** The stage 3 record the sync writes (public/corpus/SOURCE.json): when the source was last looked at, and what is mirrored. */
+interface SourceRecord { commit?: string; syncedAt?: string; head?: string; headDate?: string }
+const SOURCE_URL = `${CORPUS_BASE.replace(/\/stage3\/?$/, "")}/SOURCE.json`;
+const utcTime = (iso?: string): string | null => {
+  const t = iso ? Date.parse(iso) : NaN;
+  return Number.isNaN(t) ? null : `${dateWords(new Date(t).toISOString().slice(0, 10))}, ${new Date(t).toISOString().slice(11, 16)} UTC`;
+};
+
+/** One sentence: when the source was last looked at, its head then, and the commit the texts are mirrored from (A6b-15). */
+function SourceLook({ className }: { className?: string }) {
+  const q = useQuery({ queryKey: ["corpus-source"], queryFn: async () => { try { return await getJSON<SourceRecord>(SOURCE_URL); } catch { return null; } }, staleTime: Infinity, retry: 0 });
+  const r = q.data;
+  const at = utcTime(r?.syncedAt);
+  if (!r || !at || !r.commit) return null;
+  const headDate = utcTime(r.headDate);
+  return (
+    <p className={cn("text-sm text-muted", className)}>
+      Source looked at {at}{r.head ? <>: head <span className="font-mono">{r.head.slice(0, 9)}</span>{headDate ? ` (${headDate})` : ""}</> : null}; the texts are mirrored from <span className="font-mono">{r.commit.slice(0, 9)}</span>.
+    </p>
+  );
+}
+
 /* ───────────────────────────── scrolling to #list / #maintainers once the page has drawn ───────────────────────────── */
 
 /** The router scrolls to a hash only if its element is already there; on a fresh visit the page draws later. */
@@ -153,6 +177,7 @@ export default function PipelinePage() {
         <KgNotice className="mb-6" />
         <Headline s={s} scope={null} />
         <LastSync className="mt-4" />
+        <SourceLook className="mt-1" />
 
         <section aria-labelledby="by-collection" className="mt-12">
           <SectionTitle id="by-collection" title="By collection"

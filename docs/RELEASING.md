@@ -280,7 +280,7 @@ curl -i https://<site>/index/manifest.json
    public file that goes through the same data proxy (`edge (pagefind.js through the data proxy): encoding gzip; etag
    yes; repeat with If-None-Match → 304; X-Data-Cache MISS then MISS; X-Data-Ref <pin>`). First result, 7 Dec 2026,
    release 16: gzip, 304, the pin of the release — and the edge cache never answers HIT on Lovable's host (a note to
-   lock-server: `docs/audit/fix/requests/lock-server--release-ops--A15-17-edge-cache.md`). For the locked files
+   lock-server: `docs/audit/fix/requests/lock-server--release-ops--A15-17-edge-cache.md`). From the release after 7 Dec, `NONE` instead of `MISS` means the host gives the proxy no edge cache at all (no `caches.default`); `MISS` then `MISS` means the cache is there but keeps nothing (the server log then says once "the edge cache did not keep …" when it refused). For the locked files
    themselves, signed in: paste `scripts/ops/edge_check.js` into the browser console; it prints a table for three
    data files.
 6. **Record the release**: `python3 scripts/ops/record_release.py <file.json>` with the fields its header lists, and
@@ -353,7 +353,7 @@ again in 17 settings (fail closed, data source, GitHub token); with `--base` (a 
 that need to restart it are skipped. The groups below were the first 56; added on 6 Dec: the lock fails closed when a
 database setting is missing or blank; the data source (nothing fetched without a pass, a breaker per source); a
 private data repository read with `GITHUB_DATA_TOKEN` from a GitHub stand-in at the pinned commit (`x-data-ref` = the
-pinned commit, `x-data-cache: MISS`, `If-None-Match` → 304); the refusal page for a person who opens a data address;
+pinned commit, `x-data-cache: NONE` where there is no edge cache, `If-None-Match` → 304); the refusal page for a person who opens a data address;
 refused sign-in attempts limited per address; page headers and the preview picture; the login stand-in keeps each
 reader's rows.
 

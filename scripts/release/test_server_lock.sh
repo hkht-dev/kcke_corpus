@@ -423,7 +423,7 @@ if [ -z "$OUT" ]; then skip "with BASE: needs the .output folder to start the bu
     t "the answer names the snapshot (x-data-ref; no data-ref.ts next to the bundle)" yes "$(hdr -H "X-Vani-Pass: $P3" $B/kg/manifest.json | grep -qiE '^x-data-ref: [0-9a-z._/-]{1,12}$' && echo yes || echo no)"
   fi
   hdr -H "X-Vani-Pass: $P3" $B/index/books.json > "$TMP/etag.hdr"
-  t "an answer from the source says so (x-data-cache: MISS; the edge cache exists only on the host)" "x-data-cache: MISS" "$(grep -i '^x-data-cache' "$TMP/etag.hdr")"
+  t "an answer from the source says so, and that this host has no edge cache (x-data-cache: NONE; it exists only on the host or the stand-in)" "x-data-cache: NONE" "$(grep -i '^x-data-cache' "$TMP/etag.hdr")"
   ETAG=$(grep -i '^etag:' "$TMP/etag.hdr" | cut -d' ' -f2-)
   t "with the etag of that answer the next request is answered 304 (GitHub asked with If-None-Match)" 304 "$(code -H "X-Vani-Pass: $P3" -H "If-None-Match: ${ETAG:-none}" $B/index/books.json)"
   t "every request to GitHub carried the token (Authorization: Bearer …)" yes "$(body $MOCK/__data | json 'd.log.length >= 4 && d.log.every((r) => r.auth === "expected") ? "yes" : JSON.stringify(d.log)')"

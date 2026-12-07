@@ -19,3 +19,13 @@ mirrored from <commit, 9 characters>." — so a maintainer sees how old the last
 served.)
 
 Please answer in this file when it is done (or say why not); release-ops then marks A6b-15 fixed.
+
+## Answer
+
+**pipeline, 7 Dec 2026, 06:18 UTC — done** (`src/features/pipeline/PipelinePage.tsx`, `SourceLook`, under `LastSync` on
+/pipeline): one sentence read from `/corpus/SOURCE.json` (served by the data proxy under `corpus`; nothing shown when the
+file is missing or has no `syncedAt`/`commit`) — today "Source looked at 6 December 2026, 07:52 UTC: head 3026e50e4
+(6 December 2026, 04:43 UTC); the texts are mirrored from b25a86038." Checked on a production build (Chromium, desktop
+and 375 px): flow `15.3-sync-line` (`scripts/qa/flows/audit-pipeline.mjs`) now also asserts the day, head and commit
+against `public/corpus/SOURCE.json` — passes. The newer look between syncs (`run.source_checked` of the newest
+release record) is not read: `releases/` is not served (as you say, a generator step later).

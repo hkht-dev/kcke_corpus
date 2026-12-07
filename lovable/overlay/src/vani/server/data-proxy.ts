@@ -216,6 +216,7 @@ function notModified(headers: Headers) {
   return new Response(null, { status: 304, headers: h });
 }
 
+let putRefusalSaid = false;
 type EdgeCache = { match(key: Request): Promise<Response | undefined>; put(key: Request, res: Response): Promise<void> };
 const edgeCache = () => (globalThis as unknown as { caches?: { default?: EdgeCache } }).caches?.default;
 
@@ -318,7 +319,9 @@ async function fetchData(request: Request, prefix: DataPrefix, segs: string[], u
     "Content-Type": contentType(segs[segs.length - 1] ?? ""),
     "Cache-Control": life.header,
     "X-Content-Type-Options": "nosniff",
-    "X-Data-Cache": "MISS",
+    // MISS: the edge cache exists here and had no copy; NONE: this host gives the proxy no edge cache at all
+    // (no caches.default) — verify_live.sh reads it (A15-17)
+    "X-Data-Cache": cache ? "MISS" : "NONE",
     "X-Data-Ref": snapshot,
   });
   for (const k of ["etag", "last-modified"]) { const v = up.headers.get(k); if (v) out.set(k, v); }
@@ -338,7 +341,10 @@ async function fetchData(request: Request, prefix: DataPrefix, segs: string[], u
   }
   if (cache) {
     try {
-      const stored = cache.put(cacheKey, res.clone()).catch(() => undefined);
+      const stored = cache.put(cacheKey, res.clone()).catch((err) => {
+        // said once per server instance: a host whose cache refuses every copy (the answers then never turn HIT)
+        if (!putRefusalSaid) { putRefusalSaid = true; console.error(`[data-proxy] the edge cache did not keep /${prefix}/${file}: ${err instanceof Error ? err.message : String(err)}`); }
+      });
       const r = request as RuntimeRequest;
       const waitUntil = r.waitUntil ?? r.runtime?.cloudflare?.context?.waitUntil?.bind(r.runtime.cloudflare.context);
       if (waitUntil) waitUntil(stored);

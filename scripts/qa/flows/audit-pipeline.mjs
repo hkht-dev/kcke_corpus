@@ -274,7 +274,7 @@ export default [
     },
   },
   {
-    id: "15.3-sync-line", rows: ["15.3"], title: "The coverage dashboard names the latest sync of the knowledge files from the change log (A6a-35)",
+    id: "15.3-sync-line", rows: ["15.3"], title: "The coverage dashboard names the latest sync of the knowledge files (A6a-35) and when the source was last looked at (A6b-15)",
     async run(t) {
       const { page } = t; t.need("coverage");
       let log = null; try { log = t.index("public/index/changelog_stage4.json"); } catch { /* below */ }
@@ -286,6 +286,12 @@ export default [
       t.expect(line.includes(day), `the day “${day}”`, line, "src/features/pipeline/PipelinePage.tsx");
       t.expect(line.includes(`${nf(e.total)} files in all`), `“${nf(e.total)} files in all”`, line, "src/features/pipeline/PipelinePage.tsx");
       if (e.added) t.expect(line.includes(`${nf(e.added)} file${e.added === 1 ? "" : "s"} added`), `“${nf(e.added)} files added”`, line, "src/features/pipeline/PipelinePage.tsx");
+      /* and when the source was last looked at (public/corpus/SOURCE.json, A6b-15) */
+      let src = null; try { src = JSON.parse(fs.readFileSync(path.join(ROOT, "public/corpus/SOURCE.json"), "utf8")); } catch { /* below */ }
+      if (!src?.syncedAt || !src?.commit) return t.warn("no public/corpus/SOURCE.json with syncedAt and commit");
+      const look = await until(async () => { const l = page.locator("main p", { hasText: "Source looked at" }); return (await l.count()) ? l.first().innerText() : null; }, "the line “Source looked at …”");
+      t.expect(look.includes(dateWords(new Date(Date.parse(src.syncedAt)).toISOString())) && look.includes(src.commit.slice(0, 9)) && (!src.head || look.includes(src.head.slice(0, 9))),
+        `the day ${src.syncedAt.slice(0, 10)}, head ${String(src.head).slice(0, 9)} and commit ${src.commit.slice(0, 9)}`, look, "src/features/pipeline/PipelinePage.tsx");
     },
   },
   {
