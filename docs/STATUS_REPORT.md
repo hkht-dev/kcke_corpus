@@ -1,6 +1,6 @@
 # Vāṇī Atlas — status report
 
-**As of 6 December 2026, 01:58 UTC** (first written 22:45; updated at each release; what the audit build of 6 Dec has
+**As of 7 December 2026, 03:48 UTC** (first written 22:45; updated at each release; what the audit build of 6 Dec has
 changed since 04:34 is added with its own times). What is done, what is not, and what can be done next — measured against the
 original ten-section feature list and everything added since. Details per feature: `docs/FEATURE_TRACKER.md`.
 How to continue the work: `HANDOFF.md`. This report is rewritten at the end of every working session.
@@ -10,7 +10,7 @@ says what was and was not checked) · 🔨 being built now · ⏸ on hold (reaso
 
 ## 1. In one minute
 
-- **Live and locked.** <https://vani-atlas.lovable.app>, fourteenth release, published 01:58 UTC. A visitor who is not
+- **Live and locked.** <https://vani-atlas.lovable.app>, fifteenth release, published 03:48 UTC. A visitor who is not
   approved sees only the sign-in page; the server refuses every data file without an access pass. Checked from
   outside after the publish, by plain requests and in a real browser at desktop and phone width.
 - **The sign-in page shows nothing about the inside** (owner's decision, release 14): the name, "A private library ·

@@ -4,7 +4,7 @@ This file lets anyone — a person, or a Claude session on any account — pick 
 It is kept current: **append to the session log (§11) at every release and whenever work starts or stops**, and
 update §5–§7 when they change. Times are UTC.
 
-Last updated: **6 December 2026, 05:54 UTC** (release 14 live; the audit build is running, all 41 packages at once — §6).
+Last updated: **7 December 2026, 03:48 UTC** (release 15 live; release 16 (index-b's generator port) running).
 
 ---
 
@@ -233,14 +233,14 @@ flagged changes only.
 
 ## 5. What is live now
 
-**Release 14**, published 01:58:43 UTC, 5–6 Dec 2026 — Lovable deployment `1e32b151`.
-- v-atlas `4c23cd2` ← app `hkht-dev/kcke_corpus@58fbba3`, data pinned at `f35218a`.
-- Release run (`scripts/ops/wait_and_release.sh` → `scripts/release/release.sh`): type check, build, smoke 82/82, flows 49/49 (desktop), server lock 56/56, browser lock 42/42 (35 + 7 without the pass cookie); first try, 4 min 06 s.
+**Release 15**, published 03:48:00 UTC, 7 Dec 2026 — Lovable deployment `0534ccf4`.
+- v-atlas `7a93fe8` ← app `hkht-dev/kcke_corpus@7772294`, data pinned at `71a4525`.
+- Release run (`scripts/ops/wait_and_release.sh` → `scripts/release/release.sh`): app 7772294aa137, data 71a45250b79f: data check every generator's data is up to date; links 1,405,238 references checked, none broken; fidelity letters: fidelity letters: PASS — 6,582 letter files, 6,582 texts compared word for word with the stage 3 files; 0 with a difference (0 places), 295 places where the page sets apart parts the file runs together (10.5 s); prose: fidelity prose: PASS — 402 prose chapter files, 786 texts compared word for word with the stage 3 files; 0 with a difference (0 places), 11 known source faults, 2 places where the page sets apart parts the file runs together (2.8 s); songs: fidelity songs: PASS — 1,566 song files, 23,816 texts compared word for word with the stage 3 files; 0 with a difference (0 places), 1 places where the page sets apart parts the file runs together (6.1 s); talks: fidelity talks: PASS — 3,854 talks, 13,212,027 words of the transcripts; 0 with a difference: 0 words missing, 0 added, 0 of another speaker under Śrīla Prabhupāda, 0 under a name that is not a person's, 0 marks shown under another name, 0 signs of mark-up; 8 reviewed exceptions (A12-05); 344,026 words of speaker marks shown as names, 3,266 repeated window words printed once, 92,173 words without a speaker mark (59 s); verses: fidelity verses: PASS — 20,301 verse files, 101,750 texts compared word for word with the stage 3 files; 0 with a difference (0 places), 19 known source faults (22.9 s); db rules 119 passed, 0 failed; smoke 132/132; looks 156/156 (light,sepia; desktop + phone); flows 289/289, 1 flaky (audit-A9b-12-A6a-26-names) (desktop, 12 skipped), 265/265 (mobile, 36 skipped); doclint: doclint: 0 statement(s) the repository contradicts in 21 documents (none); page test 132 addresses, behaviour tests 301 flows; server lock 188 passed, 0 failed; browser lock 76 passed, 0 failed — browser suite 69, without the pass cookie 7; flows behind the lock: 11/11 flows passed in 0m 32s → /tmp/claude-0/s/341990495187/scratchpad/r15/flows-locked/report.json; smoke behind the lock: 132/132 passed → /tmp/claude-0/s/341990495187/scratchpad/r15/smoke-locked/report.json; 30 min 05 s.
 - From outside after publishing (`scripts/ops/verify_live.sh`): `x-deployment-id` matches; `x-robots-tag: noindex,
   nofollow`; session endpoint `{"ok":true,"enforced":true,"ready":true,"valid":false}`; 401 on `/index`,
-  `/index/stage4`, `/kg`, stage 3 and stage 4 files and the search index; `/pagefind/pagefind.js` served (library
-  code, by design). Also 401 on the meaning data (`/index/sem/manifest.json`, part of `verify_live.sh`). Real browser signed out (`scripts/qa/liveprobe.cjs`; 1440 and 375 px; home, a verse and a knowledge address): only the sign-in page, 0 data requests, 0 errors, no sideways scrolling, and none of the old wording on screen. Public head checked by hand: title "Vāṇī Atlas" and description "A private library, by invitation." on the home page and on deep links; `/og/*.png` answer with the app page (the pictures are gone); the install manifest says the same; Lovable's link-preview picture (`og:image`) is its new screenshot of the new sign-in page (01:57).
-- New in release 14: the sign-in page tells a visitor nothing about what is inside (owner's decision, §1 item 9): the tagline, the description, the figures, the "What members find here" tiles and the sentence about reading time, bookmarks and notes are gone; the name, "A private library · by invitation", the sign-in card and "How you get in" remain (beside the card on wide screens). The public page head and the install manifest read "Vāṇī Atlas" / "A private library, by invitation."; the link-preview pictures are no longer on the published site. Side effect: Lovable's badge now clears the e-mail button on phones 667 px tall or more (still 15 px over its lower edge at 360×640).
+  `/index/stage4`, `/kg`, stage 3 and stage 4 files, the search index and the meaning data; `/pagefind/pagefind.js`
+  served (library code, by design). verify_live.sh: noindex on every page; session endpoint enforced, ready, not valid; every data folder 401 without a pass, /pagefind/pagefind-ui.js 401, frame-ancestors and permissions policies sent; public head and install manifest say only 'Vāṇī Atlas' / 'A private library, by invitation.'; robots Disallow: /. Real browser signed out (liveprobe.cjs, 1440 and 375 px): only the sign-in page, 0 data requests, 0 errors, no sideways scrolling. Note: the link preview still shows the host's screenshot, not /icons/icon-512.png (O-03, the owner's).
+- New in release 15: The first batch of the audit build (43 packages; 730 findings, 658 closed when it was cut): the Ask page (/ask: answers only with passages of Śrīla Prabhupāda's books, talks and letters and the questions put to him; nothing generated, the question never stored); reading plans and 'continue where you stopped' on every device (/plans); search by meaning rebuilt; talk pages that no longer shift while they load; links to a passage in a letter; a stricter lock (neutral preview picture, edge-cache salt, sign-out tells the offline helper to lock and keeps no data); the sign-in page's watermark drawing and 'What is kept about you'; the source's 44 new letter extractions (stage 4: 50,977 files, source 3026e50e4); fidelity checks of every text against the source at every release.
 - Data: stage 3 32,705 files (source `b25a86038f61`); stage 4 50,933 files (source `4dae31fe7d87`); coverage: 31,095 of
   32,705 texts have their stage 4 file (95.1 %) — verses 20,301/20,301, talks 3,854/3,854, prose 402/402, letters
   6,538/6,582 (44 waiting upstream), songs 0/1,566 (none yet: planned upstream, §7 item 5).
@@ -248,7 +248,7 @@ flagged changes only.
   source moved again at 04:43 on 6 Dec (`3026e50e`): 44 letter extractions in `data/stage4/kg_extracted_v10_letters`,
   exactly the 44 letters still without one; stage 3 unchanged. A sync is due (`scripts/ops/sync_source.sh`); the
   coordinator runs it with the data rebuild of release 15.
-- Earlier releases: 1 (19:28), 2–4 (19:40, 19:55, 20:10), 5 (21:05, `53d3f562`), 6 (21:19, `ed184634`), 7 (22:21, `170caf69`), 8 (23:17, `28d0a658`), 9 (23:45, `bb8ce239`), 10 (23:58, `51c79dc5`), 11 (00:14, `c6866b03`), 12 (00:40, `ba527dbc`), 13 (01:01, `1adc8bcd`).
+- Earlier releases: 1 (19:28), 2–4 (19:40, 19:55, 20:10), 5 (21:05, `53d3f562`), 6 (21:19, `ed184634`), 7 (22:21, `170caf69`), 8 (23:17, `28d0a658`), 9 (23:45, `bb8ce239`), 10 (23:58, `51c79dc5`), 11 (00:14, `c6866b03`), 12 (00:40, `ba527dbc`), 13 (01:01, `1adc8bcd`), 14 (01:58, `1e32b151`).
 
 ## 6. Work in progress (from 04:34 UTC, 6 Dec): the audit build — one builder per package
 
@@ -754,3 +754,4 @@ The tracker's "Open decisions" section has the details; the short list:
   `build_all.py --check`; saved as `34d4c6e`. Marked A2a-08, A2a-09, A10b-34, A2b-14 fixed, A2b-25 upstream —
   **all 43 packages handed back**; audit 730 findings, 661 closed (90 %): 578 fixed, 69 partly, 27 owner, 14
   upstream, 42 deferred, 0 open. Release 16 started.
+- **03:48–03:52 (7 Dec)** — **Release 15 live.** Two deploy_project calls (03:10, 03:22) never reached the site; the owner pressed Publish → Update in the Lovable editor and deployment 0534ccf4 went live (release 15's bundle index-CMp2Z3tf.js). verify_live.sh: live and locked; liveprobe.cjs: only the sign-in page, 0 data requests, 0 errors. Recorded with scripts/ops/record_release.py.
