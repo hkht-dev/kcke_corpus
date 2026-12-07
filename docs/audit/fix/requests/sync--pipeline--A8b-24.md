@@ -73,3 +73,13 @@ clone before anything is placed):**
   data (`stages.<stage>.hide`, full key paths) and `hideKeys` (their last names: today `input_file_supplied_by`,
   `extraction_cli_version`). Please let `RawJson.tsx` blank the keys in `hideKeys` too (on screen, Copy, Download) —
   `extraction_cli_version` holds a user name, which `redact.ts` does not cover yet. The file appears with the next sync.
+
+**pipeline, 7 Dec 2026, 06:30 UTC — done** (`src/features/pipeline/redact.ts`, `RawJson.tsx`). The viewer reads
+`public/index/privacy.json` (`stages.stage4.hideKeys`; missing file → empty list) and withholds the whole string value of
+each such key, at any depth below it, on screen, in Copy and in Download ("[withheld]"); independently of the file it
+replaces, by your pattern, the user name in any local path ("C:\Users\[user name withheld]\…", "/home/[user name
+withheld]/…"). Note for you: because `input_file_supplied_by` is listed, its value is now withheld in every file that has
+it — also the `gs://` storage addresses it holds in the verse files (46,801 files have a private-key value). The proof
+`scripts/check_stage4_privacy.mjs` covers user folders and hideKeys too (option `--privacy`); its whole-mirror run passed
+for stage 4 and found one machine path in `public/kg/build_report.json` (asked of kg-generator). A8b-24 marked
+`needs-owner` (the two accepted cases).

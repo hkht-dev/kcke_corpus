@@ -1,8 +1,8 @@
 # Audit build — progress
 
-Written by `scripts/audit/progress.py` at 2026-12-07 06:14 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
+Written by `scripts/audit/progress.py` at 2026-12-07 06:24 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
 
-**730 findings: 619 fixed, 17 partly, 32 need the owner, 14 upstream, 48 deferred, 0 left as they are, 0 not reproduced, 0 open (713 closed, 97 %).**
+**730 findings: 625 fixed, 7 partly, 36 need the owner, 14 upstream, 48 deferred, 0 left as they are, 0 not reproduced, 0 open (723 closed, 99 %).**
 
 ## By severity
 
@@ -10,9 +10,9 @@ Written by `scripts/audit/progress.py` at 2026-12-07 06:14 UTC. Source: `docs/au
 |---|---|---|---|---|---|---|---|---|---|
 | critical | 6 | 3 | 0 | 0 | 0 | 1 | 2 | 0 | 0 |
 | high | 19 | 16 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
-| medium | 243 | 218 | 5 | 0 | 0 | 11 | 4 | 5 | 0 |
-| low | 318 | 293 | 5 | 0 | 0 | 10 | 4 | 6 | 0 |
-| upgrade ideas | 144 | 89 | 7 | 0 | 0 | 10 | 1 | 37 | 0 |
+| medium | 243 | 219 | 3 | 0 | 0 | 12 | 4 | 5 | 0 |
+| low | 318 | 295 | 2 | 0 | 0 | 11 | 4 | 6 | 0 |
+| upgrade ideas | 144 | 92 | 2 | 0 | 0 | 12 | 1 | 37 | 0 |
 
 ## By package
 
@@ -42,10 +42,10 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | songs | 31 | 29 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 07:53 |
 | me-page | 17 | 15 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | handed back 06 Dec 09:03 |
 | me-data | 18 | 16 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 07:53 |
-| gate-client | 31 | 27 | 1 | 0 | 0 | 3 | 0 | 0 | 0 | handed back 06 Dec 09:38 |
-| lock-server | 26 | 4 | 6 | 0 | 0 | 10 | 0 | 6 | 0 | handed back 06 Dec 09:13 |
+| gate-client | 31 | 27 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | handed back 06 Dec 09:38 |
+| lock-server | 26 | 4 | 4 | 0 | 0 | 12 | 0 | 6 | 0 | handed back 06 Dec 09:13 |
 | highlights | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:06 |
-| pipeline | 24 | 17 | 4 | 0 | 0 | 0 | 2 | 1 | 0 | handed back 06 Dec 07:26 |
+| pipeline | 24 | 21 | 0 | 0 | 0 | 0 | 2 | 1 | 0 | handed back 06 Dec 07:26 |
 | provenance | 21 | 18 | 0 | 0 | 0 | 2 | 0 | 1 | 0 | handed back 06 Dec 08:51 |
 | shell-header | 24 | 22 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | handed back 06 Dec 08:55 |
 | shell-features | 22 | 21 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 08:53 |
@@ -55,8 +55,8 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | shared-build | 16 | 12 | 0 | 0 | 0 | 2 | 2 | 0 | 0 | handed back 06 Dec 09:19 |
 | qa-smoke | 16 | 15 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 07:54 |
 | qa-flows | 13 | 11 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 09:17 |
-| release-ops | 19 | 16 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | handed back 06 Dec 07:53 |
-| sync | 12 | 9 | 1 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 08:13 |
+| release-ops | 19 | 18 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | handed back 06 Dec 07:53 |
+| sync | 12 | 9 | 0 | 0 | 0 | 2 | 0 | 1 | 0 | handed back 06 Dec 08:13 |
 | docs-records | 41 | 39 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 09:00 |
 | docs-guides | 9 | 7 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | handed back 06 Dec 08:51 |
 | upstream | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | handed back 06 Dec 15:13 |
@@ -197,6 +197,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 - **A8b-07** (medium) — Done here: a privacy statement on the sign-in page and on the waiting screens ('What is kept about you', closed by default, naming nothing inside). The owner must give what only the owner can: who runs the site (a name or group) and one contact address to publish, and decide whether conditions of use are wanted. With those, one more bullet goes into PrivacyNote (src/features/me/Landing.tsx) and pu
 - **A8b-27** (low) — A public 'Privacy and conditions' page, self-service removal, a retention rule and a policy for people named in the letters are decisions for the owner (and the page must not describe the inside). Meanwhile the sign-in page says plainly: 'Nothing is deleted automatically. To have your account and its history removed, ask the person who invited you.'
 - **A14-22** (low) — Needs a database change only the owner can apply: docs/audit/fix/owner/gate-client--A14-22.sql adds user_access.message (≤200 characters), set_my_access_message() (once, only while waiting) and the column in admin_list_users(); the app works the same before and after. Once applied, the waiting screen gets a one-line field and the Requests tab shows the line (gate-client, about an hour). Meanwhile 
+- **A14-18** (low) — One list of device keys done (6 Dec). New: the privacy note on the sign-in card says 'On a shared computer, sign out when you finish: that removes your sign-in, and what the site kept for you once it is saved in your account, from this browser.' (nothing about the inside). The 'shared computer' checkbox itself is not built: on Lovable the session lives in Lovable's generated client (never edited b
 - **A10b-24** (low) — The owner decides whether a letter page may show where a letter was sent (recipient_address, 4,159 letters; recipients may be living — proposal: town and country only, never the street). Meanwhile the index reads recipient_address only to complete recipient lists the source cut short (names; nothing of the address is shown or written). The reply marker: is_reply_to is the placeholder UNRESOLVED_RE
 - **A2b-37** (low) — Depends on the same decision as A10b-24: the owner decides whether the recipient's town may be shown (recipient_address of 4,159 letters; recipients may be living — proposal: town and country only). If yes, the plan: the letters part of build_index.py reads the town from the address block into the letter stub (sentTo, normalised like the places), counted per place as 'written to'; timeplace-places
 - **A10e-02** (medium) — Done in the app: what the review page says about a human review now follows review.json instead of a fixed sentence. Without a 'reviewed' field (today): 'No review by senior devotees is shown here yet: the record of their decisions is kept apart from the extraction files this library is built from.'; with reviewed.decisions = 0: 'No unit has been reviewed by senior devotees yet.'; above 0: how man
@@ -204,11 +205,13 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 - **A5a-09** (medium) — Built and live: every concept record lists the other records of the same name (same); the concept page shows them under "Also recorded as" with "Separate entries of the same name in the extraction, not yet merged — the figures on this page are for this entry only", the atlas list and search show a name once with its most-mentioned record; the generator merges ids, sums mentions and sources and wri
 - **A5a-28** (medium) — Built: the reviewed merge table (scripts/overrides/concept_merges.json: groups `to`, `from`, `label`, `why`, `approved`), the generator applying approved groups only (summing mentions, counts, sources; no chains), concepts/redirects.json from old ids to the merged id, `same` on every record, and scripts/kg/merge_candidates.py, which seeds the table mechanically (`--write` adds every same-name grou
 - **A8b-01** (critical) — Owner decision 1 — only the owner can do it. WHAT THE OWNER DOES, in this order (also in docs/OWNER_STEPS_LOCK_SERVER.md, section 1): (1) GitHub → Settings → Developer settings → Fine-grained personal access token: resource owner hkht-dev, repository access ONLY hkht-dev/kcke_corpus, permission Contents: Read-only, nothing else; note the expiry date. (2) Lovable → Project Settings → Secrets: add G
+- **A8a-09** (low) — Server part done and tested (refused sign-in attempts limited to 30 a minute per address, 503 too_many_attempts without asking the database). The e-mail form itself can only be protected by the owner's choice, docs/OWNER_STEPS_LOCK_SERVER.md section 4: (a) CAPTCHA in the Lovable Cloud authentication settings (needs the provider's site key from the owner; the sign-in page change is built and releas
 - **A7b-14** (medium) — Prepared and tested, waits for the owner to apply it (a database change reaches the live database only through the owner's Lovable project): docs/owner/0005_lock_rules.sql. (1) Only approved readers can add or change rows in reading_time, saved_items, reading_progress and highlights: four pairs of RESTRICTIVE policies over a security-definer is_approved(); reading and deleting own rows stay open t
 - **A8a-07** (low) — Prepared and tested in docs/owner/0005_lock_rules.sql: admin_set_access, admin_set_admin and the new removal functions take pg_advisory_xact_lock(74260312), then check again that the caller is still an administrator (another one may have removed them while they waited), and refuse any change that would leave no approved administrator (access_keep_an_admin); the last administrator cannot delete the
 - **A8a-12** (low) — Prepared and tested in docs/owner/0005_lock_rules.sql: has_role(user, role) answers about the caller only, unless the caller is an administrator; the policies and functions that call it pass the caller's own id or run for administrators, so nothing else changes. Tested: a waiting person and an approved reader asking about an administrator get false; an administrator asking about another gets true;
 - **A8a-13** (low) — Prepared and tested in docs/owner/0005_lock_rules.sql: admin_set_access keeps the earlier note when it is called without one (note = coalesce(p_note, note)), so 'Restore access' keeps the reason given at the block; a new note still replaces it. Reproduced on 0001-0004 (note erased), passes with 0005. Owner applies it: docs/OWNER_STEPS_LOCK_SERVER.md section 2.
 - **A8b-13** (medium) — Database part prepared and tested in docs/owner/0005_lock_rules.sql: delete_my_account() (callable while waiting - this withdraws the request -, blocked or approved; refused only for the last administrator), admin_remove_person(user) and admin_remove_old_requests(days >= 30). Each removes the login and, through on-delete-cascade, the profile, every reading row, the access record and any role; the 
+- **A8a-04** (medium) — Everything that can run here runs at every release: server suite 188 checks, database rules 119 (supabase/tests/test_rules.sh), browser suite 71 + 9 without the cookie, core flows and all 132 smoke addresses behind the lock. Left, only possible on the real host or with real accounts: (1) signed in as an approved reader on https://vani-atlas.lovable.app, paste scripts/ops/edge_check.js into the bro
 - **O-03** (medium) — Prepared in code, now for EVERY address, not only /: lovable/overlay/src/vani/public-head.ts gives every page the same plain head - title 'Vāṇī Atlas', 'A private library, by invitation.', og:image and twitter:image = the app icon /icons/icon-512.png at the page's own absolute address (Open Graph takes nothing else), og:image:alt, twitter:card summary - used by routes/__root.tsx (every page the se
 - **O-04** (low) — Part done: /pagefind/pagefind-ui.js, pagefind-ui.css, pagefind-highlight.js, pagefind-modular-ui.js and any other name under /pagefind now answer 401 without a pass (A8a-03); only pagefind.js and pagefind-worker.js stay public, as the page loads them with import() and new Worker(). LEFT for the owner (docs/OWNER_STEPS_LOCK_SERVER.md section 6): /package.json, /package-lock.json and /nitro.json are
 - **A15-15** (low) — Reproduced on a local build of the current overlay under the harness: /verse/%E0%A4%A and /letters/%ZZ -> 400 application/json {"error":true,"status":400,"message":"Bad Request"}; /verse/BG_2_13 and /no-such-page -> 200 the application. The 400 is produced before any route of the overlay runs, and the place to catch it is the Lovable project's own src/server.ts, a file Lovable generates (not in lo
@@ -222,6 +225,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 - **A9a-04** (low) — Reproduced in the code: with nothing stored the theme is 'dark' (src/lib/store.ts theme: 'dark'; index.html <html class="dark">, its boot script reads only a saved theme; lovable/overlay/src/routes/__root.tsx className 'dark' and THEME_BOOT the same). docs/BUILD_BRIEF.md says 'light, sepia and dark themes (default dark)', and the finding itself leaves it to the owner. The owner decides: should a f
 - **A7a-17** (low) — Two things only the owner can settle. (1) Whether these six pairs of author ids are one person each, and if so under which name: Govinda dāsa (23 songs, all 'attributed') / Govinda Dasa Kaviraja (84); Rāmānanda (4) / Ramananda Raya (1); Jagannātha dāsa (2) / Jagannatha Dasa Babaji (1); Kṛṣṇa dāsa (11) / Krsnadasa Kaviraja Goswami (16); Narahari dāsa (57) / Narahari Sarakara (2); Kānu dāsa (2) / Ka
 - **A10c-08** (medium) — Everything the repository can do is built (sync-stage3.yml: schedule only with SYNC_SCHEDULE=on, pinned actions, swap, Python 3.13 + meaning-layer packages, PRIVACY_STRICT=1, validate_kg --full and validate_sem --current before the commit, then starts verify-mirror.yml and verify-stage4.yml, which both have workflow_dispatch since release-ops' change of 06:52). What is left can only be done by the
+- **A8b-24** (low) — All building is done. Sync (earlier pass): the privacy check on arrival, public/index/privacy.json (hide / hideKeys), scripts/privacy_allow.json, strict mode in the workflow. Viewer (this pass, pipeline's files): the raw-file viewer withholds on screen, in Copy and in Download the whole value of every key in privacy.json stages.stage4.hideKeys (today extraction_cli_version, input_file_supplied_by)
 - **A3b-31** (low) — Everything the page itself can do is built and checked (calendar of the year with 366 cells, 'A short reading for this day' with reading times, the tab title naming the day, the page and home block following the time lens — see the earlier line). What is left needs the owner, and was tried here only as far as a builder may: (1) the morning note — an opt-in e-mail or push that carries only the date
 
 ## To be corrected upstream

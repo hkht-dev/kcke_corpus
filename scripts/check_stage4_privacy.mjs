@@ -157,7 +157,7 @@ for (const f of walkFiles(STAGE4)) {
   }
   if (r.withheld.length) {
     out.viewer.withheldFiles += 1; out.viewer.withheldPlaces += r.withheld.length;
-    if (r.text === R.s4RedactText(text)) out.viewer.layoutKept += 1; else out.viewer.rewrittenWhole += 1;
+    if (r.text === R.s4RedactText(text, HIDE_KEYS)) out.viewer.layoutKept += 1; else out.viewer.rewrittenWhole += 1;
     const kinds = new Set(r.withheld.map((w) => w.kind));
     if ((kinds.has("email") && !fileHas) || (kinds.has("user") && !fileHasUser) || (kinds.has("hidden") && !fileHidden)) fail(`${rel(f)}: the viewer withheld something the inventory did not count`);
   } else {

@@ -53,3 +53,28 @@ audit-prov-open-data. Type check of the whole tree: 0 errors (07:12).
   `scripts/validate_coverage.py`) + the flow file. `data/stage4_quarantine.json` is the sync's file.
 - Tracker row 15.2: "64 segment files are empty extractions" → "63 talk segments (64 files with one stray copy)".
 - Owner: A8b-02 at the source (replace `input_file_supplied_by` upstream; history/visibility decision A8b-01).
+
+## Partly-done pass (third account, from 2026-12-07 05:45 UTC)
+
+| id | new status | what |
+|---|---|---|
+| A10a-10 | fixed | Checked the answers of kg-panel and shared-build on a production build: knowledge view and embed frame tabs carry the date ("Room Conversation · 25 March 1968 · Knowledge", "… · 16 July 1968 —"). |
+| A6b-07 | fixed | docs/STAGE4_LINKS.md (docs-guides) and tracker 15.2 (docs-records) now name both bases (81 files / 80 parts; 63 talk segments, 64 files). |
+| A6a-24 | fixed | Phone: the talk's "More about this talk" sheet gets "Knowledge file and status" (44 px) → `/stage4/l/<id>` (7-line edit in talks-ui's `src/features/lectures/TalkMore.tsx`); the line itself stays at the foot (D32). |
+| A6a-35 | fixed | Dashboard line "Latest sync of the knowledge files: <day, time UTC> — n files added; total" (`LastSync`, changelog_stage4.json); "Download this list (CSV)" on every coverage list (the rows shown; knowledge counts labelled "AI-extracted, pending review"). |
+| A6b-14 | fixed | `build_coverage.py` copies the SOURCE records' `excludedFolders` into `summary.json → source.notMirrored`; `Maintainers.tsx` prints one line per left-out folder (stage 3 `_repair_backup` 3 files, `lectures/_archive` 1,119; stage 4 `_quarantine` 20). **Needs the coordinator's data run** (coverage; scratch run: only `summary.json` changes, validator OK). |
+| A6b-15 (release-ops) | fixed | On request: `SourceLook` on /pipeline — "Source looked at <syncedAt UTC>: head <9> (<headDate>); the texts are mirrored from <9>." from `/corpus/SOURCE.json`. |
+| A8b-24 (sync's) | needs-owner | Viewer part built here: `redact.ts` withholds every `hideKeys` value of `public/index/privacy.json` and every user name in a local path, besides e-mail; `RawJson.tsx` fetches the list; the note names what kind was withheld. `scripts/check_stage4_privacy.mjs` extended to prove it (user folders, private keys, generated data searched for user folders; `--privacy`). |
+
+Checks: production build (Chromium), flows 15.3-sync-line, 15.3-csv, 15.4-raw-private, 15.5-talk-more (new, in
+`scripts/qa/flows/audit-pipeline.mjs`) and 15.3-list, 15.3-coverage, 15.3-addresses, 15.4-names, 15.4-notes,
+15.4-raw-withheld (its "nothing withheld" control now allows the private keys' values), 15.5-marker(s) — all pass desktop
+and 375 px. `node scripts/check_stage4_privacy.mjs` over the whole mirror: stage 4 and viewer OK (378 e-mail files, 7,727
+user-folder files, 46,801 files with private-key values, nothing left); **exit 1 on one line of generated data**:
+`public/kg/build_report.json → overrides.folder` is the absolute path of the building checkout (`/home/<account>/…`) —
+request `kg-generator--pipeline--A8b-24.md`. The whole check now takes ~30 min under load (it redacts ~47,000 files instead
+of 389); a single folder: `--stage4 data/stage4/<folder> --skip-generated` (prose: 1 min). `npx tsc --noEmit -p .`: 0 errors.
+
+Foreign files: `src/features/lectures/TalkMore.tsx` (talks-ui, 7 lines). Requests: `kg-generator--pipeline--A8b-24.md`
+(new); answered `pipeline--release-ops--A6b-15.md`, `sync--pipeline--A8b-24.md`.
+For docs-guides: `docs/STAGE4_LINKS.md`/`DATA_PIPELINE.md` may still say the raw viewer withholds only e-mail addresses.

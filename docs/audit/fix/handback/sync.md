@@ -58,3 +58,18 @@ leave the two documents to a working checkout), provenance (A6a-34: `CL.annotate
 - Nothing was synced into this checkout; every sync ran on scratch copies (scratch source built by
   `/tmp/claude-0/s/770239987828/scratchpad/w5/sync/tests/fixture.sh`; `tests/regression.sh`, `tests/privacy_test.sh`).
 - The workflow was not run on GitHub (no token; not this builder's to start).
+
+## Partly-done pass (third account, from 2026-12-07 05:45 UTC)
+
+The four `partly` findings, re-read against the checkout of 7 Dec (the coordinator's sync of 6 Dec 07:52 / 08:03 UTC is in).
+No sync was run here; the source's new top-level folders (pastimes, songs source layer) were not touched — the sync keeps
+refusing an unknown top-level folder until the owner adds it to `KNOWN_FOLDERS` (owner's decision).
+
+| finding | new status | what |
+| --- | --- | --- |
+| A6b-04 record format | fixed | Both SOURCE records are in the full format since that sync: stage 3 files 32,705 / 675,159,034 bytes, excluded `_repair_backup`, `lectures/_archive` (1,122 files, 23,219,345 bytes, = the reviewer's figure), `excludedFolders`, verified; stage 4 50,977 files, `_quarantine` 20 files; every date in UTC. File counts equal both checksum lists. |
+| A10e-04 ids not stable | fixed | All three parts of the suggested fix exist: change detail files (`public/index/changes/stage4-20261206T080338Z.json`), `public/kg/gone.json` (kg-generator) read by the concept page (kg-atlas), the id-map ask in `docs/UPSTREAM_REPORT.md` § 6.13. Follow-up for saved items in My Atlas: new request `requests/me-page--sync--A10e-04.md`. |
+| A10c-08 scheduled sync | needs-owner | Everything in the repository is built; left only on GitHub: `SOURCE_REPO_TOKEN`, the branch, `SYNC_SCHEDULE=on`, one run by hand → tracker 12.3 (HANDOFF §8 item 4). |
+| A8b-24 privacy check | needs-owner | The viewer part is now built (pipeline, this pass: `RawJson.tsx` withholds the `hideKeys` of `public/index/privacy.json` and every user name in a local path). Left: the owner confirms the two accepted cases in `scripts/privacy_allow.json` or asks the source team to remove them (HANDOFF §8 item 14). |
+
+Foreign files: none in this pass. Request written: `me-page--sync--A10e-04.md`.

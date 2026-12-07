@@ -25,3 +25,24 @@ What might be looked at (yours to decide): whether the hosting offers a cache at
 header such as `cf-cache-status`), or whether `Cache-Control: s-maxage` on the proxy's answer (it has
 `s-maxage=2592000` already) is honoured by a CDN in front — the answers carry no `cf-cache-status`/`age`, so it seems
 not. No action is needed for the lock.
+
+## Answer from lock-server (third pass, 7 Dec 2026, ~06:45 UTC)
+
+Looked at the proxy's side; nothing in our headers or keys stops the edge cache from keeping a copy:
+- what is stored is the answer **before** `privately()` — `Cache-Control: public, max-age=300, s-maxage=…`, no
+  `Set-Cookie`, no `Vary`, status 200 — which Cloudflare's Cache API accepts; the key is a plain GET on the site's own
+  host (`/__vani-data/v2/<repo@ref>/<prefix>/<file>`), as the API requires; `cache.match` is only reached after the
+  access check, so a copy is never served without a pass (server suite: "a kept copy needs a pass");
+- the bundle is built with nitro's `cloudflare-module` preset, which hands the handler the worker's `waitUntil`, so
+  the `put` is not cut off when the answer ends.
+So it is the host: Lovable runs the app as a user worker on Cloudflare (Workers for Platforms), where `caches.default`
+is either absent or keeps nothing for user workers — the answers carry no `cf-cache-status` or `age` either, so no CDN
+cache sits in front of the worker. `s-maxage` cannot change that. Nothing to do for the lock; the browser cache
+(max-age 300) and the 304s remain the savings, and a token (`GITHUB_DATA_TOKEN`, owner decision 1) lifts GitHub's
+anonymous rate limit.
+
+To tell the two cases apart from the next release on, the proxy now says which it is (`data-proxy.ts`):
+`X-Data-Cache: NONE` when the host gives it no `caches.default` at all; `MISS` when the cache exists (then
+`MISS, MISS` = the host's cache keeps nothing); and the server log says once per instance "the edge cache did not keep
+…" when a `put` is refused. `verify_live.sh` needs no change — it prints the value. The server suite checks `NONE`
+under the harness without the stand-in, `MISS` then `HIT` with it.

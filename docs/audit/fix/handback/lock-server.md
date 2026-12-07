@@ -74,7 +74,25 @@ Files changed: `lovable/overlay/src/vani/server/data-proxy.ts`, `src/features/me
 `docs/RELEASING.md` (counts and two groups), `docs/OWNER_STEPS_LOCK_SERVER.md` §4, request files
 (qa-flows--lock-server--A15-07, gate-client--lock-server--A8a-10 answered; me-page--lock-server--sync-now-highlights new).
 
-Runs: see "Results" below.
+Two items the coordinator added during the pass:
+- **design-css A9c-03 / A9c-19** — `lovable/overlay/src/routes/__root.tsx`: `fontPreload(interLatin)`,
+  `fontPreload(frauncesLatin)` first in `head().links` (`?url` imports of the two fontsource latin files,
+  `crossorigin`). Checked: one file of each in `.output/public/assets`; the HTML of `/` has both preload links; in
+  Chromium behind the lock (`/` signed out, `/verse/BG_2_13` signed in) each file requested once, no "preloaded but not
+  used" warning. Answered in `requests/lock-server--design-css--A9c-03.md`; both findings marked fixed under design-css.
+- **release-ops A15-17 (edge cache never HIT)** — the proxy's headers and key are not the cause (a public, cookie-free
+  200 under a GET key on the site's host, put with the worker's `waitUntil`); it is Lovable's host (a user worker on
+  Workers for Platforms; no `cf-cache-status`/`age` either). `data-proxy.ts` now says `X-Data-Cache: NONE` when the
+  host gives no `caches.default`, and logs once when a `put` is refused, so the next release's verify_live tells the
+  two cases apart. Server suite check changed from `MISS` to `NONE` for the harness without the stand-in (a sharper
+  check). Answered in `requests/lock-server--release-ops--A15-17-edge-cache.md`.
+
+### Results (7 Dec 2026, copy of /home/user/v-atlas at release 16 + `apply_overlay.mjs --data-ref <HEAD>`; unpinned too)
+- Server lock suite `test_server_lock.sh`: unpinned 188/0 (reads `…@claude/compassionate-bohr-3mtvzb`), pinned 188/0,
+  after the font preload 188/0, final tree (font preload + edge-cache marker) **188 passed, 0 failed**.
+- Browser lock suite `locktest.sh` (71 + 9 checks): run 1 (branch, downloads, round trip, sentence) **80/0**, flows
+  11/11, smoke 132/132; run 2 (+ font preload) **80/0**, flows 11/11, smoke 132/132; run 3 (final tree): see Log.
+- `bunx vite build` and `bunx tsc --noEmit` in the copy: exit 0.
 
 ## What is in the repository
 
