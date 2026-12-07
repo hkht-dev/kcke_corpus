@@ -132,6 +132,29 @@ for (const [obj, file] of Object.entries(SOURCES)) {
   for (const name of Object.keys(SAMPLES[obj] ?? {})) if (typeof b[name] !== "function") problems.push(`samples for ${obj}.${name}, which ${file} no longer has — remove them`);
 }
 
+/* ------------------------------------------------------------ the menus (src/components/shell/nav.ts)
+   The header menu, the phone sheet, the footer and the command palette are all drawn from NAV_GROUPS, the tab bar from
+   TABS: every entry and sub-page link must lead to a page, and every menu page must light a tab of the bottom bar. */
+let menuEntries = 0;
+try {
+  const nav = await jiti.import(path.join(ROOT, "src/components/shell/nav.ts"));
+  const check = (where, address) => {
+    menuEntries++;
+    if (typeof address !== "string" || !address.startsWith("/")) { problems.push(`${where}: ${JSON.stringify(address)} is not an address of the site`); return; }
+    const hit = patternOf(address);
+    if (!hit) { problems.push(`${where} → ${address}: no page has this address`); return; }
+    seen.set(hit.pattern, (seen.get(hit.pattern) ?? 0) + 1);
+    lines.push(`  ${where.padEnd(58)} ${address.padEnd(48)} ${hit.pattern}`);
+  };
+  if (!Array.isArray(nav.NAV_GROUPS) || !nav.NAV_GROUPS.length) problems.push("src/components/shell/nav.ts: no NAV_GROUPS");
+  for (const g of nav.NAV_GROUPS ?? []) for (const it of g.items ?? []) {
+    check(`menu ${g.id} › ${it.label}`, it.to);
+    if (typeof nav.tabOf === "function" && typeof it.to === "string" && !nav.tabOf(it.to.split("?")[0])) problems.push(`menu ${g.id} › ${it.label} (${it.to}) lights no tab of the bottom bar`);
+    for (const c of it.children ?? []) check(`menu ${g.id} › ${it.label} › ${c.label}`, c.to);
+  }
+  for (const t of nav.TABS ?? []) check(`tab ${t.id}`, t.to);
+} catch (e) { problems.push(`src/components/shell/nav.ts: cannot be loaded (${String(e?.message ?? e).split("\n")[0]})`); }
+
 if (LIST) {
   console.log("Addresses and the pattern each opens:");
   for (const l of lines) console.log(l);
@@ -140,6 +163,6 @@ if (LIST) {
   for (const p of unreached.sort((a, b) => a.pattern.localeCompare(b.pattern))) console.log(`  ${p.pattern.padEnd(44)} ${p.file}`);
   console.log("");
 }
-console.log(`routes_check: ${builders} builders, ${addresses} addresses, ${PATTERNS.length} route patterns, ${seen.size} patterns reached — ${problems.length ? `${problems.length} problem(s)` : "every address leads to a page"}`);
+console.log(`routes_check: ${builders} builders, ${addresses} addresses, ${menuEntries} menu and tab entries, ${PATTERNS.length} route patterns, ${seen.size} patterns reached — ${problems.length ? `${problems.length} problem(s)` : "every address leads to a page"}`);
 for (const p of problems) console.log(`  ✗ ${p}`);
 process.exit(problems.length ? 1 : 0);
