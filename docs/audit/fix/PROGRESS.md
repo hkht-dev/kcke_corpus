@@ -1,8 +1,8 @@
 # Audit build — progress
 
-Written by `scripts/audit/progress.py` at 2026-12-07 06:04 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
+Written by `scripts/audit/progress.py` at 2026-12-07 06:14 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
 
-**730 findings: 596 fixed, 43 partly, 31 need the owner, 14 upstream, 46 deferred, 0 left as they are, 0 not reproduced, 0 open (687 closed, 94 %).**
+**730 findings: 619 fixed, 17 partly, 32 need the owner, 14 upstream, 48 deferred, 0 left as they are, 0 not reproduced, 0 open (713 closed, 97 %).**
 
 ## By severity
 
@@ -10,9 +10,9 @@ Written by `scripts/audit/progress.py` at 2026-12-07 06:04 UTC. Source: `docs/au
 |---|---|---|---|---|---|---|---|---|---|
 | critical | 6 | 3 | 0 | 0 | 0 | 1 | 2 | 0 | 0 |
 | high | 19 | 16 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
-| medium | 243 | 211 | 12 | 0 | 0 | 11 | 4 | 5 | 0 |
-| low | 318 | 286 | 12 | 0 | 0 | 10 | 4 | 6 | 0 |
-| upgrade ideas | 144 | 80 | 19 | 0 | 0 | 9 | 1 | 35 | 0 |
+| medium | 243 | 218 | 5 | 0 | 0 | 11 | 4 | 5 | 0 |
+| low | 318 | 293 | 5 | 0 | 0 | 10 | 4 | 6 | 0 |
+| upgrade ideas | 144 | 89 | 7 | 0 | 0 | 10 | 1 | 37 | 0 |
 
 ## By package
 
@@ -20,15 +20,15 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 
 | Package | All | fixed | partly | not-reproduced | wontfix | needs-owner | upstream | deferred | open | Builder |
 |---|---|---|---|---|---|---|---|---|---|---|
-| talks-text | 6 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:45 |
+| talks-text | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:45 |
 | talks-ui | 19 | 18 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 09:39 |
 | letters-people | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:29 |
-| reader-verse | 25 | 23 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 08:28 |
+| reader-verse | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 08:28 |
 | reader-books | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:26 |
 | language | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:26 |
-| timeplace-days | 25 | 22 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | handed back 06 Dec 09:15 |
+| timeplace-days | 25 | 24 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | handed back 06 Dec 09:15 |
 | timeplace-places | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 08:52 |
-| home-journeys-network | 20 | 17 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 09:25 |
+| home-journeys-network | 20 | 18 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | handed back 06 Dec 09:25 |
 | search | 28 | 27 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 09:39 |
 | palette | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:32 |
 | sem | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:59 |
@@ -36,8 +36,8 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | kg-panel | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 08:30 |
 | kg-atlas | 25 | 24 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | handed back 06 Dec 07:56 |
 | kg-catalogs | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:41 |
-| kg-generator | 27 | 14 | 2 | 0 | 0 | 3 | 1 | 7 | 0 | handed back 06 Dec 07:48 |
-| index-a | 15 | 7 | 4 | 0 | 0 | 0 | 2 | 2 | 0 | handed back 06 Dec 07:25 |
+| kg-generator | 27 | 16 | 0 | 0 | 0 | 3 | 1 | 7 | 0 | handed back 06 Dec 07:48 |
+| index-a | 15 | 11 | 0 | 0 | 0 | 0 | 2 | 2 | 0 | handed back 06 Dec 07:25 |
 | index-b | 30 | 17 | 0 | 0 | 0 | 2 | 2 | 9 | 0 | handed back 07 Dec 03:40 |
 | songs | 31 | 29 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 07:53 |
 | me-page | 17 | 15 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | handed back 06 Dec 09:03 |
@@ -47,15 +47,15 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | highlights | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:06 |
 | pipeline | 24 | 17 | 4 | 0 | 0 | 0 | 2 | 1 | 0 | handed back 06 Dec 07:26 |
 | provenance | 21 | 18 | 0 | 0 | 0 | 2 | 0 | 1 | 0 | handed back 06 Dec 08:51 |
-| shell-header | 24 | 19 | 3 | 0 | 0 | 0 | 0 | 2 | 0 | handed back 06 Dec 08:55 |
+| shell-header | 24 | 22 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | handed back 06 Dec 08:55 |
 | shell-features | 22 | 21 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 08:53 |
-| design-css | 16 | 13 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:26 |
-| design-ui | 17 | 10 | 4 | 0 | 0 | 0 | 0 | 3 | 0 | handed back 06 Dec 09:22 |
+| design-css | 16 | 14 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:26 |
+| design-ui | 17 | 13 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | handed back 06 Dec 09:22 |
 | shared-text | 16 | 10 | 0 | 0 | 0 | 1 | 2 | 3 | 0 | handed back 06 Dec 09:25 |
 | shared-build | 16 | 12 | 0 | 0 | 0 | 2 | 2 | 0 | 0 | handed back 06 Dec 09:19 |
 | qa-smoke | 16 | 15 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 07:54 |
 | qa-flows | 13 | 11 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 09:17 |
-| release-ops | 19 | 12 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:53 |
+| release-ops | 19 | 16 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | handed back 06 Dec 07:53 |
 | sync | 12 | 9 | 1 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 08:13 |
 | docs-records | 41 | 39 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 09:00 |
 | docs-guides | 9 | 7 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | handed back 06 Dec 08:51 |
@@ -147,8 +147,8 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | LP-rail-shift | letters-people | fixed | kg-panel's note (layout shift in the right column of letter pages): on a slow line the letter index came after the 1.5 s the page waits, the rail was drawn without it and the recipient's card then came in above 'Same day' and pushed it 303 px down (CLS 0.057 on /letters/LTR_19760928_UNKNOWN_2_001 at |
 | U1 | coordinator | needs-owner | Roadmap U1 (the texts out of public reach). Step 1 needs the owner's decision 1 (HANDOFF.md section 8): make hkht-dev/kcke_corpus private and add a read-only GITHUB_DATA_TOKEN in Lovable; the code path exists, and after the change both lock suites and verify_live.sh must be run and a signed-in reade |
 | U11 | coordinator | deferred | Roadmap U11 (the page's own title sent by the server, for members only; a visitor without a pass keeps the plain head, as the owner decided on 6 Dec). Not in this build: it changes the server beside the lock and needs a title table of 31,475 entries there. Order for the next wave: first the lock-sui |
-| U12 | release-ops | partly | Tests on GitHub: .github/workflows/app-checks.yml runs on a release push (a save that adds releases/<n>.json, written by scripts/ops/record_release.py) or by hand, never on the ten-minute saves; job 'code' uses a sparse checkout without the 6 GB stage-4 mirror; job 'browser' needs the whole tree (pa |
-| U13 | release-ops | partly | Outside watch: .github/workflows/live-watch.yml runs scripts/ops/verify_live.sh - every two hours and a signed-out real browser (scripts/qa/liveprobe.cjs) daily; a failed run is the alarm; no secret. Way back: docs/RELEASING.md §5a (find the app commit in releases/<n>.json or the Lovable history, re |
+| U12 | release-ops | fixed | Tests on GitHub run: app-checks.yml ran with the records of releases 15 and 16 (7 Dec) — job 'code' green, job 'browser' smoke 132/132, looks 156/156, flows 288/289 (one flow red on GitHub only: request to search, search--release-ops--A11-07.md); sparse checkout without the 6 GB stage-4 mirror for ' |
+| U13 | release-ops | needs-owner | Outside watch and way back built: .github/workflows/live-watch.yml (verify_live.sh every two hours — now with the exposure checks of A8b-23 and the edge record of A15-17 — and daily the signed-out browser + signin_requests.cjs; a red run opens one issue), the way back in docs/RELEASING.md §5a (rehea |
 | U14 | qa-smoke | fixed | Speed budgets: scripts/qa/budgets.mjs fails when a page's first load grows past a set size or time — per route in scripts/qa/budgets.json: total, script, CSS, fonts and data (gzip), requests, layout shift at 1440 and 375 px, time to the heading; the review's goals printed beside. Release stage EXTRA |
 | U15 | coordinator | needs-owner | Roadmap U15 (usage figures without persons). Part 1, the privacy sentence made true (A8b-06), is in this build (gate-client, me-page). The project's own count needs the owner's decisions 8 and 11 (the hosting's statistics script and plan) and a database change. |
 | U16 | fidelity | fixed | All five fidelity checks of scripts/qa/fidelity/ (verses, letters, prose, songs, talks) pass and run as the release stage 'fidelity' of scripts/release/release.sh: release 16 (releases/16.json, app dc19e8bf29ea, live 7 Dec) ran the stage on its own commit with all five PASS — letters (letters-people |
@@ -216,6 +216,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 - **A7b-03** (medium) — Songs and knowledge-layer pages have their own sections (Songs, Knowledge); a song counts as read after ten seconds (progress set 'songs'), comes back under Recently read and in Continue reading. The account takes the two sections only once the owner applies docs/owner/0005_lock_rules.sql section 3 (prepared by lock-server): until then that time waits on the device (heldDays) and is offered again 
 - **A10e-16** (medium) — Not built, and nothing here writes a review record: the provenance pages only show the upstream files. A reviewer's tool needs, from the owner: (1) agreement with the source team on one shape — (a) the library as a reading surface for their review queue, writing rows in the ledger's own columns (queue_item_id, object_id, file, decision, decided_by, comment) with their decision words (APPROVE, APPR
 - **A12-18** (low) — (1) 'Report a difference with the source': where a report goes is the owner's decision — an e-mail address may not be written into the code (rule 4), and a table needs supabase/** with both lock suites. Once decided: a small component here that prepares the note (item id, source file, the selected text, page address), placed beside 'View source JSON' by the reading pages' owners. (2) 'Checked agai
+- **A11-22** (medium) — Built: one workflow for type check, unit tests (node --test, no dependency), build, links, fidelity, smoke, looks, rendered links, flows (.github/workflows/app-checks.yml), run on GitHub twice (7 Dec; green apart from one flow, request to search); it runs on a release record, on a pushed source sync (public/corpus/SOURCE.json — a sync's data is loaded in the app right after it is committed) and da
 - **A9c-11** (low) — Worker side done as suggested: /pagefind/** kept (hashed files cache-first for a request with the pass, entry file network-first), /kg/** and /corpus/stage4/** stale-while-revalidate with their own caps, ASSETS_MAX 400, /index capped at 400. The server side (private, max-age=300; Vary: Cookie, X-Vani-Pass; a pass per page load) is the lock design and stays. Owner, once, signed in on the published 
 - **A15-01** (medium) — The published bundle is cut by hkht-dev/v-atlas's vite.config.ts, a file of Lovable's template: CLAUDE.md rule 5 forbids editing files Lovable generates, and lovable/apply_overlay.mjs protects it (PROTECTED). Needed from the owner: a yes or no to adding build options to that file (its defineConfig accepts extra vite settings). If yes, measure before choosing: on this repository's build the obvious
 - **A9a-04** (low) — Reproduced in the code: with nothing stored the theme is 'dark' (src/lib/store.ts theme: 'dark'; index.html <html class="dark">, its boot script reads only a saved theme; lovable/overlay/src/routes/__root.tsx className 'dark' and THEME_BOOT the same). docs/BUILD_BRIEF.md says 'light, sepia and dark themes (default dark)', and the finding itself leaves it to the owner. The owner decides: should a f
