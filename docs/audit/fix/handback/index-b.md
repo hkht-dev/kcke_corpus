@@ -48,6 +48,16 @@ Done in `scripts/build_index.py` (complete Edits, `py_compile` after each) and `
    `manifest.xrefStubs` / `.yearFiles`; `build_report.json → readingFiles`.
 A run over a 172-file sample of the mirror (`…/index-b/mini/`, 1.2 s) writes every new file and field as intended.
 
+### Phase 2 done by the coordinator (third account), 7 Dec, 03:40 UTC — package handed back
+
+The scratch run and both checks gave every expected figure: 52 titles (`ts`), 58 kind changes, MUKUNDA 28 / JANAKI 21 /
+RAMESVARA 12 / NALINIKANTA 13 people, qa 15,661 with 0 slugs under two spellings, days 3,291 + 14 partial, onthisday
+366, timeline 10,237, /today?md=03-12 7 + 1 + 11, xrefstubs 16, `nt` on 16 rows, year files add up to the lists,
+graph 525 people / 2,459 links, 0 errors; reviewed lists 13 and 141 entries, 0 problems; persons 2,212 of 2,353. The
+real data run for release 16 (`build_all.py` under the lock; index, graph, kg, sem, kgdoc) passed `validate_sem
+--current`, `validate_kg --full` and `build_all.py --check`. Marked: A2a-08, A2a-09, A10b-34, A2b-14 fixed; A2b-25
+upstream. Step 4 (`isQuestionRow` over every row) is covered by the release's flows on the new data.
+
 ### Stopped at 16:11 UTC — phase 1 done; phase 2 (scratch run + checks) not started: no "RELEASE15_CUT" arrived
 
 Waited 15:18–16:11 UTC (release 15's flows ended about 15:40; the machine idle since). Nothing of the port is in a

@@ -1,8 +1,8 @@
 # Audit build — progress
 
-Written by `scripts/audit/progress.py` at 2026-12-06 16:58 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
+Written by `scripts/audit/progress.py` at 2026-12-07 03:40 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
 
-**730 findings: 574 fixed, 72 partly, 27 need the owner, 14 upstream, 43 deferred, 0 left as they are, 0 not reproduced, 0 open (658 closed, 90 %).**
+**730 findings: 578 fixed, 69 partly, 27 need the owner, 14 upstream, 42 deferred, 0 left as they are, 0 not reproduced, 0 open (661 closed, 90 %).**
 
 ## By severity
 
@@ -10,8 +10,8 @@ Written by `scripts/audit/progress.py` at 2026-12-06 16:58 UTC. Source: `docs/au
 |---|---|---|---|---|---|---|---|---|---|
 | critical | 6 | 3 | 0 | 0 | 0 | 1 | 2 | 0 | 0 |
 | high | 19 | 16 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
-| medium | 243 | 202 | 25 | 0 | 0 | 8 | 4 | 4 | 0 |
-| low | 318 | 279 | 18 | 0 | 0 | 10 | 4 | 7 | 0 |
+| medium | 243 | 204 | 23 | 0 | 0 | 8 | 4 | 4 | 0 |
+| low | 318 | 281 | 17 | 0 | 0 | 10 | 4 | 6 | 0 |
 | upgrade ideas | 144 | 74 | 29 | 0 | 0 | 8 | 1 | 32 | 0 |
 
 ## By package
@@ -38,7 +38,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | kg-catalogs | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 07:41 |
 | kg-generator | 27 | 8 | 11 | 0 | 0 | 1 | 1 | 6 | 0 | handed back 06 Dec 07:48 |
 | index-a | 15 | 7 | 4 | 0 | 0 | 0 | 2 | 2 | 0 | handed back 06 Dec 07:25 |
-| index-b | 30 | 12 | 4 | 0 | 0 | 2 | 2 | 10 | 0 | at work since 06 Dec 07:29 |
+| index-b | 30 | 16 | 1 | 0 | 0 | 2 | 2 | 9 | 0 | at work since 06 Dec 07:29 |
 | songs | 31 | 28 | 1 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 07:53 |
 | me-page | 17 | 15 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | handed back 06 Dec 09:03 |
 | me-data | 18 | 16 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 07:53 |
@@ -224,7 +224,7 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 - **A10e-01** (critical) — The source files are wrong: 18 prose units are filed P0A (Śrīla Prabhupāda's own words) though somebody else wrote them — the ten of the finding and eight more found by reading all 402 units (14,683 words): KRSNA_WORDS_FROM_APPLE (George Harrison, A1); SSR_DEDICATION (the editors), SSR_FOREWORD (Michael Grant (Mukunda dāsa)), SSR_INTRODUCTION, LCFL_FOREWORD, POP_INTRODUCTION, TQK_INTRODUCTION (the
 - **A5a-34** (high) — The source files are wrong: in 13 chapters every verse file carries a chapter_title that is not the chapter's own (another chapter's, or one unrelated) — 1,008 files: public/corpus/stage3/verses/SB/SB_2_07_*, SB_5_18_*, SB_8_06_*, SB_9_06_*, SB_9_07_*, SB_9_08_*, SB_9_09_*, SB_9_19_*, SB_10_08_* and verses/CC/CC_MADHYA_02_*, CC_MADHYA_10_*, CC_ANTYA_03_*, CC_ANTYA_19_*. Meanwhile: the reviewed lis
 - **A10c-21** (low) — For the source team (docs/UPSTREAM_REPORT.md 6.6 points here). (1) 149 recordings are filed twice; the index marks the second file dupOf and counts the recording once. Filed in different collections (8): 710319_SB_10_22_35_BOMBAY / 710319_CONV_BOMBAY, 720731_BG_UNKNOWN_GLASGOW / 720731_SB_1_2_5_GLASGOW, 721009_AR_HONOLULU / 721009_BG_2_44_HONOLULU, 740531_BG_UNKNOWN_GENEVA / 740531_SB_1_7_6_GENEVA
-- **A2b-25** (low) — Upstream (docs/UPSTREAM_REPORT.md 6.5): the letters parser should not cut recipient_name at 242 characters. Meanwhile here: when the field ends in '...', the names that go on in the address block are read from there if they are names known elsewhere in the index (build_report.json → people.recipientListCutInSource: 8 letters; e.g. LTR_19711203_KARANDHARA_DON_PRSNI_JAY_001 is now on 31 people's pag
+- **A2b-25** (low) — the cut addressee lists are now completed here from the address (as A10b-34); the source's cut lists stay listed for the source team in docs/UPSTREAM_REPORT.md
 - **A10e-15** (medium) — The concept registry and merge decisions of the source (data/stage7/concept_registry.json) are not in the mirror, so they cannot be read here; the source team has to expose them. Meanwhile the digest has the place to put them: the reviewed table scripts/overrides/concept_merges.json, applied only when a group is approved, with concepts/redirects.json (member id -> merged id) and `same` on every re
 - **A8b-02** (critical) — The source still holds the addresses: 378 of the 50,933 stage 4 files carry the e-mail address of the person who supplied the input file (2 distinct addresses), always and only in source_record.input_file_trace.input_file_supplied_by (letters 18, prose 30, verses 31, talks 299; list them with: rg -l 'input_file_supplied_by.*@' data/stage4). Upstream must replace the value at the source and re-sync
 - **A10e-07** (medium) — The source must stamp what produced each file: the letters (6,538) and prose (1,145) files carry no prompt name at all, and the prompts write version strings that are not their own (03_PROSE_CHAPTER_COMPLETE_PROMPT_v2_0 and 04_LETTERS_COMPLETE_PROMPT_v2_0 write …Prompt_v1_0; 06_CONVERSATION_DIALOGUE_COMPLETE_PROMPT_v1_0 writes KCKE_Lecture_Audio_Complete_Prompt_v9_4; 07 will write KCKE_Prose_Chapt

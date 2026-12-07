@@ -4,7 +4,7 @@
 > from the stage-4 knowledge-graph extractions; it is never a quotation of Śrīla Prabhupāda. Every screen that shows it
 > carries `<KgNotice/>` and links back to the source text. Standing notice (also in `manifest.json`): *Machine-extracted study aid, pending review by senior devotees. Always consult the original text.*
 
-Generated 2026-12-06T08:11:53Z by `scripts/build_kg.py` from `zelarhq/kkce-kg-poc@3026e50e40f060823df32514713e27226aa57309:data/stage4`. This document is regenerated from `public/kg/build_report.json` by
+Generated 2026-12-07T03:35:10Z by `scripts/build_kg.py` from `zelarhq/kkce-kg-poc@3026e50e40f060823df32514713e27226aa57309:data/stage4`. This document is regenerated from `public/kg/build_report.json` by
 `python3 scripts/kg/pipeline_doc.py` — the numbers below are the numbers of the build that is on disk.
 
 ## Run
@@ -19,13 +19,13 @@ python3 scripts/kg/raw_census.py            # optional, ~1 min: what the raw fil
 python3 scripts/kg/pipeline_doc.py          # rewrite this file from the build report
 ```
 
-Runtime of this build: **284.0 s wall-clock** in total (map phase 230.1 s, the rest is aggregation, layout and writing) with 4 worker
-processes, at a 1-minute load average of 13.0 on the 4 shared cores. The build used **183.2 s of CPU in the workers and 78.0 s in the
+Runtime of this build: **215.3 s wall-clock** in total (map phase 172.3 s, the rest is aggregation, layout and writing) with 4 worker
+processes, at a 1-minute load average of 2.6 on the 4 shared cores. The build used **215.9 s of CPU in the workers and 73.0 s in the
 parent**. Wall-clock time depends almost entirely on how busy the machine is. Earlier full runs of the same data, for
 reference (measured before the asked family was added, which costs a few seconds more): about one minute on a quiet machine
 (61 s at load ≈ 3), 131 s at load ≈ 16, and 1,195 s (map phase 1,035 s) while ~20 other builders kept the load average near 60.
-Peak memory of this build: **1,233 MiB** resident in the aggregating parent (concept mentions, co-occurrence pairs, catalogue
-candidates) and 84 MiB in the largest worker. A worker holds one raw file at a time, reduces it to a compact
+Peak memory of this build: **1,232 MiB** resident in the aggregating parent (concept mentions, co-occurrence pairs, catalogue
+candidates) and 83 MiB in the largest worker. A worker holds one raw file at a time, reduces it to a compact
 part, writes the unit file itself and returns only small tuples; the parent absorbs the results in task order (single-mention
 concepts stay a compact tuple, catalogue candidates are pruned on the fly). For a talk with audience questions the worker also
 reads the talk's stage-3 transcript once, to name who asked.
@@ -50,7 +50,7 @@ every file (`diff -r`: byte-identical, report included); `python3 scripts/build_
 ## What is read
 
 `data/stage4/` of the POC repo (read-only, 5.97 GB in 50,977 files at this commit; mirrored in this repo at `data/stage4/`, which is the default `--src`; if that
-folder is missing the script falls back to the scratch copy it was developed against). One task per **unit**:
+folder is missing the script stops and asks for `--src`). One task per **unit**:
 
 | folder | file pattern | unit | units | 
 |---|---|---|---:|
@@ -59,7 +59,8 @@ folder is missing the script falls back to the scratch copy it was developed aga
 | `kg_extracted_v10_letters` | `{LETTER_ID}_kg_v10_claude.json` | letter (`t`) | 6,582 |
 | `kg_extracted_v10_prose` | `{STEM}_IC_{NNN}_kg_v10_claude.json` | prose chapter (`b`), parts = chunks | 402 |
 
-50,976 files in 31,001 units were queued; **50,976 parts** (files) were reduced. `_quarantine/` is ignored.
+50,976 files in 31,001 units were queued; **50,976 parts** (files) were reduced. `_quarantine/` is ignored, and so are files named
+`…_rejected_empty.json` (the source's own mark for an extraction it set aside; that is why this count can be lower than the mirror's).
 Also read: `public/index/lectures.json` (lecture ids, dates and partial dates, collection; for the asked family also title,
 location, place, category, `dupOf` and the speakers `sp`), `letters.json` (dates), `books.json` (chapter stems → book code),
 `verses/ch/*.json` (range labels) and the verse file names of the mirror `public/corpus/stage3/verses/**` (canonical ids). When
@@ -68,8 +69,8 @@ an index file is missing the script falls back to the mirror's file names. The a
 make up unnamed-speaker labels) and, for each talk that has audience questions, the talk's stage-3 transcript
 `public/corpus/stage3/lectures/{COL}_v2/{id}.json` (the `speaker_turns` of its segments).
 **The digest therefore depends on the stage-3 index as well as on stage 4**: after `build_index.py` changes titles, places,
-people or speakers, the asked items carry the old ones until this builder runs again (`scripts/build_all.py` keys the kg
-builder on the stage-4 mirror only).
+people or speakers, the asked items carry the old ones until this builder runs again (`scripts/build_all.py` re-makes the digest when the
+stage-4 mirror, the stage-3 mirror or the reviewed lists of `build_kg.py` and `build_index.py` change, after the index).
 
 **Coverage**: stage 4 holds extractions for all 20,301 verse files and all 402 prose chapters, and for 3,716 of the 3,854 stage-3 lectures (138 without, e.g. `660330_PU_NEW_YORK`) and all 6,582 stage-3 letters.
 A unit without stage-4 files has no `unit/{kind}/{id}.json` — `useKgUnit` gets a 404 there, which the UI has to treat as “no
@@ -275,7 +276,7 @@ a passage *answers*, phrased by the extraction (`answers_questions`); `asked/` h
 
 | file | content | size |
 |---|---|---:|
-| `asked/index.json` | `KgAskedIndex`: totals, counts per year / talk category / question type / domain tag, the shard list, the caps applied | 8,399 bytes |
+| `asked/index.json` | `KgAskedIndex`: totals, counts per year / talk category / question type / domain tag, the shard list, the caps applied | 8,409 bytes |
 | `asked/{shard}.json` | `KgAskedItem[]`: the full items, 15 files — one per year, a year above 1.4 MB cut at talk boundaries into equal parts (`1975-1`, `1975-2` …) | 12.1 MB in all; largest `1975-1.json` 1.3 MB |
 | `asked/all.json` | `KgAskedAll`: one row per question for filtering in the browser — `[id, q, year, talk, shard, answered, cat, tags]` plus the two lookup lists the last two columns index into | 2.8 MB |
 
@@ -343,7 +344,7 @@ Measured on the published items:
   end with “…” because they were cut.
 - **`who`**: 677 distinct labels, 334 distinct people with a page. The commonest labels without a page: “Devotee” (419), “Guest” (343), “Indian man” (264), “Guest (2)” (253), “Reporter” (212), “Devotee (1)” (208).
   Numbered labels (“Guest (2)”) are numbered per talk, as in the transcript.
-- **`title`**: 892 distinct titles, and the commonest are generic — “Morning Walk” (4,222), “Room Conversation” (2,432), “Evening Darśana” (381) —
+- **`title`**: 891 distinct titles, and the commonest are generic — “Morning Walk” (4,222), “Room Conversation” (2,432), “Evening Darśana” (381) —
   so a title needs the date and the place beside it. `loc` / `place` are null for 3 / 3 questions.
 - **ids**: 429 of the 2,013 talks have an id with diacritics and 26 one with dots (`760706_RC1_WASHINGTON_D.C.`); `id` inherits both, so
   encode it in a URL. The talk with the most questions is `710922_RC1_NAIROBI` (79).
@@ -367,7 +368,7 @@ Measured on the published items:
 | 1976 | 3,985 | 3,468 | `1976-1.json` (1,381, 1.0 MB), `1976-2.json` (1,248, 0.9 MB), `1976-3.json` (1,356, 1.0 MB) |
 | 1977 | 2,051 | 1,472 | `1977.json` (2,051, 1.3 MB) |
 
-By talk category: room_conversation 6,937, morning_walk 4,584, regular_class 2,819, interview 1,057, general_conversation 534, darsana 403, discussion 171, university_talk 132, arrival_address 110, initiation 92, festival 17, public_lecture 12, departure_address 9, ceremony 4, song_purport 4.
+By talk category: room_conversation 6,937, morning_walk 4,588, regular_class 2,571, interview 1,136, general_conversation 610, darsana 403, discussion 224, university_talk 132, arrival_address 110, initiation 92, public_lecture 40, festival 17, song_purport 10, departure_address 9, ceremony 4, song 2.
 
 ## Knowledge over time — `timeline.json`
 
@@ -465,7 +466,7 @@ Most mentioned in dated sources: Kṛṣṇa (10,660), Kṛṣṇa consciousness
 
 The builder reads the families the contract has a field for (`semantic_chunks`, `concept_nodes`, `claim_nodes`, `relationship_records`, `scriptural_source_nodes`, `analogies`, `refuted_views`, `process_chains`, `instructions`, `stories_or_events`, `siddhanta_validation_flags`, `validation_warnings`, `question_nodes`, `answer_nodes`, `evidence_records`;
 also `domain_tags`, `independent_validation`, `source_record`, `validation_report`, `overall_status`, `postprocessing_status`). The raw files hold more.
-`python3 scripts/kg/raw_census.py` measured it on `data/stage4` (2026-12-06, 50,976 files): non-empty top-level lists that are **not** in the
+`python3 scripts/kg/raw_census.py` measured it on `data/stage4` (2026-12-06, 50,976 files; `…_rejected_empty.json` left out): non-empty top-level lists that are **not** in the
 digest, as items (files).
 
 | raw list | verses | lectures | letters | prose | what it is |
