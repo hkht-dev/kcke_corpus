@@ -10,6 +10,13 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+// The two faces the first screen of every page paints with (Inter latin, Fraunces latin): fetched right after the HTML
+// instead of after the stylesheet and the first layout (design-css A9c-03, A9c-19). The `?url` names the same emitted
+// file as fontsource's own @font-face, so with `crossorigin` the preload is used, not fetched twice. Fonts say nothing
+// about what is inside, so the sign-in page may carry them too.
+import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import frauncesLatin from "@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url";
+const fontPreload = (href: string) => ({ rel: "preload", as: "font", type: "font/woff2", href, crossOrigin: "anonymous" as const });
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { pageHeadMeta } from "../vani/public-head";
 
@@ -113,6 +120,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       ...pageHeadMeta(),
     ],
     links: [
+      fontPreload(interLatin),
+      fontPreload(frauncesLatin),
       {
         rel: "stylesheet",
         href: appCss,

@@ -30,7 +30,7 @@
 #                — scripts, expected numbers, data and build are what is shipped, also when an earlier commit is
 #                released again.
 #                tree: the tests of the working folder (e.g. when an earlier commit's own tests are broken)
-#   DATA_CHECK=0 · LINKS=0 · FIDELITY=0 · DB_RULES=0 · FLOWS=0 · FLOWS_MOBILE=0 · SMOKE_LOOKS=0   skip that stage or
+#   DATA_CHECK=0 · UNIT=0 · LINKS=0 · CRAWL=0 · FIDELITY=0 · DB_RULES=0 · FLOWS=0 · FLOWS_MOBILE=0 · SMOKE_LOOKS=0   skip that stage or
 #                part (say why in the release notes)
 #   DATA_VERIFY=1  the data check also rebuilds index, songs, graph and coverage and compares them file by file
 #                (scripts/build_all.py --verify, about ten minutes); a list instead of 1 names the builders, e.g.
@@ -56,6 +56,7 @@
 #    be made from the installed packages — scripts/vendor/globe_gl.mjs --check)
 #   data check         the shipped data is not older than its generators, reviewed lists and mirrors
 #                      (scripts/build_all.py --check; DATA_VERIFY=1: --verify, rebuilt and compared file by file)
+#   unit               the pure functions every page trusts: scripts/qa/unit/*.test.mjs with node --test (no dependency)
 #   links              every reference in the data leads to something that exists (scripts/qa/links.py, no browser)
 #   fidelity           the texts on the page are the texts of the source: every scripts/qa/fidelity/*.{mjs,cjs,py}
 #                      of the commit, not those named in FIDELITY_SKIP (a commit without any: the stage says so)
@@ -63,6 +64,7 @@
 #                      (supabase/tests/test_rules.sh, lock-server's; DB_RULES=0 skips it where PostgreSQL 16 is missing)
 #   smoke              every address of the app in a real browser, dark theme, desktop (scripts/qa/smoke.mjs)
 #   looks              the reading pages and lists again in the light and sepia themes, at desktop and phone width
+#   rendered links     every link the pages draw leads to a route; a sample opened, #anchors included (crawl_links.mjs)
 #   flows              behaviour tests: each feature used as a reader would (scripts/qa/flows.mjs), on the same server,
 #                      at desktop and at phone size (flows that need a keyboard or a mouse are skipped on the phone)
 #   sync               git pull --ff-only in the Lovable clone (also done once before the export, so that a clone
@@ -300,6 +302,26 @@ if [ "${DATA_CHECK:-1}" != 0 ]; then
 fi
 say "data check — $DATA_RES"
 
+# ---- unit tests ---------------------------------------------------------------------------------------------------
+# scripts/qa/unit/*.test.mjs with node's own test runner (no dependency): the pure functions every page trusts (verse
+# ids and labels, the link code of the source, citations, folding, dates) and the helpers of the behaviour tests.
+UNIT_RES="not run (UNIT=0)"
+if [ "${UNIT:-1}" != 0 ]; then
+  UNIT_FILES=("$QA"/scripts/qa/unit/*.test.mjs)
+  if [ ! -f "${UNIT_FILES[0]}" ]; then
+    UNIT_RES="not run (no scripts/qa/unit/*.test.mjs in $QA_FROM)"; say "unit — $UNIT_RES"
+  else
+    stage "unit" "${#UNIT_FILES[@]} file(s) of unit tests (node --test)"
+    rc=0; run_in "$QA" "$LOGS/unit.log" env UNIT_OUT="$WORK_DIR" node --test "${UNIT_FILES[@]}" || rc=$?
+    UP=$(grep -E '^# pass ' "$LOGS/unit.log" | tail -n 1 | awk '{print $3}'); UF=$(grep -E '^# fail ' "$LOGS/unit.log" | tail -n 1 | awk '{print $3}')
+    if [ "$rc" != 0 ]; then
+      { grep -E '^not ok|expected|actual' "$LOGS/unit.log" | head -n 20 | sed 's/^/    /'; } || true
+      die "the unit tests failed (exit $rc): ${UF:-?} failed, ${UP:-?} passed (log: $LOGS/unit.log)"
+    fi
+    UNIT_RES="${UP:-?} passed"; say "unit — $UNIT_RES"
+  fi
+fi
+
 # ---- links --------------------------------------------------------------------------------------------------------
 LINKS_RES="not run (LINKS=0)"
 if [ "${LINKS:-1}" != 0 ]; then
@@ -436,6 +458,26 @@ if [ "${SMOKE_LOOKS:-light,sepia}" != 0 ]; then
   say "looks — $LOOKS_RES pages passed"
 fi
 
+# ---- rendered links -----------------------------------------------------------------------------------------------
+# The links the app DRAWS lead somewhere (A10a-02): every in-app link on every address of the page test is checked
+# against the route patterns, file links are requested, and a sample of targets per pattern and #anchor kind is opened
+# (scripts/qa/crawl_links.mjs). CRAWL=0 skips it (say why).
+CRAWL_RES="not run (CRAWL=0)"
+if [ "${CRAWL:-1}" != 0 ]; then
+  if [ -f "$QA/scripts/qa/crawl_links.mjs" ]; then
+    stage "rendered links" "every link the pages draw against the routes; a sample opened, #anchors included"
+    rc=0; run_fg "$LOGS/crawl.log" node "$QA/scripts/qa/crawl_links.mjs" --base "http://127.0.0.1:$PORT_QA" --out "$WORK_DIR/crawl" --concurrency "${SMOKE_CONCURRENCY:-3}" || rc=$?
+    CRAWL_LAST=$(grep -v '^[[:space:]]*$' "$LOGS/crawl.log" | tail -n 1 || true)
+    if [ "$rc" != 0 ]; then
+      { grep -E '^(DEAD|FAIL)' "$LOGS/crawl.log" | head -n 30 | sed 's/^/    /'; } || true
+      die "the rendered links check failed (exit $rc): ${CRAWL_LAST:-no output} (log: $LOGS/crawl.log, report: $WORK_DIR/crawl/report.json)"
+    fi
+    CRAWL_RES="${CRAWL_LAST#PASS — crawl: }"; CRAWL_RES="${CRAWL_RES%% → *}"; say "rendered links — $CRAWL_RES"
+  else
+    CRAWL_RES="not run (scripts/qa/crawl_links.mjs is not in $QA_FROM)"; say "rendered links — $CRAWL_RES"
+  fi
+fi
+
 # ---- flows --------------------------------------------------------------------------------------------------------
 # Behaviour tests on the same server: a layer switches off and stays off, ⌘K jumps, the time lens narrows the lists, a
 # bookmark survives a reload … pass / fail per tracker row. Exit 1 = a flow failed (after one retry), 2 = cannot run.
@@ -483,7 +525,7 @@ write_record() {   # write_record <released | rehearsal | nothing to release> [<
     if [ -n "$papp" ]; then stat=$(git -C "$REPO" diff --shortstat "$papp" "$COMMIT" 2>/dev/null | sed 's/^ *//' || true); fi
   fi
   R_OUTCOME="$1" R_VATLAS="${2:-}" R_LUP="${L_UPSTREAM:-}" R_APP="$COMMIT" R_DATA="$DATA" R_UPSTREAM="$UPSTREAM" R_SLUG="$SLUG" \
-  R_PUSH="$PUSH" R_TESTS_FROM="$TESTS_FROM" R_DCHECK="${DATA_RES:-}" R_LINKS="${LINKS_RES:-}" R_FID="${FID_RES:-}" R_DB="${DB_RES:-}" R_SMOKE="${OKS:-}/${ALL:-}" \
+  R_PUSH="$PUSH" R_TESTS_FROM="$TESTS_FROM" R_DCHECK="${DATA_RES:-}" R_UNIT="${UNIT_RES:-}" R_LINKS="${LINKS_RES:-}" R_CRAWL="${CRAWL_RES:-}" R_FID="${FID_RES:-}" R_DB="${DB_RES:-}" R_SMOKE="${OKS:-}/${ALL:-}" \
   R_LOOKS="${LOOKS_RES:-}" R_FLOWS="${FLOWS_RES:-}" R_EXTRA="${EXTRA_RES:-}" R_SERVER="${SERVER_LOCK:-}" R_BROWSER="${BROWSER_LOCK:-}" \
   R_ELAPSED="$(elapsed)" R_TESTED="${TESTED:-}" R_PREV="$pn" R_PREV_APP="$papp" R_PREV_DATA="$pdata" R_STAT="$stat" \
   R_WATCH="$(cat "${LOCK_DIR:-${TMPDIR:-/tmp}}/source-watch.txt" 2>/dev/null | head -n 1 || true)" \
@@ -499,7 +541,7 @@ rec = {
     "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "outcome": e["R_OUTCOME"],
     "app": e["R_APP"], "data": e["R_DATA"], "branch": e["R_UPSTREAM"], "repository": e["R_SLUG"],
     "vatlas": g("R_VATLAS"), "vatlas_branch": g("R_LUP"), "pushed": e["R_OUTCOME"] == "released", "tests_from": e["R_TESTS_FROM"],
-    "checks": {"typecheck": "passed", "build": "passed", "data": g("R_DCHECK"), "links": g("R_LINKS"), "fidelity": g("R_FID"), "db_rules": g("R_DB"),
+    "checks": {"typecheck": "passed", "build": "passed", "data": g("R_DCHECK"), "unit": g("R_UNIT"), "links": g("R_LINKS"), "rendered_links": g("R_CRAWL"), "fidelity": g("R_FID"), "db_rules": g("R_DB"),
                "smoke": None if e.get("R_SMOKE") in (None, "", "/") else e["R_SMOKE"], "looks": g("R_LOOKS"), "flows": g("R_FLOWS"), "further": g("R_EXTRA"),
                "server_lock": g("R_SERVER"), "browser_lock": g("R_BROWSER")},
     "elapsed": g("R_ELAPSED"), "summary": g("R_TESTED"), "since_previous_release": prev,
@@ -575,7 +617,7 @@ if ! sub "$LOGS/locktest.log" "$LOCKS/locktest.sh"; then
 fi
 BROWSER_LOCK="${SUB%% (*}"
 say "browser lock — $BROWSER_LOCK"
-TESTED="app ${COMMIT:0:12}, data ${DATA:0:12}: data check $DATA_RES; links $LINKS_RES; fidelity $FID_RES; db rules $DB_RES; smoke $OKS/$ALL; looks $LOOKS_RES; flows $FLOWS_RES${EXTRA_RES:+; $EXTRA_RES}; server lock $SERVER_LOCK; browser lock $BROWSER_LOCK"
+TESTED="app ${COMMIT:0:12}, data ${DATA:0:12}: data check $DATA_RES; unit ${UNIT_RES:-not run}; links $LINKS_RES; fidelity $FID_RES; db rules $DB_RES; smoke $OKS/$ALL; looks $LOOKS_RES; rendered links ${CRAWL_RES:-not run}; flows $FLOWS_RES${EXTRA_RES:+; $EXTRA_RES}; server lock $SERVER_LOCK; browser lock $BROWSER_LOCK"
 
 # ---- commit + push ------------------------------------------------------------------------------------------------
 CHANGED=$(git -C "$LOVABLE_DIR" status --porcelain | wc -l | tr -d ' ')
