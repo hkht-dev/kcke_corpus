@@ -136,3 +136,6 @@ Scratch `/tmp/claude-0/s/341990495187/scratchpad/b8/`, port 4981; scratch builds
 Files: `src/features/timeplace/shared.tsx` (TalkRowView), `scripts/qa/flows/audit-timeplace-days.mjs` (+1 flow).
 Next to build: nothing left of this package's findings; the other owners' list readers above can move to
 `counts.json` / `days/<yyyy>.json` the way `dayData.ts` does (with the same fallback).
+- **A9b-29 (shell-header's finding, at the coordinator's request) → fixed** under shell-header: `MapPlaceList`
+  (MiniMap.tsx) lists the map's places beside the map on `/globe` (select) and `/places/:id` (links), 44 px rows on
+  phones; flow `audit-map-place-list` (new). Files: MiniMap.tsx, GlobePage.tsx, PlacePage.tsx.

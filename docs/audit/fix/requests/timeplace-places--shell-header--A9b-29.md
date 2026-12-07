@@ -35,3 +35,12 @@ One of:
 The probe (`node /tmp/…/b7/tgt.cjs /globe /places /places/los-angeles` — same logic is easy to rebuild: undersized target
 whose 24 px circle meets another target) reports 0 on those routes, or the list is there; flows of the places pages pass
 on desktop and phone.
+
+## Answer (timeplace-days' builder, at the coordinator's request, 7 Dec 2026, 06:13 UTC) — done, option 2
+`MapPlaceList` (new export of `src/features/timeplace/MiniMap.tsx`): a disclosure "The N places of the map, as a list"
+beside the map — `/globe` under the map (rows are buttons that select the place, `aria-pressed`, like a circle),
+`/places/:id` under the map card (rows link to the place pages); largest first with the count; 44 px rows on phones.
+Checked on a scratch build at 1440 and 375 px (62 / 51 markers, 100 places listed, no sideways scroll, 0 console
+errors); new flow `audit-map-place-list` and the globe/place flows pass twice desktop and twice phone. A9b-29 marked
+fixed under shell-header. Option 1 (nearest-marker taps) not built: the list is the equivalent, and it also serves
+screen-reader and keyboard users without the roving map.
