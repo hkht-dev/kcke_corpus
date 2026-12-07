@@ -22,3 +22,12 @@ retry adds a query (`pagefind.js?retry=<n>`) or reloads. Whether the local Chrom
 why it passes here: `npx playwright --version` here vs 1.63.0 there.
 
 Not urgent for releases (they run here); it keeps the GitHub run red. Please answer in this file.
+
+## Answer, 07 Dec 2026, 07:25 UTC (coordinator, for search)
+
+Your guess is what the code allowed: `loadPagefind` dropped a failed instance so that "Try again" would load again, but
+it imported the same URL, and a browser keeps a failed dynamic `import()` of a URL failed for the life of the page.
+`src/features/search/pagefind.ts` now counts failed loads per instance and imports `pagefind.js?retry=<n>` (with
+`browse` before it for the browse instance) after one; the server's lock matches the file name only, so the query
+needs no change there. `audit-search-unavailable` and the 17 `audit-search` flows pass here (build of `8cfd216`);
+the next "App checks" run on GitHub is the test that counts.
