@@ -733,3 +733,24 @@ The tracker's "Open decisions" section has the details; the short list:
   `data/stage4` — the new commits add the source's data/pastimes folder (16,673 files) and a songs source layer, new kinds of content
   outside the two mirrors: not synced (a new top-level folder needs the owner's decision, §4.3). Release 15, fourth run,
   started.
+- **15:07–15:40 (6 Dec)** — **Release 15, fourth run** (`7772294`): every stage passed — links 1,405,238 references,
+  fidelity (all five), db rules 119/119, doclint 0, smoke 132/132, looks 156/156, flows desktop 289/289 (1 flaky,
+  `audit-A9b-12-A6a-26-names`, passed on its retry), phone 265/265, Lovable build and type-check, server lock 188/188,
+  browser lock 76/76 (69 + 7 without the pass cookie; 11/11 flows behind the lock); pushed v-atlas `7a93fe8` (data
+  `71a4525`). Lovable took the commit (`latest_commit_sha` = `7a93fe8`, edit "completed" 15:37). upstream's final run
+  handed back (redone in the tree: `scripts/overrides/source_errata.json` 127 files / 167 places, the checker's
+  link-code scan and `--status --missing`; A12-06 → upstream). kg-generator's three sentences (request
+  `kg-generator--docs-guides--A10c-16`) changed in `scripts/kg/pipeline_doc.py` by the coordinator. index-b's third
+  run put all eight changes straight into `scripts/build_index.py` and two new reviewed lists (phase 1); it waited for
+  "RELEASE15_CUT", which the coordinator did not send before the machine was restarted.
+- **03:09–03:50 (7 Dec)** — The session's machine was restarted (about 11 hours idle; files and branch intact).
+  **Publishing release 15 did not take:** two `deploy_project` calls (ids `63430db0`, 03:10, and `ec8cdfe9`, 03:22)
+  answered "pending", but 30 minutes later the site still sends release 14's `x-deployment-id` (`1e32b151`) and its
+  old script bundle; the connector has no call that says why. **The owner presses Publish → Update in the Lovable
+  editor** (it shows any error), or the next session calls `deploy_project` again and runs `verify_live.sh`.
+  index-b's phase 2 done by the coordinator: the scratch run gave every expected figure (52 titles, 58 kinds, the four
+  letters' recipients, 15,661 questions, time and reading files, 0 errors); the real data run for release 16
+  (`build_all.py` under the lock: index, graph, kg, sem, kgdoc) passed `validate_sem --current`, `validate_kg --full`,
+  `build_all.py --check`; saved as `34d4c6e`. Marked A2a-08, A2a-09, A10b-34, A2b-14 fixed, A2b-25 upstream —
+  **all 43 packages handed back**; audit 730 findings, 661 closed (90 %): 578 fixed, 69 partly, 27 owner, 14
+  upstream, 42 deferred, 0 open. Release 16 started.
