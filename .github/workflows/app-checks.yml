@@ -1,9 +1,10 @@
 name: App checks
 
 # The checks of scripts/release/release.sh that need neither the Lovable clone nor the lock harness, on GitHub's
-# machines: the sync guard, type check, globe module, build, links check and fidelity checks (job "code"), then the
-# smoke test, the looks pass and the behaviour tests at desktop and phone size against a build served next to the data
-# (job "browser"). docs/RELEASING.md §6, "On GitHub".
+# machines: the sync guard, type check, unit tests, globe module, build, links check and fidelity checks (job "code"),
+# then the smoke test, the looks pass, the rendered links and the behaviour tests at desktop and phone size against a
+# build served next to the data (job "browser"; after the smoke test each step runs even when the one before failed, so
+# one run shows every fault). docs/RELEASING.md §6, "On GitHub".
 #
 # Not on every push: the working branch takes a save every ten minutes, often in the middle of someone's work. It runs
 #   - when a release is recorded: scripts/ops/record_release.py writes releases/<n>.json, and the save that carries it
@@ -55,6 +56,8 @@ jobs:
         run: python3 -B scripts/changelog.py check
       - name: Type check
         run: npx tsc --noEmit -p .
+      - name: Unit tests — the pure functions every page trusts (node --test scripts/qa/unit/*.test.mjs; no dependency)
+        run: UNIT_OUT="$RUNNER_TEMP" node --test scripts/qa/unit/*.test.mjs
       - name: Globe module made from the installed packages
         run: if [ -f scripts/vendor/globe_gl.mjs ]; then node scripts/vendor/globe_gl.mjs --check; else echo "no scripts/vendor/globe_gl.mjs"; fi
       - name: Build (as the release builds it)
@@ -115,10 +118,14 @@ jobs:
           node scripts/qa/smoke.mjs --base http://127.0.0.1:4825 --out "$RUNNER_TEMP/reports/smoke-looks"
           --themes light,sepia --mobile
           --only "/verse/BG_2_13,/read/BG,/books/,/lectures,/letters,/songs,/search,/today,/people/,/knowledge/concept/,/timeline,/places/,/me,/login"
+      - name: Rendered links — every link the pages draw leads to a route; a sample opened (scripts/qa/crawl_links.mjs)
+        if: always()
+        run: node scripts/qa/crawl_links.mjs --base http://127.0.0.1:4825 --out "$RUNNER_TEMP/reports/crawl" --concurrency 3
       - name: Behaviour tests — desktop
+        if: always()
         run: node scripts/qa/flows.mjs --base http://127.0.0.1:4825 --out "$RUNNER_TEMP/reports/flows"
       - name: Behaviour tests — phone
-        if: github.event_name == 'push' || inputs.flows_mobile
+        if: always() && (github.event_name == 'push' || inputs.flows_mobile)
         run: node scripts/qa/flows.mjs --base http://127.0.0.1:4825 --out "$RUNNER_TEMP/reports/flows-mobile" --mobile
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         if: always()
