@@ -121,8 +121,10 @@ Settings, all optional except the first:
 | `LOVABLE_BRANCH` | `main` | the branch Lovable builds; the clone must be on it |
 | `TESTS_FROM` | `commit` | `commit`: the tests (`scripts/qa`) and the lock suites (`scripts/release/test_server_lock.sh`, `locktest.sh`) of the released commit, run against the data the release ships (a data folder of the working folder that differs from the data commit is exported from that commit into `WORK_DIR/tests`) — an earlier commit is tested with its own address list, flows, lock checks and data (a commit without lock suites: those of the working folder, and the run says so). `tree`: the tests of the working folder (when an earlier commit's own tests are broken) |
 | `DATA_CHECK` | `1` | `0` skips the data check (say why in the release notes) |
-| `DATA_VERIFY` | `0` | `1`: the data check also rebuilds index, songs, graph and coverage beside the data and compares them file by file (`scripts/build_all.py --verify`, about ten minutes; its scratch copy goes into `WORK_DIR`). A list instead of `1` names the builders: `index,songs,graph,coverage,kg` adds the knowledge layer (about 25 minutes more) |
+| `DATA_VERIFY` | `0` | `1`: the data check also rebuilds index, songs, graph and coverage beside the data and compares them file by file (`scripts/build_all.py --verify`, about ten minutes; its scratch copy goes into `WORK_DIR`). A list instead of `1` names the builders: `index,songs,graph,coverage,kg` adds the knowledge layer (about 5 minutes more: 308 s on 7 Dec 2026) |
+| `UNIT` | `1` | `0` skips the unit tests (say why in the release notes) |
 | `LINKS` | `1` | `0` skips the links check (say why in the release notes) |
+| `CRAWL` | `1` | `0` skips the rendered links check (say why; it adds about 5 minutes on a quiet machine, 15 at load 18) |
 | `FIDELITY` | `1` | `0` skips the fidelity checks (say why in the release notes) |
 | `DB_RULES` | `1` | `0` skips the database rules (where PostgreSQL 16 is missing; say why) |
 | `FIDELITY_SKIP` | none | names of fidelity checks not to run, e.g. `"letters songs"` while a page fault they report is being fixed; the others still run (say why) |
@@ -132,7 +134,7 @@ Settings, all optional except the first:
 | `FLOWS_MOBILE` | `1` | `0` skips their phone-sized run (say why) |
 | `FLOWS_FAIL_ON_FLAKY` | `0` | `1`: a flow that failed once and passed on its retry stops the release |
 | `FLOWS_CONSOLE` | — | `note`: console errors and failed requests do not fail a flow — only for a release that must go out despite a logged error (say why) |
-| `EXTRA_CHECKS` | `doclint` | further checks by name: `design` (the design rules against their baseline), `strict` (the stricter type check against its baseline), `doclint` (what the guides contradict; reports, never stops), `phone` (76 pages at 375 px), `budgets` (speed budgets; sensitive to the machine's load), `a11y` (axe-core and a Tab walk; needs axe-core) |
+| `EXTRA_CHECKS` | `doclint routes` | further checks by name: `routes` (every address builder of `to`/`kgTo`/`songTo`/`s4To` and every menu, sub-page and tab entry of `src/components/shell/nav.ts` leads to a page of the route tables: `scripts/qa/routes_check.mjs`, under a second, stops the release — A10a-19), `motion` (the page test once more with animations on, `smoke.mjs --motion`, about 5 minutes — A11-24; the same with `--browser firefox|webkit` where those browsers can be installed), `design` (the design rules against their baseline), `strict` (the stricter type check against its baseline), `doclint` (what the guides contradict; reports, never stops), `phone` (76 pages at 375 px), `budgets` (speed budgets; sensitive to the machine's load), `a11y` (axe-core and a Tab walk; needs axe-core) |
 
 The commit in the Lovable repository carries your message and the line
 `Synced from <owner>/kcke_corpus@<app commit> (data <data commit>).`
@@ -177,11 +179,13 @@ The release stops at the first stage that fails.
 | typecheck | `tsc --noEmit` passes on the export; the committed globe module (`src/features/timeplace/vendor/globe-gl.js`) is made from the installed globe packages (`scripts/vendor/globe_gl.mjs --check`) | — |
 | build | the production build of the export succeeds (`vite build`, without prerendering) | this is the plain app of this repository, not the bundle Lovable serves |
 | data check | the data that is shipped is not older than what it is made from: no generator's script, reviewed list or mirror changed since its data was made (`scripts/build_all.py --check` of the commit, on the data commit's files; a second, nothing run). With `DATA_VERIFY=1`, also that rebuilding index, songs, graph and coverage gives the committed files byte for byte (`--verify`) | without `DATA_VERIFY`, that the data is what the scripts make — only that nothing changed since it was made. kgcensus and kgdoc write nothing shipped: their staleness is a note |
-| links | every reference in the data leads to something that exists — talks, letters, verses and segments named by the indexes; the knowledge layer's sources, claims and concepts; people, places, days, songs (`scripts/qa/links.py`, about 800,000 references, no browser, under a minute). It writes the map of what links to what (`WORK_DIR/links/map.json`) | a link drawn by the app's own code (a route that does not exist); concept chips of an older digest without the `rec` mark (counted as not checked) |
+| unit | `scripts/qa/unit/*.test.mjs` with node's own test runner (`node --test`, no dependency): the pure functions every page trusts — verse ids and labels, the link code of the source, citations in running text, folding, dates, page addresses — and the helpers of the behaviour tests; app modules are bundled with the project's Vite for the test (`scripts/qa/unit/_app.mjs`) | everything that draws: the pages are the smoke test's, flows' and fidelity's |
+| links | every reference in the data leads to something that exists — talks, letters, verses and segments named by the indexes; the knowledge layer's sources, claims and concepts; people, places, days, songs (`scripts/qa/links.py`, about 800,000 references, no browser, under a minute). It writes the map of what links to what (`WORK_DIR/links/map.json`) | a link drawn by the app's own code — that is the stage "rendered links"; concept chips of an older digest without the `rec` mark (counted as not checked) |
 | fidelity | every check in `scripts/qa/fidelity/` passes: the text a page shows is the text of the source file, word for word (section 6) | texts no check covers yet |
 | db rules | `supabase/tests/test_rules.sh` of the commit: on a throwaway PostgreSQL 16 (its own temporary folder, a socket, no TCP port) the migrations are applied twice to a stand-in for Supabase, then what a waiting, blocked, approved, anonymous and administrator person may do is checked, including two administrators acting at the same moment (119 checks on 6 Dec — also that each test file carries its warning header and each database file states the order rule —, about 10 to 50 s) | the real Supabase: its own roles, its auth service and Lovable Cloud's settings. Needs PostgreSQL 16 (`PG_BIN`); where it is missing, `DB_RULES=0` (say why) |
 | smoke | every address of `scripts/qa/smoke.mjs --list` (fixed addresses and ids taken from the indexes, so the number follows the data) opens in Chromium, dark theme, desktop: no page error, no console error, no failed request, no error page, no "not found", text on the page, no sideways scroll | the lock and sign-in (the plain build has neither); other browsers; the look of a page |
 | looks | the reading pages and the lists (`SMOKE_LOOKS_ONLY`) pass the same test in the light and sepia themes, at desktop and at phone width | that a theme looks right — only that nothing breaks in it |
+| rendered links | the links the pages DRAW lead somewhere (`scripts/qa/crawl_links.mjs`, on the smoke test's server): every in-app link on every address of the page test is checked against the app's route patterns, file links (`/corpus/`, `/index/` …) are requested and must answer 200, and per route pattern and kind of `#anchor` the first, middle and last target are opened — no not-found screen (which pages show for an id they do not know), no error screen, a heading, no failed request, and the `#anchor` there (an element with that id, or a place the page resolves itself: a chapter's `#S04` scrolled to, a letter's `#b2` marked). About 3,800 targets, about 330 pages opened | links in menus that are closed (fixed lists in code), targets not in the sample (the data's own references are the links stage's) |
 | flows | every flow of `scripts/qa/flows/` (`flows.mjs --list`) passes on the same server, at desktop size and then at phone size: switches, keys, deep links, Back, lists that narrow, a bookmark and a highlight that survive a reload, numbers that match the index files. A console error or a failed request fails a flow. A flow that fails is run once more; one that passes then is *flaky*: named in the RESULT line and in `release.json`, and it stops the release only with `FLOWS_FAIL_ON_FLAKY=1`. On the phone, flows that need a keyboard or a mouse are skipped | the lock and sign-in; WebGL and canvas pictures (globe, constellation, galaxy); offline reading; other browsers; the look of a page |
 | sync | Lovable's own new commits are in the clone (`git pull --ff-only`), and the overlay of the exported commit applies: the files it replaces are still the ones it knows, the dependencies merge, the data commit is recorded | — |
 | lovable build | the tree that will be pushed builds with `bunx vite build`, with the clone's own `.env` | Lovable's own build: Lovable builds the pushed commit again when you publish |
@@ -286,8 +290,14 @@ curl -i https://<site>/index/manifest.json
 
 **The outside watch.** `.github/workflows/live-watch.yml` runs `verify_live.sh -` on GitHub every two hours, and once a
 day also a real browser as a signed-out visitor (`scripts/qa/liveprobe.cjs`: only the sign-in page, no data request,
-no console error, at 1440 and 375 px). It needs no secret and sends no pass. A failed run is the alarm: GitHub marks
-it red and notifies the person who last changed its schedule. Run it by hand: Actions → Live watch → Run workflow.
+no console error, at 1440 and 375 px) and `scripts/ops/signin_requests.cjs` (every request of that browser: only the
+site's own host, nothing sent but the hosting's visit counter `/__l5e/`). It needs no secret and sends no pass. A
+failed run is the alarm: GitHub marks it red, notifies the person who last changed its schedule, and the run opens (or
+adds to) one issue "Live watch failed". Run it by hand: Actions → Live watch → Run workflow (choose the working branch).
+**GitHub runs scheduled workflows from the repository's default branch** — on 7 Dec 2026 that was still
+`claude/kind-dirac-nvp8a3` (last commit 6 Dec 10:05), so the schedule ran its old scripts, and only twice. Until the
+owner sets the default branch to the working branch (Settings → General → Default branch), the new checks run only
+by hand.
 
 ### 5a. Going back to an earlier release
 
@@ -450,12 +460,17 @@ not run). Reports: `WORK_DIR/flows/report.json`, `WORK_DIR/flows-mobile/report.j
 ### On GitHub
 
 `.github/workflows/app-checks.yml` runs the checks that need neither the Lovable clone nor the lock harness on
-GitHub's machines: the sync guard, type check, globe module, build, links and fidelity (job "code", without the
-6 GB stage-4 mirror), then the smoke test, the looks pass and the behaviour tests at both sizes (job "browser", the
-whole tree). Not on every push — the working branch takes a save every ten minutes: it runs when a save adds a
+GitHub's machines: the sync guard, type check, unit tests, globe module, build, links and fidelity (job "code",
+without the 6 GB stage-4 mirror), then the smoke test, the looks pass, the rendered links and the behaviour tests at
+both sizes (job "browser", the whole tree; after the smoke test each step runs even when the one before failed). Not on every push — the working branch takes a save every ten minutes: it runs when a save adds a
 release record (`releases/<n>.json`) and by hand (Actions → App checks → Run workflow, where the browser job can be
-left out). It uses no secret. Reports are the run's artifacts (14 days). Unit tests and a lint step are not there
-yet: they need a test runner and ESLint, which are not dependencies of this repository (the owner's decision).
+left out). It uses no secret. Reports are the run's artifacts (14 days). First runs: release 15 and 16's records (7 Dec
+2026) — job "code" passed (links, all five fidelity checks), smoke 132/132 and looks 156/156 passed on GitHub,
+behaviour tests 288/289: `audit-search-unavailable` fails there only (its "Try again" finds no results after the
+blocked index is let through; passes here) — search's flow, asked in
+`docs/audit/fix/requests/search--release-ops--A11-07.md`. The unit tests need no dependency (`node --test`). A lint
+step (ESLint with the react-hooks rule, so that the ~45 `eslint-disable` lines mean something) needs ESLint as a
+dependency: the owner's decision.
 
 ## 7. Adding a check
 

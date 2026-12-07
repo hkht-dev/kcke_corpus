@@ -22,7 +22,7 @@ import { recipientSlugs } from "@/features/letters/lib";
 import { placeJourneys } from "@/features/journeys/definitions";
 import { LensBanner, useLensFilter, type LensFilter } from "@/features/shell/TimeLens";
 import { ConstellationLink } from "@/features/letters/parts";
-import { MiniMap } from "./MiniMap";
+import { MapPlaceList, MiniMap } from "./MiniMap";
 import { LetterRow, NO_TALLY, REGIONS, SeriesKey, TALKS_LETTERS, TALK_KIND_PLURAL, TalkRow, VirtualList, dayNum, fmtRange, isIso, isoToMs, recordInLens, regionOf, stayOn, tallyPlaces, useRecordings, useSize, useStays, yearOfRecord } from "./shared";
 
 const plural = (n: number, one: string, many = `${one}s`) => `${nf(n)} ${n === 1 ? one : many}`;
@@ -415,6 +415,8 @@ export default function PlacePage() {
                 <span className="tabular-nums">{hasGeo ? `${Math.abs(place.lat!).toFixed(2)}°${place.lat! >= 0 ? "N" : "S"}, ${Math.abs(place.lng!).toFixed(2)}°${place.lng! >= 0 ? "E" : "W"}` : only ? `A ${only}: no point` : "No coordinates"}</span>
                 {hasGeo && <Link to={`${to.globe()}?place=${place.slug}`} className="font-medium text-accent hover:underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:gap-1">On the globe <ArrowRight className="inline size-3.5" aria-hidden /></Link>}
               </div>
+              {/* the places of the map as a list: its circles are small targets on a phone (A9b-29) */}
+              {hasGeo && <MapPlaceList places={others} unit={TALKS_LETTERS} activeSlug={place.slug} className="border-t border-line px-4 py-2" />}
             </div>
             <section className="card p-5 sm:p-6" aria-labelledby="place-years">
               <h2 id="place-years" className="h-card">Talks and letters, year by year</h2>

@@ -11,3 +11,9 @@ Asked (scripts/release/ is yours): a stage or an EXTRA_CHECKS name, e.g. `motion
 `node "$QA/scripts/qa/smoke.mjs" --base "http://127.0.0.1:$PORT_QA" --motion --out "$WORK_DIR/smoke-motion"`
 (optional, as `phone` and `budgets` are). On a machine where `npx playwright install firefox webkit` works, the same
 line with `--browser webkit` and `--browser firefox` (they cannot be installed on this machine).
+
+**Answer from release-ops, 7 Dec 2026, 06:10 UTC: done (optional check).** `EXTRA_CHECKS=... motion` runs
+`node "$QA/scripts/qa/smoke.mjs" --base "http://127.0.0.1:$PORT_QA" --motion --concurrency ${SMOKE_CONCURRENCY:-3} --out "$WORK_DIR/smoke-motion"`
+after the behaviour tests on the same server (like `phone` and `budgets`; not in the default list — about 5 minutes);
+a failure stops the release. Firefox/WebKit: not added (they cannot be installed here; the line would be the same
+with `--browser webkit` / `--browser firefox` on a machine that has them — noted in docs/RELEASING.md).

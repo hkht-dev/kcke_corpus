@@ -317,4 +317,29 @@ export default [
       await page.waitForURL((u) => u.pathname === `/lectures/${id}`, { timeout: 15_000 });
     },
   },
+  {
+    id: "audit-map-place-list", rows: ["3.3", "3.4"],
+    title: "A9b-29 — the globe and a place page list the places of their map beside it (the circles are small targets on a phone): a row selects or opens its place",
+    async run(t) {
+      const { page } = t;
+      const P = t.index("public/index/places.json");
+      const place = (Array.isArray(P) ? P : []).find((p) => p.lat != null && p.lng != null && p.slug);
+      if (!place) throw new SkipFlow("no place with coordinates in places.json");
+      for (const [route, select] of [["/globe", true], [`/places/${place.slug}`, false]]) {
+        await t.go(route, { wait: "main h1" });
+        const sum = page.locator("main details summary").filter({ hasText: "as a list" }).first();
+        await sum.waitFor({ timeout: 20_000 });
+        await sum.click();
+        const first = page.locator("main details[open] li").first().locator("a, button");
+        await first.waitFor();
+        const h = (await first.boundingBox())?.height ?? 0;
+        if (t.mobile) t.expect(h >= 43.5, "list rows 44 px high on a phone", Math.round(h), "src/features/timeplace/MiniMap.tsx");
+        const name = ((await first.innerText()).split("\n")[0] ?? "").trim();
+        t.step(`the first row (${name})`);
+        await first.click();
+        if (select) await until(async () => (await first.getAttribute("aria-pressed")) === "true" && /[?&]place=/.test(here(page)), "the place selected on the globe (aria-pressed, ?place= in the address)");
+        else await page.waitForURL((u) => u.pathname.startsWith("/places/"), { timeout: 15_000 });
+      }
+    },
+  },
 ];

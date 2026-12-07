@@ -87,3 +87,14 @@ reader-verse.)
 4. A12-16 (character-for-character tests of letters, songs and word for word at every release) is delivered by these
    checks; A12-15 (no mark-up code on a reading page) is covered for verses, letters, prose and songs (link code and
    asterisk pairs read as their text, so any code the page showed would be a difference).
+
+## Partly-done pass (third account, from 2026-12-07T05:45Z)
+
+U16 → **fixed**. The two page faults were fixed by their owners (letters-people 6 Dec 06:42 and 08:10, songs 06:41;
+answers in their request files), talks-text's `talks.mjs` joined the folder, and the release stage "fidelity" ran in a
+real release: release 16 (`releases/16.json`, app dc19e8bf29ea) — letters, prose, songs, talks, verses all PASS. Re-run
+7 Dec 05:46–05:50 UTC on the working tree, as the stage runs them (from /tmp, `FIDELITY_OUT` set, no arguments):
+all five exit 0 — letters 6,582 files 0 differences (295 layout places); prose 402, 0 (11 known source faults); songs
+1,566, 0; talks 3,854, 0; verses 20,301, 0 (19 known source faults). The fidelity checks also run on GitHub (job
+"code" of app-checks.yml, green on 7 Dec). Left for others: the known source faults in `known.json` belong in
+`docs/UPSTREAM_REPORT.md` (upstream builder).

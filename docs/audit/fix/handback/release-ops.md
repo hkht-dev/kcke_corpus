@@ -91,3 +91,36 @@ fidelity and talks-text (the stage's contract).
 - A15-17: run scripts/ops/edge_check.js signed in on the live site and record the table.
 - A8b-23: the further checks in its status line; A6b-15: /pipeline display; U13: database back-ups (owner).
 - Going back end to end (A10d-11 is fixed): its browser stage still has to be seen passing at a normal load.
+
+## Partly-done pass (third account, from 2026-12-07T05:45Z)
+
+Scratch `/tmp/claude-0/s/341990495187/scratchpad/b2/`, ports 4921/4922. No git command that writes; nothing pushed;
+no workflow triggered (GitHub read only: `gh run view`, `gh api` GETs).
+
+| Finding | Now | What was done |
+|---|---|---|
+| A10a-02 | see below | new `scripts/qa/crawl_links.mjs` + stage "rendered links" of release.sh (`CRAWL=0` skips) + a step of app-checks.yml |
+| A15-17 | fixed | `verify_live.sh` records at every check, through the public `/pagefind/pagefind.js` (same `fetchData` of the data proxy): gzip, etag, 304, X-Data-Cache twice, X-Data-Ref. Live 7 Dec: gzip, 304, pin 34d4c6ece2bb = release 16 — **the edge cache never answers HIT** on Lovable's host (note to lock-server: `requests/lock-server--release-ops--A15-17-edge-cache.md`) |
+| A8b-23 | fixed | `verify_live.sh`: HSTS/nosniff/referrer policy, pass cookie attributes (from `DELETE /api/access/session`), no pass cookie for a stranger, HTML of 4 pages = empty shell, robots/manifest/sw.js = files of the newest release record's app commit, no image under /og/. New `scripts/ops/signin_requests.cjs` (hosts/methods allow-list; the host's visit counter `/__l5e/trackevents` POSTs on every page — allowed, printed). live-watch.yml: `EXPECT_HEADERS: "1"`, fetches the release commit, signin_requests in the browser step, a failed run opens/comments one issue (built-in token, `issues: write`). Live: all pass; negatives: local unlocked build 22 failures, planted page 3 kinds caught |
+| A6b-15 | partly | release.sh writes `source_checked {at, head}` (from $LOCK_DIR/source-watch.txt) into release.json → releases/<n>.json. Left: one sentence on /pipeline — request `requests/pipeline--release-ops--A6b-15.md` |
+| A11-07 | fixed | app-checks ran on GitHub (records of releases 15, 16): code green, smoke 132/132, looks 156/156, flows 288/289 (`audit-search-unavailable` red on GitHub only → `requests/search--release-ops--A11-07.md`). New unit tests, no dependency: `scripts/qa/unit/{_app.mjs,refs.test.mjs,flowlib.test.mjs}` (`node --test scripts/qa/unit/*.test.mjs`, 12/12), stage "unit" of release.sh (`UNIT=0`), a step of app-checks; app-checks also on a pushed sync (SOURCE.json) and daily; browser steps after smoke run even after a failure |
+| A11-22 | needs-owner | as A11-07; owner: default branch, ESLint dependency |
+| U12 | fixed | as A11-07 |
+| A10d-05 | fixed | docs-records had done HANDOFF §4.2 and row 17.9; RELEASING §5 step 3 now says publishing is the owner's Publish → Update (deploy_project does not reach the site) |
+| U13 | needs-owner | watch + way back built; owner: Lovable Cloud database back-ups; default branch |
+| U16 (fidelity) | fixed | release 16 ran the stage with all five checks PASS (releases/16.json); re-run here 7 Dec 05:46–05:50: all exit 0 |
+
+Also (coordinator's requests of 7 Dec): `routes` (scripts/qa/routes_check.mjs) is now in the default EXTRA_CHECKS
+(`"doclint routes"`, stops the release; answer in `requests/release-ops--shared-text--A10a-19.md`); `motion` is an
+optional EXTRA_CHECKS name (`smoke.mjs --motion`; answer in `requests/release-ops--qa-flows--A11-24.md`); the kg
+verify note says about 5 minutes (308 s), release.sh and RELEASING.md.
+
+**Found on the way (owner):** the repository's default branch is still `claude/kind-dirac-nvp8a3` (last commit 6 Dec
+10:05). GitHub runs scheduled workflows from the default branch: the live watch has run twice (6 Dec 17:10, 7 Dec
+00:14) with that branch's old scripts, and the new daily app checks would not run. Settings → General → Default
+branch → `claude/compassionate-bohr-3mtvzb`.
+
+**release.sh** (now with stages unit, rendered links; record keys unit, rendered_links, source_checked; EXTRA_CHECKS
+routes, motion) — replaced by rename, no release was running. Not rehearsed end to end in this pass (the machine's
+load was 15–22); each new part was run on its own: the unit command, crawl_links.mjs on a build of the tree, the
+extra_check function extracted from release.sh (routes, doclint).

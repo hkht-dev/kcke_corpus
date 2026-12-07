@@ -34,7 +34,7 @@
 #                part (say why in the release notes)
 #   DATA_VERIFY=1  the data check also rebuilds index, songs, graph and coverage and compares them file by file
 #                (scripts/build_all.py --verify, about ten minutes); a list instead of 1 names the builders, e.g.
-#                DATA_VERIFY=index,songs,graph,coverage,kg (the knowledge layer: about 25 minutes more)
+#                DATA_VERIFY=index,songs,graph,coverage,kg (the knowledge layer: about 5 minutes more — 308 s on 7 Dec 2026)
 #   SMOKE_LOOKS  the themes of the second smoke pass, default light,sepia (desktop and phone width)
 #   SMOKE_LOOKS_ONLY  its addresses (prefixes, as smoke.mjs --only), default: the reading pages and lists below
 #   FLOWS_FAIL_ON_FLAKY=1  a flow that failed once and passed on its retry stops the release too (default: it is named
@@ -43,7 +43,9 @@
 #   LOVABLE_BRANCH  the branch Lovable builds, default main: the clone must be on it
 #   FIDELITY_SKIP  names of fidelity checks not to run, e.g. "letters songs" while a known page fault is being fixed
 #                (say why in the release notes); the others still run
-#   EXTRA_CHECKS  further checks by name, default "doclint": design (design rules against their baseline), strict
+#   EXTRA_CHECKS  further checks by name, default "doclint routes": routes (every address builder and menu entry
+#                leads to a page: scripts/qa/routes_check.mjs, under a second; stops the release), motion (the page test
+#                once more with animations on: smoke.mjs --motion, about 5 minutes), design (design rules against their baseline), strict
 #                (the stricter type check against its baseline), doclint (what the guides contradict; never stops),
 #                phone (76 pages at 375 px), budgets (speed budgets; load-sensitive), a11y (axe-core and a Tab walk)
 #
@@ -407,10 +409,12 @@ extra_check() {   # extra_check <name>
     design)  cmd=(node "$QA/scripts/qa/design_rules.mjs") ;;
     strict)  cmd=(node "$QA/scripts/qa/tsc_strict.mjs") ;;
     doclint) cmd=(python3 -B "$QA/scripts/qa/doclint.py") ;;
+    routes)  cmd=(node "$QA/scripts/qa/routes_check.mjs") ;;
+    motion)  cmd=(node "$QA/scripts/qa/smoke.mjs" --base "http://127.0.0.1:$PORT_QA" --motion --concurrency "${SMOKE_CONCURRENCY:-3}" --out "$WORK_DIR/smoke-motion") ;;
     phone)   cmd=(node "$QA/scripts/qa/phone_overflow.cjs" "http://127.0.0.1:$PORT_QA" "$WORK_DIR/phone_overflow.json") ;;
     budgets) cmd=(node "$QA/scripts/qa/budgets.mjs" --base "http://127.0.0.1:$PORT_QA" --out "$WORK_DIR/budgets") ;;
     a11y)    cmd=(node "$QA/scripts/qa/a11y.mjs" --base "http://127.0.0.1:$PORT_QA" --out "$WORK_DIR/a11y") ;;
-    *) die "EXTRA_CHECKS: no check named '$x' (design, strict, doclint, phone, budgets, a11y)" ;;
+    *) die "EXTRA_CHECKS: no check named '$x' (design, strict, doclint, routes, phone, budgets, a11y, motion)" ;;
   esac
   local script="" a; for a in "${cmd[@]}"; do case "$a" in *.mjs|*.cjs|*.py) script="$a"; break ;; esac; done
   if [ ! -f "$script" ]; then
@@ -425,7 +429,7 @@ extra_check() {   # extra_check <name>
   fi
   say "$x — ${last:-done}"; EXTRA_RES="${EXTRA_RES:+$EXTRA_RES; }$x: ${last:-done}"
 }
-for X in ${EXTRA_CHECKS-doclint}; do case "$X" in design|strict|doclint) extra_check "$X" ;; esac; done
+for X in ${EXTRA_CHECKS-doclint routes}; do case "$X" in design|strict|doclint|routes) extra_check "$X" ;; esac; done
 
 # ---- smoke --------------------------------------------------------------------------------------------------------
 stage "smoke" "every address of the app in a browser, served on port $PORT_QA"
@@ -505,7 +509,7 @@ elif [ "${FLOWS:-1}" != 0 ]; then
     FLOWS_RES="${FLOWS_RES:+$FLOWS_RES, }${FL_N:-passed} ($FL_MODE$( [ "${FL_SKIP:-0}" != 0 ] && echo ", $FL_SKIP skipped"))"
   done
 fi
-for X in ${EXTRA_CHECKS-doclint}; do case "$X" in design|strict|doclint) ;; *) extra_check "$X" ;; esac; done
+for X in ${EXTRA_CHECKS-doclint routes}; do case "$X" in design|strict|doclint|routes) ;; *) extra_check "$X" ;; esac; done
 if [ -n "$USER_DATA_ORIGIN" ]; then
   stop_pid "$QA_PID"                              # the lock tests read their data elsewhere: this server is done
 else

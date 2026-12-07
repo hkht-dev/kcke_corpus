@@ -4,10 +4,10 @@
    the highlighted place, else the largest); the arrow keys walk the circles from the largest to the smallest, Home and
    End jump to the first and the last, Enter or Space opens the place. */
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 import { geoGraticule10, geoNaturalEarth1, geoOrthographic, geoPath, scaleSqrt, select, zoom as d3zoom, zoomIdentity, type GeoProjection, type ZoomBehavior } from "d3";
-import { Minus, Plus, RotateCcw } from "lucide-react";
+import { ChevronDown, Minus, Plus, RotateCcw } from "lucide-react";
 import { to } from "@/lib/refs";
 import { nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
@@ -280,6 +280,37 @@ export function MiniMap({ places, height = 240, legs, current, activeSlug, cente
         </div>
       )}
     </div>
+  );
+}
+/** The places of a map as a list (WCAG 2.5.8 "equivalent", finding A9b-29): the map's circles are small targets on a
+ *  phone, so a page whose map is the only way to a place puts this disclosure beside it — the same places, largest
+ *  first, each a link to its page (or, with `onSelect`, a button that selects it as a circle does), 44 px rows on phones. */
+export function MapPlaceList({ places, unit = ITEMS, onSelect, activeSlug, title, className }: {
+  places: MiniMapPlace[]; unit?: MiniMapProps["unit"]; onSelect?: (p: MiniMapPlace) => void; activeSlug?: string | null; title?: string; className?: string;
+}) {
+  const rows = useMemo(() => places.filter((p) => p.slug && p.label).sort((a, b) => b.weight - a.weight || (a.label! < b.label! ? -1 : 1)), [places]);
+  if (!rows.length) return null;
+  const row = "flex w-full items-baseline justify-between gap-3 rounded-lg px-2 py-1 text-left text-sm hover:bg-raised max-sm:min-h-11 max-sm:items-center focus-visible:outline-2 focus-visible:outline-accent";
+  return (
+    <details className={cn("group/list", className)}>
+      <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded text-sm font-medium text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent max-sm:min-h-11 [&::-webkit-details-marker]:hidden">
+        <ChevronDown aria-hidden className="size-4 transition-transform group-open/list:rotate-180" />
+        {title ?? `The ${nf(rows.length)} places of the map, as a list`}
+      </summary>
+      <ul className="scrollbar-thin mt-2 max-h-80 overflow-y-auto overscroll-contain sm:columns-2 sm:gap-4">
+        {rows.map((p) => {
+          const count = tally(p.weight, unit);
+          const body = <><span className={cn("min-w-0 truncate", p.dim ? "text-muted" : "text-ink", p.slug === activeSlug && "font-semibold")}>{p.label}</span>{count && <span className="shrink-0 tabular-nums text-xs text-faint">{count}</span>}</>;
+          return (
+            <li key={p.slug} className="break-inside-avoid">
+              {onSelect
+                ? <button type="button" aria-pressed={p.slug === activeSlug} onClick={() => onSelect(p)} className={row}>{body}</button>
+                : <Link to={to.place(p.slug!)} className={row}>{body}</Link>}
+            </li>
+          );
+        })}
+      </ul>
+    </details>
   );
 }
 export default MiniMap;

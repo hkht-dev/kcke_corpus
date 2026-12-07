@@ -9,12 +9,17 @@ name: App checks
 # Not on every push: the working branch takes a save every ten minutes, often in the middle of someone's work. It runs
 #   - when a release is recorded: scripts/ops/record_release.py writes releases/<n>.json, and the save that carries it
 #     is pushed — the checks then run on exactly the tree of that save;
+#   - when a source sync is pushed (every sync rewrites public/corpus/SOURCE.json): new texts and rebuilt indexes are
+#     loaded in the app before anyone releases them;
+#   - once a day at 02:37 UTC on the default branch (the working branch): a save that broke something is seen within a day;
 #   - by hand: Actions → App checks → Run workflow (choose the branch; the browser job can be left out).
 # No secret is used or needed, and none may be added here. Reports: the run's artifacts (14 days).
 
 on:
   push:
-    paths: ["releases/**"]
+    paths: ["releases/**", "public/corpus/SOURCE.json"]
+  schedule:
+    - cron: "37 2 * * *"        # once a day on the default branch (the working branch): a broken save is seen within a day
   workflow_dispatch:
     inputs:
       browser:
@@ -89,7 +94,7 @@ jobs:
 
   browser:
     name: smoke test, looks, behaviour tests
-    if: github.event_name == 'push' || inputs.browser
+    if: github.event_name != 'workflow_dispatch' || inputs.browser
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -125,7 +130,7 @@ jobs:
         if: always()
         run: node scripts/qa/flows.mjs --base http://127.0.0.1:4825 --out "$RUNNER_TEMP/reports/flows"
       - name: Behaviour tests — phone
-        if: always() && (github.event_name == 'push' || inputs.flows_mobile)
+        if: always() && (github.event_name != 'workflow_dispatch' || inputs.flows_mobile)
         run: node scripts/qa/flows.mjs --base http://127.0.0.1:4825 --out "$RUNNER_TEMP/reports/flows-mobile" --mobile
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         if: always()

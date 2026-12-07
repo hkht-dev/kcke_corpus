@@ -16,7 +16,7 @@ import { ErrorState, Loading, Page, PageHeader, nf } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { LensBanner, useLensFilter } from "@/features/shell/TimeLens";
 import { CopyViewLink } from "@/features/explore/viz";
-import { MiniMap, type MiniMapLeg } from "./MiniMap";
+import { MapPlaceList, MiniMap, type MiniMapLeg } from "./MiniMap";
 import type { GArc, GPoint } from "./Globe3D";
 import {
   DAY, KEY_DATES, LetterRow, MONTHS, NO_TALLY, TALKS_LETTERS, TalkRow, VirtualList, canRender3D, distanceKm, fmtRange, iconBtn, isIso, isoToMs, pad2,
@@ -409,6 +409,8 @@ export default function GlobePage() {
                 {failed === "webgl" && <> This device cannot draw the 3D globe, so the flat map is shown; everything else on the page works the same.</>}
                 {failed === "load" && <> The 3D globe could not be loaded, so the flat map is shown; reload the page to try again.</>}
               </p>
+              {/* the places of the map as a list: its circles are small targets on a phone (A9b-29) */}
+              <MapPlaceList places={mapPlaces} unit={unit} activeSlug={selected} onSelect={(p) => p.slug && pick(p.slug)} className="mt-3" />
             </div>
           </div>
 

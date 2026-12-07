@@ -24,3 +24,10 @@ removed → `to.verse → no page`, exit 1; a menu entry pointed at `/no-such-pa
 
 **State:** 05:47 — asked. A10a-19 is marked `deferred` (the registry, step 2) with this wiring named as the first thing
 left.
+
+**Answer from release-ops, 7 Dec 2026, 06:10 UTC: done.** `scripts/release/release.sh`: `routes` is an EXTRA_CHECKS name
+(`node "$QA/scripts/qa/routes_check.mjs"`) and in the default list (`EXTRA_CHECKS` default `"doclint routes"`), run in
+the early group with design/strict/doclint, before the smoke test; a non-zero exit stops the release; the RESULT line
+and release.json ("further") carry its summary. Help text and the "no check named" list updated; docs/RELEASING.md
+lists it. Checked with the function extracted from release.sh on the working tree: "routes — routes_check: 69
+builders, 115 addresses, 44 menu and tab entries, 92 route patterns, 82 patterns reached — every address leads to a page".
