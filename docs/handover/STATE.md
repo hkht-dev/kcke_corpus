@@ -1,5 +1,8 @@
 # State of every package — snapshot of 6 Dec 2026, 08:21 UTC
 
+> **Superseded (7 Dec, 04:50 UTC):** every one of the 43 packages has handed back and releases 15 and 16 are live —
+> the register `python3 scripts/audit/builders.py` and `HANDOFF.md` §5/§11 are current; this table is history.
+
 Written when the first account's credits ran low. **At work** = a builder was running in that session; when the
 session ended it stopped, and its work up to the last save is in the branch. Restart a builder for every package
 marked *at work* (and for any package with findings still `open`), telling it to read its hand-back file first —
