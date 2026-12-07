@@ -69,6 +69,9 @@ export class SearchIndexMissing extends Error {
  */
 export type Instance = "fast" | "browse";
 const instances: Partial<Record<Instance, Promise<PagefindApi>>> = {};
+/** Failed loads per instance: a browser keeps a failed dynamic import() of a URL failed for the life of the page, so
+ *  "Try again" imports under a new query (…?retry=1), or it could never succeed without a reload (A11-07, seen on GitHub). */
+const failures: Partial<Record<Instance, number>> = {};
 
 /** Load (once) and initialise Pagefind. Rejects with SearchIndexMissing when the bundle cannot be loaded. */
 export function loadPagefind(which: Instance = "fast"): Promise<PagefindApi> {
@@ -76,7 +79,8 @@ export function loadPagefind(which: Instance = "fast"): Promise<PagefindApi> {
     const p = (async () => {
       // A variable specifier + @vite-ignore keeps the bundler from resolving or bundling the file.
       // The query string gives the browse instance its own module scope, hence its own worker.
-      const url = `${PAGEFIND_BASE}pagefind.js${which === "fast" ? "" : `?${which}`}`;
+      const query = [which === "fast" ? "" : which, failures[which] ? `retry=${failures[which]}` : ""].filter(Boolean).join("&");
+      const url = `${PAGEFIND_BASE}pagefind.js${query ? `?${query}` : ""}`;
       let mod: PagefindApi;
       try {
         if (import.meta.env.DEV) {
@@ -102,7 +106,7 @@ export function loadPagefind(which: Instance = "fast"): Promise<PagefindApi> {
     })();
     instances[which] = p;
     // allow a retry after a failure (a dropped connection, the index built while the dev server is running)
-    p.catch(() => { delete instances[which]; });
+    p.catch(() => { delete instances[which]; failures[which] = (failures[which] ?? 0) + 1; });
   }
   return instances[which]!;
 }
