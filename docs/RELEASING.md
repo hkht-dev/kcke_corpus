@@ -204,8 +204,8 @@ run on the same source, built for the mock.
    Supabase — not on the real database of Lovable Cloud: whether the migrations there are those of the repository
    (and the owner's 0005) is not seen here.
 2. **The server bundle runs under Node** through `scripts/release/harness.mjs`, not on Lovable's servers. Their
-   cache, their compression and whatever else they add are not part of the test (`scripts/ops/edge_check.js`, run
-   signed in on the live site, shows them: section 5).
+   cache, their compression and whatever else they add are not part of the test (`verify_live.sh` records them at
+   every outside check, and `scripts/ops/edge_check.js`, run signed in on the live site, for the locked files: section 5).
 3. **The data comes from this repository**, through `scripts/qa/serve.mjs` — with `TESTS_FROM=commit` (the
    default) the data commit's files, a folder that differs in the working folder being exported from that commit; with
    `tree` the working folder's — not from GitHub.
@@ -272,8 +272,13 @@ curl -i https://<site>/index/manifest.json
    network panel a data file answers `200` with `x-data-ref:` and the first 12 characters of the data commit that
    the release printed. The full list is in `docs/LOVABLE_SUPABASE.md`, section 11.
    **What only the real host can show** (compression at the edge, a 304 for a repeated request, the edge cache, the
-   data pin): paste `scripts/ops/edge_check.js` into the browser console on the site, signed in. It prints a table
-   for three data files; keep it in the release notes. First result: not yet run (it needs an approved reader).
+   data pin): `verify_live.sh` prints them at every check, without a pass, through `/pagefind/pagefind.js` — the one
+   public file that goes through the same data proxy (`edge (pagefind.js through the data proxy): encoding gzip; etag
+   yes; repeat with If-None-Match → 304; X-Data-Cache MISS then MISS; X-Data-Ref <pin>`). First result, 7 Dec 2026,
+   release 16: gzip, 304, the pin of the release — and the edge cache never answers HIT on Lovable's host (a note to
+   lock-server: `docs/audit/fix/requests/lock-server--release-ops--A15-17-edge-cache.md`). For the locked files
+   themselves, signed in: paste `scripts/ops/edge_check.js` into the browser console; it prints a table for three
+   data files.
 6. **Record the release**: `python3 scripts/ops/record_release.py <file.json>` with the fields its header lists, and
    `"release_json": "<WORK_DIR>/release.json"`, `"verify_json": "/tmp/verify.json"` — it fills the commits and the
    checks from the run's own record, rewrites HANDOFF.md §5, the tracker's and the status report's release lines, and

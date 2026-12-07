@@ -70,7 +70,7 @@ export default [
       t.expect(p.top > 40 && p.top < p.vh * 0.6, "the painted words in view, below the header", `top ${Math.round(p.top)} of ${p.vh}`, TALK);
       t.step("words that are not in the talk");
       await t.go(`/lectures/${u.id}?mark=${encodeURIComponent("words that this talk does not contain anywhere")}#${seg}`, { wait: "main section[data-seg]", state: "attached" });
-      await until(async () => { const top = await page.evaluate((s) => document.getElementById(s)?.getBoundingClientRect().top ?? 9999, seg); return top > 0 && top < 260; }, `segment ${u.u ?? u.seg} at the top, as without ?mark=`, { timeout: 15_000 });
+      await until(async () => { const top = await page.evaluate((s) => document.getElementById(s)?.getBoundingClientRect().top ?? 9999, seg); return top > 0 && top < 260; }, `segment ${u.seg} at the top, as without ?mark=`, { timeout: 15_000 });
       await sleep(500);
       t.expect(!(await painted(page)), "nothing painted", (await painted(page))?.text ?? "", FIND);
     },
