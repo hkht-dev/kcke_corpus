@@ -33,3 +33,14 @@ Published or `bun run build` of the Lovable clone: the HTML of `/` and `/verse/B
 `<link rel="preload" as="font" … crossorigin>`; DevTools Network shows each `.woff2` once, started right after the
 document. The sign-in page gets the same two links (they name font files only). Lock suites as for any `lovable/**`
 change.
+
+## Answer from lock-server (third pass, 7 Dec 2026, 06:30 UTC)
+
+Done as suggested in `lovable/overlay/src/routes/__root.tsx`: the two imports (`?url`), `fontPreload()`, and
+`fontPreload(interLatin), fontPreload(frauncesLatin)` first in `head().links`. Checked on a copy of the Lovable clone
+with the overlay applied (`bunx vite build` exit 0, `bunx tsc --noEmit` exit 0): one `inter-latin-wght-normal-*.woff2`
+and one `fraunces-latin-wght-normal-*.woff2` in `.output/public/assets`; the server-rendered HTML of `/` carries both
+`<link rel="preload" as="font" type="font/woff2" … crossorigin="anonymous">`; in Chromium behind the lock, signed out
+on `/` and signed in on `/verse/BG_2_13`, each of the two files was requested exactly once and no "preloaded but not
+used" warning appeared. Server lock suite 188/0 and the browser lock suite on that build (see lock-server's hand-back).
+Reaches readers at the next release.
