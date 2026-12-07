@@ -30,3 +30,7 @@ letter and a book chapter fetches the mirrored stage 4 file byte for byte, with 
 (27 rows: 12.1–12.12, 13.6, 15.7, 16.1, 16.3, 16.4, 16.5, 17.1–17.9). Rows 16.1, 16.3 and 16.4 are used by the browser
 suite behind the lock (`scripts/release/e2e_lock.cjs`, 69 checks at every release), not by a flow. The sentence
 asked for in the tracker is still the one thing left of A11-11.
+
+## Done, 07 Dec 2026, 06:40 UTC (coordinator)
+
+The sentence is in row 17.9 of `docs/FEATURE_TRACKER.md` ("Rows that have no behaviour flow"), with the 27 rows counted again; A11-11 marked fixed.

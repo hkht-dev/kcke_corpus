@@ -86,3 +86,24 @@ administrator at 375 px → one `POST /rest/v1/rpc/delete_my_account`, the sign-
 `vani-saved` empty, no console error. Screens of Progress / Read offline / Your data at 375 and 1440 px: nothing wider
 than the screen. Not checked: the full lock suites, a real phone, the real database (0005 is not applied live), light
 and sepia themes for the new rows (tokens only).
+
+---
+## Partly-done pass (third account) — 7 Dec 2026, 06:05–06:32 UTC
+
+Scratch `/tmp/claude-0/s/341990495187/scratchpad/b10/`, ports 4995 / 4996 (both stopped). No gate file touched.
+
+| Asked by | What | Done |
+|---|---|---|
+| sync (`requests/me-page--sync--A10e-04.md`) | saved knowledge entries that left the knowledge layer | `fateOf()` + `FateNote` under the saved row: "Replaced on … · open the entry that took its place" / "Withdrawn from the knowledge layer on …" / "This entry changed on …: it may now show another item."; last label marked "AI-extracted, pending review"; `useKgGone()` read only while a knowledge item is saved. Answered in the file. |
+| coordinator | "Talks … of 3,854" counted transcript files | `useTalkProgress()`: the total is figures.json `talks` (3,705 recordings, as the talks list and the home page); the files read are folded onto their recording through `dupOf` (lectures.json, fetched only once a talk was read, same query key as the talks list); the row says "Recordings: two files of one talk count once". Index without figures.json: "N of 3,854 talk files". |
+| lock-server (`requests/me-page--lock-server--sync-now-highlights.md`) | "Sync now" did not read highlights | the button runs both syncs; disabled/spinning while either runs. Answered in the file. |
+
+Files: `src/features/me/MePage.tsx`; `scripts/qa/flows/audit-me-page.mjs` (+3 flows: `audit-me-talks-recordings`,
+`audit-me-A10e-04-gone-note`, `audit-me-sync-now-highlights` — the last only with `--signin`).
+
+Checked: `npx tsc --noEmit -p .` 0 errors (06:31). QA build: the two new plain flows passed 2× desktop and 2× `--mobile`;
+`--only audit-me` 25/25 pass (desktop; the two `--signin` flows skipped). Sync now: plain build pointed at the mock login
+backend, scratch `check_sync.cjs`, signed in as the approved reader — the click sends GET highlights + saved_items, 2× at
+1440 px and 2× at phone width, 0 console errors.
+Not checked: the new `--signin` flow inside `locktest.sh`; a real gone.json with a concept (today 17 questions, none
+bookmarkable — the synthetic copy stood in); light and sepia themes for the new lines (tokens only).

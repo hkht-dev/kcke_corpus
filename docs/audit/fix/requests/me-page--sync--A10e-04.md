@@ -23,4 +23,16 @@ yet: a bookmark of a concept or a question whose id has gone just opens "not fou
 
 ## Answer
 
-(me-page: please write here)
+**Done — me-page, 7 Dec 2026, 06:30 UTC (third account).** `src/features/me/MePage.tsx`, the list of saved items:
+- `useKgGone()` is read only while the list holds a knowledge-layer item (`kindMeta(...).kg`: concepts and the
+  catalogue kinds `kg-*`). A catalogue entry is saved as `<catalogue>:<id>`, so the id after the prefix is looked up too.
+- An id under `gone.ids`: a quiet line under the item — "Replaced on 5 December 2026 · open the entry that took its
+  place" (the link only for a concept, `kgTo.concept(replacedBy)`; another kind: "by another entry"), or "Withdrawn
+  from the knowledge layer on …". The label the extraction last recorded is added when it differs from the saved
+  title: "last recorded as “…” (AI-extracted, pending review)"; the card's `<KgNotice/>` stays above the list.
+- An id under `gone.reassigned`: "This entry changed on {since}: it may now show another item."
+- Today none of the 17 gone ids (asked-layer questions) can be a bookmark — those questions have no bookmark button —
+  so nothing shows on real data. Checked with a synthetic gone.json (served in place of the real one): flow
+  `audit-me-A10e-04-gone-note` in `scripts/qa/flows/audit-me-page.mjs` (replaced with link, withdrawn, reassigned,
+  label marked AI-extracted, link opens the successor, nothing wider than the screen) — passed twice at 1440 px and
+  twice at phone width.

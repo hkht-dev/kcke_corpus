@@ -339,6 +339,13 @@ when lock-server's second run has handed back (same folder; the lock-suite check
   faults, index-a's A10e-01 and A5a-34, the pastime figures of §6 of the report).
 
 **After the audit build — the coordinator's list** (from the builders' hand-backs; tick off here):
+> **Status, 7 Dec 2026, 06:45 UTC (third account):** items 1, 2 and 4–10 are done — released in 15 and 16, or in the
+> tree for release 17. All 730 findings are closed (632 fixed, 0 partly, 36 need the owner, 14 upstream, 48 deferred;
+> `python3 scripts/audit/progress.py --print`). Settled since this list was written: A9b-31 (`useModal(…, { back: false })`,
+> the sing-along on it), A1b-08 (closed: the verse page's tap bands are 44 px; wrapping crumbs accepted), A1a-03 (`/read`
+> laid out by the card's width, no shift), reduced motion (design-css: transitions off, not 0.01 ms), A11-11 (row 17.9
+> names the 27 rows without a flow). **Left of this list:** item 3, the baselines on a quiet machine (§8 and
+> `docs/STATUS_REPORT.md`).
 1. Data: release 15's run (source sync to `3026e50e4` + every stale step) → `build_all.py --check` exit 0; kg-catalogs'
    checks (`asked_cols.py --check public/kg` → 0, `cat_index2.py --check public/kg`: only `years` differs; its scratch
    folder) and a look at /knowledge/asked, /knowledge/questions, /knowledge/stories, one concept page and

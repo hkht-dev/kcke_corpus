@@ -85,7 +85,8 @@ collection (step 4 below).
    `\u` escape), local paths that name a user account (personal), keys, tokens and a user name with password inside an
    address (secret), and storage addresses and other local paths (infrastructure). It writes
    `public/index/privacy.json`: per stage and key how many files hold such a case and how many different values —
-   never a value — and `hideKeys`, the keys a screen should hide. A personal or secret case that
+   never a value — and `hide` (paths) and `hideKeys` (key names), what a screen should hide (the raw-file viewer
+   withholds the values of the stage 4 `hideKeys`, below). A personal or secret case that
    `scripts/privacy_allow.json` does not accept (by stage, key and kind; where an entry gives `"distinct"`, a value the
    mirror did not hold before that raises the count is a new case) is reported, and with `PRIVACY_STRICT=1` (set by
    the workflow) it stops the run with nothing placed (exit 2). The files themselves are never edited. The ids inside
@@ -151,8 +152,12 @@ mirror is redirected.
   `source_record.input_file_trace.input_file_supplied_by`, a local path naming one user account in 7,727 files under
   `extraction_metadata.extraction_cli_version` — both accepted for now in `scripts/privacy_allow.json`, "to be
   confirmed by the owner" — and storage addresses in 20,301 files (infrastructure, reported only). The 44 letter files
-  of 08:03 brought the same user folder, nothing new. No page reads the report yet: the raw-file viewer withholds
-  e-mail addresses by its own rules (`src/features/pipeline/redact.ts`).
+  of 08:03 brought the same user folder, nothing new. The raw-file viewer of the stage 4 file pages reads it (since
+  7 Dec 2026, A8b-24; `src/features/pipeline/RawJson.tsx`, `redact.ts`): on screen, in Copy and in Download it withholds
+  the whole value of every key listed under `stages.stage4.hideKeys` (today `extraction_cli_version` and
+  `input_file_supplied_by` — the keys of the paths under `hide`), the user name in any local file path
+  (`C:\Users\<name>\…`, `/home/<name>/…`; the rest of the path stays), and every e-mail-like string wherever it stands.
+  The mirror itself is unchanged.
 
 ### Measured (4 cores, 5 Dec 2026, before the privacy check and the known-collections check existed)
 

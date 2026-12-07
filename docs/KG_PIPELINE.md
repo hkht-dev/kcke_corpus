@@ -4,7 +4,7 @@
 > from the stage-4 knowledge-graph extractions; it is never a quotation of Śrīla Prabhupāda. Every screen that shows it
 > carries `<KgNotice/>` and links back to the source text. Standing notice (also in `manifest.json`): *Machine-extracted study aid, pending review by senior devotees. Always consult the original text.*
 
-Generated 2026-12-07T03:35:10Z by `scripts/build_kg.py` from `zelarhq/kkce-kg-poc@3026e50e40f060823df32514713e27226aa57309:data/stage4`. This document is regenerated from `public/kg/build_report.json` by
+Generated 2026-12-07T06:32:31Z by `scripts/build_kg.py` from `zelarhq/kkce-kg-poc@3026e50e40f060823df32514713e27226aa57309:data/stage4`. This document is regenerated from `public/kg/build_report.json` by
 `python3 scripts/kg/pipeline_doc.py` — the numbers below are the numbers of the build that is on disk.
 
 ## Run
@@ -19,13 +19,13 @@ python3 scripts/kg/raw_census.py            # optional, ~1 min: what the raw fil
 python3 scripts/kg/pipeline_doc.py          # rewrite this file from the build report
 ```
 
-Runtime of this build: **215.3 s wall-clock** in total (map phase 172.3 s, the rest is aggregation, layout and writing) with 4 worker
-processes, at a 1-minute load average of 2.6 on the 4 shared cores. The build used **215.9 s of CPU in the workers and 73.0 s in the
+Runtime of this build: **109.1 s wall-clock** in total (map phase 72.1 s, the rest is aggregation, layout and writing) with 4 worker
+processes, at a 1-minute load average of 2.8 on the 4 shared cores. The build used **190.8 s of CPU in the workers and 69.5 s in the
 parent**. Wall-clock time depends almost entirely on how busy the machine is. Earlier full runs of the same data, for
 reference (measured before the asked family was added, which costs a few seconds more): about one minute on a quiet machine
 (61 s at load ≈ 3), 131 s at load ≈ 16, and 1,195 s (map phase 1,035 s) while ~20 other builders kept the load average near 60.
-Peak memory of this build: **1,232 MiB** resident in the aggregating parent (concept mentions, co-occurrence pairs, catalogue
-candidates) and 83 MiB in the largest worker. A worker holds one raw file at a time, reduces it to a compact
+Peak memory of this build: **1,234 MiB** resident in the aggregating parent (concept mentions, co-occurrence pairs, catalogue
+candidates) and 84 MiB in the largest worker. A worker holds one raw file at a time, reduces it to a compact
 part, writes the unit file itself and returns only small tuples; the parent absorbs the results in task order (single-mention
 concepts stay a compact tuple, catalogue candidates are pruned on the fly). For a talk with audience questions the worker also
 reads the talk's stage-3 transcript once, to name who asked.
@@ -466,7 +466,7 @@ Most mentioned in dated sources: Kṛṣṇa (10,660), Kṛṣṇa consciousness
 
 The builder reads the families the contract has a field for (`semantic_chunks`, `concept_nodes`, `claim_nodes`, `relationship_records`, `scriptural_source_nodes`, `analogies`, `refuted_views`, `process_chains`, `instructions`, `stories_or_events`, `siddhanta_validation_flags`, `validation_warnings`, `question_nodes`, `answer_nodes`, `evidence_records`;
 also `domain_tags`, `independent_validation`, `source_record`, `validation_report`, `overall_status`, `postprocessing_status`). The raw files hold more.
-`python3 scripts/kg/raw_census.py` measured it on `data/stage4` (2026-12-06, 50,976 files; `…_rejected_empty.json` left out): non-empty top-level lists that are **not** in the
+`python3 scripts/kg/raw_census.py` measured it on `data/stage4` (2026-12-07, 50,976 files; `…_rejected_empty.json` left out): non-empty top-level lists that are **not** in the
 digest, as items (files).
 
 | raw list | verses | lectures | letters | prose | what it is |

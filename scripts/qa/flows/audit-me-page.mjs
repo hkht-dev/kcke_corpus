@@ -345,4 +345,22 @@ export default [
       await page.waitForURL((u) => u.pathname === `/knowledge/concept/${encodeURIComponent(real)}`);
     },
   },
+  {
+    id: "audit-me-sync-now-highlights", rows: ["8.3", "8.5"], title: "“Sync now” on My Atlas reads the highlights from the account too, not only bookmarks, time and progress (request from lock-server, 7 Dec)",
+    async run(t) {
+      if (!t.signedIn) throw new SkipFlow("needs a signed-in reader (--signin approved, against the mock login backend)");
+      const { page } = t;
+      await t.go("/me");
+      const bar = page.locator('section[aria-label="Your account"]');
+      await bar.waitFor({ timeout: 20_000 });
+      const button = page.getByRole("button", { name: "Sync now" });
+      await until(async () => await button.isEnabled(), "the first sync done (the button enabled)", { timeout: 20_000 });
+      await sleep(1500);                                   // the highlights' own first sync, started with the page, is over
+      const reads = [];
+      page.on("request", (r) => { if (r.method() === "GET" && /\/rest\/v1\/highlights\b/.test(r.url())) reads.push(r.url()); });
+      await button.click();
+      await until(async () => reads.length > 0, "a read of the highlights table after “Sync now”", { timeout: 15_000 });
+      t.expect(reads.length > 0, "the account's highlights read at once", `${reads.length} request(s)`, ME);
+    },
+  },
 ];

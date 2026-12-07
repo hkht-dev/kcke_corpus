@@ -1,8 +1,8 @@
 # Audit build — progress
 
-Written by `scripts/audit/progress.py` at 2026-12-07 06:24 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
+Written by `scripts/audit/progress.py` at 2026-12-07 06:34 UTC. Source: `docs/audit/fix/packages.json` (who owns which finding) and `docs/audit/fix/status/*.jsonl` (what was done; `python3 scripts/audit/slice.py --id <ID>` shows a finding with its status line).
 
-**730 findings: 625 fixed, 7 partly, 36 need the owner, 14 upstream, 48 deferred, 0 left as they are, 0 not reproduced, 0 open (723 closed, 99 %).**
+**730 findings: 632 fixed, 0 partly, 36 need the owner, 14 upstream, 48 deferred, 0 left as they are, 0 not reproduced, 0 open (730 closed, 100 %).**
 
 ## By severity
 
@@ -10,9 +10,9 @@ Written by `scripts/audit/progress.py` at 2026-12-07 06:24 UTC. Source: `docs/au
 |---|---|---|---|---|---|---|---|---|---|
 | critical | 6 | 3 | 0 | 0 | 0 | 1 | 2 | 0 | 0 |
 | high | 19 | 16 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
-| medium | 243 | 219 | 3 | 0 | 0 | 12 | 4 | 5 | 0 |
-| low | 318 | 295 | 2 | 0 | 0 | 11 | 4 | 6 | 0 |
-| upgrade ideas | 144 | 92 | 2 | 0 | 0 | 12 | 1 | 37 | 0 |
+| medium | 243 | 222 | 0 | 0 | 0 | 12 | 4 | 5 | 0 |
+| low | 318 | 297 | 0 | 0 | 0 | 11 | 4 | 6 | 0 |
+| upgrade ideas | 144 | 94 | 0 | 0 | 0 | 12 | 1 | 37 | 0 |
 
 ## By package
 
@@ -40,25 +40,25 @@ The last column is the coordinator's register (`python3 scripts/audit/builders.p
 | index-a | 15 | 11 | 0 | 0 | 0 | 0 | 2 | 2 | 0 | handed back 06 Dec 07:25 |
 | index-b | 30 | 17 | 0 | 0 | 0 | 2 | 2 | 9 | 0 | handed back 07 Dec 03:40 |
 | songs | 31 | 29 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 07:53 |
-| me-page | 17 | 15 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | handed back 06 Dec 09:03 |
+| me-page | 17 | 15 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | handed back 07 Dec 06:31 |
 | me-data | 18 | 16 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 07:53 |
 | gate-client | 31 | 27 | 0 | 0 | 0 | 4 | 0 | 0 | 0 | handed back 06 Dec 09:38 |
-| lock-server | 26 | 4 | 4 | 0 | 0 | 12 | 0 | 6 | 0 | handed back 06 Dec 09:13 |
+| lock-server | 26 | 8 | 0 | 0 | 0 | 12 | 0 | 6 | 0 | handed back 06 Dec 09:13 |
 | highlights | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:06 |
 | pipeline | 24 | 21 | 0 | 0 | 0 | 0 | 2 | 1 | 0 | handed back 06 Dec 07:26 |
 | provenance | 21 | 18 | 0 | 0 | 0 | 2 | 0 | 1 | 0 | handed back 06 Dec 08:51 |
 | shell-header | 24 | 22 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | handed back 06 Dec 08:55 |
 | shell-features | 22 | 21 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 08:53 |
-| design-css | 16 | 14 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:26 |
+| design-css | 16 | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:26 |
 | design-ui | 17 | 13 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | handed back 06 Dec 09:22 |
 | shared-text | 16 | 10 | 0 | 0 | 0 | 1 | 2 | 3 | 0 | handed back 06 Dec 09:25 |
 | shared-build | 16 | 12 | 0 | 0 | 0 | 2 | 2 | 0 | 0 | handed back 06 Dec 09:19 |
 | qa-smoke | 16 | 15 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 07:54 |
-| qa-flows | 13 | 11 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 09:17 |
+| qa-flows | 13 | 12 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | handed back 06 Dec 09:17 |
 | release-ops | 19 | 18 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | handed back 06 Dec 07:53 |
 | sync | 12 | 9 | 0 | 0 | 0 | 2 | 0 | 1 | 0 | handed back 06 Dec 08:13 |
 | docs-records | 41 | 39 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | handed back 06 Dec 09:00 |
-| docs-guides | 9 | 7 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | handed back 06 Dec 08:51 |
+| docs-guides | 9 | 7 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | handed back 07 Dec 06:31 |
 | upstream | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | handed back 06 Dec 15:13 |
 | fidelity | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 06:37 |
 | ask | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | handed back 06 Dec 09:07 |

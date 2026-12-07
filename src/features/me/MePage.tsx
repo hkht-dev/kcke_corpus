@@ -18,7 +18,7 @@ import { kgTo, useKgGone, type KgGone } from "@/lib/kg";
 import { figureOf, hasFiguresFile, useFiguresFile } from "@/features/provenance/figures";
 import { KgNotice } from "@/features/kg/KgNotice";
 import { hlHref, isAiHighlight, useHighlights, type Highlight } from "@/features/highlights/store";
-import { useHlSync } from "@/features/highlights/sync";
+import { syncHighlights, useHlSync } from "@/features/highlights/sync";
 import { ensureStyle } from "@/features/highlights/paint";
 import { Ring } from "./Ring";
 import { DayBars, Heatmap, SectionBars, type DayPoint } from "./charts";
@@ -321,6 +321,7 @@ function useSyncPaused(signedIn: boolean): { problem: Problem | null; technical:
 
 function AccountBar({ configured, signedIn, name, email }: { configured: boolean; signedIn: boolean; name: string; email: string }) {
   const { syncing, lastSyncAt } = useSyncStatus();
+  const hlSyncing = useHlSync((s) => s.syncing);
   const isAdmin = useAccess((s) => s.isAdmin);
   const offline = useAccess((s) => s.offline);
   const { problem, technical } = useSyncPaused(signedIn);
@@ -342,7 +343,8 @@ function AccountBar({ configured, signedIn, name, email }: { configured: boolean
           </div>
           <div className="flex flex-wrap gap-2 max-sm:w-full max-sm:*:flex-1">
             {accessRequired && isAdmin && <Link to={to.admin()} className={BTN}><ShieldCheck className="size-4" />Manage access</Link>}
-            <button type="button" className={BTN} disabled={syncing} onClick={() => void syncNow({ pull: true })}><RefreshCw className={cn("size-4", syncing && "animate-spin")} />Sync now</button>
+            {/* both syncs: bookmarks, time and progress, and the highlights (their own sync, listed on this page too) */}
+            <button type="button" className={BTN} disabled={syncing || hlSyncing} onClick={() => { void syncNow({ pull: true }); void syncHighlights({ pull: true }); }}><RefreshCw className={cn("size-4", (syncing || hlSyncing) && "animate-spin")} />Sync now</button>
             <button type="button" className={BTN} disabled={leaving} title={accessRequired ? "Signs you out and removes what was saved for reading on this device" : undefined}
               onClick={() => { setLeaving(true); void signOut().finally(() => setLeaving(false)); }}><LogOut className="size-4" />{leaving ? "Signing out…" : "Sign out"}</button>
           </div>

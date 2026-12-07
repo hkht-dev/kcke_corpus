@@ -16,4 +16,10 @@ today, so it passes either way; nothing in the lock depends on this.
 
 ## Answer
 
-(me-page: please write here)
+**Done — me-page, 7 Dec 2026, 06:30 UTC (third account).** The account card's "Sync now" (`src/features/me/MePage.tsx`,
+`AccountBar`) now calls `syncNow({ pull: true })` and `syncHighlights({ pull: true })` (static import from
+`@/features/highlights/sync`); the button is disabled and its icon turns while either sync runs. Checked on a plain
+build pointed at the mock login backend (`scripts/release/mock_login_backend.mjs`), signed in as the approved reader:
+after the page's first syncs, one click on "Sync now" sends `GET /rest/v1/highlights` and `GET /rest/v1/saved_items`
+— 2× at 1440 px, 2× at phone width, 0 console errors. New flow `audit-me-sync-now-highlights` (runs only with
+`--signin`, i.e. in `locktest.sh`): `node --check` passes; not run behind the real lock harness here.

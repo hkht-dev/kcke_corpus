@@ -91,3 +91,18 @@ written anywhere.
 
 Status count (`status/docs-guides.jsonl`, latest line per id): 9 review findings (7 fixed, 2 needs-owner) and 11 own
 corrections (`x1`–`x11`, fixed).
+
+---
+## Partly-done pass (third account) — 7 Dec 2026, 06:25–06:32 UTC
+
+Asked by the coordinator: guides that still said the raw JSON viewer hides only e-mail addresses. Since 7 Dec (A8b-24)
+it withholds the values of the stage 4 `hideKeys` of `public/index/privacy.json`, the user name in any local file path
+and every e-mail-like string (checked against `src/features/pipeline/redact.ts`, `RawJson.tsx` — it reads
+`stages.stage4.hideKeys`, today `extraction_cli_version`, `input_file_supplied_by` — and the file itself).
+- `docs/DATA_PIPELINE.md` §formats (privacy.json): "No page reads the report yet: the raw-file viewer withholds e-mail
+  addresses by its own rules" → what the viewer withholds now, and that it reads the report; step 5a: `hide` (paths) and
+  `hideKeys` (key names), and who reads them.
+- Searched `docs/*.md` and `docs/*/*.md` (not `docs/audit/**`, not the generated `KG_PIPELINE.md`) for e-mail, withhold,
+  redact, raw viewer, privacy.json: no other guide says it. Not mine and left for docs-records: `docs/FEATURE_TRACKER.md`
+  row 15.4 ("the raw viewer withholds the e-mail addresses that 378 mirrored files carry") — true but incomplete since
+  A8b-24. `docs/UPSTREAM_REPORT.md` line ~280 ("withhold every e-mail-like string") is still true; unchanged.
