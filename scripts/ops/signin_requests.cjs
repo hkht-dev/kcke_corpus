@@ -2,8 +2,9 @@
 // sign-in page at desktop and phone width, signed out, on the home page and two deep links. It fails when
 //   - a request goes to a host outside the allow-list: the site itself and the login service (*.supabase.co), plus
 //     SIGNIN_HOSTS (space-separated host names) when the owner adds a service on purpose;
-//   - a request other than GET/HEAD/OPTIONS goes anywhere but the site's own /api/access/ endpoints or the login
-//     service's /auth/ (a signed-out page has nothing to send);
+//   - a request other than GET/HEAD/OPTIONS goes anywhere but the site's own /api/access/ endpoints, the login
+//     service's /auth/, or /__l5e/ (the hosting's own visit counter, which Lovable adds to every published page: it
+//     POSTs /__l5e/trackevents; counted and printed, seen 7 Dec 2026) — a signed-out page has nothing else to send;
 //   - a request reaches a data folder (/index /kg /corpus /pagefind, apart from the public pagefind.js library code).
 //   node scripts/ops/signin_requests.cjs [base url, default https://vani-atlas.lovable.app] [out dir]
 // Prints every host with its count and methods; last line "RESULT: …"; exit 0 = as allowed, 1 = not, 2 = could not run.
@@ -38,12 +39,14 @@ try { ({ chromium } = require('playwright')); } catch { console.log('RESULT: COU
     const k = hosts.get(r.host) || { n: 0, methods: new Set() }; k.n++; k.methods.add(r.method); hosts.set(r.host, k);
     if (r.error) bad.push(`${r.at}: the page did not load (${r.error})`);
     else if (!allowedHost(r.host)) bad.push(`${r.at}: ${r.method} to ${r.host}${r.path} — a host outside the allow-list`);
-    else if (!['GET', 'HEAD', 'OPTIONS'].includes(r.method) && !(r.host === site && r.path.startsWith('/api/access/')) && !(r.host !== site && r.path.startsWith('/auth/')))
+    else if (!['GET', 'HEAD', 'OPTIONS'].includes(r.method) && !(r.host === site && r.path.startsWith('/api/access/')) && !(r.host === site && r.path.startsWith('/__l5e/')) && !(r.host !== site && r.path.startsWith('/auth/')))
       bad.push(`${r.at}: ${r.method} ${r.host}${r.path} — a signed-out page sends nothing`);
     else if (r.host === site && /^\/(index|kg|corpus|pagefind)\//.test(r.path) && !/^\/pagefind\/pagefind(-worker)?\.js$/.test(r.path))
       bad.push(`${r.at}: ${r.method} ${r.path} — a data request from a signed-out page`);
   }
   for (const [h, k] of [...hosts].sort()) console.log(`${allowedHost(h) ? 'ok  ' : 'BAD '} ${h}: ${k.n} request(s), ${[...k.methods].join('/')}`);
+  const counter = reqs.filter((r) => r.host === site && r.path.startsWith('/__l5e/')).length;
+  if (counter) console.log(`note: ${counter} request(s) to the hosting's visit counter /__l5e/ (Lovable's, on every published page)`);
   for (const b of [...new Set(bad)].slice(0, 20)) console.log(`  !! ${b}`);
   fs.writeFileSync(path.join(out, 'requests.json'), JSON.stringify({ base, at: new Date().toISOString(), requests: reqs, problems: bad }, null, 1));
   console.log(bad.length ? `RESULT: ${new Set(bad).size} request(s) outside what a signed-out page may ask for` : `RESULT: ${reqs.length} requests of a signed-out visitor, all to ${[...hosts.keys()].join(', ')}, none to the data, nothing sent`);

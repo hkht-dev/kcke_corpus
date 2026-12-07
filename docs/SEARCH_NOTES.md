@@ -47,6 +47,10 @@ for the song itself opens it at the top.
   palette loads it when it opens and uses it to jump to a song by title, other name or first line. The first line is
   the one the songs pages show (`first` in `public/index/songs/index.json`, made by `build_songs.py`, which
   `build_all.py` runs before this step: "hari he / agre eka nibedana…"); without that file, the first lyric line.
+- `vani-to.json` (71 kB, 25 kB gzipped; since 7 Dec 2026): every recipient of each letter — the people slugs of
+  `public/index/letters.json` (`toSlugs`, or `toSlug`), in the order of the table's letters, with the table's `stamp`.
+  Fetched by the search page only for `?to=<slug>` ("letters to this person": the person pages link to it); written
+  only when the letters index names exactly the table's letters, and again by `TABLE_ONLY=1`.
 - `vani-table.json` (639 kB, 252 kB gzipped): the record table. The id Pagefind gave every record, in a fixed order
   (verses, letters, book chapters, talk passages talk after talk, songs), with kind, book or songbook, author,
   collection, category, date, the place as the source writes it, how many passages each talk has, and (`chunks`, since

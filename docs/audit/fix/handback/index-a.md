@@ -6,6 +6,22 @@ through the generator). Builder 1 until 05:36 UTC (stopped by a usage limit; its
 from 05:50 UTC. Scratch: `/tmp/claude-0/s/770239987828/scratchpad/w5/index-a` (private copies, scratch builds `t1`–`t4`,
 logs, the comparison programs `cmp_index.py`, `cmp_real.py`, `cmp_t4.py`).
 
+## Partly-done pass (third account, from 05:45 UTC, 7 Dec 2026) — all four closed
+
+Scratch `/tmp/claude-0/s/341990495187/scratchpad/b6/` (`idx/` scratch index build, `tmp/` the --verify folder, `verify_kg.log`).
+- **A10c-23 fixed** — `build_all.py --verify --only kg` run at last: 31,541 files rebuilt in 308 s, all identical
+  (exit 0). For release-ops: the comment in `scripts/release/release.sh` lines 36–37 says kg costs 25 minutes; it is
+  about 5. Search stays outside by nature (Pagefind's bundle is not byte-stable).
+- **A10c-04 fixed** — kg's stable output proved by the same run; search runs only when its inputs change.
+  HANDOFF §9's trap line about rebuilds moving the data pin can go (coordinator).
+- **A10c-15 fixed** — kgcensus and kgdoc ran in release 16's data run and are fresh; KG_PIPELINE.md names build and
+  commit equal to `public/kg/manifest.json`; validate_kg --full compares them.
+- **A10c-22 fixed** — `figures.json → manifestCounts` names the figure every manifest count is, and `build_index.py`
+  stops when they differ (`MANIFEST_COUNTS`); `Figures.manifestCounts` in `src/lib/types.ts`. Scratch build: only
+  figures.json (+manifestCounts), manifest.json (generatedAt) and build_report.json (output) differ. Note for me-page:
+  My Atlas gives "Talks … of 3,854" (= talkFiles) while the talks list counts 3,705 recordings.
+- **For the coordinator's data run:** `scripts/build_index.py` changed (index STALE; kg and sem follow by their keys).
+
 ## State — 07:25 UTC: handed back
 
 - **All 15 findings marked: 7 fixed · 4 partly · 2 upstream · 2 deferred** (table below).

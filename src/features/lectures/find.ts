@@ -114,7 +114,10 @@ export function clearPaint(): void {
 /** The words a "?mark=" asks for, as given: at most 160 characters, up to a cut ("…") of the passage. "" when unusable. */
 export function markWords(raw: string | null | undefined): string {
   if (!raw) return "";
-  const s = raw.split("…")[0].replace(/\s+/g, " ").trim();
+  let s = raw.split("…")[0].replace(/\s+/g, " ").trim();
+  // a transcript's speaker label ("Prabhupāda: ", "Guest (2): ") is drawn apart from the words and not searched: leave it out
+  const label = /^[\p{Lu}][\p{L}.'’-]*(?: [\p{Lu}(][\p{L}\d.'’()-]*){0,3}: /u.exec(s);
+  if (label && s.length - label[0].length >= 12) s = s.slice(label[0].length);
   return s.length >= 12 ? s.slice(0, 160) : "";
 }
 /** The needles tried, longest first: the words, then shorter beginnings of them (whole words, at least 20 characters),

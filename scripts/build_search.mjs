@@ -32,6 +32,8 @@
  *                                        stanzas carry ids st1… so a hit can open at the stanza   filters kind=Song, book, author
  *
  *   public/pagefind/vani-songs.json      [id, title, first line, author, also-known-as…] for the ⌘K palette
+ *   public/pagefind/vani-to.json         every recipient of each letter (slugs of the people pages, from
+ *                                        public/index/letters.json), in the table's letter order — for ?to=<slug>
  *
  * WORKERS=3 (default) caps the threads of the Pagefind binary; IN_FLIGHT=48 is the request queue depth.
  */

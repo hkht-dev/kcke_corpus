@@ -3,6 +3,36 @@
 **Hand-back of 6 Dec 2026, 08:25 UTC.** Builder 1 worked until 05:36 UTC (stopped by a usage limit); builder 2 took
 over at 05:50 UTC and hands back here. The running record of the day is kept at the end ("Log of the day").
 
+## Partly-done pass (third account, from 05:45 UTC, 7 Dec 2026) — all five closed
+
+Scratch `/tmp/claude-0/s/341990495187/scratchpad/b6/` (scratch copies `pf/` of public/pagefind with a TABLE_ONLY run, `dist/` QA build, `chk/*.mjs`
+Playwright checks, `flows/` reports; ports 4961/4962, server stopped). Totals now: **27 fixed, 2 deferred** (U4, A9c-05).
+- **A4a-36 fixed** — "letters to this person": `scripts/build_search.mjs` writes `public/pagefind/vani-to.json`
+  (every recipient of each letter, people slugs from `public/index/letters.json` toSlugs, in the table's letter order,
+  with the table's stamp; 71 kB / 25 kB gzip) — a file of its own, fetched only for `?to=`, so the table the first search
+  needs is byte-identical. `table.ts`: facet `to` (several recipients like a song's several songbooks, `loadRecipients`);
+  `SearchPage.tsx`: `?to=<slug>` filter, chip "Letters to <name>", the list waits for the file, a notice when the index
+  has none yet; the meaning list is left out under it as under place. `PersonPage.tsx` (letters-people, small edit):
+  "Search their letters". Checked: Gurudāsa 132 = their page; q=krishna 86, every hit one of their letters.
+- **A10b-39 fixed** — journeys on the search page when the words ask for them ("journey london", "journeys 1976": the
+  palette's rule; their 590 kB of indexes only then). A Sanskrit word without diacritics keeps the dictionary link
+  (cannot be told from English: "hi", "te", "api" are head-words) — a stated limit.
+- **A10c-07 fixed** — the defects named are fixed; the runner proof waits for the owner: the scheduled sync is skipped
+  (repository variable SYNC_SCHEDULE not "on"; `gh run list` 7 Dec: runs of 6 Dec 07:43 and 20:38 skipped).
+- **U4 deferred** — all built but sem's "first meaning answer under 1 MB" (plan in `requests/sem--search--U4.md`).
+- **A9c-05 deferred** — measured on Slow 4G + CPU×4 at load 12–15 (15.2 s / 13.9 s, uncompressed QA server): not
+  comparable with the review's 12.8 s; to be measured on a quiet machine behind compression (coordinator's list item 3).
+- HANDOFF §6 items 6/7 for search: A11-10 and `lang` (A9b-19) were already answered (08:16, 09:30 of 6 Dec, see below);
+  `phoneKnown` "search" is not in `scripts/qa/design_routes.cjs` (checked 06:05 UTC).
+- New flows in `scripts/qa/flows/audit-search.mjs`: `audit-search-journeys`, `audit-search-letters-to` — both pass 2×
+  desktop, 2× phone on the scratch build with the scratch `vani-to.json` (the second skips until the published index
+  has the file). Also passing there: audit-search-browse-kind, audit-search-same-address, 6.1-search (2× each way).
+- **For the coordinator's data run:** `scripts/build_search.mjs` changed → `search` is STALE. No re-indexing is needed:
+  `LOCK_DIR=… bash scripts/ops/with_data_lock.sh env TABLE_ONLY=1 node scripts/build_search.mjs` (34 s; writes
+  vani-to.json, keeps vani-table.json byte for byte), then `python3 scripts/build_all.py --mark search`. Run it after the
+  index step (it reads `public/index/letters.json`). Foreign files touched: `src/features/letters/PersonPage.tsx`
+  (letters-people; one action link), `docs/SEARCH_NOTES.md` (the new file).
+
 ## Follow-up run (6 Dec 2026, 08:57–09:39 UTC)
 
 Scratch `/tmp/claude-0/s/494554464780/scratchpad/b/search/` (builds of the tree 09:03, 09:20, 09:33; ports 5540/5541,

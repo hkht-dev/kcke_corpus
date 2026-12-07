@@ -12,6 +12,18 @@ check of A2b-04), `cmp_shares.py` + `page_shares.mjs` (words under each speaker,
 (published people addresses kept or moved), `moved.py` (gone addresses and the same person's page now),
 `marks_after.py` (the status lines of the checked findings).
 
+## Partly-done pass (third account, from 05:45 UTC, 7 Dec 2026) — A2b-33 closed
+
+Scratch `/tmp/claude-0/s/341990495187/scratchpad/b6/gidx` (build_graph.py run on a copy of public/index).
+- **A2b-33 fixed** — `scripts/build_graph.py` writes `network/people.json → letterLinks` (recipients of the same letter,
+  ≥ 2 letters, the shape and order of `links`; 248 ties today, Gurudāsa–Yamunā 19 — recounted from letters.json: equal;
+  `nodes`, `links` and every other file identical). The network page (home-journeys-network) already offers "written to
+  together" and uses `letterLinks` as its stand-in. `/letters` gained the switch "Addressed to several (319)"
+  (`?several=1`; small edit of letters-people's `LettersExplorer.tsx`). The Recipient picker counts from toSlugs.
+- **For the coordinator's data run:** `scripts/build_graph.py` changed (graph STALE, about 1 s).
+- Still open from the "Left" list below (not findings of this pass): speaker addresses with initials or French titles
+  ("M.", "Mlle", "C.", "P. J.") and the two places of the speaker rules (`parseTalk` / `talk_turns`).
+
 ## Second run — builder 4 (third account), from 15:07 UTC
 
 Builder 3's private copy (`/tmp/claude-0/s/494554464780/…`) was lost with its account like builder 2's; nothing of

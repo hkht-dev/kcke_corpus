@@ -89,17 +89,24 @@ export default [
       t.expect(parsed?.source_record?.input_file_trace?.input_file_supplied_by === "[withheld]", "the download still JSON, the supplier withheld", String(parsed?.source_record?.input_file_trace?.input_file_supplied_by), RAW);
       t.expect(dl.text === clip, "Copy and Download give the same text", `${clip.length} / ${dl.text.length} characters`, RAW);
 
-      /* a verse file without any at sign: downloaded byte for byte as the mirror holds it */
+      /* a verse file without any at sign: downloaded byte for byte as the mirror holds it — except the string values of the
+         keys the sync lists as private (public/index/privacy.json hideKeys, A8b-24), which read "[withheld]" in place */
       const v = t.need("verse");
       const file = path.join(ROOT, "data/stage4/kg_extracted_v8", `${v.id}_kg_v8_claude.json`);
       if (!fs.existsSync(file)) return t.warn(`no stage 4 file for ${v.id}: control skipped`);
       const disk = fs.readFileSync(file, "utf8");
-      if (/[@＠﹫]/.test(disk)) return t.warn(`${v.id} holds an at sign: control skipped`);
+      if (/[@＠﹫]/.test(disk) || /(?:users|documents and settings|home)(?:\\\\|\/)/i.test(disk)) return t.warn(`${v.id} holds an at sign or a user folder: control skipped`);
+      let hideKeys = [];
+      try { hideKeys = JSON.parse(fs.readFileSync(path.join(ROOT, "public/index/privacy.json"), "utf8")).stages?.stage4?.hideKeys ?? []; } catch { /* none */ }
+      let want = disk;
+      for (const k of hideKeys) want = want.replace(new RegExp(`("${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"\\s*:\\s*)"(?:[^"\\\\]|\\\\.)+"`, "g"), '$1"[withheld]"');
       await t.go(`/stage4/v/${v.id}`);
       await openRaw(t);
-      t.expect((await page.locator('main p[role="note"]').allInnerTexts()).every((n) => !/withheld/.test(n)), "no withheld note for a file without an address", "a note", RAW);
+      const notes = await page.locator('main p[role="note"]').allInnerTexts();
+      if (want === disk) t.expect(notes.every((n) => !/withheld/.test(n)), "no withheld note for a file with nothing to withhold", notes.join(" | "), RAW);
+      else t.expect(notes.some((n) => /lists as private/.test(n)) && notes.every((n) => !/e-mail/.test(n)), "a note of the private keys only, no e-mail address", notes.join(" | "), RAW);
       const dv = await download(t);
-      t.expect(dv.text === disk, "the download identical to the mirrored file", `${dv.text.length} of ${disk.length} characters`, RAW);
+      t.expect(dv.text === want, want === disk ? "the download identical to the mirrored file" : "the download identical to the mirrored file but for the private keys' values", `${dv.text.length} of ${want.length} characters`, RAW);
     },
   },
   {
@@ -250,7 +257,7 @@ export default [
       const USERDIR = /[A-Za-z]:\\+(?:Users|Documents and Settings)\\+(?!\[user name withheld\])[^\\"]+/i;
       const name = fs.readdirSync(dir).sort().find((n) => USERDIR.test(fs.readFileSync(path.join(dir, n), "utf8")));
       if (!name) throw new SkipFlow("no stage 4 prose file names a user folder");
-      const id = name.replace(/_kg_v\d+_claude\.json$/, "");
+      const id = name.replace(/_IC_\d+_kg_v\d+_claude\.json$/, "").replace(/_kg_v\d+_claude\.json$/, "");
       let hideKeys = [];
       try { hideKeys = JSON.parse(fs.readFileSync(path.join(ROOT, "public/index/privacy.json"), "utf8")).stages?.stage4?.hideKeys ?? []; } catch { /* patterns only */ }
       await t.go(`/stage4/b/${id}`);

@@ -8,7 +8,10 @@ name: Live watch
 #     answers an anonymous request (a note while the repository is public, the owner's decision; set PRIVATE_REPO to
 #     "1" below once it is private, and a public repository becomes a failure);
 #   - once a day, and when run by hand: a real browser as a signed-out visitor (scripts/qa/liveprobe.cjs) — only the
-#     sign-in page, no data request, no console error, at desktop and phone width.
+#     sign-in page, no data request, no console error, at desktop and phone width; and what that browser asks for
+#     (scripts/ops/signin_requests.cjs: only the site's own host, nothing sent but the host's visit counter).
+#   The outside check also covers the exposure watch (A8b-23): security headers, the pass cookie's attributes, no page
+#   drawn on the server, robots/manifest/sw.js as released, no /og/ picture; and records the edge (A15-17).
 # A failed run is the alarm: GitHub marks it red and notifies the person who last changed this schedule (and whoever
 # watches the repository's Actions). It sends no pass and needs no secret; none may be added here.
 
@@ -58,7 +61,10 @@ jobs:
           npm init -y > /dev/null
           npm install --no-audit --no-fund playwright@1.63.0
           npx playwright install --with-deps chromium
-          NODE_PATH="$RUNNER_TEMP/pw/node_modules" node "$GITHUB_WORKSPACE/scripts/qa/liveprobe.cjs" "$RUNNER_TEMP/watch/liveprobe"
+          rc=0
+          NODE_PATH="$RUNNER_TEMP/pw/node_modules" node "$GITHUB_WORKSPACE/scripts/qa/liveprobe.cjs" "$RUNNER_TEMP/watch/liveprobe" || rc=1
+          NODE_PATH="$RUNNER_TEMP/pw/node_modules" node "$GITHUB_WORKSPACE/scripts/ops/signin_requests.cjs" https://vani-atlas.lovable.app "$RUNNER_TEMP/watch/signin-requests" || rc=1
+          exit $rc
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         if: always()
         with:

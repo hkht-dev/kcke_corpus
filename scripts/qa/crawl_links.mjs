@@ -15,7 +15,9 @@
  *   4. opens a sample of the targets — per route pattern the first, the middle and the last (--per, spread over the
  *      sorted targets), and per pattern and kind of #anchor (digits removed: #S04 and #S12 are one kind) the same —
  *      and requires the page itself: not the not-found screen (which every page shows for an id it does not know),
- *      not the error screen, a heading, no failed request; and for a #anchor, an element with that id or name.
+ *      not the error screen, a heading, no failed request; and for a #anchor, an element with that id or name — or,
+ *      for the places a page resolves itself (a chapter's passage #S04, a letter's paragraph #b2), that it scrolled
+ *      there or marks it. The page test's addresses for unknown ids and the address that does not exist are not read.
  * Exit 0 = nothing dead, 1 = a dead link (each printed with the page it was found on), 2 = could not run. The last
  * line is the summary. <out>/report.json holds every target and what was found (default $TMPDIR/vani-crawl).
  * Needs Playwright (preinstalled in the build environment; not a dependency of the site). */
@@ -131,7 +133,10 @@ async function visit(url, { collect = false } = {}) {
       // the page may draw the anchored part a moment after the rest (it scrolls to it): look for up to 5 s
       const until = Date.now() + 5000;
       for (;;) {
-        r.anchor = await page.evaluate((x) => !!(document.getElementById(x) || document.getElementsByName(x).length), id).catch(() => false);
+        // an element with that id or name; or a place the page itself resolves (a chapter's passage #S04, a letter's
+        // paragraph #b2 / #ps): then it has scrolled there or marks it ("Marked below …"); #S01/#S1 is the very top
+        r.anchor = await page.evaluate((x) => !!(document.getElementById(x) || document.getElementsByName(x).length)
+          || window.scrollY > 40 || /^S0*1$/.test(x) || /Marked below/.test(document.body.innerText), id).catch(() => false);
         if (r.anchor || Date.now() > until) break;
         await page.waitForTimeout(250);
       }
@@ -152,6 +157,7 @@ async function pool(items, fn) {
 const targets = new Map();   // href → { href, from: [route…], text }
 const startProblems = [];
 await pool(START, async (s) => {
+  if (s.expect !== "page") return;   // not-found / unknown-id addresses: nothing to follow
   const r = await visit(s.route, { collect: true });
   if (!r.links) { startProblems.push(`${s.route}: the page could not be read (${r.pageErrors[0] || "no links"})`); return; }
   for (const l of r.links) {

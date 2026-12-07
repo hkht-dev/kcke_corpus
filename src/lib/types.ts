@@ -48,7 +48,12 @@ export interface Manifest {
 
 /** index/figures.json — every headline number of the library with one line saying exactly what it counts
  *  (recordings or files, with or without songs …). A page that states a number takes it from here. */
-export interface Figures { about: string; figures: Record<string, { value: number; counts: string }> }
+export interface Figures {
+  about: string;
+  /** manifest.json counts.<key> → the figure it is (the same value, checked by build_index.py at every build) */
+  manifestCounts?: Record<string, string>;
+  figures: Record<string, { value: number; counts: string }>;
+}
 
 /** index/verses/toc/{BOOK}.json */
 export interface VerseToc {
